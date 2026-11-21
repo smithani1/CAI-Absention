@@ -47,6 +47,7 @@ def main():
                     ],
                     mode="a",
                 )
+                done.add(reply_id)
                 print(reply_id, flush=True)
 
     rows = read_jsonl(path)

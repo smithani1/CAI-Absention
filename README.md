@@ -37,6 +37,21 @@ For real Llama runs, accept the Llama 3.1 license on Hugging Face and run:
 huggingface-cli login
 ```
 
+On the PACE shared cache, use offline model loading:
+
+```bash
+export HF_HOME=/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_LOCAL_FILES_ONLY=1
+```
+
+Use the project conda Python:
+
+```bash
+/home/hice1/ashafiyev3/scratch/conda/envs/CAI_Absention/bin/python
+```
+
 ## Mock dry run
 
 Run mock first. It needs no GPU and must produce 144 replies.
@@ -62,6 +77,12 @@ Expected count: `144`.
 ```bash
 cd milestone
 python screen_gsm8k.py
+```
+
+On an allocated GPU job:
+
+```bash
+srun --jobid=<gpu_jobid> --overlap -N1 -n1 bash -lc 'cd milestone && export HF_HOME=/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_LOCAL_FILES_ONLY=1 && /home/hice1/ashafiyev3/scratch/conda/envs/CAI_Absention/bin/python screen_gsm8k.py'
 ```
 
 Then fill `data/pilot_items.jsonl` from `data/pilot_items_TEMPLATE.jsonl`, keeping 12 clean items. After that:
