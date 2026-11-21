@@ -20,6 +20,7 @@ Source context:
 - `docs/project_context.md`
 - `docs/araz_milestone_tasks.md`
 - `docs/abdel_milestone_tasks.md`
+- `docs/sahil_milestone_tasks.md`
 
 ## Setup
 

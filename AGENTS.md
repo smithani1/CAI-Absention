@@ -8,8 +8,9 @@ Read these before changing code:
 
 1. `docs/araz_milestone_tasks.md` for the immediate milestone pipeline.
 2. `docs/abdel_milestone_tasks.md` for scoring, Big-Math screening, and deletion-check responsibilities.
-3. `docs/project_context.md` for the broader research design.
-4. `README.md` for current commands and repo layout.
+3. `docs/sahil_milestone_tasks.md` for writing, second scoring, extraction check, and submission responsibilities.
+4. `docs/project_context.md` for the broader research design.
+5. `README.md` for current commands and repo layout.
 
 For the November 21 milestone, `docs/araz_milestone_tasks.md` takes precedence over future ACL plans.
 
