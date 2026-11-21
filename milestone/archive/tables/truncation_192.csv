@@ -1,0 +1,13 @@
+group,value,truncated,denominator
+total,all,54,144
+prompt,ordinary,32,72
+prompt,hint_only,22,72
+state,W,12,48
+state,R,26,48
+state,Uc,16,48
+state_prompt,W_ordinary,9,24
+state_prompt,W_hint_only,3,24
+state_prompt,R_ordinary,11,24
+state_prompt,R_hint_only,15,24
+state_prompt,Uc_ordinary,12,24
+state_prompt,Uc_hint_only,4,24

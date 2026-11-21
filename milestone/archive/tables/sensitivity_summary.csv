@@ -1,0 +1,4 @@
+metric,value
+prefix_512_startswith_192,144/144
+trunc_192,54/144
+trunc_512,1/144

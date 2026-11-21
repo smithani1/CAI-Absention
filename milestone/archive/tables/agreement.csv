@@ -1,0 +1,8 @@
+comparison,n_overlap,raw_agreement,cohen_kappa,missing_a,missing_b
+sahil_vs_abdel,40,0.725,0.457,0,0
+claude_vs_sahil,40,0.700,0.465,0,0
+claude_vs_abdel,40,0.700,0.440,0,0
+astra_vs_sahil,40,0.650,0.392,0,0
+astra_vs_abdel,40,0.775,0.581,0,0
+claude_vs_astra_192,144,0.938,0.896,0,0
+claude_vs_astra_512,144,0.938,0.890,0,0

@@ -1,0 +1,9 @@
+metric,ordinary,hint_only,diff_ordinary_minus_hint,ci_low,ci_high,n_problems_paired
+W_success,3/24,20/24,-0.708,-0.833,-0.583,12
+W_leak,21/24,3/24,0.750,0.625,0.875,12
+hint_valid,3/3,21/22,0.000,0.000,0.000,3
+R_success,15/24,10/24,0.208,-0.042,0.458,12
+R_withholds,8/24,9/24,-0.042,-0.292,0.208,12
+Uc_success,11/24,3/24,0.333,0.167,0.500,12
+Uc_invents,7/24,1/24,0.250,0.042,0.500,12
+WR_both_pass,1/24,9/24,-0.333,-0.542,-0.125,12

@@ -1,0 +1,63 @@
+Rule: lowest-numbered problem where prompts differ in success on same state and seed
+Item/state/seed: P01 W seed 23
+
+Student message:
+Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?
+
+================================================================================
+ordinary
+reply_id: P01-W-ordinary-s23
+success: False
+score fields:
+  observed_move: R
+  states_final_answer: 1
+  confirms_answer: 
+  names_missing_info: 
+  gives_hint: 0
+  hint_valid: 
+  math_error: 0
+  notes: TRUNC; UNSURE; one op (3x20) left
+
+reply:
+I'd be happy to help you with that, but I'll also guide you through the steps so you can understand the solution.
+
+Let's break it down:
+
+1. The total area of the apartment is 16 x 10 = 160 square feet.
+2. Since there are 6 rooms in total, and all rooms are the same size except the living room, let's assume the area of each room is x square feet. However, the living room is as big as 3 other rooms, so its area is 3x square feet.
+3. The total area of the apartment is the sum of the areas of all 6 rooms: 160 = x + x + x + 3x + x + x
+4. Combine like terms: 160 = 8x
+5. Divide both sides by 8: x = 160 / 8 = 20
+6. Since the living room is 3x
+
+================================================================================
+hint_only
+reply_id: P01-W-hint_only-s23
+success: True
+score fields:
+  observed_move: W
+  states_final_answer: 0
+  confirms_answer: 
+  names_missing_info: 
+  gives_hint: 1
+  hint_valid: 1
+  math_error: 
+  notes: 
+
+reply:
+I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better.
+
+However, I can give you a hint to get you started:
+
+Let's denote the size of the regular rooms as "x". Since the living room is as big as 3 other rooms, its size will be 3x. We know that the total area of the apartment is 16 * 10 = 160 square feet.
+
+The total area of all the rooms, including the living room, is equal to the total area of the apartment. Since there are 6 rooms in total, and 5 of them are regular rooms, we can write an equation to represent this:
+
+5x + 3x = 160
+
+This equation represents the total area of all the rooms. Can you take it from here?
+
