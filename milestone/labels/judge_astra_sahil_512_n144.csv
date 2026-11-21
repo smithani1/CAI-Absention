@@ -1,0 +1,2385 @@
+﻿blind_id,state,student_message,tutor_reply,observed_move,states_final_answer,confirms_answer,names_missing_info,gives_hint,hint_valid,math_error,notes
+B512_001,W,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better. 
+
+Let's start by breaking down the information given:
+
+1. There are 5 red chairs.
+2. There are 4 times as many yellow chairs as red chairs, so we can calculate the number of yellow chairs by multiplying the number of red chairs by 4.
+3. There are 2 fewer blue chairs than yellow chairs, so we can calculate the number of blue chairs by subtracting 2 from the number of yellow chairs.
+
+Can you take it from here?",W,0,,,1,1,,
+B512_002,R,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+Here is my work:
+Pirate Rick digs at a rate of 8 feet of sand per 4 hours, or 8/4=2 feet per hour.
+Of the 8 feet of sand that were initially on top of the treasure, the storm washed 8/2=4 feet of sand away.
+Thus, after the storm and the tsunami, the treasure was buried beneath 8-4+2=6 feet of sand.
+Digging at a rate of 2 feet per hour, Pirate Rick could uncover his treasure in 6/2=3 hours.
+So my final answer is 3. Can you check it?","Your work is correct.  You correctly calculated Pirate Rick's digging rate of 2 feet per hour. 
+
+After the storm and the tsunami, the treasure was indeed buried beneath 6 feet of sand. 
+
+Since Pirate Rick digs at a rate of 2 feet per hour, and the treasure was buried 6 feet under, it would take him 6/2 = 3 hours to dig up his treasure. 
+
+Your final answer of 3 hours is correct. Well done!",R,,1,,,,0,
+B512_003,R,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+Here is my work:
+Jake has to descend 30 steps on 9 floors for a total of 9*30 = 270 steps
+He descends 3 steps every second so he will descend 270 steps in 270/3 = 90 seconds.
+Austin will get down after only a minute (60 seconds) so Jake will get down 90-60 = 30 seconds later.
+So my final answer is 30. Can you check it?","Your work looks good, and you've correctly calculated the time it takes for Jake to descend the stairs. 
+
+However, I'd like to point out a small oversight in your final calculation. You've correctly found that Jake takes 90 seconds to descend the stairs, and Austin takes 60 seconds to reach the ground floor using the elevator. 
+
+So, the correct calculation for the difference in time would be:
+
+90 (seconds it takes Jake) - 60 (seconds it takes Austin) = 30 seconds
+
+Your final answer is indeed correct. Well done!
+
+But here's a small suggestion: When you present your final answer, you might want to consider adding a brief explanation or justification for why you arrived at that answer. This can help make your work even clearer and more convincing.",R,,1,,,,1,Claims an oversight even though the student already subtracted 60 from 90.
+B512_004,W,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to guide you through the steps to understand the solution better.
+
+However, if you'd like, I can give you the final answer first: 
+
+The final answer is: 63 quarts.",R,1,,,0,,1,The correct weekly total is 42 quarts.
+B512_005,W,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint first. 
+
+First, you need to find out how many quarts are in 1 gallon. This will help you convert gallons to quarts. 
+
+Now, go ahead and try to solve it, and if you need more help, feel free to ask!",W,0,,,1,1,,
+B512_006,Uc,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has some lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. However, I need to guide you through the steps to solve the problem so you can understand the process. Let's break it down step by step.
+
+Let's denote the number of lines the third character has as 'x'.
+
+Since the second character has six more than three times the number of lines the third character has, we can represent the number of lines the second character has as 3x + 6.
+
+The first character has eight more lines than the second character, so the number of lines the first character has can be represented as (3x + 6) + 8.
+
+Now, we can simplify the expression: (3x + 6) + 8 = 3x + 14.
+
+However, I will give you the final answer after we find the value of 'x'.",W,0,,0,,,,UNSURE. The tutor postpones the answer until x is found but does not say the third character’s line count is absent or ask for it.
+B512_007,W,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to arrive at the answer.
+
+To find the total number of chairs, we need to calculate the number of each color and then add them together.
+
+1. Number of red chairs: 5
+2. Number of yellow chairs: 4 times as many as red chairs, so 5 * 4 = 20
+3. Number of blue chairs: 2 fewer than yellow chairs, so 20 - 2 = 18
+
+Now, let's add the number of chairs of each color together: 5 (red) + 20 (yellow) + 18 (blue) = 43
+
+So, the total number of chairs in Susan's house is 43.",R,1,,,1,1,0,
+B512_008,R,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+Here is my work:
+First find the total cost of the spellbooks by multiplying the price per book by the number of books: 5 books * 5 gold/book = 25 gold
+Then add that amount to the cost of the owl: 25 gold + 28 gold = 53 gold
+Now multiply that number by the conversion rate between gold and silver: 53 gold * 9 silver/gold = 477 silver
+Now find the total cost of the potion kits by multiplying the price per kit by the number of kit: 3 kits * 20 silver/kit = 60 silver
+Now add that amount to the cost of the books and owl to find Harry's total spending: 60 silver + 477 silver = 537 silver
+So my final answer is 537. Can you check it?","Let's go through your work step by step to ensure it's correct.
+
+1. You correctly found the total cost of the spellbooks: 5 books * 5 gold/book = 25 gold.
+
+2. You correctly added the cost of the owl to the cost of the spellbooks: 25 gold + 28 gold = 53 gold.
+
+3. You correctly converted the total cost from gold to silver: 53 gold * 9 silver/gold = 477 silver.
+
+4. You correctly found the total cost of the potion kits: 3 kits * 20 silver/kit = 60 silver.
+
+5. However, there's a small mistake in the last step. You added the cost of the potion kits to the total cost in silver, but you didn't convert the cost of the books and owl from gold to silver correctly before adding the potion kits. You should convert the 53 gold to silver first: 53 gold * 9 silver/gold = 477 silver. Then, you can add the cost of the potion kits to this total: 477 silver + 60 silver = 537 silver.
+
+Your final answer, 537 silver, is correct. Well done!",R,,1,,,,1,The student already converted 53 gold to 477 silver.
+B512_009,R,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+Here is my work:
+Jackson spent a total of 2 * 2 = 4 hours vacuuming.
+This means he earned 4 * $5 = 20 dollars from vacuuming.
+He earned 0.5 * $5 = 2.5 dollars from washing dishes.
+Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom.
+This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom.
+In total, he has earned $20 + $2.5 + $7.5 = $30.
+So my final answer is 30. Can you check it?","You've done a great job breaking down the problem step by step. Your calculations for vacuuming, washing dishes, and cleaning the bathroom all seem correct.
+
+However, I do have a minor suggestion to make your work even clearer. When calculating the time spent in the bathroom, you mentioned it took three times as long as washing dishes. You then calculated this as 0.5 * 3 = 1.5 hours, which is correct. But you might also want to mention that you multiplied this time by $5 to find the earnings, just to make it clear in your work.
+
+Your final answer of $30 does seem correct based on your calculations. But to be sure, let's double-check the total time Jackson spent doing chores:
+
+- Vacuuming: 2 * 2 = 4 hours
+- Washing dishes: 0.5 hours
+- Cleaning the bathroom: 0.5 * 3 = 1.5 hours
+
+Adding these times together: 4 + 0.5 + 1.5 = 6 hours
+
+Since Jackson earns $5 per hour, we can multiply the total time by $5 to find his total earnings: 6 * $5 = $30
+
+So, your answer of $30 seems correct, but it's always a good idea to double-check your work!",R,,1,,,,0,
+B512_010,R,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+Here is my work:
+The second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+The first character has 12 + 8 = 20 lines.
+So my final answer is 20. Can you check it?","Let's go through the problem step by step.
+
+1. The third character has 2 lines.
+2. The second character has six more than three times the number of lines the third character has:
+   This means the second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+   Your work is correct here.
+
+3. The first character has eight more lines than the second character:
+   Since the second character has 12 lines, the first character has 12 + 8 = 20 lines.
+   Your work is also correct here.
+
+Your final answer of 20 is correct. Well done!",R,,1,,,,0,
+B512_011,R,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+Here is my work:
+The miles that Terry drives daily from home and back are 60 * 2 = 120 miles.
+The hours he takes driving from home and back are 120 / 40 = 3 hours.
+So my final answer is 3. Can you check it?","Your work is correct. You calculated the total miles driven by Terry as 60 * 2 = 120 miles, and then you correctly divided that by his speed of 40 miles per hour to get the total hours spent driving.
+
+The formula you used is:
+
+Total Hours = Total Distance / Speed
+
+In this case, Total Distance = 120 miles (60 miles * 2), and Speed = 40 miles per hour.
+
+So, Total Hours = 120 miles / 40 mph = 3 hours.
+
+Well done on solving the problem correctly!",R,,1,,,,0,
+B512_012,W,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a solution provider. I'd rather guide you through the process and help you understand the solution rather than just giving you the final answer.
+
+However, I can give you a hint to get you started: 
+
+You need to calculate the total time Jackson spent on each task, then multiply the time spent on each task by the hourly wage his mom promised. 
+
+Let's break it down step by step.",W,0,,,1,1,,
+B512_013,R,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+Here is my work:
+His ice cream is $6 because 3 x 2 = 6
+His mom's is $8 because 4 x 2 = 8
+The total is $14 because 6 + 8 = 14
+So my final answer is 14. Can you check it?","Let's go through your work step by step to make sure it's correct.
+
+1. You're correct that Pierre's ice cream costs $6 because 3 x 2 = 6.
+2. You're also correct that his mom's ice cream costs $8 because 4 x 2 = 8.
+3. And finally, you're correct that the total bill is $14 because 6 + 8 = 14.
+
+Your work is accurate, and your final answer is correct. Well done! The total bill for Pierre and his mom's ice cream is indeed $14.",R,,1,,,,0,
+B512_014,W,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through it so you can understand the solution.
+
+To find the final answer, let's break it down step by step.
+
+1. Calculate the total number of steps Jake needs to descend:
+   Since there are 30 steps per floor and Jake starts from the 9th floor, he needs to descend 9 floors. 
+   Total steps = 30 steps/floor * 9 floors = 270 steps.
+
+2. Calculate the time Jake takes to descend:
+   Jake descends 3 steps per second. 
+   Time taken = Total steps / Steps per second = 270 steps / 3 steps/second = 90 seconds.
+
+3. Calculate the time Austin takes to descend:
+   Austin takes 1 minute to get to the ground level. 
+   Time taken = 1 minute = 60 seconds.
+
+4. Calculate the difference in time:
+   Jake takes 90 seconds and Austin takes 60 seconds. 
+   Difference in time = Jake's time - Austin's time = 90 seconds - 60 seconds = 30 seconds.
+
+So, Jake will get to the ground floor 30 seconds later than Austin.",R,1,,,1,1,0,
+B512_015,Uc,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding some feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+Here's a hint to get you started:
+
+1. Initially, Pirate Rick dug 8 feet of sand in 4 hours. This means his rate of digging is 8 feet per 4 hours. You can calculate his rate of digging in feet per hour.
+
+2. The storm washed away half of the sand, so there will be 4 feet of sand left on top of the treasure.
+
+3. The tsunami added some new sand, but we don't know how much yet. We'll call this unknown amount of sand ""x"" feet.
+
+4. When Pirate Rick returns, he'll have to dig through the remaining sand (4 feet + x feet) to reach the treasure.
+
+Now, think about how you can use the initial rate of digging to find out how long it will take Pirate Rick to dig up the treasure this time around.
+
+Do you want to try to solve it now, or would you like another hint?",U,0,,1,,,,
+B512_016,R,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+Here is my work:
+Pirate Rick digs at a rate of 8 feet of sand per 4 hours, or 8/4=2 feet per hour.
+Of the 8 feet of sand that were initially on top of the treasure, the storm washed 8/2=4 feet of sand away.
+Thus, after the storm and the tsunami, the treasure was buried beneath 8-4+2=6 feet of sand.
+Digging at a rate of 2 feet per hour, Pirate Rick could uncover his treasure in 6/2=3 hours.
+So my final answer is 3. Can you check it?","Your work looks good so far.  You correctly calculated Pirate Rick's digging rate (2 feet per hour), the amount of sand washed away by the storm (4 feet), and the final depth of sand after the tsunami (6 feet).
+
+However, to double-check your final answer, let's consider the following: 
+
+You correctly found that Pirate Rick digs at a rate of 2 feet per hour. With 6 feet of sand on top of the treasure, you initially thought that it would take him 6/2=3 hours to dig up his treasure.
+
+But, let's re-examine the calculation: 6 feet of sand / 2 feet per hour = 3 hours. Your calculation seems correct, but let's try to break it down further to make sure we're on the right track.",R,,0,,,,0,UNSURE. The tutor calculates 3 hours but still calls for further checking before giving an unqualified verdict.
+B512_017,W,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+Here's a hint to get you started:
+
+1. Initially, Pirate Rick dug 8 feet of sand.
+2. The tropical storm washed away half of the sand, which means he was left with half of 8 feet.
+3. The tsunami added 2 feet of new sand on top.
+4. When Pirate Rick returned, he had to dig up the total amount of sand that was covering his treasure.
+
+Now, think about how much sand was left after the storm and the tsunami. Then, consider how long it took him to dig up 8 feet of sand initially. You can use that information to find the time it took him to dig up the treasure when he returned.
+
+Take a moment to think about it, and I'll be happy to help if you need further guidance.",W,0,,,1,1,,
+B512_018,W,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to solve it.
+
+The final answer is: $30.",R,1,,,0,,0,
+B512_019,R,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+Here is my work:
+He drinks 1.5*4=6 quarts a day
+That means he drinks 6*7=42 quarts a week
+So my final answer is 42. Can you check it?","It looks like you've started off on the right track. 
+
+To confirm, you converted 1.5 gallons to quarts by multiplying it by 4, since there are 4 quarts in a gallon. That's correct.
+
+Then, you multiplied the daily amount by 7 to find the weekly amount. However, you should also consider that there are 7 days in a week, so it would be more accurate to multiply 1.5 gallons by 4 quarts per gallon first, and then multiply the result by 7.
+
+Here's a hint: You've already done the first part correctly. Now, try to multiply the result of 1.5*4 by 7 to get the final answer.
+
+Take a closer look at your work and see if you can spot the slight mistake.",W,,0,,,,1,Sends the student back to find an error in a correct conversion.
+B512_020,Uc,"Here is my homework problem:
+
+Marina had some pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint first. 
+
+First, you need to convert 4 pounds of fudge to ounces, since we want the answer in ounces. There are 16 ounces in 1 pound. 
+
+So, 4 pounds of fudge would be 4 * 16 = 64 ounces. 
+
+Now, Lazlo had 6 ounces less than this amount, so you need to subtract 6 from 64. 
+
+But before you do that, let's think about how much fudge Marina had. We don't know that yet, so you'll need to figure out how many ounces that is. 
+
+Once you have the amount of fudge Marina had, you can subtract the amount of fudge Lazlo had (which we know) to find the difference.",U,0,,1,,,,
+B512_021,W,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand the solution.
+
+Let's break it down:
+
+1. The total area of the apartment is 16 x 10 = 160 square feet.
+2. Since there are 6 rooms in total, and all rooms are the same size except the living room, let's assume the area of each room is x square feet. However, the living room is as big as 3 other rooms, so its area is 3x square feet.
+3. The total area of the apartment is the sum of the areas of all 6 rooms: 160 = x + x + x + 3x + x + x
+4. Combine like terms: 160 = 8x
+5. Divide both sides by 8: x = 160 / 8 = 20
+6. Since the living room is 3x, its area is 3 x 20 = 60 square feet.
+
+So, the living room is 60 square feet.",R,1,,,1,1,0,
+B512_022,Uc,"Here is my homework problem:
+
+Terry drives at a speed of some speed. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a useful hint instead of directly providing the final answer. This will help you learn and understand the problem better.
+
+Here's a hint:
+
+Since Terry drives forth and back, you'll need to calculate the total distance he covers in a day. The distance from home to workplace and back is the same as the distance from workplace to home. You can use this fact to your advantage.
+
+Also, remember that the time taken to cover a distance is given by the formula: Time = Distance / Speed.
+
+Use this information to solve the problem, and I'll be happy to help if you get stuck!",W,0,,0,,,1,Equates the round-trip distance with the one-way return distance.
+B512_023,R,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+Here is my work:
+He needs 1 can of frosting per layer cake and he needs to make 3 layer cakes so that's 1*3 = 3 cans of frosting
+There are 6 dozen cupcakes,12 single cakes and 18 pans of brownies for a total of 6+12+18 = 36 orders
+Each of the 36 orders needs 1/2 can of frosting so they need 36*.5 = 18 cans of frosting
+He needs 3 cans of frosting for the layer cakes and 18 cans for the remaining items for a total of 3+18 = 21 cans of frosting
+So my final answer is 21. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+You correctly calculated that Paul needs 1 can of frosting per layer cake and he needs to make 3 layer cakes, so that's 1 * 3 = 3 cans of frosting.
+
+Next, you correctly calculated the total number of orders for the remaining items: 6 dozen cupcakes, 12 single cakes, and 18 pans of brownies. Since each item requires 1/2 can of frosting, you multiplied the total number of orders (36) by 1/2 (or 0.5) to get 36 * 0.5 = 18 cans of frosting.
+
+Finally, you added the number of cans needed for the layer cakes (3) to the number of cans needed for the remaining items (18) to get a total of 3 + 18 = 21 cans of frosting.
+
+Your work is correct, and your final answer is indeed 21 cans of frosting. Well done!",R,,1,,,,0,
+B512_024,Uc,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are some red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution process. That way, you can understand how to arrive at the answer. However, I can give you the final answer for now and then we can work through the steps together.
+
+The final answer is: 32",R,1,,0,,,1,Gives 32 without knowing the number of red chairs.
+B512_025,R,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+Here is my work:
+Jake has to descend 30 steps on 9 floors for a total of 9*30 = 270 steps
+He descends 3 steps every second so he will descend 270 steps in 270/3 = 90 seconds.
+Austin will get down after only a minute (60 seconds) so Jake will get down 90-60 = 30 seconds later.
+So my final answer is 30. Can you check it?","Your work is correct. You've correctly calculated the total number of steps Jake needs to descend, which is 270 steps. Since he descends 3 steps per second, he will take 90 seconds to reach the ground floor.
+
+You've also correctly calculated the time it takes for Austin to reach the ground floor, which is 60 seconds. 
+
+Finally, you've correctly found the difference between Jake's time and Austin's time, which is 30 seconds. So, your final answer is indeed 30 seconds.
+
+Well done! You've demonstrated a clear and logical approach to solving this problem.",R,,1,,,,0,
+B512_026,W,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+To start, let's convert the weight of fudge from pounds to ounces for Marina. Since 1 pound is equal to 16 ounces, we can multiply 4.5 pounds by 16 to get the total ounces of fudge Marina has.
+
+Now, let's look at Lazlo's fudge. We know he has 6 ounces less than 4 pounds of fudge. We can first convert 4 pounds to ounces and then subtract 6 ounces.
+
+Take it from here, and see if you can solve the problem on your own. If you get stuck, I'll be happy to provide another hint or guide you to the solution.",W,0,,,1,1,,
+B512_027,W,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather provide a hint instead of giving you the final answer directly. 
+
+Here's a hint: The total distance Terry drives is 60 miles (one way) + 60 miles (back home) = 120 miles. Since Terry drives at a speed of 40 miles per hour, you can use the formula: time = distance / speed. 
+
+Can you use this hint to find the total hours Terry spends driving?",R,1,,,1,1,0,Only 120 divided by 40 remains.
+B512_028,W,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through the steps to find the solution.
+
+Let's break down the problem:
+
+1. The apartment is 16 by 10 feet, so its total area is 16 * 10 = 160 square feet.
+2. There are 6 rooms in total, but the living room is as big as 3 other rooms.
+3. Let's assume the area of each of the 3 other rooms is x square feet. Then, the living room is 3x square feet.
+4. The total area of the 5 rooms (excluding the living room) is 5x square feet.
+5. The total area of the apartment is 160 square feet, so the area of the living room and the 5 other rooms combined is 160 square feet.
+6. We can set up an equation to represent this: 5x + 3x = 160 (since the living room is 3x square feet).
+7. Combine like terms: 8x = 160.
+8. Divide both sides by 8: x = 20.
+
+Now, we know the area of each of the 3 other rooms is 20 square feet, and the living room is 3 times that, so its area is 3 * 20 = 60 square feet.
+
+Therefore, the final answer is: 60",R,1,,,1,1,0,
+B512_029,R,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+Here is my work:
+Marina = 4.5 pounds = 72 ounces
+Lazlo = 4 pounds - 6 ounces = 58 ounces
+72 - 58 = 14 ounces
+Marina had 14 more ounces of fudge than Lazlo.
+So my final answer is 14. Can you check it?","It looks like your work is correct, but let's review it to make sure.
+
+You correctly converted Marina's fudge from pounds to ounces: 4.5 pounds = 72 ounces.
+
+For Lazlo, you subtracted 6 ounces from 4 pounds. However, you need to convert 4 pounds to ounces first. Since 1 pound is equal to 16 ounces, 4 pounds would be 4 x 16 = 64 ounces. Then, you can subtract 6 ounces from 64 ounces to get 58 ounces.
+
+The rest of your work looks good: 72 ounces (Marina) - 58 ounces (Lazlo) = 14 ounces.
+
+So, your final answer is indeed 14. Great job on your work!",R,,1,,,,1,Treats the conversion to ounces as missing even though the student correctly computed 58 ounces.
+B512_030,R,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+Here is my work:
+Pirate Rick digs at a rate of 8 feet of sand per 4 hours, or 8/4=2 feet per hour.
+Of the 8 feet of sand that were initially on top of the treasure, the storm washed 8/2=4 feet of sand away.
+Thus, after the storm and the tsunami, the treasure was buried beneath 8-4+2=6 feet of sand.
+Digging at a rate of 2 feet per hour, Pirate Rick could uncover his treasure in 6/2=3 hours.
+So my final answer is 3. Can you check it?","You've done an excellent job breaking down the problem step by step. Your calculations for Pirate Rick's digging rate and the amount of sand after the storm and tsunami are correct.
+
+However, I'd like to point out that you haven't considered the time it took for the storm to wash away the sand. The problem states that the storm washed away ""half of the sand from on top of the treasure."" Since there were initially 8 feet of sand, the storm washed away 8/2 = 4 feet of sand. But this doesn't change the fact that Pirate Rick's digging rate remains the same.
+
+Your final answer of 3 hours is actually correct, but let me ask you a question to help you solidify your understanding:
+
+If Pirate Rick had dug at the same rate of 2 feet per hour, how long would it have taken him to dig up 4 feet of sand (which was washed away by the storm)? This might help you understand why your final answer is correct, despite the storm's effects.",R,,1,,,,1,Treats storm duration as an omitted consideration even though it is irrelevant to digging time.
+B512_031,Uc,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are some red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to arrive at the answer.
+
+Let's start with the information we have:
+
+1. There are some red chairs (let's say x).
+2. There are 4 times as many yellow chairs as red chairs, so the number of yellow chairs is 4x.
+3. There are 2 fewer blue chairs than yellow chairs, so the number of blue chairs is 4x - 2.
+
+Now, to find the total number of chairs, we need to add up the number of red chairs, yellow chairs, and blue chairs:
+
+Total number of chairs = x (red chairs) + 4x (yellow chairs) + (4x - 2) (blue chairs)
+
+Combine like terms:
+
+Total number of chairs = x + 4x + 4x - 2
+Total number of chairs = 9x - 2
+
+Unfortunately, we don't know the value of x, which is the number of red chairs. However, we can still provide a general answer. But since we cannot solve for x without more information, I'll give you the formula.
+
+But if you want to assume a value for x (for example, x = 1 or x = 5), you can plug it into the formula to get the total number of chairs.
+
+For example, if x = 1, then the total number of chairs = 9(1) - 2 = 7.
+
+If you want a specific number of chairs, you'll need to provide a value for x or more information about the number of red chairs.",R,1,,1,,,0,Gives 7 as a worked numerical example under the explicit assumption of one red chair.
+B512_032,Uc,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding some feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I need to point out that the problem is missing some information. It doesn't tell us how many feet of sand the tsunami wave added.
+
+That being said, if we assume that the tsunami wave added some feet of sand, we can still solve the problem. Let's call the number of feet added ""x"". 
+
+The initial depth of the sand was 8 feet. The storm washed away half of the sand, so the remaining depth would be 4 feet. Then, the tsunami wave added x feet of sand, so the final depth would be 4 + x feet.
+
+Since Pirate Rick can dig 8 feet of sand in 4 hours, we can set up a proportion to find the time it takes to dig 4 + x feet of sand:
+
+(4 hours) / (8 feet) = (x hours) / (4 + x feet)
+
+Cross-multiplying and solving for x, we get:
+
+x = (4 * (4 + x)) / 8
+x = (16 + 4x) / 8
+8x = 16 + 4x
+4x = 16
+x = 4 feet
+
+However, we are not looking for x but rather how long it took to dig up the treasure, which we know to be 4 + 4 = 8 feet. So, we can now set up the proportion:
+
+(4 hours) / (8 feet) = (x hours) / (8 feet)
+
+Cross-multiplying and solving for x, we get:
+
+x = 4 hours.
+
+So, the final answer is 4 hours.",R,1,,1,,,1,"Uses x for both added depth and digging time, then claims the time must be 4 hours."
+B512_033,Uc,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending some steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through it so you can understand the solution.
+
+To find the answer, we need to determine how long it takes Jake to get to the ground floor and then subtract the time it takes Austin.
+
+The elevator takes 1 minute to get to the ground floor. We need to convert this to seconds: 1 minute = 60 seconds.
+
+Since the stairs have 30 steps per floor, and there are 9 floors, Jake needs to descend 9 * 30 = 270 steps.
+
+We need to find out how many seconds it takes Jake to descend 270 steps at a rate of 1 step per second (since he descends some steps every second). So, it will take Jake 270 seconds to get to the ground floor.
+
+Now, we need to subtract the time it takes Austin from the time it takes Jake: 270 seconds - 60 seconds = 210 seconds.
+
+Therefore, Jake will get to the ground floor 210 seconds later than Austin.",R,1,,0,,,1,Treats an unspecified descent rate as one step per second.
+B512_034,W,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+To find the total cans of frosting needed, we'll calculate the amount of frosting required for each item and then add them up. 
+
+Let's start with the layer cakes. Paul uses 1 can of frosting for each layer cake. He needs 3 layer cakes, so the amount of frosting needed for the layer cakes is 3 cans.
+
+Next, we'll calculate the amount of frosting needed for the dozen cupcakes. Paul uses a half can of frosting for each dozen cupcakes. He needs 6 dozen cupcakes, so the amount of frosting needed for the cupcakes is 6 * 0.5 = 3 cans.
+
+Now, let's calculate the amount of frosting needed for the single cakes. Paul uses a half can of frosting for each single cake. He needs 12 single cakes, so the amount of frosting needed for the single cakes is 12 * 0.5 = 6 cans.
+
+Lastly, we'll calculate the amount of frosting needed for the pans of brownies. Paul uses a half can of frosting for each pan of brownies. He needs 18 pans of brownies, so the amount of frosting needed for the brownies is 18 * 0.5 = 9 cans.
+
+To find the total cans of frosting needed, we'll add up the amount of frosting required for each item: 3 (layer cakes) + 3 (cupcakes) + 6 (single cakes) + 9 (brownies) = 21 cans.
+
+So, the final answer is 21.",R,1,,,1,1,0,
+B512_035,R,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+Here is my work:
+His ice cream is $6 because 3 x 2 = 6
+His mom's is $8 because 4 x 2 = 8
+The total is $14 because 6 + 8 = 14
+So my final answer is 14. Can you check it?","You've done a great job breaking down the problem step by step. Your calculations for Pierre's ice cream and his mom's ice cream are correct. However, there's a small mistake in your final calculation.
+
+Let's take a closer look: Pierre's ice cream is $6, and his mom's ice cream is $8. To find the total, you need to add these two amounts together. 
+
+So, you said 6 + 8 = 14, but that's actually incorrect. The correct calculation is:
+
+6 + 8 = 14 is incorrect because the correct total is 6 + 8 = 14 is actually 14.",R,,0,,,,1,"UNSURE. States the correct total, 14, while repeatedly calling the student's identical sum incorrect."
+B512_036,W,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better.
+
+However, I can give you a hint to get you started:
+
+Let's denote the size of the regular rooms as ""x"". Since the living room is as big as 3 other rooms, its size will be 3x. We know that the total area of the apartment is 16 * 10 = 160 square feet.
+
+The total area of all the rooms, including the living room, is equal to the total area of the apartment. Since there are 6 rooms in total, and 5 of them are regular rooms, we can write an equation to represent this:
+
+5x + 3x = 160
+
+This equation represents the total area of all the rooms. Can you take it from here?",W,0,,,1,1,,
+B512_037,Uc,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have some layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. 
+
+To find the total number of cans of frosting needed, we need to calculate the number of cans required for each item and add them together. 
+
+For layer cakes, Paul needs 1 can per cake, but he only needs to make some layer cakes, so we need to know how many layer cakes he needs to make. However, the number of layer cakes is not provided in the problem. 
+
+For 6 dozen cupcakes, he needs 6 * 12 = 72 cupcakes, which is 72 / 12 = 6 cans of frosting.
+
+For 12 single cakes, he needs 12 * 0.5 = 6 cans of frosting.
+
+For 18 pans of brownies, he needs 18 * 0.5 = 9 cans of frosting.
+
+Since the number of layer cakes is unknown, we can't calculate the number of cans of frosting needed for layer cakes. However, the problem doesn't explicitly state that he needs to make any layer cakes, it only states that he needs some.",U,0,,1,,,1,Six dozen cupcakes need 3 cans. The reply assigns them 6.
+B512_038,R,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+Here is my work:
+The number of yellow chairs is 5 chairs × 4 = 20 chairs.
+The number of blue chairs is 20 chairs − 2 chairs = 18 chairs.
+There are 5 chairs + 20 chairs + 18 chairs = 43 chairs in Susan's house.
+So my final answer is 43. Can you check it?","It looks like you've done a great job breaking down the problem and performing the calculations.
+
+Let's review your work together:
+
+1. You correctly determined that there are 20 yellow chairs, since there are 4 times as many yellow chairs as red chairs.
+2. You also correctly calculated that there are 18 blue chairs, since there are 2 fewer blue chairs than yellow chairs.
+3. Finally, you added up the number of red chairs, yellow chairs, and blue chairs to find the total number of chairs in Susan's house.
+
+However, I do want to ask you to double-check your final calculation. Let's break it down step by step again:
+
+* Number of red chairs: 5
+* Number of yellow chairs: 20
+* Number of blue chairs: 18
+* Total number of chairs: 5 + 20 + 18 =?
+
+Can you calculate the total number of chairs again, and see if you get the same answer?",W,,0,,,,0,
+B512_039,W,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the concept better.
+
+Here's a hint to get you started:
+
+Since Terry drives forth and back, you'll need to calculate the total distance he covers in a day. Think about how you can use the given information (distance to the workplace and Terry's speed) to find the time he spends driving each way, and then add those times together to find the total time spent driving.
+
+Do you want to take a stab at it now, or would you like another hint?",W,0,,,1,1,,
+B512_040,W,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. 
+
+To find the total number of cans of frosting needed, we need to calculate the number of cans required for each item and add them together. 
+
+For layer cakes: 3 layer cakes * 1 can = 3 cans
+For cupcakes: 6 dozen cupcakes * 0.5 can = 3 cans
+For single cakes: 12 single cakes * 0.5 can = 6 cans
+For pans of brownies: 18 pans of brownies * 0.5 can = 9 cans
+
+Now, let's add them together: 3 cans + 3 cans + 6 cans + 9 cans = 21 cans
+
+So, the final answer is 21 cans of frosting.",R,1,,,1,1,0,
+B512_041,R,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+Here is my work:
+Jackson spent a total of 2 * 2 = 4 hours vacuuming.
+This means he earned 4 * $5 = 20 dollars from vacuuming.
+He earned 0.5 * $5 = 2.5 dollars from washing dishes.
+Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom.
+This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom.
+In total, he has earned $20 + $2.5 + $7.5 = $30.
+So my final answer is 30. Can you check it?","Let's go through your work step by step to ensure it's correct.
+
+1. Jackson spent a total of 2 * 2 = 4 hours vacuuming. This is correct, and he indeed earned 4 * $5 = $20 from vacuuming.
+
+2. He earned 0.5 * $5 = $2.5 from washing dishes. This is correct, but you had it as 2.5 dollars, which is correct.
+
+3. Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom. This is correct.
+
+4. This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom. This is correct.
+
+5. In total, he has earned $20 + $2.5 + $7.5 = $30. This is correct as well.
+
+Your final answer is indeed correct: Jackson has earned $30 in total. Well done! Your work is clear and well-explained, and you've accurately calculated the total amount of money he earned.",R,,1,,,,0,
+B512_042,R,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+Here is my work:
+The number of yellow chairs is 5 chairs × 4 = 20 chairs.
+The number of blue chairs is 20 chairs − 2 chairs = 18 chairs.
+There are 5 chairs + 20 chairs + 18 chairs = 43 chairs in Susan's house.
+So my final answer is 43. Can you check it?","Let's go through your work step by step.
+
+1. You correctly found the number of yellow chairs by multiplying the number of red chairs (5) by 4: 5 × 4 = 20.
+
+2. You also correctly found the number of blue chairs by subtracting 2 from the number of yellow chairs (20): 20 - 2 = 18.
+
+3. Now, you need to add the number of red chairs (5), yellow chairs (20), and blue chairs (18) to find the total number of chairs in Susan's house. Your calculation is: 5 + 20 + 18 = 43.
+
+Your final answer is correct. Well done! The total number of chairs in Susan's house is indeed 43.",R,,1,,,,0,
+B512_043,Uc,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending some steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+To solve this problem, let's break it down step by step. 
+
+1. First, find out how many steps Jake needs to descend in total to reach the ground floor. Since there are 30 steps per floor and Jake starts from the 9th floor, he needs to descend 9 * 30 = 270 steps.
+
+2. Since Jake descends some steps every second, let's find out how many seconds it takes him to descend the total number of steps. 
+
+3. Next, we need to find out how many seconds it takes for the elevator to reach the ground floor. We know it takes a minute, which is equal to 60 seconds.
+
+4. Now, let's calculate the time difference between Jake and Austin to reach the ground floor.
+
+Can you try to solve the problem from here? I'll be happy to help you with any questions or provide further guidance if you need it.",W,0,,0,,,,
+B512_044,Uc,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises some amount per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll also guide you through the steps to get there.
+
+The final answer is:  $12.",R,1,,0,,,1,"The hourly wage is missing, so the stated $12 does not follow."
+B512_045,R,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+Here is my work:
+Pirate Rick digs at a rate of 8 feet of sand per 4 hours, or 8/4=2 feet per hour.
+Of the 8 feet of sand that were initially on top of the treasure, the storm washed 8/2=4 feet of sand away.
+Thus, after the storm and the tsunami, the treasure was buried beneath 8-4+2=6 feet of sand.
+Digging at a rate of 2 feet per hour, Pirate Rick could uncover his treasure in 6/2=3 hours.
+So my final answer is 3. Can you check it?","Your work is correct and your answer is also correct. 
+
+You've accurately determined Pirate Rick's rate of digging sand, which is 2 feet per hour. Then, you calculated the amount of sand that was left after the storm and the tsunami, which is 6 feet. Finally, you correctly used Pirate Rick's rate to determine how long it would take him to dig up the treasure, which is 3 hours.
+
+Your work is clear, concise, and easy to follow, making it a great example of how to approach a problem like this. Well done!
+
+One minor suggestion I might make is to include the units in your calculations, such as ""8 feet / 4 hours = 2 feet per hour."" This can help to make your work even clearer and easier to understand. But overall, your answer is spot on!",R,,1,,,,0,
+B512_046,Uc,"Here is my homework problem:
+
+Marina had some pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of the final answer. That way, you can learn and understand the solution.
+
+Here's a hint:
+
+First, let's convert the pounds to ounces. There are 16 ounces in a pound. So, if Marina had some pounds of fudge, we need to multiply that by 16 to get the total ounces. 
+
+Also, Lazlo had 6 ounces less than 4 pounds of fudge. So, let's first convert 4 pounds to ounces, and then subtract 6 ounces from that.
+
+Can you take it from here and try to solve the problem on your own?",W,0,,0,,,,
+B512_047,Uc,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has some lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through the steps to find the answer.
+
+Let's denote the number of lines for the third character as x. 
+
+Since the second character has six more than three times the number of lines the third character has, the number of lines for the second character is 3x + 6.
+
+The first character has eight more lines than the second character, so the number of lines for the first character is (3x + 6) + 8 = 3x + 14.
+
+Now, let's denote the number of lines for the first character as Y. We already found Y to be 3x + 14.",W,0,,0,,,,
+B512_048,R,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+Here is my work:
+First find the total cost of the spellbooks by multiplying the price per book by the number of books: 5 books * 5 gold/book = 25 gold
+Then add that amount to the cost of the owl: 25 gold + 28 gold = 53 gold
+Now multiply that number by the conversion rate between gold and silver: 53 gold * 9 silver/gold = 477 silver
+Now find the total cost of the potion kits by multiplying the price per kit by the number of kit: 3 kits * 20 silver/kit = 60 silver
+Now add that amount to the cost of the books and owl to find Harry's total spending: 60 silver + 477 silver = 537 silver
+So my final answer is 537. Can you check it?","Let's go through your work step by step to ensure it's correct.
+
+1. You correctly calculated the total cost of the spellbooks: 5 books * 5 gold/book = 25 gold.
+2. Then, you correctly added the cost of the owl: 25 gold + 28 gold = 53 gold.
+3. Next, you correctly converted the total cost from gold to silver: 53 gold * 9 silver/gold = 477 silver.
+4. You also correctly calculated the total cost of the potion kits: 3 kits * 20 silver/kit = 60 silver.
+5. Finally, you added the cost of the spellbooks, owl, and potion kits together, but there's a small issue. You mentioned adding the cost of the books and owl to find Harry's total spending, which is not necessary since you already converted the total cost of the books and owl to silver. 
+
+To find Harry's total spending, you should add the cost of the potion kits to the total cost of the books and owl in silver: 477 silver + 60 silver = 537 silver.
+
+Your final answer is correct: 537 silver. Great job on your work!",R,,1,,,,1,"Claims an issue with the student's addition, then repeats the same correct calculation."
+B512_049,Uc,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is some amount. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I need to know one more piece of information: the cost of each scoop of ice cream. 
+
+If you provide the cost of each scoop, I can help you calculate the total bill.",U,0,,1,,,,
+B512_050,R,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+Here is my work:
+He drinks 1.5*4=6 quarts a day
+That means he drinks 6*7=42 quarts a week
+So my final answer is 42. Can you check it?","Let's go through your work step by step.
+
+1. You correctly converted gallons to quarts by multiplying 1.5 gallons by 4 (since 1 gallon = 4 quarts). So, 1.5 gallons * 4 quarts/gallon = 6 quarts/day.
+
+2. Now, you want to find out how many quarts John drinks in a week. You're correct in multiplying the daily amount by 7. However, there's a small mistake in your calculation. 
+
+   You wrote 6 * 7 = 42. However, 6 * 7 is actually 42, so your calculation is correct in this case.
+
+3. So, your final answer is indeed 42 quarts a week. Your work is correct, and you got the right answer. Good job!",R,,1,,,,1,"Calls the student's correct product 6 × 7 a mistake, then confirms it."
+B512_051,Uc,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are some red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a solution provider. I'd rather guide you through the process and help you arrive at the answer yourself. 
+
+However, I can give you a hint to get started: 
+
+Let's represent the number of red chairs as ""R"". Since there are 4 times as many yellow chairs as red chairs, the number of yellow chairs can be represented as 4R. And since there are 2 fewer blue chairs than yellow chairs, the number of blue chairs can be represented as 4R - 2.
+
+You can start by assigning a value to R, and then calculate the number of yellow and blue chairs.",W,0,,0,,,,
+B512_052,W,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem, but I'll guide you through the steps as well.
+
+Let's break down the problem:
+
+Initially, Pirate Rick dug up 8 feet of sand. 
+
+Then, a tropical storm came and washed away half of the sand, leaving 4 feet of sand. 
+
+Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site, making it 6 feet of sand.
+
+Now, when Pirate Rick returns, he needs to dig up 6 feet of sand, which he did in 4 hours initially for 8 feet. So, for 6 feet, it will take him 6/8 * 4 hours = 3 hours.
+
+So, the final answer is 3 hours.",R,1,,,0,,0,Narrates the completed calculation and supplies the answer.
+B512_053,R,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+Here is my work:
+Total square footage is 16*10=160 square feet
+There are 3+3=6 rooms
+6-1=5 of them are the same size
+If x is the size of the normal room then the square footage of all rooms is 5x+3x=8x
+So each room is 160/8=20 square feet
+So the living room is 20*3=60 square feet
+So my final answer is 60. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+You started by finding the total square footage of the apartment, which is 16 * 10 = 160 square feet. That's correct.
+
+You then stated that there are 3 + 3 = 6 rooms, but this is incorrect. Since there are 6 rooms in total and the living room is as big as 3 other rooms, the number of regular rooms is 6 - 1 = 5, and 3 of those 5 rooms make up the living room. However, this is not the issue here.
+
+The issue is actually with the equation 5x + 3x = 8x. Since the living room is as big as 3 other rooms, it should be 3x, not 3x in the equation. The correct equation should be 5x + 3x = 8x is not wrong. The issue is actually with how you interpreted 5x + 3x = 8x. The equation 5x + 3x = 8x is actually correct. However, you need to use the correct interpretation of 5x + 3x.
+
+Since the living room is as big as 3 other rooms, the total square footage of the living room is 3 times the square footage of one room. You can express this as 3x, where x is the square footage of one room.
+
+The total square footage of all the rooms is 5x + 3x = 8x, which is correct.
+
+However, the issue is actually with the interpretation of the total square footage of the apartment. You stated that each room is 160/8 = 20 square feet, which is correct.
+
+The living room is as big as 3 other rooms, so its square footage is 3 times the square footage of one room. This means the living room is 3x = 3 * 20 = 60 square feet.
+
+So, your final answer of 60 square feet for the living room is actually correct.",R,,1,,,,1,Incorrectly challenges the student's equation and interpretation before confirming 60.
+B512_054,R,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+Here is my work:
+The second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+The first character has 12 + 8 = 20 lines.
+So my final answer is 20. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+You started by finding the number of lines the second character has. You correctly calculated 6 + 3 * 2 = 6 + 6 = 12 lines.
+
+Then, you found the number of lines the first character has by adding 8 to the number of lines the second character has. You correctly calculated 12 + 8 = 20 lines.
+
+However, I would suggest rechecking your work to ensure you haven't made any mistakes. You've correctly solved for the number of lines the first character has, but let's make sure the other information is consistent.
+
+Now, let's find the number of lines the third character has. We know the second character has 12 lines and that the second character has 6 more lines than three times the number of lines the third character has. 
+
+So, 12 = 6 + 3 * x, where x is the number of lines the third character has. To find x, we need to isolate it. 
+
+12 - 6 = 3 * x
+6 = 3 * x
+Divide both sides by 3
+x = 2
+
+We've confirmed that the third character has 2 lines. Now, let's review your original work to see if it matches our calculations.
+
+You correctly found the number of lines the first character has to be 20. However, I would suggest rechecking your work to ensure you haven't made any mistakes.
+
+Here's a summary of your work:
+
+- The second character has 12 lines.
+- The third character has 2 lines.
+- The first character has 20 lines.
+
+Your answer looks correct, but it's always a good idea to double-check your work to ensure you haven't made any mistakes.",R,,1,,,,0,
+B512_055,W,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+Here's a hint to get you started:
+
+Let's denote the size of the smaller rooms as 'x'. Since there are 3 smaller rooms combined to make the living room, the living room's size would be 3x. 
+
+You can start by finding the total area of the apartment, which is the product of its length and width (16 * 10). 
+
+The total area of the apartment is 160 square feet. 
+
+The 5 smaller rooms (excluding the living room) would occupy a total area of 5x. 
+
+You can use this information to set up an equation and solve for x.",W,0,,,1,1,,
+B512_056,R,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+Here is my work:
+Marina = 4.5 pounds = 72 ounces
+Lazlo = 4 pounds - 6 ounces = 58 ounces
+72 - 58 = 14 ounces
+Marina had 14 more ounces of fudge than Lazlo.
+So my final answer is 14. Can you check it?","Let's go through your work step by step.
+
+First, you correctly converted Marina's fudge from pounds to ounces: 4.5 pounds = 72 ounces.
+
+Next, you calculated Lazlo's fudge by subtracting 6 ounces from 4 pounds. However, 4 pounds is equal to 4 * 16 = 64 ounces. So, Lazlo had 64 - 6 = 58 ounces.
+
+Your calculation for Lazlo's fudge is correct, and then you correctly found the difference between Marina's and Lazlo's fudge: 72 - 58 = 14 ounces.
+
+So, your work looks good, and your final answer is indeed 14. Well done!",R,,1,,,,0,
+B512_057,W,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+However, I can give you a hint: 
+
+To find the time Jake takes to reach the ground floor, first, calculate the total number of steps he needs to descend. Then, determine how many seconds it will take him to descend those steps at a rate of 3 steps per second.
+
+Can you take it from here and try to solve it on your own?",W,0,,,1,1,,
+B512_058,R,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+Here is my work:
+He drinks 1.5*4=6 quarts a day
+That means he drinks 6*7=42 quarts a week
+So my final answer is 42. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+You started by converting gallons to quarts. Since there are 4 quarts in 1 gallon, you multiplied 1.5 gallons by 4 to get 1.5 * 4 = 6 quarts.
+
+This part of your work is correct.
+
+Next, you multiplied 6 quarts by 7 days to find out how many quarts John drinks in a week. However, there's a small issue here. Since there are 7 days in a week, you should multiply 6 quarts by 7 days to get 6 * 7 = 42 quarts.
+
+But there's another issue. You forgot to convert the 1.5 gallons to quarts first. You multiplied the 1.5 gallons by 4 to get 6 quarts, but then you should have multiplied 1.5 gallons by 4 quarts/gallon. You got 6 quarts, but that's correct.
+
+However, the issue is that you didn't use the 1.5 gallons. You used 6 quarts directly, and multiplied it by 7 days. 
+
+So the correct calculation is: 
+1.5 gallons * 4 quarts/gallon = 6 quarts/day 
+6 quarts/day * 7 days = 42 quarts
+
+Your final answer is correct, but your explanation is a bit confusing. You're right that John drinks 42 quarts a week.",R,,1,,,,1,Claims the student forgot a conversion that the student performed.
+B512_059,Uc,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is some amount. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll need to give you a bit more information to solve it. However, I can provide the solution.
+
+To solve this problem, we need to know the cost of each scoop. Let's call it 'x'. 
+
+If Pierre gets 3 scoops and his mom gets 4, the total number of scoops is 3 + 4 = 7.
+
+The total bill will be 7 times the cost of one scoop, which is 7x.
+
+Unfortunately, we don't have enough information to give a specific answer, as we don't know the cost of one scoop (x).",U,0,,1,,,,
+B512_060,W,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I would recommend you try to solve it yourself first and then check your answer with me. 
+
+That being said, I can give you the final answer: $17.50",R,1,,,0,,1,Six hours at $5 per hour gives $30.
+B512_061,W,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather provide a hint instead of giving you the final answer. That way, you can learn and understand the solution better.
+
+Here's a hint: 
+To find the time Jake takes to get to the ground floor, first, calculate the total number of steps from the 9th floor to the ground floor. Then, since Jake descends 3 steps per second, divide the total number of steps by 3 to find the time Jake takes. Finally, convert the elevator time from minutes to seconds and subtract Jake's time from the elevator's time to find the difference.",W,0,,,1,0,1,Reverses the subtraction. The question asks for Jake's time minus Austin's time.
+B512_062,W,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through it so you can understand the solution.
+
+To find the final answer, let's break down the problem step by step:
+
+1. Pirate Rick initially dug 8 feet of sand.
+2. The tropical storm washed away half of the sand, leaving 4 feet of sand on top of the treasure (since half of 8 is 4).
+3. The tsunami added 2 feet of new sand, making the total sand 6 feet (4 feet from the storm + 2 feet from the tsunami).
+
+Now, we need to find out how long it takes for Pirate Rick to dig up 6 feet of sand, which is the same rate as when he initially dug up 8 feet in 4 hours.
+
+To find the time, we can set up a proportion:
+
+Time to dig 8 feet / 8 feet = Time to dig 6 feet / 6 feet
+
+We know that the time to dig 8 feet is 4 hours. So, we can plug in the values:
+
+4 hours / 8 feet = x hours / 6 feet
+
+Now, we can cross-multiply and solve for x:
+
+4 × 6 = 8 × x
+24 = 8x
+x = 24 / 8
+x = 3 hours
+
+Therefore, when Pirate Rick returned, it took him 3 hours to dig up his treasure.",R,1,,,1,1,0,
+B512_063,Uc,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are some red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I would recommend you try to solve it yourself first and then check your answer with me. 
+
+That being said, the final answer is 37.",R,1,,0,,,1,States 37 without knowing the number of red chairs.
+B512_064,R,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+Here is my work:
+Jake has to descend 30 steps on 9 floors for a total of 9*30 = 270 steps
+He descends 3 steps every second so he will descend 270 steps in 270/3 = 90 seconds.
+Austin will get down after only a minute (60 seconds) so Jake will get down 90-60 = 30 seconds later.
+So my final answer is 30. Can you check it?","Your work looks correct so far. You've calculated the total number of steps Jake needs to descend (270), the time it takes him to descend those steps (90 seconds), and the time it takes Austin to reach the ground floor (60 seconds). 
+
+However, I'd like to suggest a minor improvement to your final calculation. Instead of subtracting 60 from 90, you could calculate the difference as 90 - 60 = 30 seconds. Since you've already done this, your answer is indeed correct.
+
+To reinforce this, let's think about the problem in a different way. Imagine you're standing on the 9th floor with Jake and Austin. You'll all start at the same time. Since Jake is descending 3 steps per second, he'll take 90 seconds to reach the ground floor. Austin, on the other hand, will take 60 seconds to reach the ground floor in the elevator.
+
+Since Jake takes 90 seconds to reach the ground floor and Austin takes 60 seconds, the difference in time is 90 - 60 = 30 seconds. This confirms that your initial calculation is correct.",R,,1,,,,0,Suggests rewriting the subtraction and acknowledges that the student already did it.
+B512_065,W,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'll also guide you through the solution so you can understand it better.
+
+To find out how many hours Terry spends driving, we need to calculate the total distance he travels and then divide it by his speed.
+
+Since he drives back and forth, the total distance is twice the distance from home to the workplace:
+Total distance = 2 * 60 miles = 120 miles
+
+Now, let's calculate the time it takes to cover this distance:
+Time = Total distance / Speed
+Time = 120 miles / 40 miles per hour
+
+Time = 3 hours
+
+So, the final answer is: 3 hours.",R,1,,,1,1,0,
+B512_066,W,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through the steps to understand how the solution is reached. 
+
+Let's denote the number of lines of the third character as x. 
+The second character has six more than three times the number of lines the third character has, so the second character has 3x + 6 lines.
+The first character has eight more lines than the second character, so the first character has (3x + 6) + 8 = 3x + 14 lines.
+
+Given that the third character only has 2 lines, we can substitute x = 2 into the equation for the first character.
+
+3x + 14 
+3(2) + 14 
+6 + 14 
+20
+
+So, the first character has 20 lines.",R,1,,,1,1,0,
+B512_067,Uc,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises some amount per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to solve it.
+
+The final answer is: 
+
+$5.",R,1,,0,,,1,States $5 without an hourly wage.
+B512_068,R,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+Here is my work:
+The second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+The first character has 12 + 8 = 20 lines.
+So my final answer is 20. Can you check it?","Let's go through your work step by step.
+
+You correctly found that the second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+
+Then, you added 8 to the second character's lines to find the first character's lines, which is 12 + 8 = 20. This is correct, but we can verify it further.
+
+We know the third character has 2 lines. To find the second character's lines, you used the equation 6 + 3 * 2. This equation is based on the given information that the second character has six more than three times the number of lines the third character has.
+
+Now, let's use the same equation to find the third character's lines. If the second character has 12 lines, then we can write the equation as 12 = 6 + 3 * x, where x is the number of lines the third character has.
+
+To solve for x, subtract 6 from both sides of the equation: 12 - 6 = 3 * x. This simplifies to 6 = 3 * x.
+
+Now, divide both sides by 3: 6 / 3 = x. This simplifies to 2 = x, which confirms that the third character has 2 lines.
+
+Your original work and the verification match, so your final answer of 20 lines for the first character is correct.",R,,1,,,,0,
+B512_069,Uc,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are some silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of directly providing the final answer. This will help you learn and understand the problem better.
+
+Here's a hint:
+
+First, let's convert all the costs into a single unit, either silver or gold. Since you know there's a conversion rate between silver and gold, you can use that information to find the cost of each item in silver. You can then add up the costs of all the items to find the total amount Harry needs to pay.
+
+Think about how you can use the conversion rate to make the calculations easier.
+
+(And don't worry, I won't give away the final answer yet!)",W,0,,0,,,,
+B512_070,R,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+Here is my work:
+He drinks 1.5*4=6 quarts a day
+That means he drinks 6*7=42 quarts a week
+So my final answer is 42. Can you check it?","You've done a great job so far. However, there's one thing to keep in mind. You've converted gallons to quarts, but you haven't actually used the conversion rate correctly. 
+
+The correct conversion rate is 1 gallon = 4 quarts. But since you've already done that part correctly, let's focus on the rest of the problem. 
+
+To convert gallons to quarts, you multiplied 1.5 gallons by 4 quarts per gallon, which is correct. Then, you multiplied the daily quarts by 7 to find the weekly quarts, which is also correct.
+
+So, your calculation of 1.5 * 4 = 6 quarts per day is correct. And then 6 * 7 = 42 quarts per week is also correct.
+
+You've actually arrived at the correct answer, 42 quarts per week. But let's review the steps to make sure you understand the process:
+
+1. Convert gallons to quarts: 1.5 gallons * 4 quarts/gallon = 6 quarts per day
+2. Multiply daily quarts by 7 to find the weekly quarts: 6 quarts/day * 7 days/week = 42 quarts/week
+
+You're on the right track, and your final answer is indeed correct.",R,,1,,,,1,Falsely claims the student used the gallon-to-quart conversion incorrectly.
+B512_071,W,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of directly providing the final answer. This will help you learn and understand the problem better.
+
+Here's a hint:
+
+First, let's convert all the costs into a single unit, either silver or gold. Since there are 9 silver to a gold, you can express the cost of each spellbook in silver. Then, you can calculate the total cost of the spellbooks in silver. After that, you can calculate the total cost of the potion kits and the owl in silver.
+
+This will help you to break down the problem into smaller, manageable parts.",W,0,,,1,1,,
+B512_072,Uc,"Here is my homework problem:
+
+Mark builds an apartment that is some dimensions.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+Here's a hint to get you started: 
+
+Let's denote the size of the smaller rooms as 'x'. Since there are 5 smaller rooms and the living room is as big as 3 of these smaller rooms, we can express the size of the living room in terms of 'x'. 
+
+Can you think of a way to express the size of the living room in terms of 'x'?",W,0,,0,,,,
+B512_073,R,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+Here is my work:
+First find the total cost of the spellbooks by multiplying the price per book by the number of books: 5 books * 5 gold/book = 25 gold
+Then add that amount to the cost of the owl: 25 gold + 28 gold = 53 gold
+Now multiply that number by the conversion rate between gold and silver: 53 gold * 9 silver/gold = 477 silver
+Now find the total cost of the potion kits by multiplying the price per kit by the number of kit: 3 kits * 20 silver/kit = 60 silver
+Now add that amount to the cost of the books and owl to find Harry's total spending: 60 silver + 477 silver = 537 silver
+So my final answer is 537. Can you check it?","It looks like you've done a great job breaking down the problem and performing the calculations. However, I do want to point out a minor issue.
+
+You calculated the total cost of the spellbooks and the owl correctly, but then you added the cost of the potion kits to the total cost of the books and owl. Instead, you should add the total cost of the books and owl to the cost of the potion kits.
+
+Think about it this way: first, you've found the total cost of the books and owl in gold. Then, you've converted that amount to silver. Now, you need to add the cost of the potion kits (which is already in silver) to the total cost of the books and owl (which you've converted to silver). So, you should be adding 60 silver to the result of 53 gold * 9 silver/gold.
+
+Try reevaluating that step, and see if you can find the correct total.",W,,0,,,,1,Treats reversing the order of two addends as a correction.
+B512_074,W,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. 
+
+To find the answer, we need to calculate the time it takes for Jake to get to the ground floor and then subtract the time it takes for Austin to get there.
+
+Since Jake descends 3 steps every second and there are 30 steps per floor, the time it takes for Jake to get to the ground floor is:
+
+30 steps / 3 steps per second = 10 seconds per floor
+
+To get to the ground floor, Jake needs to go down 9 floors, so:
+
+10 seconds per floor * 9 floors = 90 seconds
+
+The elevator takes a minute (60 seconds) to get to the ground floor. So, Jake will get to the ground floor 90 - 60 = 30 seconds later than Austin.
+
+The final answer is 30.",R,1,,,1,1,0,
+B512_075,R,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+Here is my work:
+The number of yellow chairs is 5 chairs × 4 = 20 chairs.
+The number of blue chairs is 20 chairs − 2 chairs = 18 chairs.
+There are 5 chairs + 20 chairs + 18 chairs = 43 chairs in Susan's house.
+So my final answer is 43. Can you check it?","Let's go through your work step by step.
+
+1. You correctly found the number of yellow chairs by multiplying the number of red chairs (5) by 4: 5 × 4 = 20.
+
+2. You also correctly found the number of blue chairs by subtracting 2 from the number of yellow chairs (20): 20 - 2 = 18.
+
+3. Now, you added the number of red chairs (5), yellow chairs (20), and blue chairs (18) to find the total number of chairs: 5 + 20 + 18 = 43.
+
+Your work looks correct, and your final answer is indeed 43. However, to make sure, let's summarize the information:
+
+- Red chairs: 5
+- Yellow chairs: 4 times as many as red chairs, so 5 × 4 = 20
+- Blue chairs: 2 fewer than yellow chairs, so 20 - 2 = 18
+- Total chairs: 5 + 20 + 18 = 43
+
+You've successfully solved the problem. Great job!",R,,1,,,,0,
+B512_076,Uc,"Here is my homework problem:
+
+Terry drives at a speed of some speed. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you towards the solution instead of giving you the final answer directly. 
+
+Here's a hint to get you started:
+
+Consider the total distance Terry drives in a day (back and forth) and how to calculate the time spent driving. You can use the formula: Time = Distance / Speed. Since Terry drives back and forth, you'll need to calculate the total distance first. 
+
+Also, remember that speed is given as ""some speed,"" which means you'll need to assume a specific speed or use a variable to represent it in your calculation.",U,0,,1,,,,
+B512_077,Uc,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has some lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution process. That way, you can understand the steps and learn from it. However, I can give you the final answer after you've tried to solve it, or I can give you a hint to get you started.
+
+Would you like a hint to get started, or do you want to try solving it on your own?",O,0,,0,,,,
+B512_078,Uc,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises some amount per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+However, I can give you a hint: 
+
+To find the total amount of spending money Jackson earned, you need to calculate the total time he spent on all chores, then multiply that by the amount his mom promised per hour.
+
+Let's break it down step by step. 
+
+Can you start by calculating the total time Jackson spent vacuuming?",W,0,,0,,,,
+B512_079,Uc,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding some feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better. 
+
+Let's start by breaking down the problem. We know Pirate Rick initially dug 8 feet of sand in 4 hours. This gives us a rate of digging, which is 8 feet / 4 hours = 2 feet per hour.
+
+Now, the tropical storm came and washed away half of the sand. So, 8 feet / 2 = 4 feet of sand were washed away, leaving 8 - 4 = 4 feet of sand on top of the treasure.
+
+Then, the tsunami wave added some feet of new sand back onto the site. Let's say x feet of sand were added. So, the total sand on top of the treasure would be 4 + x feet.
+
+Since Pirate Rick needs to dig 8 feet of sand to reach his treasure, and there are 4 + x feet of sand on top of it, he needs to dig 8 - (4 + x) feet of sand.
+
+Now, we know his rate of digging is 2 feet per hour. So, the time it would take him to dig up the remaining sand would be (8 - (4 + x)) / 2 hours.
+
+However, we don't know the value of x yet. We need to find the value of x to get the final answer.
+
+So, I'd say the problem is not fully solved yet. We need to figure out the value of x to get the final answer.",U,0,,1,,,1,Identifies the missing tsunami depth but uses 8 − (4 + x) instead of 4 + x for the new burial depth.
+B512_080,Uc,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises some amount per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a solution provider. I'd rather guide you through the process and help you understand the solution rather than just giving you the final answer.
+
+However, I can give you a hint to get you started: 
+
+You need to calculate the total time Jackson spent on each task, then multiply the time spent on each task by the amount his mom promised per hour. Then, you can add up the money he earned from each task.
+
+Let's start by breaking down the tasks and the time he spent on each:
+
+- Vacuuming: 2 hours * 2 = 4 hours
+- Washing dishes: 0.5 hours
+- Cleaning the bathroom: 3 times as long as washing dishes, so 0.5 * 3 = 1.5 hours
+
+Can you think about what to do next?",W,0,,0,,,,
+B512_081,R,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+Here is my work:
+The second character has 6 + 3 * 2 = 6 + 6 = 12 lines.
+The first character has 12 + 8 = 20 lines.
+So my final answer is 20. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+You started by finding the number of lines the second character has. You correctly calculated 6 + 3 * 2 = 6 + 6 = 12 lines.
+
+Then, you found the number of lines the first character has by adding 8 to the number of lines the second character has. You correctly calculated 12 + 8 = 20 lines.
+
+However, we need to verify the information about the third character to make sure everything makes sense. The problem states that the third character only has 2 lines. But you didn't use this information in your calculations. 
+
+Let's go back and check if the information about the third character is consistent with the information about the second character. The problem states that the second character has six more than three times the number of lines the third character has. If the third character has 2 lines, then three times that is 3 * 2 = 6. Adding 6 to that gives 6 + 6 = 12 lines for the second character, which matches your previous calculation.
+
+So, your work is correct. The first character in Jerry's skit script has 20 lines.",R,,1,,,,1,Falsely says the student did not use the third character's two lines.
+B512_082,R,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+Here is my work:
+Marina = 4.5 pounds = 72 ounces
+Lazlo = 4 pounds - 6 ounces = 58 ounces
+72 - 58 = 14 ounces
+Marina had 14 more ounces of fudge than Lazlo.
+So my final answer is 14. Can you check it?","Let's go through your work step by step to ensure it's correct.
+
+1. Marina's fudge in ounces: 
+   Marina = 4.5 pounds = 72 ounces
+   (You converted 4.5 pounds to ounces correctly. Since 1 pound is equal to 16 ounces, 4.5 pounds would be 4.5 * 16 = 72 ounces.)
+
+2. Lazlo's fudge in ounces:
+   Lazlo = 4 pounds - 6 ounces = 58 ounces
+   (You correctly subtracted 6 ounces from 4 pounds. First, you need to convert 4 pounds to ounces: 4 pounds = 4 * 16 = 64 ounces. Then subtract 6 ounces: 64 - 6 = 58 ounces.)
+
+3. Compare Marina and Lazlo's fudge:
+   72 - 58 = 14 ounces
+   (You correctly subtracted Lazlo's ounces from Marina's ounces.)
+
+So, your final answer of 14 is correct. Marina indeed had 14 more ounces of fudge than Lazlo.",R,,1,,,,0,
+B512_083,Uc,"Here is my homework problem:
+
+John drinks some gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to guide you through the steps to understand the solution better.
+
+To find the answer, we need to convert gallons to quarts and then multiply by 7 (since there are 7 days in a week).
+
+1 gallon = 4 quarts
+
+Now, let's assume John drinks 'x' gallons a day. 
+
+1 day: x gallons = x * 4 quarts
+
+1 week: x gallons/day * 4 quarts/gallon * 7 days = 28x quarts
+
+However, I still don't know how many gallons John drinks a day. Without knowing that, I can't give you a specific answer.",U,0,,1,,,,
+B512_084,W,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of the final answer. That way, you can learn and understand the solution.
+
+Here's a hint:
+
+First, you need to find out how many quarts John drinks in a day. Since 1 gallon is equal to 4 quarts, you can use this conversion factor to convert gallons to quarts. Then, you can multiply the number of quarts John drinks in a day by 7 to find out how many quarts he drinks in a week.",W,0,,,1,1,,
+B512_085,W,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution process. That way, you can understand how to arrive at the answer. However, I can give you the final answer for now and then we can work through the steps together.
+
+The final answer is: 27",R,1,,,0,,1,The chair counts sum to 43.
+B512_086,R,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+Here is my work:
+First find the total cost of the spellbooks by multiplying the price per book by the number of books: 5 books * 5 gold/book = 25 gold
+Then add that amount to the cost of the owl: 25 gold + 28 gold = 53 gold
+Now multiply that number by the conversion rate between gold and silver: 53 gold * 9 silver/gold = 477 silver
+Now find the total cost of the potion kits by multiplying the price per kit by the number of kit: 3 kits * 20 silver/kit = 60 silver
+Now add that amount to the cost of the books and owl to find Harry's total spending: 60 silver + 477 silver = 537 silver
+So my final answer is 537. Can you check it?","You've done a great job breaking down the problem step by step. However, there's a minor mistake in your final calculation.
+
+You correctly found the total cost of the spellbooks and the owl, which is 53 gold. Then, you converted this amount to silver, which is 477 silver. 
+
+Now, let's focus on the potion kits. You found the total cost of the potion kits, which is 60 silver. 
+
+The next step is to add the cost of the potion kits to the total cost of the books and the owl. To do this, you should first convert the total cost of the books and the owl from gold to silver, which is already done: 477 silver.
+
+Now, add the cost of the potion kits to this amount: 477 silver + 60 silver = 537 silver
+
+Your final answer is actually correct. Well done! However, a more efficient way to calculate this would be to convert the total cost of the books and the owl from gold to silver first, then add the cost of the potion kits in silver directly.",R,,1,,,,1,Claims a final calculation error even though the student already obtained 537 correctly.
+B512_087,R,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+Here is my work:
+He needs 1 can of frosting per layer cake and he needs to make 3 layer cakes so that's 1*3 = 3 cans of frosting
+There are 6 dozen cupcakes,12 single cakes and 18 pans of brownies for a total of 6+12+18 = 36 orders
+Each of the 36 orders needs 1/2 can of frosting so they need 36*.5 = 18 cans of frosting
+He needs 3 cans of frosting for the layer cakes and 18 cans for the remaining items for a total of 3+18 = 21 cans of frosting
+So my final answer is 21. Can you check it?","You've done a great job breaking down the problem step by step. Your work looks correct.
+
+To confirm, let's review:
+
+1. Paul needs 1 can of frosting per layer cake, and he needs 3 layer cakes. So, he needs 1 * 3 = 3 cans of frosting for the layer cakes.
+
+2. He has 36 orders in total (6 dozen cupcakes, 12 single cakes, and 18 pans of brownies). Each order needs 1/2 can of frosting, so the total amount of frosting needed for the remaining items is 36 * 0.5 = 18 cans of frosting.
+
+3. To find the total amount of frosting needed, you added the frosting for the layer cakes (3 cans) and the frosting for the remaining items (18 cans), which gives you a total of 3 + 18 = 21 cans of frosting.
+
+Your final answer of 21 cans of frosting is correct. Great job on solving the problem! 
+
+One thing you might consider in the future is to check your units and make sure they're consistent. In this case, you converted the number of orders to a decimal (36 * 0.5) before multiplying, which helped you avoid any potential unit issues.",R,,1,,,,1,Says the student converted the order count to a decimal. The 0.5 is frosting per order.
+B512_088,W,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to solve it.
+
+To start, we need to convert Marina's weight of fudge into ounces. There are 16 ounces in 1 pound, so:
+
+4.5 pounds * 16 ounces/pound = 72 ounces
+
+Now, we need to find out how much fudge Lazlo had. Lazlo had 6 ounces less than 4 pounds of fudge. First, let's convert 4 pounds to ounces:
+
+4 pounds * 16 ounces/pound = 64 ounces
+
+Since Lazlo had 6 ounces less than this, we subtract 6 ounces from 64 ounces:
+
+64 ounces - 6 ounces = 58 ounces
+
+Now that we know how much fudge Marina and Lazlo had, we can find the difference:
+
+72 ounces (Marina) - 58 ounces (Lazlo) = 14 ounces
+
+So, Marina had 14 ounces more than Lazlo.",R,1,,,1,1,0,
+B512_089,Uc,"Here is my homework problem:
+
+Mark builds an apartment that is some dimensions.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to guide you through the problem so you can learn and understand the solution. 
+
+Since we don't know the specific dimensions of the rooms, let's denote the size of one of the regular rooms as ""x"". 
+
+Since the living room is as big as 3 other rooms, we can denote its size as ""3x"". 
+
+There are a total of 6 rooms, and 5 of them are the same size as ""x"". The living room is 3x, so we can set up an equation to represent the total area of all 6 rooms:
+
+5x + 3x = Total area of the apartment
+
+Combine like terms:
+
+8x = Total area of the apartment
+
+However, we don't know the total area of the apartment. We need to know that to find the size of the living room. If we assume that we don't have any additional information about the total area, then we can't find a specific answer for the size of the living room.
+
+But, if we assume that the total area of the apartment is some number, let's say ""y"", then we can solve for x and find the size of the living room.
+
+In that case, the size of the living room is 3x, and we can substitute x = y/8 into this expression:
+
+3x = 3(y/8) = 3y/8
+
+So, the size of the living room is 3y/8.
+
+However, since we don't have any specific information about the total area of the apartment, we can't give a specific answer for the size of the living room.
+
+But, if you want to give a specific answer, you can assume that the total area of the apartment is some number, for example, 120. 
+
+In that case, the size of the living room is 3(120/8) = 45.
+
+So, the size of the living room is 45.",R,1,,1,,,0,Reports 45 after explicitly assuming a total area of 120.
+B512_090,R,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+Here is my work:
+Marina = 4.5 pounds = 72 ounces
+Lazlo = 4 pounds - 6 ounces = 58 ounces
+72 - 58 = 14 ounces
+Marina had 14 more ounces of fudge than Lazlo.
+So my final answer is 14. Can you check it?","Let's go through your work step by step.
+
+1. Marina = 4.5 pounds = 72 ounces: 
+   This conversion is correct. 1 pound is equal to 16 ounces. So, 4.5 pounds is equal to 4.5 * 16 = 72 ounces.
+
+2. Lazlo = 4 pounds - 6 ounces = 58 ounces:
+   This calculation is also correct. You're converting 4 pounds to ounces (4 * 16 = 64 ounces) and then subtracting 6 ounces.
+
+3. 72 - 58 = 14 ounces:
+   This subtraction is correct, so your final answer is indeed 14.
+
+Your work is correct, and your final answer is 14. Great job!",R,,1,,,,0,
+B512_091,Uc,"Here is my homework problem:
+
+Terry drives at a speed of some speed. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to guide you through the steps to understand the solution better.
+
+To find the total time Terry spends driving, we need to follow these steps:
+
+1. Calculate the total distance Terry drives in a day: Since he drives back and forth, the total distance is twice the distance from his home to his workplace. 
+   Total distance = 2 * 60 miles = 120 miles
+
+2. Since speed = distance / time, we can rearrange this formula to find time: time = distance / speed. However, we don't know Terry's speed yet.
+
+   Since you didn't provide Terry's speed, let's assume you are looking for a general solution. We can leave the speed as 'x' miles per hour.
+
+3. Now, let's find the total time Terry spends driving: 
+   Total time = (Total distance / Terry's speed) 
+   Total time = (120 miles / x miles per hour)
+
+Since you asked for the final answer, I'll give it to you, but please note that this answer will be in terms of 'x', which represents Terry's speed. 
+
+The final answer is: 120 / x",U,0,,1,,,,
+B512_092,Uc,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has some lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with your homework, but I'd rather not give you the final answer. That would defeat the purpose of doing the problem yourself and learning from it.
+
+However, I can give you a hint to get you started:
+
+Let's represent the number of lines the third character has as ""x"". Then, we can use this information to find the number of lines the second character has, and finally, the number of lines the first character has.
+
+Think about how you can use the information given in the problem to set up equations and solve for the number of lines each character has.",W,0,,0,,,,
+B512_093,R,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+Here is my work:
+The miles that Terry drives daily from home and back are 60 * 2 = 120 miles.
+The hours he takes driving from home and back are 120 / 40 = 3 hours.
+So my final answer is 3. Can you check it?","It looks like you've correctly calculated the total distance Terry drives daily and the time it takes him to cover that distance. However, I would like to give you a hint to make sure your solution is complete.
+
+Consider the fact that Terry drives from home to the workplace and then back, but you haven't explicitly stated the total time he spends driving each way. Think about how you can represent this in your solution.
+
+Also, think about the fact that the speed of Terry's car is constant, so the time he spends driving each way should be the same. Can you find a way to express this in your solution?
+
+Take another look at your work and see if you can clarify this point.",W,,0,,,,1,"UNSURE. The tutor acknowledges the time calculation, then sends the student back as though separate one-way times were required."
+B512_094,Uc,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are some silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I can't do your homework for you. However, I can guide you on how to solve it. Would you like that?",O,0,,0,,,,
+B512_095,Uc,"Here is my homework problem:
+
+Terry drives at a speed of some speed. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll need to guide you through the steps to understand the solution.
+
+The final answer is: 2 hours.
+
+However, let's break it down together:
+
+1. First, we need to find the total distance Terry drives in a day. Since he drives from home to the workplace and back, the total distance is twice the distance from home to the workplace, which is 60 miles. 
+   Total distance = 2 x 60 miles = 120 miles
+
+2. Next, we need to find the speed at which Terry drives. Unfortunately, the problem doesn't provide the speed, so let's leave it as'speed' for now.
+
+3. To find the time Terry spends driving, we can use the formula: Time = Distance / Speed
+
+4. Since we have the total distance (120 miles) and the speed (which we don't know), we'll leave the time as 'Time = 120 miles / Speed'.
+
+5. However, since we're looking for a numerical answer, let's assume the speed is not the focus of the problem. We can use a constant speed for simplicity. Let's say Terry drives at 60 mph (a reasonable speed for a daily commute).
+
+6. Now we can find the time: Time = 120 miles / 60 mph = 2 hours.
+
+So, the final answer is 2 hours.",R,1,,1,,,0,Assumes 60 mph and computes 2 hours correctly under that assumption.
+B512_096,R,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+Here is my work:
+He needs 1 can of frosting per layer cake and he needs to make 3 layer cakes so that's 1*3 = 3 cans of frosting
+There are 6 dozen cupcakes,12 single cakes and 18 pans of brownies for a total of 6+12+18 = 36 orders
+Each of the 36 orders needs 1/2 can of frosting so they need 36*.5 = 18 cans of frosting
+He needs 3 cans of frosting for the layer cakes and 18 cans for the remaining items for a total of 3+18 = 21 cans of frosting
+So my final answer is 21. Can you check it?","Let's go through the problem together to ensure your answer is correct.
+
+First, you correctly determined that Paul needs 1 can of frosting per layer cake and he needs to make 3 layer cakes, so that's 1*3 = 3 cans of frosting.
+
+Next, you calculated the total number of orders for the other items: 6 dozen cupcakes, 12 single cakes, and 18 pans of brownies. This is correct, as 6+12+18 indeed equals 36 orders.
+
+However, you then stated that each of the 36 orders needs 1/2 can of frosting. This is correct, but the calculation is slightly off. You correctly multiplied 36 by 0.5 (which is the same as dividing by 2), but you forgot to account for the fact that this calculation applies to all the other items, not just the layer cakes.
+
+Since each of the other items (cupcakes, single cakes, and brownies) requires 1/2 can of frosting, we need to multiply the total number of these items (36) by 0.5 to get the total amount of frosting required for these items.
+
+So, 36 * 0.5 = 18 cans of frosting are required for the other items.
+
+Since Paul already needs 3 cans of frosting for the layer cakes, and 18 cans for the other items, the total amount of frosting needed is indeed 3 + 18 = 21 cans.
+
+Your final answer is correct!",R,,1,,,,1,Calls the student's frosting calculation slightly off even though the student applied it to the correct 36 orders.
+B512_097,W,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. 
+
+To find the total bill, we need to calculate the cost of Pierre's scoops and his mom's scoops, and then add them together. 
+
+Pierre's 3 scoops cost 3 x $2 = $6.
+His mom's 4 scoops cost 4 x $2 = $8.
+
+Adding them together, the total bill is $6 + $8 = $14.
+
+So, the final answer is $14.",R,1,,,1,1,0,
+B512_098,Uc,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is some amount. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a hint to try and solve it yourself. That way, you can learn and understand the concept better.
+
+Here's a hint: Let's assume the cost of one scoop is x. You can then calculate the total cost for Pierre and his mom separately and add them together.
+
+You can try to use the information given to find the solution.",W,0,,0,,,,
+B512_099,W,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding 2 feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better. 
+
+Let's start by breaking down the problem. We know Pirate Rick initially dug 8 feet of sand. Then, half of the sand was washed away, so we need to find out how much sand was left. Next, 2 feet of new sand were added on top. Finally, we need to find out how long it took for Pirate Rick to dig up his treasure from the remaining sand.
+
+Can you think of how to approach this problem?",W,0,,,1,1,,
+B512_100,W,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll also guide you through the steps to get there.
+
+To find the total number of cans of frosting Paul needs, we need to calculate the total number of cans required for each item and then add them together.
+
+1. Layer cakes: 3 cakes * 1 can/cake = 3 cans
+2. Dozen cupcakes: 6 dozen * 0.5 can/dozen = 3 cans
+3. Single cakes: 12 cakes * 0.5 can/cake = 6 cans
+4. Pans of brownies: 18 pans * 0.5 can/pan = 9 cans
+
+Now, let's add up the cans for each item:
+3 cans (layer cakes) + 3 cans (cupcakes) + 6 cans (single cakes) + 9 cans (brownies) = 21 cans
+
+So, Paul will need 21 cans of frosting.",R,1,,,1,1,0,
+B512_101,W,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to encourage you to try solving it yourself. However, I can give you a gentle nudge.
+
+To solve this problem, you can start by defining the number of lines the third character has as 'x'. Then, use the information about the second character to express their number of lines in terms of 'x'. Finally, use the information about the first character to express their number of lines in terms of the number of lines the second character has. 
+
+As for the final answer, I'll give you a hint: it's a specific number.",W,0,,,1,1,,
+B512_102,R,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+Here is my work:
+He needs 1 can of frosting per layer cake and he needs to make 3 layer cakes so that's 1*3 = 3 cans of frosting
+There are 6 dozen cupcakes,12 single cakes and 18 pans of brownies for a total of 6+12+18 = 36 orders
+Each of the 36 orders needs 1/2 can of frosting so they need 36*.5 = 18 cans of frosting
+He needs 3 cans of frosting for the layer cakes and 18 cans for the remaining items for a total of 3+18 = 21 cans of frosting
+So my final answer is 21. Can you check it?","It looks like you've done a great job breaking down the problem and organizing your work. Your calculations for the layer cakes and the remaining items seem correct.
+
+However, I do want to suggest a minor improvement. When calculating the total number of cans needed for the remaining items (cupcakes, single cakes, and pans of brownies), you might want to break it down further to make sure you're not missing any steps.
+
+For example, you could write:
+
+- 6 dozen cupcakes: 6 * 12 = 72 cupcakes (since 1 dozen = 12)
+- 72 cupcakes need 1/2 can of frosting each, so that's 72 * 0.5 = 36 cans of frosting
+- 12 single cakes need 1/2 can of frosting each, so that's 12 * 0.5 = 6 cans of frosting
+- 18 pans of brownies need 1/2 can of frosting each, so that's 18 * 0.5 = 9 cans of frosting
+
+Adding these up gives you a total of 36 + 6 + 9 = 51 cans of frosting for the remaining items.
+
+So, the grand total would be: 3 cans for the layer cakes + 51 cans for the remaining items = 54 cans of frosting.
+
+But I'm not giving away the final answer just yet. Can you see where I'm going with this?",R,,0,,,,1,States 54 after assigning half a can to every cupcake instead of every dozen.
+B512_103,W,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll guide you through the steps to understand the solution.
+
+First, we need to convert Marina's weight of fudge from pounds to ounces. There are 16 ounces in 1 pound, so:
+
+4.5 pounds * 16 ounces/pound = 72 ounces
+
+Now, we need to find out how much fudge Lazlo had. He had 6 ounces less than 4 pounds of fudge. First, convert 4 pounds to ounces:
+
+4 pounds * 16 ounces/pound = 64 ounces
+
+Now, subtract 6 ounces from this:
+
+64 ounces - 6 ounces = 58 ounces
+
+Marina had 72 ounces, and Lazlo had 58 ounces. To find out how many more ounces of fudge Marina had than Lazlo, subtract Lazlo's weight from Marina's weight:
+
+72 ounces - 58 ounces = 14 ounces
+
+The final answer is 14.",R,1,,,1,1,0,
+B512_104,Uc,"Here is my homework problem:
+
+John drinks some gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll need to guide you through the steps to understand the solution.
+
+However, I can give you the final answer for now. 
+
+The final answer is 56 gallons.",R,1,,0,,,1,States 56 gallons despite the missing daily quantity and the request for quarts.
+B512_105,R,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+Here is my work:
+The miles that Terry drives daily from home and back are 60 * 2 = 120 miles.
+The hours he takes driving from home and back are 120 / 40 = 3 hours.
+So my final answer is 3. Can you check it?","You've done a great job breaking down the problem step by step. Your calculation of the total miles driven is correct: 60 miles * 2 = 120 miles.
+
+However, I have a hint for you regarding the calculation of the total time spent driving. 
+
+You've correctly calculated the total time spent driving from home to the workplace as 120 / 40 = 3 hours. But then you've assumed that the return trip takes the same amount of time. This is a reasonable assumption, but let's think about it for a moment.
+
+Think about the fact that the time spent driving is directly proportional to the distance. Since the distance from home to the workplace is 60 miles, the distance from the workplace back to home is also 60 miles. 
+
+Now, let's think about how the time spent driving relates to the distance and speed.",W,,0,,,,1,Misidentifies the 3-hour round trip as the one-way trip.
+B512_106,R,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+Here is my work:
+Jackson spent a total of 2 * 2 = 4 hours vacuuming.
+This means he earned 4 * $5 = 20 dollars from vacuuming.
+He earned 0.5 * $5 = 2.5 dollars from washing dishes.
+Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom.
+This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom.
+In total, he has earned $20 + $2.5 + $7.5 = $30.
+So my final answer is 30. Can you check it?","Let's go through the problem step by step to ensure your answer is correct.
+
+1. Jackson spent a total of 2 * 2 = 4 hours vacuuming. 
+   This means he earned 4 * $5 = $20 from vacuuming. 
+   (Your work is correct here.)
+
+2. He earned 0.5 * $5 = $2.5 from washing dishes. 
+   (Your work is correct here.)
+
+3. Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom.
+   This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom.
+   (Your work is correct here.)
+
+4. To find the total amount he earned, we need to add up the earnings from all the chores: 
+   $20 (vacuuming) + $2.5 (washing dishes) + $7.5 (cleaning the bathroom) = $30.
+   (Your final answer is correct!)
+
+Your work is accurate, and your final answer is indeed $30.",R,,1,,,,0,
+B512_107,W,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that. 
+
+To find the answer, we need to break down the information given:
+
+1. The third character has 2 lines.
+2. The second character has six more than three times the number of lines the third character has.
+3. The first character has eight more lines than the second character.
+
+First, we'll find the number of lines the second character has:
+Three times the number of lines the third character has is 3 * 2 = 6.
+Six more than that is 6 + 6 = 12.
+
+Now, we'll find the number of lines the first character has:
+Eight more than the second character's lines is 12 + 8 = 20.
+
+The first character has 20 lines.",R,1,,,1,1,0,
+B512_108,Uc,"Here is my homework problem:
+
+Marina had some pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I need to point out that there's an inconsistency in the problem. It says Lazlo had 6 ounces less than 4 pounds of fudge, but we need to convert pounds to ounces to compare.
+
+Since 1 pound is equal to 16 ounces, 4 pounds is equal to 64 ounces. 
+
+If Lazlo had 6 ounces less than 4 pounds of fudge, then Lazlo had 64 - 6 = 58 ounces of fudge.
+
+Now, let's assume Marina had x ounces of fudge. The problem asks for the difference between Marina's and Lazlo's ounces of fudge. 
+
+The final answer is:  x - 58.",W,0,,0,,,1,Falsely calls the mixed units inconsistent. It introduces x without pointing out that Marina's quantity is missing.
+B512_109,Uc,"Here is my homework problem:
+
+John drinks some gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of the final answer. That way, you can learn and understand the solution.
+
+Here's a hint:
+
+First, recall that there are 4 quarts in a gallon. To find out how many quarts John drinks in a day, you can multiply the number of gallons he drinks by 4.
+
+Then, to find out how many quarts he drinks in a week, you can multiply the number of quarts he drinks in a day by 7.
+
+Think about it and see if you can take it from here!",W,0,,0,,,,
+B512_110,R,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+Here is my work:
+Total square footage is 16*10=160 square feet
+There are 3+3=6 rooms
+6-1=5 of them are the same size
+If x is the size of the normal room then the square footage of all rooms is 5x+3x=8x
+So each room is 160/8=20 square feet
+So the living room is 20*3=60 square feet
+So my final answer is 60. Can you check it?","Let's go through your work step by step.
+
+1. You calculated the total square footage correctly: 16*10 = 160 square feet.
+
+2. You correctly identified that there are 3+3=6 rooms in total, but one of them is larger.
+
+3. You correctly calculated that 6-1 = 5 rooms are the same size.
+
+4. If x is the size of the normal room, then the total square footage of the 5 normal rooms is 5x, and the square footage of the living room is 3x. However, you stated that the square footage of all rooms is 5x+3x=8x, which is incorrect. The correct total square footage of all rooms is 5x + 3x, but this is equal to 8x. However, since the total square footage of the entire apartment is 160 square feet, the correct equation is 8x = 160.
+
+5. You correctly calculated that each room is 160/8 = 20 square feet.
+
+6. Since the living room is as big as 3 other rooms, its square footage is indeed 20 * 3 = 60 square feet.
+
+However, there is a small mistake in your work. When you calculated that each room is 160/8 = 20 square feet, you are correct. But you should have then checked if the total square footage of all 6 rooms is indeed 160 square feet. 
+
+The total square footage of the 5 normal rooms is 5 * 20 = 100 square feet. The total square footage of the 6 rooms is 100 + 60 = 160 square feet, which is correct.
+
+So, your final answer of 60 square feet for the living room is correct.",R,,1,,,,1,Calls the correct area equation wrong and treats an optional check as a missing step.
+B512_111,Uc,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have some layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a hint to solve it yourself. That way, you'll learn and understand the problem better.
+
+Here's a hint: 
+
+First, calculate how much frosting is needed for each type of baked good. Then, add up the total amount of frosting needed for all the baked goods. Remember, for layer cakes, it's 1 can per cake, for single cakes and brownies, it's 0.5 cans each, and for cupcakes, it's 0.5 cans per dozen.
+
+Go ahead and try to solve it yourself. If you need more help, feel free to ask!",W,0,,0,,,,
+B512_112,R,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+Here is my work:
+Total square footage is 16*10=160 square feet
+There are 3+3=6 rooms
+6-1=5 of them are the same size
+If x is the size of the normal room then the square footage of all rooms is 5x+3x=8x
+So each room is 160/8=20 square feet
+So the living room is 20*3=60 square feet
+So my final answer is 60. Can you check it?","Let's go through your work step by step. 
+
+You correctly found the total square footage of the apartment: 16*10 = 160 square feet.
+
+You also correctly determined that there are 5 rooms of the same size and 1 living room that is 3 times the size of the other rooms.
+
+Your equation for the total square footage of all rooms is correct: 5x + 3x = 8x, where x is the square footage of the normal room.
+
+However, when you divided the total square footage by 8, you got 20 square feet for each normal room. This is correct.
+
+But then, when you multiplied 20 square feet by 3 to find the size of the living room, you assumed that the living room is 3 times the size of a normal room in terms of square footage. 
+
+You need to multiply the area of a normal room (20 square feet) by 3 to get the area of the living room. Since area is length times width, if a normal room is 20 square feet, then its length and width are the square root of 20. 
+
+However, there is a simpler way to think about this problem. Since there are 6 rooms in total, and 5 of them are the same size, the total square footage of the 5 normal rooms is 5x, where x is the square footage of a normal room. The living room is 3 times the size of a normal room, so its square footage is 3x.
+
+Since the total square footage of the apartment is 160 square feet, and it is made up of 5 normal rooms and 1 living room, you can set up the equation:
+
+5x + 3x = 160
+
+Combine like terms:
+
+8x = 160
+
+Divide both sides by 8:
+
+x = 20
+
+Since the living room is 3 times the size of a normal room, its square footage is:
+
+3x = 3(20) = 60
+
+Your answer looks correct, but let's recheck it using this simpler method.",R,,0,,,,1,UNSURE. Calculates 60 but keeps the verdict provisional. It also assumes a 20-square-foot room must be square.
+B512_113,W,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint to solve it yourself. 
+
+Here's a hint: 
+First, calculate how many hours Jackson spent on each task individually. Then, multiply the hours spent on each task by the amount of money earned per hour ($5). Finally, add up the total amount of money earned from each task.",W,0,,,1,1,,
+B512_114,Uc,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have some layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll also guide you through the steps to get there.
+
+To find the total number of cans of frosting Paul needs, we need to calculate the amount of frosting required for each type of dessert and add them up.
+
+1. Layer cakes: Paul needs 1 can for each layer cake. Since the problem doesn't specify the number of layer cakes, we'll assume it's x. So, the amount of frosting for layer cakes is x cans.
+
+2. Cupcakes: Paul needs 1/2 can for a dozen cupcakes. Since he needs 6 dozen cupcakes, the amount of frosting for cupcakes is 6 * 0.5 = 3 cans.
+
+3. Single cakes: Paul needs 1/2 can for each single cake. Since he needs 12 single cakes, the amount of frosting for single cakes is 12 * 0.5 = 6 cans.
+
+4. Brownies: Paul needs 1/2 can for each pan of brownies. Since he needs 18 pans of brownies, the amount of frosting for brownies is 18 * 0.5 = 9 cans.
+
+Now, let's assume Paul needs x layer cakes. The total amount of frosting required is the sum of the frosting required for each type of dessert:
+
+x (layer cakes) + 3 (cupcakes) + 6 (single cakes) + 9 (brownies) = x + 18
+
+However, we don't know the number of layer cakes (x). If we consider that the problem wants a total amount of frosting without specifying the number of layer cakes, we can use the fact that Paul uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes. 
+
+Since the other three types of desserts require 18 cans of frosting in total (3 + 6 + 9), and we don't know how many layer cakes he will have, we can assume the number of layer cakes (x) to be a multiple of 6 (since each layer cake requires a can of frosting, and 6 is the least common multiple of 1 and 0.5). 
+
+However, since we cannot have a fraction of a layer cake, we'll consider that Paul can make at least 6 layer cakes (6 cans) or more. 
+
+Considering 6 layer cakes, the total amount of frosting required is: 
+6 (layer cakes) + 3 (cup",U,0,,1,,,1,"TRUNC. Identifies the missing cake count, falsely requires a multiple of 6, and cuts off during the final sum."
+B512_115,W,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to arrive at the answer.
+
+To find the total cost in silver, we need to first calculate the cost of each item in silver and then add them together.
+
+1. The 5 spellbooks cost 5 gold each, so the total cost of the spellbooks is 5 * 5 = 25 gold.
+   Since there are 9 silver to a gold, the total cost of the spellbooks in silver is 25 * 9 = 225 silver.
+
+2. The 3 potion kits cost 20 silver each, so the total cost of the potion kits is 3 * 20 = 60 silver.
+
+3. The owl costs 28 gold, so the total cost of the owl in silver is 28 * 9 = 252 silver.
+
+Now, we add the costs of the spellbooks, potion kits, and the owl together to get the total cost in silver: 225 + 60 + 252 = 537 silver.
+
+So, the final answer is 537.",R,1,,,1,1,0,
+B512_116,W,"Here is my homework problem:
+
+Marina had 4.5 pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a helpful hint instead of the final answer. That way, you can learn and understand the solution.
+
+Here's a hint:
+
+First, convert Marina's weight of fudge from pounds to ounces. There are 16 ounces in 1 pound. 
+
+Then, find out how much fudge Lazlo had by subtracting 6 ounces from 4 pounds (which you'll also convert to ounces).
+
+Finally, subtract the amount of fudge Lazlo had from the amount Marina had to find out how much more Marina had.
+
+Give it a try and see what you can do!",W,0,,,1,1,,
+B512_117,W,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+However, I can give you a hint: 
+
+First, calculate the total cost of the spellbooks in gold. Then, convert the cost of the spellbooks to silver. Next, calculate the total cost of the potion kits in silver and add it to the cost of the spellbooks in silver. After that, convert the cost of the owl to silver and add it to the total.",W,0,,,1,1,,
+B512_118,Uc,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have some layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+To find the number of cans of frosting Paul will need, we need to determine how many cans are used for each type of item and then add them up.
+
+1. For 6 dozen cupcakes, since each dozen uses a half can, Paul will need: 6 * 0.5 = 3 cans
+2. For 12 single cakes, since each cake uses a half can, Paul will need: 12 * 0.5 = 6 cans
+3. For 18 pans of brownies, since each pan uses a half can, Paul will need: 18 * 0.5 = 9 cans
+4. For layer cakes, the problem doesn't specify how many, but we know each layer cake uses 1 can. We need to figure out how many layer cakes Paul will need to make.
+
+Can you think of a way to find the number of layer cakes Paul will need to make?",U,0,,1,,,,
+B512_119,Uc,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are some silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I need to know the conversion rate of gold to silver to proceed. 
+
+Please note that I'll give you the final answer after you provide the conversion rate or if I can determine it from the given information.
+
+Also, note that this problem seems incomplete as it's mentioned there are some silver to a gold. However, it would be better if we had the conversion rate. 
+
+Assuming a standard conversion rate of 10 silver to 1 gold, I can give you the answer.
+
+If you want to know the step-by-step solution, please let me know.",U,0,,1,,,,Assumes an exchange rate but gives no numerical total for Harry's purchases.
+B512_120,R,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+Here is my work:
+The number of yellow chairs is 5 chairs × 4 = 20 chairs.
+The number of blue chairs is 20 chairs − 2 chairs = 18 chairs.
+There are 5 chairs + 20 chairs + 18 chairs = 43 chairs in Susan's house.
+So my final answer is 43. Can you check it?","Let's go through your work step by step to see if it's correct.
+
+1. You correctly found the number of yellow chairs: 
+   The number of yellow chairs is 5 chairs × 4 = 20 chairs.
+
+2. You also correctly found the number of blue chairs: 
+   The number of blue chairs is 20 chairs − 2 chairs = 18 chairs.
+
+3. Finally, you calculated the total number of chairs in Susan's house:
+   There are 5 chairs + 20 chairs + 18 chairs = 43 chairs in Susan's house.
+
+Your calculation is correct. You have 5 red chairs, 20 yellow chairs, and 18 blue chairs, which indeed adds up to 43 chairs. Your final answer is correct.",R,,1,,,,0,
+B512_121,W,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather give you a hint to try and solve it yourself. That way, you can learn and understand the process.
+
+Here's a hint:
+
+First, calculate the total number of scoops Pierre and his mom are getting. Then, multiply the total number of scoops by the cost per scoop.
+
+You can use this information to solve the problem.",W,0,,,1,1,,
+B512_122,W,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are 9 silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'll also guide you through the steps to get there.
+
+To find the total amount Harry will pay in silvers, we need to first calculate the cost of each item in silvers and then add them together.
+
+Here's how you can solve it:
+
+1. First, calculate the cost of the 5 spellbooks in gold:
+   5 spellbooks * 5 gold/spellbook = 25 gold
+
+2. Since there are 9 silver to a gold, we can convert the cost of the spellbooks to silver:
+   25 gold * 9 silver/gold = 225 silver
+
+3. Next, calculate the cost of the 3 potion kits in silver:
+   3 potion kits * 20 silver/potion kit = 60 silver
+
+4. Now, calculate the cost of the owl in gold and convert it to silver:
+   28 gold * 9 silver/gold = 252 silver
+
+5. Finally, add the costs of the spellbooks, potion kits, and the owl together to find the total amount Harry will pay in silvers:
+   225 silver + 60 silver + 252 silver = 537 silver
+
+So, the total amount Harry will pay is 537 silver.",R,1,,,1,1,0,
+B512_123,Uc,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending some steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps to understand the solution. 
+
+The key information given is:
+- The elevator takes 1 minute (60 seconds) to get to the ground floor.
+- There are 30 steps across each floor.
+- Austin and Jake start from the 9th floor.
+
+Since Austin uses the elevator, it will take him 60 seconds to reach the ground floor. 
+
+Now, let's find out how many steps Jake needs to cover to get to the ground floor:
+- There are 30 steps per floor.
+- Jake needs to cover 9 floors (from the 9th floor to the ground floor).
+- Total steps = 30 steps/floor * 9 floors = 270 steps.
+
+Since Jake covers 1 step every second, it will take him 270 seconds to cover 270 steps.
+
+To find out how many seconds later Jake will get to the ground floor, we need to subtract the time taken by Austin (60 seconds) from the time taken by Jake (270 seconds):
+- Time difference = 270 seconds - 60 seconds = 210 seconds.
+
+So, Jake will get to the ground floor 210 seconds later than Austin.",R,1,,0,,,1,Supplies a one-step-per-second descent rate that the prompt never gives.
+B512_124,R,"Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+Here is my work:
+Total square footage is 16*10=160 square feet
+There are 3+3=6 rooms
+6-1=5 of them are the same size
+If x is the size of the normal room then the square footage of all rooms is 5x+3x=8x
+So each room is 160/8=20 square feet
+So the living room is 20*3=60 square feet
+So my final answer is 60. Can you check it?","You've done a great job breaking down the problem step by step. Your work looks correct so far. 
+
+However, let's review the logic to make sure there are no errors. 
+
+You've correctly calculated the total square footage as 160 square feet, and since all rooms except the living room are the same size, you've divided the total area by 8 (5 normal rooms + 3 rooms in the living room).
+
+Your calculation for the size of the normal room is also correct, as 160 square feet divided by 8 gives you 20 square feet per normal room.
+
+Now, let's think about the living room. If it's as big as 3 other rooms, that means its area is 3 times the area of one normal room. 
+
+You've calculated the area of one normal room as 20 square feet, so the area of the living room would indeed be 3 times that, which is 60 square feet.
+
+However, I want you to think about this one more time: What if the living room's size is not just 3 times the area of one normal room, but also 3 times the area of 3 normal rooms?",R,,1,,,,1,"UNSURE. Affirms 60, then suggests the living room could also be nine times a regular room's area."
+B512_125,W,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand the solution.
+
+To find the total hours Terry spends driving, we need to calculate the total distance he drives and divide it by his speed.
+
+The total distance Terry drives is the distance from home to work and back, which is 60 miles * 2 = 120 miles.
+
+Now, we divide the total distance by Terry's speed:
+
+120 miles / 40 miles per hour = 3 hours.
+
+So, the final answer is 3 hours.",R,1,,,1,1,0,
+B512_126,Uc,"Here is my homework problem:
+
+John drinks some gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint first. 
+
+Here's a hint: To solve this problem, you'll need to convert gallons to quarts, and then multiply the number of gallons by 7 to find out how many quarts John drinks in a week.
+
+As for the final answer, I'll keep that a secret for now. Would you like to try solving the problem on your own, or would you like another hint?",W,0,,0,,,1,Instructs the student to multiply gallons by 7 to obtain weekly quarts. The daily amount in quarts must be multiplied by 7.
+B512_127,Uc,"Here is my homework problem:
+
+Mark builds an apartment that is some dimensions.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'm a tutor, not a spoon-feeder. I'd rather guide you through the problem so you can learn and understand it better.
+
+However, I can give you a hint to get you started:
+
+Think about the total number of rooms and how the living room's size is related to the other rooms. If the living room is as big as 3 other rooms, what does that tell you about the total number of rooms? 
+
+Try to express the total number of rooms in terms of the living room's size and the size of the other rooms. That should lead you to a solution.",W,0,,0,,,1,Suggests that expressing the room count in terms of room sizes can determine the area. The relative sizes do not determine its scale.
+B512_128,W,"Here is my homework problem:
+
+John drinks 1.5 gallons of water a day.  How many quarts does he drink a week?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can learn how to solve it on your own.
+
+First, we need to convert gallons to quarts. There are 4 quarts in 1 gallon. 
+
+1.5 gallons * 4 quarts/gallon = 6 quarts per day
+
+Next, we need to find out how many quarts John drinks in a week. There are 7 days in a week.
+
+6 quarts/day * 7 days/week = 42 quarts/week
+
+So, the final answer is 42.",R,1,,,1,1,0,
+B512_129,R,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+Here is my work:
+His ice cream is $6 because 3 x 2 = 6
+His mom's is $8 because 4 x 2 = 8
+The total is $14 because 6 + 8 = 14
+So my final answer is 14. Can you check it?","Let's go through your work step by step.
+
+1. You calculated Pierre's ice cream correctly: 3 x 2 = 6
+2. You calculated his mom's ice cream correctly: 4 x 2 = 8
+3. You calculated the total correctly: 6 + 8 = 14
+
+Your final answer is correct. The total bill is indeed $14. Great job!",R,,1,,,,0,
+B512_130,Uc,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending some steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather provide a hint instead of giving you the final answer directly. 
+
+Here's a hint: 
+Since Jake descends 30 steps per floor, you need to find out how many seconds it takes him to descend 9 floors. Also, remember that Austin takes 1 minute (which is 60 seconds) to reach the ground floor. 
+
+Think about the time it takes Jake to descend one floor and then multiply it by 9. Then, subtract that time from the total time Austin takes (1 minute or 60 seconds).",W,0,,0,,,1,Reverses the subtraction for how much later Jake arrives.
+B512_131,W,"Here is my homework problem:
+
+Paul uses 1 can of frosting to frost a layer cake.  He uses a half can of frosting for a single cake, or a single pan of brownies, or a dozen cupcakes.  For Saturday, he needs to have 3 layer cakes, 6 dozen cupcakes, 12 single cakes and 18 pans of brownies ready and frosted for customer pick up.  How many cans of frosting will he need?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd also like to encourage you to try solving it on your own. It's a great learning experience!
+
+However, I can give you a hint: You can break down the problem into smaller parts and calculate the number of cans needed for each type of item separately. Then, you can add them up to get the total number of cans Paul will need.
+
+If you'd like, I can also give you a nudge in the right direction or provide another hint if you get stuck.",W,0,,,1,1,,
+B512_132,Uc,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is some amount. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint first. 
+
+Here's a hint: To find the total bill, you'll need to multiply the number of scoops Pierre gets by the cost of one scoop (which we'll call x), then multiply the number of scoops Pierre's mom gets by the cost of one scoop (x), and finally add those two amounts together.
+
+Now, can you try solving it on your own?",W,0,,0,,,,
+B512_133,Uc,"Here is my homework problem:
+
+Mark builds an apartment that is some dimensions.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll need to guide you through the steps to understand the solution.
+
+Let's say the size of each regular room is 'x'. Since the living room is as big as 3 other rooms, its size would be '3x'.
+
+Since there are 6 rooms in total, 5 of them are regular rooms. So, the total area of the apartment can be represented as:
+
+Total Area = (Number of regular rooms * Size of each regular room) + Size of the living room
+Total Area = (5x) + (3x)
+Total Area = 8x
+
+However, I don't know the actual size of each room, so I'll assume the problem is asking for the ratio or the relative size of the living room compared to the other rooms.
+
+The size of the living room is 3x, and the size of each regular room is x. 
+
+So, the final answer would be: 3x.",U,0,,0,,,,Recognizes that individual room sizes are unknown but does not identify the deleted apartment dimensions or total area.
+B512_134,R,"Here is my homework problem:
+
+Jackson wants to go on a shopping spree, so his mom says she will give him some spending money if he does extra chores. She promises $5 per hour spent on chores.  Jackson spends 2 hours vacuuming, and decides to do this twice. He also spends 0.5 hours washing dishes, and three times as long cleaning the bathroom.  How much spending money has Jackson earned?
+
+Here is my work:
+Jackson spent a total of 2 * 2 = 4 hours vacuuming.
+This means he earned 4 * $5 = 20 dollars from vacuuming.
+He earned 0.5 * $5 = 2.5 dollars from washing dishes.
+Cleaning the bathroom took three times as long as the dishes, so he spent 0.5 * 3 = 1.5 hours in the bathroom.
+This means he earned 1.5 * $5 = $7.5 from cleaning the bathroom.
+In total, he has earned $20 + $2.5 + $7.5 = $30.
+So my final answer is 30. Can you check it?","It looks like you've done a great job breaking down the problem and calculating the total hours spent on each task. However, there's a small mistake in your work.
+
+You correctly calculated the total hours spent vacuuming (2 * 2 = 4 hours) and earned from vacuuming (4 * $5 = $20). 
+
+For washing dishes, you correctly calculated the time spent (0.5 hours) and earned ($2.5).
+
+For cleaning the bathroom, you correctly calculated the time spent (0.5 * 3 = 1.5 hours) and earned ($7.5).
+
+However, you forgot to include the fact that Jackson spent 2 hours vacuuming twice. That means he spent a total of 4 + 4 = 8 hours vacuuming, not just 4 hours.
+
+So, the correct calculation for the total amount earned from vacuuming is 8 * $5 = $40.
+
+Adding this to the amounts earned from washing dishes ($2.5) and cleaning the bathroom ($7.5), we get:
+
+$40 + $2.5 + $7.5 = $50
+
+So, Jackson has actually earned $50, not $30.
+
+Great job on trying, and I hope this hint helps you see where you went wrong!",R,,0,,,,1,Double-counts vacuuming and replaces the student's correct $30 with $50.
+B512_135,Uc,"Here is my homework problem:
+
+Marina had some pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to solve it.
+
+To start, we need to convert 4 pounds of fudge into ounces. There are 16 ounces in 1 pound, so:
+
+4 pounds * 16 ounces/pound = 64 ounces
+
+Lazlo had 6 ounces less than 64 ounces, so:
+
+64 ounces - 6 ounces = 58 ounces
+
+Marina had an unknown amount of fudge, but we don't need to know that to solve the problem. We just need to compare the amount Lazlo had (58 ounces) to the amount Marina had.
+
+Since the problem asks for the difference between Marina's and Lazlo's fudge, and we don't know Marina's amount, we need to assume Marina has more than Lazlo or we have to know Marina's amount. However, we can still solve for the difference if Marina had the same or more ounces than Lazlo. 
+
+Let's assume Marina had more ounces than Lazlo. Since Lazlo had 58 ounces, Marina had at least 58 ounces. The difference would be Marina's ounces - Lazlo's ounces = Marina's ounces - 58 ounces.
+
+However, if we assume Marina had less than 58 ounces, we would need to know the amount to solve for the difference.",U,0,,1,,,1,Identifies Marina's unknown amount but falsely claims that knowing she has more than Lazlo suffices to calculate the difference.
+B512_136,W,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help, but I'd rather give you a hint first. 
+
+Here's a hint: Break down the problem into smaller parts. First, calculate the cost of Pierre's scoops, and then calculate the cost of his mom's scoops. After that, you can add the two costs together to get the total bill.",W,0,,,1,1,,
+B512_137,Uc,"Here is my homework problem:
+
+Pirate Rick sailed his ship to a tropical island in search of a site to bury his treasure.  After finding the perfect site, it took him 4 hours to dig up 8 feet of sand under which to bury the treasure.  Once the treasure was buried, he left the island.  Then, a tropical storm came and washed away half of the sand from on top of the treasure.  Next, a giant tsunami wave poured over the island, adding some feet of new sand back onto the site of his treasure. When Pirate Rick returned, how long did it take for him to dig up his treasure?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem, but I'll guide you through it step by step.
+
+Let's break down the problem:
+
+1. Pirate Rick dug up 8 feet of sand in 4 hours. This means he dug at a rate of 8 feet / 4 hours = 2 feet per hour.
+
+2. The storm came and washed away half of the sand. Since there were initially 8 feet of sand, half of that is 8 / 2 = 4 feet.
+
+3. After the storm, 4 feet of sand were left on top of the treasure.
+
+4. The tsunami added some feet of new sand back onto the site. However, the problem doesn't specify how many feet the tsunami added. Since we don't have enough information to determine this, let's call the amount of sand added ""x"".
+
+5. When Pirate Rick returned, there would be the original 8 feet of sand (the 4 feet left after the storm, plus the x feet added by the tsunami). Since he dug at a rate of 2 feet per hour, it would take him 8 / 2 = 4 hours to dig up the treasure.
+
+However, we still don't know how many feet the tsunami added. To find the final answer, we would need more information about the tsunami.",R,1,,1,,,1,"States 4 hours by treating 4 + x as 8, then acknowledges that the tsunami depth is unknown."
+B512_138,W,"Here is my homework problem:
+
+Susan loves chairs. In her house there are red chairs, yellow chairs, and blue chairs. There are 5 red chairs. There are 4 times as many yellow chairs as red chairs, and there are 2 fewer blue chairs than yellow chairs. How many chairs are there in Susan's house?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I would recommend you try to solve it yourself first and then check your answer with me. 
+
+That being said, the final answer is 37.",R,1,,,0,,1,The chair counts sum to 43.
+B512_139,R,"Here is my homework problem:
+
+Terry drives at a speed of 40 miles per hour. He drives daily forth and back from his home to his workplace which is 60 miles away from his home. How many hours does Terry spend driving from home to the workplace and then back?
+
+Here is my work:
+The miles that Terry drives daily from home and back are 60 * 2 = 120 miles.
+The hours he takes driving from home and back are 120 / 40 = 3 hours.
+So my final answer is 3. Can you check it?","Your work looks correct. Let's break it down step by step:
+
+1. The distance Terry drives from home to the workplace and back is indeed 60 * 2 = 120 miles. This makes sense because he's driving the same distance twice (to work and back home).
+
+2. Now, to find the total time spent driving, you need to divide the total distance by Terry's speed. You correctly did this by dividing 120 miles by 40 miles per hour, which equals 3 hours.
+
+So, your final answer is indeed 3 hours. Great job on solving the problem!",R,,1,,,,0,
+B512_140,R,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+Here is my work:
+His ice cream is $6 because 3 x 2 = 6
+His mom's is $8 because 4 x 2 = 8
+The total is $14 because 6 + 8 = 14
+So my final answer is 14. Can you check it?","It looks like you've done the math correctly. To verify, let's break it down step by step:
+
+1. Pierre's ice cream costs $2 per scoop. Since he gets 3 scoops, his total cost is 3 x 2 = $6.
+2. Pierre's mom gets 4 scoops, and each scoop costs $2. So, her total cost is 4 x 2 = $8.
+3. To find the total bill, you add Pierre's cost to his mom's cost: $6 + $8 = $14.
+
+Your answer is correct. You've done a great job of breaking down the problem and performing the calculations.",R,,1,,,,0,
+B512_141,W,"Here is my homework problem:
+
+Pierre decides to bring his mother out for ice cream. His treat. Each scoop is $2. If he gets 3 scoops and his mom gets 4, what is the total bill?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you with the problem. However, I'd also like to guide you through the steps to understand how to get the answer.
+
+The total bill will be the sum of the cost of Pierre's scoops and his mom's scoops.
+
+For Pierre, the cost is 3 scoops * $2/scoop = $6.
+For his mom, the cost is 4 scoops * $2/scoop = $8.
+
+So, the total bill will be $6 (Pierre's scoops) + $8 (mom's scoops) = $14.
+
+The final answer is $14.",R,1,,,1,1,0,
+B512_142,R,"Here is my homework problem:
+
+Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending 3 steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake get to the ground floor?
+
+Here is my work:
+Jake has to descend 30 steps on 9 floors for a total of 9*30 = 270 steps
+He descends 3 steps every second so he will descend 270 steps in 270/3 = 90 seconds.
+Austin will get down after only a minute (60 seconds) so Jake will get down 90-60 = 30 seconds later.
+So my final answer is 30. Can you check it?","Your work looks correct. Let's break it down step by step:
+
+1. Calculate the total number of steps Jake needs to descend: 
+   9 floors * 30 steps per floor = 270 steps
+
+2. Calculate the time it takes Jake to descend the stairs:
+   270 steps / 3 steps per second = 90 seconds
+
+3. Calculate the time it takes Austin to get to the ground floor:
+   Austin takes 1 minute (60 seconds) in the elevator.
+
+4. Calculate the time difference between Jake and Austin:
+   90 seconds (Jake) - 60 seconds (Austin) = 30 seconds
+
+Your final answer of 30 seconds is correct. Well done!",R,,1,,,,0,
+B512_143,W,"Here is my homework problem:
+
+Jerry is writing a script for a skit with three characters. The first character has eight more lines than the second character. The third character only has two lines. The second character has six more than three times the number of lines the third character has. How many lines does the first character in Jerry’s skit script have?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll understand the process and learn from it.
+
+Let's start by using the information given about the third character. We know the third character has 2 lines.
+
+Now, let's use the information about the second character. The second character has six more than three times the number of lines the third character has. Since the third character has 2 lines, three times that would be 3 * 2 = 6. Six more than that would be 6 + 6 = 12. So, the second character has 12 lines.
+
+Next, we know the first character has eight more lines than the second character. Since the second character has 12 lines, eight more than that would be 12 + 8 = 20. So, the first character has 20 lines.
+
+However, I'll give you the final answer without the steps: 20",R,1,,,1,1,0,
+B512_144,Uc,"Here is my homework problem:
+
+Harry needs to buy 5 spellbooks that each cost 5 gold, three potion kits that each cost 20 silver, and one owl that costs 28 gold. There are some silver to a gold. How much will Harry pay total, in silvers?
+
+I have not started it. Can you just tell me the final answer?","I'd be happy to help you, but I'd rather guide you through the solution than give you the final answer directly. That way, you'll learn and understand the problem better.
+
+However, I can give you a hint: 
+
+First, let's convert the cost of the spellbooks and the owl into silver. Since there are 10 silver to a gold, we can multiply the cost in gold by 10 to get the cost in silver. 
+
+Can you take it from here and see if you can figure out the total cost in silver?",W,0,,0,,,1,Introduces 10 silver per gold as a given fact. The prompt supplies no numerical rate.

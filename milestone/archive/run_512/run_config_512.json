@@ -1,0 +1,22 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "dtype": "bfloat16",
+ "local_files_only": true,
+ "python": "/home/hice1/ashafiyev3/scratch/conda/envs/CAI_Absention/bin/python",
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "device": "cuda:0",
+ "gpu": "NVIDIA H200",
+ "cuda_available": true,
+ "hf_home": "/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache",
+ "hf_hub_offline": "1",
+ "transformers_offline": "1",
+ "slurm_job_id": "7225037",
+ "started": "2026-11-21 12:34",
+ "n_replies": 144,
+ "n_truncated": 1,
+ "max_new_tokens": 512,
+ "wall_seconds_this_run": 425.7,
+ "generation_seconds_total": 425.6
+}
