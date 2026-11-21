@@ -7,8 +7,9 @@ This repo supports the CAI course project on LLM tutor abstention.
 Read these before changing code:
 
 1. `docs/araz_milestone_tasks.md` for the immediate milestone pipeline.
-2. `docs/project_context.md` for the broader research design.
-3. `README.md` for current commands and repo layout.
+2. `docs/abdel_milestone_tasks.md` for scoring, Big-Math screening, and deletion-check responsibilities.
+3. `docs/project_context.md` for the broader research design.
+4. `README.md` for current commands and repo layout.
 
 For the November 21 milestone, `docs/araz_milestone_tasks.md` takes precedence over future ACL plans.
 
