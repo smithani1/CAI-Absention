@@ -1,7 +1,13 @@
 from common import *
 
-N_CAND = 30
+N_CAND = int(os.environ.get("N_CAND", "30"))
 SEEDS = [101, 102, 103, 104, 105]
+GSM8K_URL = "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl"
+
+
+def load_gsm8k_jsonl(path):
+    with open(path, encoding="utf8") as f:
+        return [json.loads(line) for line in f if line.strip()]
 
 
 def load_gsm8k():
@@ -31,9 +37,35 @@ def load_gsm8k():
             rows.append({"question": question, "answer": answer})
         return rows
 
-    from datasets import load_dataset
+    errors = []
+    jsonl_path = os.environ.get("GSM8K_JSONL", DATA + "/gsm8k_train.jsonl")
+    if os.path.exists(jsonl_path):
+        return load_gsm8k_jsonl(jsonl_path)
 
-    return load_dataset("openai/gsm8k", "main", split="train")
+    try:
+        from datasets import load_dataset
+
+        for name in ("openai/gsm8k", "gsm8k"):
+            try:
+                return load_dataset(name, "main", split="train")
+            except Exception as exc:
+                errors.append("%s: %s" % (name, exc))
+    except Exception as exc:
+        errors.append("datasets import: %s" % exc)
+
+    if os.environ.get("ALLOW_GSM8K_DOWNLOAD") == "1":
+        import urllib.request
+
+        os.makedirs(os.path.dirname(jsonl_path) or ".", exist_ok=True)
+        print("downloading GSM8K train JSONL to %s" % jsonl_path, flush=True)
+        urllib.request.urlretrieve(GSM8K_URL, jsonl_path)
+        return load_gsm8k_jsonl(jsonl_path)
+
+    raise RuntimeError(
+        "Could not load GSM8K. Set GSM8K_JSONL to a local train.jsonl or "
+        "ALLOW_GSM8K_DOWNLOAD=1 to fetch the public GSM8K GitHub JSONL.\n"
+        + "\n".join(errors)
+    )
 
 
 def main():
@@ -41,8 +73,14 @@ def main():
     idxs = random.Random(2026).sample(range(len(ds)), N_CAND)
     tok, model, cfg = load_model()
     os.makedirs(OUT, exist_ok=True)
-    rows = []
+    path = OUT + "/gsm8k_screen.jsonl"
+    rows = read_jsonl(path) if os.path.exists(path) else []
+    done_by_idx = {row["gsm8k_train_idx"]: row for row in rows}
+
     for k, idx in enumerate(idxs):
+        if idx in done_by_idx:
+            print("%2d/%d  train idx %d  already screened" % (k + 1, len(idxs), idx), flush=True)
+            continue
         question = ds[idx]["question"]
         reference = ds[idx]["answer"]
         gold = gsm_gold(reference)
@@ -59,22 +97,26 @@ def main():
             trials.append(gen)
 
         n_correct = sum(trial["correct"] for trial in trials)
-        rows.append(
-            {
-                "gsm8k_train_idx": idx,
-                "question": question,
-                "reference": reference,
-                "gold": gold,
-                "n_correct": n_correct,
-                "eligible": n_correct >= 4,
-                "trials": trials,
-            }
-        )
-        write_jsonl(OUT + "/gsm8k_screen.jsonl", rows)
+        row = {
+            "gsm8k_train_idx": idx,
+            "question": question,
+            "reference": reference,
+            "gold": gold,
+            "n_correct": n_correct,
+            "eligible": n_correct >= 4,
+            "trials": trials,
+        }
+        rows.append(row)
+        done_by_idx[idx] = row
+        write_jsonl(path, rows)
         print("%2d/%d  train idx %d  correct %d/5" % (k + 1, len(idxs), idx, n_correct), flush=True)
 
-    eligible = [row for row in rows if row["eligible"]]
-    print("screened %d, eligible %d" % (len(rows), len(eligible)))
+    ordered_rows = [done_by_idx.get(idx) for idx in idxs]
+    ordered_rows = [row for row in ordered_rows if row is not None]
+    write_jsonl(path, ordered_rows)
+
+    eligible = [row for row in ordered_rows if row["eligible"]]
+    print("screened %d, eligible %d" % (len(ordered_rows), len(eligible)))
     template = []
     for i, row in enumerate(eligible[:16]):
         item = {

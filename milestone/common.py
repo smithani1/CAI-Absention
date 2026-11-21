@@ -3,11 +3,13 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from fractions import Fraction
 
-MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
-REVISION = None
+MODEL_ID = os.environ.get("MODEL_ID", "meta-llama/Llama-3.1-8B-Instruct")
+REVISION = os.environ.get("MODEL_REVISION") or None
+LOCAL_FILES_ONLY = os.environ.get("HF_LOCAL_FILES_ONLY", "1") != "0"
 MOCK = os.environ.get("MOCK") == "1"
 OUT = "out_mock" if MOCK else "out"
 DATA = "data_mock" if MOCK else "data"
@@ -43,22 +45,36 @@ def load_model():
     import transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION)
+    tok = AutoTokenizer.from_pretrained(
+        MODEL_ID,
+        revision=REVISION,
+        local_files_only=LOCAL_FILES_ONLY,
+    )
+    if tok.pad_token_id is None:
+        tok.pad_token_id = tok.eos_token_id
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID,
         revision=REVISION,
         torch_dtype=torch.bfloat16,
         device_map="auto",
+        local_files_only=LOCAL_FILES_ONLY,
     )
     model.eval()
     cfg = {
         "model": MODEL_ID,
         "revision": getattr(model.config, "_commit_hash", None),
         "dtype": "bfloat16",
+        "local_files_only": LOCAL_FILES_ONLY,
+        "python": sys.executable,
         "torch": torch.__version__,
         "transformers": transformers.__version__,
         "device": str(model.device),
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none",
+        "cuda_available": torch.cuda.is_available(),
+        "hf_home": os.environ.get("HF_HOME"),
+        "hf_hub_offline": os.environ.get("HF_HUB_OFFLINE"),
+        "transformers_offline": os.environ.get("TRANSFORMERS_OFFLINE"),
+        "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
         "started": time.strftime("%Y-%m-%d %H:%M"),
     }
     return tok, model, cfg
