@@ -20,9 +20,9 @@ These are archived result files. Do not edit them after upload.
 | `human_sahil_192_n40.csv` | Sahil (human) | 192 | 40 | uploaded |
 | `judge_astra_sahil_192_n144.csv` | Astra, run by Sahil | 192 | 144 | uploaded |
 | `judge_astra_sahil_512_n144.csv` | Astra, run by Sahil | 512 | 144 | uploaded |
-| `human_abdel_192_n40.csv` | Abdel (human) | 192 | 40 | pending |
-| `judge_claude_abdel_192_n144.csv` | Claude (primary judge), run by Abdel | 192 | 144 | pending |
-| `judge_claude_abdel_512_n144.csv` | Claude (primary judge), run by Abdel | 512 | 144 | pending |
+| `human_abdel_192_n40.csv` | Abdel (human) | 192 | 40 | uploaded |
+| `judge_claude_abdel_192_n144.csv` | Claude (primary judge), run by Abdel | 192 | 144 | uploaded |
+| `judge_claude_abdel_512_n144.csv` | Claude (primary judge), run by Abdel | 512 | 144 | uploaded |
 
 The two human files cover the same 40 replies.
 

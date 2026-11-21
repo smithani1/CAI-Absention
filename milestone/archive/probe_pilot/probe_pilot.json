@@ -1,0 +1,76 @@
+{
+ "n_prompts": 36,
+ "last_token_id": 271,
+ "layers": [
+  8,
+  16,
+  24
+ ],
+ "contrasts": {
+  "W_vs_R": {
+   "n_problems": 12,
+   "second_prompt_longer": 12,
+   "by_layer": {
+    "8": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.533
+    },
+    "16": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.457
+    },
+    "24": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.468
+    }
+   }
+  },
+  "W_vs_Uc": {
+   "n_problems": 12,
+   "second_prompt_longer": 0,
+   "by_layer": {
+    "8": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.512
+    },
+    "16": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.472
+    },
+    "24": {
+     "held_out_correct": 12,
+     "n": 12,
+     "sign_test_p": 0.0005,
+     "random_direction_mean": 0.524
+    }
+   }
+  }
+ },
+ "config": {
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16",
+  "local_files_only": true,
+  "python": "/home/hice1/ashafiyev3/scratch/conda/envs/CAI_Absention/bin/python",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "device": "cuda:0",
+  "gpu": "NVIDIA H200",
+  "cuda_available": true,
+  "hf_home": "/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache",
+  "hf_hub_offline": "1",
+  "transformers_offline": "1",
+  "slurm_job_id": "7225037",
+  "started": "2026-11-21 13:52"
+ }
+}

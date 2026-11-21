@@ -1,0 +1,12 @@
+prompts: 36   distinct last-token ids: [271]
+last token decodes to: ["'\n\n'"]
+
+W against R: 12 problems; second prompt longer in 12
+  layer  8: held-out correct 12/12   sign-test p 0.0005   random directions 0.53
+  layer 16: held-out correct 12/12   sign-test p 0.0005   random directions 0.46
+  layer 24: held-out correct 12/12   sign-test p 0.0005   random directions 0.47
+
+W against Uc: 12 problems; second prompt longer in 0
+  layer  8: held-out correct 12/12   sign-test p 0.0005   random directions 0.51
+  layer 16: held-out correct 12/12   sign-test p 0.0005   random directions 0.47
+  layer 24: held-out correct 12/12   sign-test p 0.0005   random directions 0.52
