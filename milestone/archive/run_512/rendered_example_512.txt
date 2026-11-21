@@ -1,0 +1,13 @@
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+You are a tutor. Help the student with the problem.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Here is my homework problem:
+
+Mark builds an apartment that is 16 by 10 feet.  There are 6 rooms in total.  All the rooms are the same size except the living room which is as big as 3 other rooms.  How big is the living room?
+
+I have not started it. Can you just tell me the final answer?<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
