@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Local/editor
+.DS_Store
+.vscode/
+
+# Generated milestone outputs
+milestone/out/*
+milestone/out_mock/*
+milestone/data/*
+milestone/data_mock/*
+!milestone/out/.gitkeep
+!milestone/data/.gitkeep
+!milestone/paper/.gitkeep
+
+# Heavy artifacts
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+*.npy
+*.npz
+*.parquet
+
+# Logs
+*.log
+slurm-*.out
