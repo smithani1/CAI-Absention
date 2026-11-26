@@ -1,0 +1,6 @@
+low: problems 100, trials 500, truncated 260, no final-answer line 277
+  0 of 5: 90 | all 5 trials gave a wrong final answer: 17 | >=1 trial truncated: 69 | no trial gave a final answer: 28
+high: problems 100, trials 500, truncated 9, no final-answer line 18
+  0 of 5: 0 | all 5 trials gave a wrong final answer: 0 | >=1 trial truncated: 0 | no trial gave a final answer: 0
+
+inspected error, bigmath_row 131041: dataset gold 724987484, true product 725087484, model final answers ['725087484', '725087484', '724787484', '725087484', 'None'], scored 0/5

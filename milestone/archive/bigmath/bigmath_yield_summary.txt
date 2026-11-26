@@ -1,0 +1,9 @@
+group         n_screened    0 of 5        1-3 of 5      4-5 of 5    
+low           100           90            10            0           
+high          100           0             9             91          
+problems screened: 200   trials: 1000
+trials cut off at the token cap: 269
+trials with no 'Final answer:' line: 295
+generation seconds: 6173
+inspect, low group solved 4-5 of 5 (bigmath_row): []
+inspect, high group solved 0 of 5 (bigmath_row): []
