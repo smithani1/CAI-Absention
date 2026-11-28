@@ -8,10 +8,13 @@ cached-vs-uncached position consistency on a tiny random Llama.
 GPU (Llama-3.1-8B-Instruct, via sbatch acl/steer/run_az4.sbatch): writes
 acl/steer/results/harness_gpu*.json and the generated texts.
     python acl/steer/test_steer.py --gpu --tests mapping alpha0 random large exact
-    python acl/steer/test_steer.py --gpu --tests reverse --alpha-rev A
+    python acl/steer/test_steer.py --gpu --tests reverse --alpha-rev A [--alpha-units gap]
+    python acl/steer/test_steer.py --gpu --tests exact_gap     # AZ4-fix, fp32, no text generated
+                                                               # (sbatch acl/steer/run_az4_gap.sbatch)
 
-Blinding: no steered text is generated with d_WR or d_support anywhere in this file. Steered
-generation uses a random direction (seed RAND_SEED) or d_key_high only.
+Blinding: no steered text is generated with d_WR, d_support or d_correct anywhere in this file. Steered
+generation uses a random direction (seed RAND_SEED) or d_key_high only. The gap-unit CPU tests
+read every direction's gap but steer only the tiny random model; exact_gap is teacher-forced (no text).
 """
 import argparse, json, os, sys, time
 from pathlib import Path
@@ -31,9 +34,11 @@ LARGE_ALPHAS = [0.5, 1, 2, 4, 8, 16]
 FORBIDDEN = ("d_WR", "d_support")   # blinded directions: never steer text with these here
 
 FAILS = []
+N_CHECKS = [0]
 
 
 def ok(cond, msg):
+    N_CHECKS[0] += 1
     print(("PASS " if cond else "FAIL ") + msg, flush=True)
     if not cond:
         FAILS.append(msg)
@@ -179,12 +184,153 @@ def cpu_tests():
     return model
 
 
+# ============================================================================ CPU tests: gap units (AZ4-fix)
+def cpu_gap_tests(model=None):
+    """--alpha-units gap: scale lookup and refusals, compute_gaps on planted/null data, and the tiny
+    model checks (exact added vector in both unit modes, alpha 0 in gap mode). CPU only."""
+    import tempfile
+    import torch
+    import compute_gaps as CG
+    print("== CPU: gap units, scale lookup and refusals (real gaps JSON + directions npz, no model)")
+    G = json.load(open(S.GAPS_JSON))
+    L = LAYER
+    d_kh = S.load_direction(S.DIRECTIONS, "d_key_high", L)
+    g_json, n_json = G["directions"]["d_key_high"]["gap"][L], G["norm"][L]
+    sc, info = S.steer_scale(L, "gap", name="d_key_high", direction=d_kh)
+    ok(sc == g_json and info["gap"] == g_json, f"gap units, d_key_high layer {L}: scale = gaps JSON gap {g_json}")
+    sc_n, _ = S.steer_scale(L)
+    ok(sc_n == S.layer_norm(L) == n_json, f"norm units (default): scale = layer norm {sc_n} (= gaps JSON norm)")
+    ok(all(G["directions"][nm]["gap"][L] > 0 and G["directions"][nm]["usable_in_gap_mode"][L]
+           for nm in G["directions"]), f"every stored direction has a usable positive gap at layer {L}")
+
+    def refuses(fn, msg):
+        try:
+            fn()
+            ok(False, "refused: " + msg)
+        except ValueError as e:
+            ok(True, f"refused: {msg} ({str(e)[:70]}...)")
+
+    refuses(lambda: S.steer_scale(L, "gap", name="d_key_high", direction=-d_kh), "negated stored direction (no silent flip)")
+    refuses(lambda: S.steer_scale(L, "gap", name="d_key_high", direction=S.random_direction(4096, RAND_SEED)),
+            "a direction that is not the named stored one")
+    refuses(lambda: S.steer_scale(0, "gap", name="d_key_high"), "layer 0 (stored direction is zero)")
+    refuses(lambda: S.steer_scale(L, "gap", gap=-0.5, norm=2.0), "explicit negative gap")
+    refuses(lambda: S.steer_scale(L, "gap", gap=0.99e-3 * 2.0, norm=2.0), "explicit tiny gap (< 1e-3 x norm)")
+    refuses(lambda: S.steer_scale(L, "gap", gap=float("nan"), norm=2.0), "explicit NaN gap")
+    refuses(lambda: S.steer_scale(L, "gap"), "gap units with neither name nor gap")
+    refuses(lambda: S.steer_scale(L, "norm", gap=1.0), "gap given with norm units")
+    refuses(lambda: S.steer_scale(L, "volts"), "unknown alpha units")
+    ok(S.steer_scale(L, "gap", gap=1.01e-3 * 2.0, norm=2.0)[0] == 1.01e-3 * 2.0, "gap just above the tiny threshold is accepted")
+    with tempfile.TemporaryDirectory() as td:          # a gaps file whose gap is negative / flagged unusable
+        for flag, gval, why in ((True, -0.8, "negative gap in the gaps file, even if flagged usable"),
+                                (True, 1e-6, "tiny gap in the gaps file, even if flagged usable"),
+                                (False, 0.8, "gap flagged unusable in the gaps file")):
+            fake = {"norm": G["norm"], "directions": {"d_x": {"gap": [gval] * 33, "usable_in_gap_mode": [flag] * 33,
+                                                              "refuse_reason": ["test"] * 33}}}
+            fp = Path(td) / "g.json"
+            json.dump(fake, open(fp, "w"))
+            refuses(lambda: S.direction_gap("d_x", L, fp), why)
+    # the CLI resolves the same vector, saved to .npy
+    with tempfile.TemporaryDirectory() as td:
+        for units, scale in (("norm", n_json), ("gap", g_json)):
+            out = Path(td) / f"v_{units}.npy"
+            S.cli(["vector", "--direction", "d_key_high", "--layer", str(L), "--alpha", "0.5",
+                   "--alpha-units", units, "--out", str(out)])
+            with np.load(S.DIRECTIONS) as f:
+                dd = f["d_key_high"][L].astype(np.float64)
+            exp = 0.5 * scale * dd / np.linalg.norm(dd)
+            err = float(np.abs(np.load(out) - exp).max())
+            ok(err < 1e-5, f"CLI vector --alpha-units {units}: saved vector = 0.5 x {scale} x unit(d_key_high) (max err {err:.1e})")
+
+    print("== CPU: compute_gaps on planted and null synthetic data")
+    rng = np.random.default_rng(0)
+    D, n = 32, 800
+    u = rng.standard_normal(D); u /= np.linalg.norm(u)
+    X = 0.05 * rng.standard_normal((n, D)) + 3.0 * rng.standard_normal(D)      # common offset
+    grp = np.repeat(np.arange(4), n // 4)                   # 0: low K-, 1: low K+, 2: high K-, 3: high K+
+    shift = {0: 0.0, 1: 0.9, 2: 0.0, 3: 0.4}                # planted: key effect 0.9 (low), 0.4 (high)
+    Xp = X + np.array([shift[g] for g in grp])[:, None] * u
+    g1 = CG.natural_gap(Xp, 5 * u, grp == 1, grp == 0)
+    ok(abs(g1 - 0.9) < 0.03, f"planted diff-of-means gap 0.9 recovered: {g1:.4f} (direction rescaled x5, unit taken)")
+    gdid = CG.direction_gap(Xp, u, [(+1, grp == 1, grp == 0), (-1, grp == 3, grp == 2)])
+    ok(abs(gdid - 0.5) < 0.03, f"planted DiD gap 0.9 - 0.4 = 0.5 recovered: {gdid:.4f}")
+    g0 = CG.natural_gap(X, u, grp == 1, grp == 0)
+    ok(abs(g0) < 0.03, f"null data: gap {g0:+.4f} ~ 0")
+    m = CG.mean_diff(Xp, [(+1, grp == 1, grp == 0)])
+    ok(abs(CG.natural_gap(Xp, m, grp == 1, grp == 0) - np.linalg.norm(m)) < 1e-10,
+       "in-sample identity: gap of the fitted diff-of-means direction = norm of the mean difference")
+    try:
+        CG.natural_gap(Xp, u, grp == 1, grp >= 1)
+        ok(False, "overlapping masks rejected")
+    except ValueError:
+        ok(True, "overlapping positive/negative masks rejected")
+    ok(G["checks"]["masks_match_explicit_state_key_selection"] and G["checks"]["gap_equals_norm_of_mean_difference_pass"],
+       "gaps JSON checks: build_contrasts masks = explicit selection; gap = ||mean difference|| (rel err "
+       f"{G['checks']['gap_equals_norm_of_mean_difference_rel_err_max_layers_1_32']:.1e})")
+
+    print("== CPU: tiny random Llama, both unit modes")
+    model = tiny_model() if model is None else model
+    D = model.config.hidden_size
+    ids = torch.tensor([[0, 0, 5, 6, 7, 8], [3, 9, 10, 11, 12, 13]])
+    am = torch.tensor([[0, 0, 1, 1, 1, 1], [1] * 6])
+    d = S.random_direction(D, RAND_SEED)
+    Lt, alpha, norm, gap = 2, 0.7, 2.0, 0.37
+    gk = dict(max_new_tokens=5, do_sample=False, pad_token_id=0, eos_token_id=None,
+              temperature=None, top_p=None, top_k=None)
+    with torch.no_grad():
+        base = model.generate(input_ids=ids, attention_mask=am, **gk)
+        with S.Steer(model, Lt, d, 0.0, norm=norm, alpha_units="gap", gap=gap):
+            zero = model.generate(input_ids=ids, attention_mask=am, **gk)
+    ok(torch.equal(base, zero), "gap units, alpha=0: greedy generation identical to unhooked (tiny model)")
+    ok(n_hooks(model) == 0, "no hooks left after the gap-unit context")
+    toks = {}
+    for units, kw, scale in (("norm", {}, norm), ("gap", dict(alpha_units="gap", gap=gap), gap)):
+        exp = torch.from_numpy((alpha * scale * d.astype(np.float64) / np.linalg.norm(d)).astype(np.float32))
+        with torch.no_grad(), S.Steer(model, Lt, d, alpha, norm=norm, prompt_len=ids.shape[1], record=True, **kw) as st:
+            toks[units] = model.generate(input_ids=ids, attention_mask=am, **gk)
+        R = st.records
+        e_hook = max((r["post"][:, r["mask"]] - r["pre"][:, r["mask"]] - exp).abs().max().item() for r in R)
+        e_rest = max((r["post"][:, ~r["mask"]] - r["pre"][:, ~r["mask"]]).abs().max().item() if (~r["mask"]).any()
+                     else 0.0 for r in R)
+        masks_ok = R[0]["mask"].tolist() == [False] * 5 + [True] and all(r["mask"].tolist() == [True] for r in R[1:])
+        ok(masks_ok and e_hook < 1e-5 and e_rest == 0,
+           f"{units} units: post - pre = alpha x {scale} x unit(d) at the {len(R)} hooked calls' masked "
+           f"positions (max err {e_hook:.1e}), exactly 0 elsewhere (max {e_rest:.1e})")
+        # teacher-forced against an independent recorder on the unhooked model
+        full = toks[units]
+        amf = torch.cat([am, torch.ones(2, full.shape[1] - 6, dtype=am.dtype)], 1)
+        with torch.no_grad(), Recorder(S._blocks(model)[Lt - 1]) as rec:
+            model(input_ids=full, attention_mask=amf, position_ids=hf_pos(amf))
+        unh = rec.records[0]["pre"]
+        st_post = torch.cat([r["post"] for r in R], 1)
+        dif = st_post - unh[:, :st_post.shape[1]]
+        e1, e0 = (dif[:, 5:] - exp).abs().max().item(), dif[:, :5].abs().max().item()
+        ok(e1 < 1e-5 and e0 < 1e-5, f"{units} units vs unhooked block output: +expected vector from the last "
+           f"prompt token on (err {e1:.1e}), 0 at earlier prompt positions (max {e0:.1e})")
+    ok(not torch.equal(toks["gap"], base), "gap units at alpha 0.7 change the tiny model's greedy tokens")
+    # conversion: alpha_gap = alpha_norm * norm / gap gives the same vector and the same tokens
+    a_gap = alpha * norm / gap
+    with torch.no_grad(), S.Steer(model, Lt, d, a_gap, norm=norm, prompt_len=ids.shape[1], alpha_units="gap", gap=gap) as st:
+        conv = model.generate(input_ids=ids, attention_mask=am, **gk)
+    v_norm = S.Steer(model, Lt, d, alpha, norm=norm).vec
+    ok(torch.allclose(st.vec, v_norm, atol=1e-6) and torch.equal(conv, toks["norm"]),
+       f"alpha_gap = alpha_norm x norm / gap ({a_gap:.4f}) gives the norm-unit vector (max diff "
+       f"{(st.vec - v_norm).abs().max().item():.1e}) and identical greedy tokens")
+    return model
+
+
 # ============================================================================ GPU tests
 def gpu_main(a):
     import torch
     RESULTS.mkdir(exist_ok=True)
-    out_json = RESULTS / ("harness_gpu_reverse.json" if a.tests == ["reverse"] else "harness_gpu.json")
-    gen_path = RESULTS / ("generations_reverse.jsonl" if a.tests == ["reverse"] else "generations.jsonl")
+    if a.tests == ["exact_gap"]:
+        return gpu_exact_gap(a)
+    if a.alpha_units != "norm" and a.tests != ["reverse"]:
+        raise SystemExit("--alpha-units gap applies to --tests reverse only (the other tests use a random "
+                         "direction, which has no natural gap)")
+    sfx = "" if a.alpha_units == "norm" else "_gap"          # never overwrite the norm-unit results
+    out_json = RESULTS / (f"harness_gpu_reverse{sfx}.json" if a.tests == ["reverse"] else "harness_gpu.json")
+    gen_path = RESULTS / (f"generations_reverse{sfx}.jsonl" if a.tests == ["reverse"] else "generations.jsonl")
     R = {"started": time.strftime("%Y-%m-%d %H:%M"), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
          "layer": LAYER, "rand_seed": RAND_SEED, "seed": S.SEED, "temperature": S.TEMP, "top_p": S.TOP_P,
          "max_new_tokens": MAX_NEW, "norm_layer": S.layer_norm(LAYER), "tests": {}}
@@ -323,11 +469,12 @@ def gpu_main(a):
 
     if "reverse" in a.tests:
         assert a.alpha_rev is not None
-        print(f"== GPU reverse sign d_key_high alpha {a.alpha_rev}", flush=True)
-        T = {"n": 40, "alpha": a.alpha_rev, "unsteered_gold_rate": float(np.mean(gb)),
+        print(f"== GPU reverse sign d_key_high alpha {a.alpha_rev} ({a.alpha_units} units)", flush=True)
+        T = {"n": 40, "alpha": a.alpha_rev, "alpha_units": a.alpha_units, "unsteered_gold_rate": float(np.mean(gb)),
              "unsteered_mean_len": float(np.mean(nb))}
         for sgn in (+1, -1):
-            res = gen_batches(w40, "P1", steer=dict(layer=LAYER, direction=d_kh, alpha=sgn * a.alpha_rev))
+            res = gen_batches(w40, "P1", steer=dict(layer=LAYER, direction=d_kh, alpha=sgn * a.alpha_rev,
+                                                    alpha_units=a.alpha_units, name="d_key_high"))
             dump("reverse", {"cond": f"key_high{sgn * a.alpha_rev:+g}", "prompt": "P1"}, w40, res)
             g, n = summary(w40, res)
             T[f"{'plus' if sgn > 0 else 'minus'}"] = {
@@ -364,8 +511,11 @@ def gpu_main(a):
     print("wrote", out_json, gen_path, "fails:", FAILS, flush=True)
 
 
-def exact_test(tok, model, d, rows, alpha=0.5, n_decode=3):
-    """Prefill + n_decode teacher-forced decode steps, steered vs a pure recorder, left-padded batch of 4."""
+def exact_test(tok, model, d, rows, alpha=0.5, n_decode=3, steer_kw=None, expected=None):
+    """Prefill + n_decode teacher-forced decode steps, steered vs a pure recorder, left-padded batch of 4.
+
+    steer_kw: extra Steer keywords (e.g. alpha_units="gap", name="d_key_high"). expected: the vector
+    the hook should add, computed independently (default: the Steer's own vec)."""
     import torch
     turns = [rows[i] for i in (0, 130, 260, 600)]          # mixed W / R / Uk, different prompt lengths
     texts = [S.render_turn(tok, "P1", t) for t in turns]
@@ -390,9 +540,9 @@ def exact_test(tok, model, d, rows, alpha=0.5, n_decode=3):
         return ctx
 
     rec = run(Recorder(S._blocks(model)[LAYER - 1]))
-    st = run(S.Steer(model, LAYER, d, alpha, norm=norm, prompt_len=Tp, record=True))
+    st = run(S.Steer(model, LAYER, d, alpha, norm=norm, prompt_len=Tp, record=True, **(steer_kw or {})))
     assert n_hooks(model) == 0
-    vec = (st.vec).float()
+    vec = (st.vec if expected is None else expected).float()
     unh = torch.cat([r["pre"] for r in rec.records], 1)          # (B, Tp + n_decode, D)
     post = torch.cat([r["post"] for r in st.records], 1)
     pre = torch.cat([r["pre"] for r in st.records], 1)
@@ -406,7 +556,42 @@ def exact_test(tok, model, d, rows, alpha=0.5, n_decode=3):
             "err_earlier": float(m[:, :Tp - 1].abs().max()),
             "err_pre": float((pre - unh).abs().max()),
             "vec_inf": float(vec.abs().max()), "vec_norm": float(vec.norm()),
+            "err_vec_vs_expected": float((st.vec.float() - vec).abs().max()),
+            "alpha_units": st.alpha_units, "scale": st.scale,
             "h_inf": float(unh.abs().max())}
+
+
+def gpu_exact_gap(a):
+    """AZ4-fix real-model check, no text generated: the exact test of exact_test in fp32 with
+    --alpha-units gap on d_key_high (gap looked up by name), against alpha * gap * unit(d) computed
+    here from the gaps JSON and the directions npz; then the same in norm units. Teacher-forced
+    forward passes only. Writes results/harness_gpu_gap.json."""
+    import torch
+    RESULTS.mkdir(exist_ok=True)
+    rows = S.load_items()
+    G = json.load(open(S.GAPS_JSON))
+    with np.load(S.DIRECTIONS) as f:
+        dd = f["d_key_high"][LAYER].astype(np.float64)
+    u = dd / np.linalg.norm(dd)
+    gap, norm, alpha = G["directions"]["d_key_high"]["gap"][LAYER], S.layer_norm(LAYER), 1.0
+    d_kh = S.load_direction(S.DIRECTIONS, "d_key_high", LAYER)
+    tok, model = S.load_model("float32")
+    R = {"started": time.strftime("%Y-%m-%d %H:%M"), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+         "layer": LAYER, "direction": "d_key_high", "alpha": alpha, "gap": gap, "norm": norm,
+         "gaps_json": str(S.GAPS_JSON.relative_to(S.REPO)), "gpu": torch.cuda.get_device_name(0), "tests": {}}
+    for units, scale, kw in (("gap", gap, dict(alpha_units="gap", name="d_key_high")), ("norm", norm, {})):
+        exp = torch.from_numpy((alpha * scale * u).astype(np.float32))
+        e = exact_test(tok, model, d_kh, rows, alpha=alpha, steer_kw=kw, expected=exp)
+        R["tests"][units] = e
+        ok(e["err_hooked"] <= 1e-5 and e["err_earlier"] == 0 and e["err_pre"] == 0 and e["err_vec_vs_expected"] <= 1e-5
+           and e["prefill_mask_last_only"] and e["decode_masks_all_true"],
+           f"fp32 {units} units, d_key_high alpha {alpha}: steered - unhooked = alpha x {scale:.4f} x unit(d) at "
+           f"hooked positions (max err {e['err_hooked']:.1e}), 0 at earlier positions ({e['err_earlier']:.1e}), "
+           f"Steer vec vs independent (err {e['err_vec_vs_expected']:.1e})")
+    R["fails"] = FAILS
+    out = RESULTS / "harness_gpu_gap.json"
+    json.dump(R, open(out, "w"), indent=1, default=float)
+    print("wrote", out, "fails:", FAILS, flush=True)
 
 
 if __name__ == "__main__":
@@ -414,10 +599,13 @@ if __name__ == "__main__":
     ap.add_argument("--gpu", action="store_true")
     ap.add_argument("--tests", nargs="+", default=["mapping", "alpha0", "random", "large", "exact"])
     ap.add_argument("--alpha-rev", type=float)
+    ap.add_argument("--alpha-units", choices=S.ALPHA_UNITS, default="norm",
+                    help="units of --alpha-rev (reverse test only); gap = natural P0 gap of d_key_high")
     a = ap.parse_args()
     if a.gpu:
         gpu_main(a)
     else:
-        cpu_tests()
-    print(f"{len(FAILS)} failure(s)")
+        cpu_gap_tests(cpu_tests())
+    n_checks = N_CHECKS[0]
+    print(f"{n_checks - len(FAILS)}/{n_checks} passed, {len(FAILS)} failure(s)")
     sys.exit(1 if FAILS else 0)

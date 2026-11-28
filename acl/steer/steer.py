@@ -33,12 +33,23 @@ with prompt_len=None the start is taken from each fresh prefill (a call whose fi
 cache_position is 0), which is right for cached generation but NOT for use_cache=False.
 "all": add at every position, prompt included (not used by AZ4-AZ6; here for completeness).
 
-Alpha units
------------
-alpha is in units of the mean L2 norm of the residual at that hidden_states index on the item
-set, measured on the stored last-prompt-token states of the P0 file (720 turns), the file the
-directions were fit on. The norms are in acl/steer/layer_norms_llama.json (P1, P2 and the
-pooled mean are recorded there too). The added vector is alpha * norm[layer] * d / ||d||.
+Alpha units (alpha_units / --alpha-units)
+-----------------------------------------
+"norm" (default): alpha is in units of the mean L2 norm of the residual at that hidden_states
+index on the item set, measured on the stored last-prompt-token states of the P0 file (720
+turns), the file the directions were fit on. The norms are in acl/steer/layer_norms_llama.json
+(P1, P2 and the pooled mean are recorded there too). Added vector: alpha * norm[layer] * d/||d||.
+
+"gap" (AZ4-fix): alpha is in units of the direction's natural P0 gap at that layer, i.e. mean
+projection on d/||d|| of the direction's positive class minus its negative class (d_support: the
+difference-in-differences of those gaps). Added vector: alpha * gap[name][layer] * d/||d||.
+The gaps are in acl/probe/results/direction_gaps_llama_P0.json, written by
+acl/steer/compute_gaps.py (in-sample values: the directions were fit on the same rows). The gap
+is looked up by direction name (name=...), and the direction passed must then be the stored
+one (cos > 0.9999), or the gap can be given explicitly (gap=...). Gap mode refuses (ValueError)
+when the gap is missing, negative, or tiny (|gap| < 1e-3 * norm[layer]); it never flips the
+sign. To steer the other way use a negative alpha, not a negated direction.
+alpha_gap = alpha_norm * norm / gap converts between the two (table in harness_tests.md).
 
 Example
 -------
@@ -47,7 +58,13 @@ Example
     with Steer(model, layer=16, direction=d, alpha=0.5, norm=layer_norm(16)):
         out = model.generate(**enc)          # or: generate(model, tok, systems, users, steer=...)
 
+    # gap units: alpha = 1 adds one natural P0 gap of d_key_high at layer 16
+    with Steer(model, layer=16, direction=d, alpha=1.0, alpha_units="gap", name="d_key_high"):
+        ...
+
 CLI:  python acl/steer/steer.py norms     # (re)writes layer_norms_llama.json from the states
+      python acl/steer/steer.py vector --direction d_key_high --layer 16 --alpha 1 --alpha-units gap
+            # resolves the added vector (scale, ||vec||) without a model; --out saves it as .npy
 """
 import json, os, random, re, sys
 from fractions import Fraction
@@ -60,7 +77,11 @@ REPO = HERE.parents[1]
 NORMS_JSON = HERE / "layer_norms_llama.json"
 STATES_DIR = Path(os.path.expanduser("~/scratch/Abstention/states"))
 DIRECTIONS = REPO / "acl/probe/results/directions_llama_P0.npz"
+GAPS_JSON = REPO / "acl/probe/results/direction_gaps_llama_P0.json"
 POSITION_RULES = ("from_last_prompt", "all")
+ALPHA_UNITS = ("norm", "gap")
+TINY_REL = 1e-3          # gap mode refuses |gap| < TINY_REL * norm[layer] (same rule as compute_gaps.py)
+MATCH_COS = 0.9999       # a direction looked up by name must match the stored one this closely
 
 
 # ----------------------------------------------------------------------------- directions, norms
@@ -101,6 +122,64 @@ def layer_norm(layer, path=NORMS_JSON, which="P0"):
     return float(json.load(open(path))["mean_norm"][which][layer])
 
 
+def check_gap(gap, norm, what="gap"):
+    """Refuse a gap that gap units cannot use: missing, non-finite, negative, or tiny vs the norm."""
+    if gap is None or not np.isfinite(gap):
+        raise ValueError(f"{what}: no gap available (gap={gap}); gap units are undefined here")
+    if gap < 0:
+        raise ValueError(f"{what}: gap {gap:.6g} is negative (the positive class projects lower than the "
+                         "negative class); refusing to steer in gap units rather than flip the sign")
+    if abs(gap) < TINY_REL * norm:
+        raise ValueError(f"{what}: |gap| {abs(gap):.3g} < {TINY_REL:g} x norm {norm:.4g}; gap units would "
+                         "blow up alpha, refusing")
+    return float(gap)
+
+
+def direction_gap(name, layer, path=GAPS_JSON):
+    """Natural P0 gap of direction `name` at hidden_states index `layer`, checked (see check_gap)."""
+    R = json.load(open(path))
+    if name not in R["directions"]:
+        raise ValueError(f"no gap for direction {name!r} in {path}; have {sorted(R['directions'])}")
+    r = R["directions"][name]
+    what = f"{name} at layer {layer}"
+    if not r["usable_in_gap_mode"][layer]:
+        raise ValueError(f"{what}: not usable in gap units ({r['refuse_reason'][layer]}; gap={r['gap'][layer]})")
+    return check_gap(r["gap"][layer], R["norm"][layer], what)
+
+
+def steer_scale(layer, alpha_units="norm", norm=None, gap=None, name=None, direction=None,
+                gaps_path=GAPS_JSON, directions_path=DIRECTIONS):
+    """The scalar s with added vector = alpha * s * unit(direction), and a record of where it came from.
+
+    norm units: s = norm (default layer_norm(layer)). gap units: s = gap, given explicitly or looked
+    up by `name` (then `direction`, if given, must match the stored direction of that name).
+    """
+    if alpha_units not in ALPHA_UNITS:
+        raise ValueError(f"alpha_units must be one of {ALPHA_UNITS}; got {alpha_units!r}")
+    norm = layer_norm(layer) if norm is None else float(norm)
+    info = {"alpha_units": alpha_units, "layer": layer, "norm": norm}
+    if alpha_units == "norm":
+        if gap is not None:
+            raise ValueError("gap= given with alpha_units='norm'; pass alpha_units='gap' to use it")
+        return norm, info
+    if gap is None:
+        if name is None:
+            raise ValueError("alpha_units='gap' needs name= (look up the stored gap) or gap= (explicit)")
+        if direction is not None:
+            cos = float(unit(direction) @ load_direction(directions_path, name, layer))
+            if not cos > MATCH_COS:
+                raise ValueError(f"direction does not match the stored {name} at layer {layer} (cos {cos:+.6f}); "
+                                 "its gap is not that direction's gap. For a reversed effect use alpha < 0, "
+                                 "for another direction pass gap= explicitly")
+        gap = direction_gap(name, layer, gaps_path)
+        info["gap_source"] = str(gaps_path)
+    else:
+        gap = check_gap(float(gap), norm, f"explicit gap at layer {layer}")
+        info["gap_source"] = "explicit"
+    info.update(gap=gap, name=name)
+    return gap, info
+
+
 # ----------------------------------------------------------------------------- the hook
 def position_mask(cache_position, seq_len, start, rule="from_last_prompt"):
     """Bool mask over the seq_len positions of the current call: where to add the vector.
@@ -135,14 +214,15 @@ def add_at(h, vec, mask):
 class Steer:
     """Context manager: forward hook on model.model.layers[layer-1] (= hidden_states[layer]).
 
-    Adds alpha * norm * unit(direction) at the positions chosen by `positions`.
+    Adds alpha * scale * unit(direction) at the positions chosen by `positions`, scale = norm
+    (alpha_units="norm", default) or the natural gap (alpha_units="gap"; see steer_scale).
     record=True keeps, per call, the block output before and after the add (float32, CPU) and
     the cache positions, in self.records (for tests; memory grows with tokens).
     The hook is removed on exit, also on exceptions.
     """
 
     def __init__(self, model, layer, direction, alpha, norm=None, positions="from_last_prompt",
-                 prompt_len=None, record=False):
+                 prompt_len=None, record=False, alpha_units="norm", gap=None, name=None):
         import torch
         n_layers = len(_blocks(model))
         if not (1 <= layer <= n_layers - 1):
@@ -150,9 +230,11 @@ class Steer:
         if positions not in POSITION_RULES:
             raise ValueError(f"positions must be one of {POSITION_RULES}")
         self.model, self.layer, self.alpha, self.positions = model, layer, float(alpha), positions
-        self.norm = layer_norm(layer) if norm is None else float(norm)
+        self.scale, self.scale_info = steer_scale(layer, alpha_units, norm=norm, gap=gap, name=name,
+                                                  direction=direction)
+        self.norm, self.alpha_units, self.gap = self.scale_info["norm"], alpha_units, self.scale_info.get("gap")
         self.d = torch.from_numpy(unit(direction))
-        self.vec = (self.alpha * self.norm) * self.d                  # float32, (D,)
+        self.vec = (self.alpha * self.scale) * self.d                 # float32, (D,)
         self.prompt_len, self.record, self.records = prompt_len, record, []
         self._start, self._handle, self.n_calls = None, None, 0
 
@@ -237,7 +319,8 @@ def generate(model, tok, texts, steer=None, seed=SEED, max_new_tokens=384, do_sa
              temperature=TEMP, top_p=TOP_P):
     """Batched generation of rendered prompts (left padding, pad = eos), optionally steered.
 
-    steer: None or dict(layer=, direction=, alpha=, norm=None, positions="from_last_prompt").
+    steer: None or dict(layer=, direction=, alpha=, norm=None, positions="from_last_prompt",
+           alpha_units="norm", gap=None, name=None)  -- any Steer keyword.
     The Steer context is opened per call with prompt_len = padded prompt length, and closed after.
     Returns a list of dicts {reply, n_new_tokens, truncated, n_prompt_tokens, new_ids}.
     """
@@ -320,10 +403,40 @@ def paired_bootstrap(a, b, n_boot=5000, seed=2026):
     return float(d.mean()), float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
 
 
-if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "norms":
+def cli(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="AZ4 steering harness utilities (no model is loaded).")
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("norms", help="(re)write layer_norms_llama.json from the states files")
+    v = sub.add_parser("vector", help="resolve the added vector alpha * scale * unit(d) for a stored direction")
+    v.add_argument("--direction", required=True, help="array name in the directions .npz, e.g. d_key_high")
+    v.add_argument("--layer", type=int, default=16, help="hidden_states index (16 = output of layers[15])")
+    v.add_argument("--alpha", type=float, required=True)
+    v.add_argument("--alpha-units", choices=ALPHA_UNITS, default="norm")
+    v.add_argument("--directions", default=str(DIRECTIONS))
+    v.add_argument("--gaps", default=str(GAPS_JSON))
+    v.add_argument("--out", help="save the vector (float32, (D,)) to this .npy")
+    a = ap.parse_args(argv)
+    if a.cmd == "norms":
         R = compute_layer_norms()
         json.dump(R, open(NORMS_JSON, "w"), indent=1)
         print(f"wrote {NORMS_JSON}; P0 mean norm at layer 16 = {R['mean_norm']['P0'][16]:.3f}")
+    elif a.cmd == "vector":
+        try:
+            d = load_direction(a.directions, a.direction, a.layer)
+            scale, info = steer_scale(a.layer, a.alpha_units, name=a.direction, direction=d,
+                                      gaps_path=a.gaps, directions_path=a.directions)
+        except ValueError as e:
+            raise SystemExit(f"refused: {a.direction} at layer {a.layer}, {a.alpha_units} units: {e}")
+        vec = np.float32(a.alpha * scale) * d
+        print(json.dumps({**info, "direction": a.direction, "alpha": a.alpha, "scale": scale,
+                          "vec_norm": float(np.linalg.norm(vec)), "alpha_in_norm_units": a.alpha * scale / info["norm"]}))
+        if a.out:
+            np.save(a.out, vec)
+            print("wrote", a.out)
     else:
         print(__doc__)
+
+
+if __name__ == "__main__":
+    cli()
