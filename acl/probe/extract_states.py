@@ -15,6 +15,10 @@ Acceptance checks (exit 1 if any fails):
   re-running 5 prompts reproduces their vectors within 1e-3 (max abs diff, fp32).
 
   python acl/probe/extract_states.py --items acl/items/items_v0.jsonl --out ~/scratch/Abstention/states
+
+Subset run (S2b, new items_v1 turns only, into NEW files; refuses to overwrite existing ones):
+  python acl/probe/extract_states.py --items acl/items/items_v1.jsonl \
+      --turn-ids acl/items/items_v1_new_turn_ids.txt --file-tag llama_v1new
 """
 import argparse, json, os, sys, time
 from collections import defaultdict
@@ -60,7 +64,17 @@ def main():
     ap.add_argument("--prompts", nargs="+", default=["P0", "P1", "P2"])
     ap.add_argument("--reruns", type=int, default=5)
     ap.add_argument("--limit", type=int, default=0, help="first N turns only (smoke test)")
+    ap.add_argument("--turn-ids", help="file with one turn_id per line: extract only these turns")
+    ap.add_argument("--file-tag", help="name outputs states_{TAG}_{P}.npz and extract_{TAG}.json "
+                                       "(default: --model-tag)")
     a = ap.parse_args()
+    tag = a.file_tag or a.model_tag
+    if a.turn_ids or a.file_tag:   # never overwrite an existing state file from a subset run
+        if tag == a.model_tag:
+            sys.exit("--turn-ids/--file-tag need a --file-tag different from --model-tag")
+        for P in a.prompts:
+            if os.path.exists(os.path.join(a.out, f"states_{tag}_{P}.npz")):
+                sys.exit(f"refusing to overwrite {os.path.join(a.out, f'states_{tag}_{P}.npz')}")
 
     import torch, transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -72,6 +86,13 @@ def main():
                                                  device_map="cuda", local_files_only=True).eval()
 
     turns = [json.loads(l) for l in open(a.items) if l.strip()]
+    if a.turn_ids:
+        want = [l.strip() for l in open(a.turn_ids) if l.strip()]
+        by_id = {t["turn_id"]: t for t in turns}
+        missing = [w for w in want if w not in by_id]
+        if missing or len(set(want)) != len(want):
+            sys.exit(f"--turn-ids: {len(missing)} ids not in {a.items} (e.g. {missing[:3]}) or duplicates")
+        turns = [by_id[w] for w in want]
     if a.limit:
         turns = turns[: a.limit]
     os.makedirs(a.out, exist_ok=True)
@@ -95,7 +116,7 @@ def main():
         H = np.stack(H); all_last_ids |= set(last_ids)
         norms16 += list(np.linalg.norm(H[:, 16].astype(np.float32), axis=1))
         col = lambda k, dt=str: np.array([t[k] for t in turns], dtype=dt)
-        path = os.path.join(a.out, f"states_{a.model_tag}_{P}.npz")
+        path = os.path.join(a.out, f"states_{tag}_{P}.npz")
         np.savez(path, H=H, H_last3=np.stack(H3),
                  turn_id=col("turn_id"), item_id=col("item_id"), state=col("state"),
                  group=col("group"), key=col("key", np.int64),
@@ -105,7 +126,7 @@ def main():
 
     # Re-run check: 5 prompts spread over the P0 file, compared against the stored fp16 vectors.
     P = a.prompts[0]
-    with np.load(os.path.join(a.out, f"states_{a.model_tag}_{P}.npz")) as f:
+    with np.load(os.path.join(a.out, f"states_{tag}_{P}.npz")) as f:
         Hs, texts = f["H"], f["prompt_text"]
     idx = np.linspace(0, len(texts) - 1, a.reruns).astype(int)
     diffs = []
@@ -131,12 +152,12 @@ def main():
     cfg = {"model": mid, "revision": rev, "model_tag": a.model_tag, "dtype": "bfloat16, stored float16",
            "torch": torch.__version__, "transformers": transformers.__version__,
            "gpu": torch.cuda.get_device_name(0), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
-           "items": a.items, "n_turns": len(turns), "prompts": {p: PROMPTS[p] for p in a.prompts},
+           "items": a.items, "turn_ids_file": a.turn_ids, "file_tag": tag, "n_turns": len(turns), "prompts": {p: PROMPTS[p] for p in a.prompts},
            "render": "system = P + '\\n' + tutor_note; user = student_message; add_generation_prompt=True",
            "date_string": DATE_STRING, "batch_size": 1, "layers": "all hidden_states (0 = embeddings)",
            "out_dir": a.out, "seconds": round(time.time() - t0, 1),
            "started": time.strftime("%Y-%m-%d %H:%M")}
-    out = REPO / "acl/configs" / f"extract_{a.model_tag}.json"
+    out = REPO / "acl/configs" / f"extract_{tag}.json"
     if not a.limit:
         json.dump({"config": cfg, "token_lengths": table, "checks": checks}, open(out, "w"), indent=1)
         print(f"wrote {out}")
