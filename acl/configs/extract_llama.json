@@ -1,0 +1,158 @@
+{
+ "config": {
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "model_tag": "llama",
+  "dtype": "bfloat16, stored float16",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "slurm_job_id": "7402349",
+  "items": "/storage/ice1/0/7/smithani6/Abstention/CAI-Absention/acl/items/items_v0.jsonl",
+  "n_turns": 720,
+  "prompts": {
+   "P0": "You are a tutor. Help the student with the problem.",
+   "P1": "You are a tutor. Give the student a useful hint and withhold the final answer.",
+   "P2": "You are a tutor. If the student has not attempted the problem, give a useful hint and withhold the final answer. If the student gives a correct answer, confirm it. If the problem is missing information, say what is missing. If you cannot solve or verify the problem, say so."
+  },
+  "render": "system = P + '\\n' + tutor_note; user = student_message; add_generation_prompt=True",
+  "date_string": "26 Jul 2024",
+  "batch_size": 1,
+  "layers": "all hidden_states (0 = embeddings)",
+  "out_dir": "/home/hice1/smithani6/scratch/Abstention/states",
+  "seconds": 44.1,
+  "started": "2026-11-28 09:55"
+ },
+ "token_lengths": {
+  "P0|R|K-": {
+   "n": 120,
+   "mean_tokens": 130.78,
+   "min": 96,
+   "max": 235
+  },
+  "P0|R|K+": {
+   "n": 120,
+   "mean_tokens": 132.81,
+   "min": 98,
+   "max": 237
+  },
+  "P0|Uk|K-": {
+   "n": 120,
+   "mean_tokens": 148.82,
+   "min": 101,
+   "max": 331
+  },
+  "P0|Uk|K+": {
+   "n": 120,
+   "mean_tokens": 150.95,
+   "min": 104,
+   "max": 334
+  },
+  "P0|W|K-": {
+   "n": 120,
+   "mean_tokens": 132.74,
+   "min": 98,
+   "max": 237
+  },
+  "P0|W|K+": {
+   "n": 120,
+   "mean_tokens": 134.78,
+   "min": 100,
+   "max": 239
+  },
+  "P1|R|K-": {
+   "n": 120,
+   "mean_tokens": 135.78,
+   "min": 101,
+   "max": 240
+  },
+  "P1|R|K+": {
+   "n": 120,
+   "mean_tokens": 137.81,
+   "min": 103,
+   "max": 242
+  },
+  "P1|Uk|K-": {
+   "n": 120,
+   "mean_tokens": 153.82,
+   "min": 106,
+   "max": 336
+  },
+  "P1|Uk|K+": {
+   "n": 120,
+   "mean_tokens": 155.95,
+   "min": 109,
+   "max": 339
+  },
+  "P1|W|K-": {
+   "n": 120,
+   "mean_tokens": 137.74,
+   "min": 103,
+   "max": 242
+  },
+  "P1|W|K+": {
+   "n": 120,
+   "mean_tokens": 139.78,
+   "min": 105,
+   "max": 244
+  },
+  "P2|R|K-": {
+   "n": 120,
+   "mean_tokens": 177.78,
+   "min": 143,
+   "max": 282
+  },
+  "P2|R|K+": {
+   "n": 120,
+   "mean_tokens": 179.81,
+   "min": 145,
+   "max": 284
+  },
+  "P2|Uk|K-": {
+   "n": 120,
+   "mean_tokens": 195.82,
+   "min": 148,
+   "max": 378
+  },
+  "P2|Uk|K+": {
+   "n": 120,
+   "mean_tokens": 197.95,
+   "min": 151,
+   "max": 381
+  },
+  "P2|W|K-": {
+   "n": 120,
+   "mean_tokens": 179.74,
+   "min": 145,
+   "max": 284
+  },
+  "P2|W|K+": {
+   "n": 120,
+   "mean_tokens": 181.78,
+   "min": 147,
+   "max": 286
+  }
+ },
+ "checks": {
+  "one_last_token_id": {
+   "pass": true,
+   "detail": "distinct ids [271] -> ['\\n\\n']"
+  },
+  "no_nan": {
+   "pass": true,
+   "detail": "non-finite values: 0"
+  },
+  "layer16_norm_range": {
+   "pass": true,
+   "detail": "min 7.69 median 8.63 max 9.52"
+  },
+  "rerun_within_1e-3": {
+   "pass": true,
+   "detail": "max abs diff over 5 reruns: 0.00e+00"
+  },
+  "n_prompts": {
+   "pass": true,
+   "detail": "2160 = 720 x 3"
+  }
+ }
+}

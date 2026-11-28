@@ -1,0 +1,20 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3 (PACE-ICE coe-gpu, batch job 7402210, node atl1-1-03-010-25-0)",
+ "driver": "615.71.09",
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "sklearn": "1.9.1",
+ "numpy": "2.5.4",
+ "python_env": "~/scratch/conda/envs/CAI_A2",
+ "hf_cache": "/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache",
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "env_script": "~/scratch/acl_env.sh (model_env)",
+ "s1_sanity": {
+  "date": "2026-11-28",
+  "last_token_id": 271,
+  "result": "12/12 at layers 8,16,24 for W_vs_R and W_vs_Uc; matches archive/probe_pilot/probe_pilot.json",
+  "log": "~/scratch/Abstention/states/logs/s1-7402210.out"
+ },
+ "notes": "OnDemand node atl1-1-03-011-28-0 (job 7402018) failed cuInit with CUDA_ERROR_UNKNOWN (999) on 11-28; excluded via sbatch --exclude."
+}
