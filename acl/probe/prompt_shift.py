@@ -318,7 +318,7 @@ def git_commit():
     here = os.path.dirname(os.path.abspath(__file__))
     try:
         c = subprocess.run(["git", "rev-parse", "HEAD"], cwd=here, capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", here], cwd=here, capture_output=True,
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", here], cwd=here, capture_output=True,
                                text=True).stdout.strip()
         return c + ("+dirty" if dirty else "")
     except Exception:
