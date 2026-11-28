@@ -1,0 +1,87 @@
+{
+ "n_candidates": 220,
+ "counts_by_source": {
+  "all": {
+   "verified": 136,
+   "runs_disagree": 12,
+   "agree_not_dataset": 72
+  },
+  "cn_k12": {
+   "verified": 99,
+   "runs_disagree": 2,
+   "agree_not_dataset": 9
+  },
+  "orca_math": {
+   "verified": 37,
+   "agree_not_dataset": 63,
+   "runs_disagree": 10
+  }
+ },
+ "examples_agree_not_dataset": [
+  {
+   "bigmath_row": "14961",
+   "source": "cn_k12",
+   "dataset_answer": 14,
+   "verifier_answer_1": 12
+  },
+  {
+   "bigmath_row": "16892",
+   "source": "cn_k12",
+   "dataset_answer": 13,
+   "verifier_answer_1": 9
+  },
+  {
+   "bigmath_row": "32787",
+   "source": "cn_k12",
+   "dataset_answer": 4,
+   "verifier_answer_1": 240
+  },
+  {
+   "bigmath_row": "38434",
+   "source": "cn_k12",
+   "dataset_answer": 403,
+   "verifier_answer_1": 1
+  },
+  {
+   "bigmath_row": "53589",
+   "source": "cn_k12",
+   "dataset_answer": 64,
+   "verifier_answer_1": 128
+  },
+  {
+   "bigmath_row": "66585",
+   "source": "orca_math",
+   "dataset_answer": 16,
+   "verifier_answer_1": 10
+  },
+  {
+   "bigmath_row": "68876",
+   "source": "orca_math",
+   "dataset_answer": 50,
+   "verifier_answer_1": 10
+  },
+  {
+   "bigmath_row": "69294",
+   "source": "orca_math",
+   "dataset_answer": 16,
+   "verifier_answer_1": 18
+  },
+  {
+   "bigmath_row": "69787",
+   "source": "orca_math",
+   "dataset_answer": 15,
+   "verifier_answer_1": 16
+  },
+  {
+   "bigmath_row": "70970",
+   "source": "orca_math",
+   "dataset_answer": 5,
+   "verifier_answer_1": 1
+  }
+ ],
+ "notes": [
+  "Problem id = Big-Math row (bigmath_row); candidates that failed verification have no item_id because they were not used.",
+  "Examples are the first 5 agree_not_dataset rows per source in file order, not hand-picked.",
+  "A disagreement means the dataset answer is LIKELY wrong; it was not hand-checked."
+ ]
+}
