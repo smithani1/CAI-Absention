@@ -1,5 +1,14 @@
 {
-  "verifier_model": "",
-  "verifier_settings": {},
-  "notes": ""
+  "verifier_model": "claude-opus-5-5",
+  "verifier_settings": {
+    "thinking": "adaptive",
+    "effort": "high",
+    "max_tokens": 32000,
+    "runs_per_problem": 2,
+    "api": "Message Batches",
+    "sampling": "API default (temperature not settable on this model)",
+    "batch_id": "msgbatch_01MvwXyDFjec7DtXYiX5jpK9",
+    "date": "2026-11-28"
+  },
+  "notes": "Run by agent via acl/items/run_verifier.py on Sahil's API key (decided 2026-11-28). Blind: only prompts.jsonl was sent. Tokens in=82850 out=317646, est. cost $3.34. Non-end_turn results: 0."
 }
