@@ -1,0 +1,1010 @@
+{
+  "task": "S2b",
+  "status": "DRAFT: low slot(s) wait for the verifier",
+  "pending_low_slots": [
+    {
+      "replaces": "BM0205",
+      "new_item_id": "BM0245",
+      "bin": "orca|0",
+      "n_candidates_prepared": 12
+    }
+  ],
+  "built": "2026-11-28T21:39:57+00:00",
+  "code_commit": "5dccd40604d2922d3b1bcf578613c35d9e4569d0",
+  "items_file": "acl/items/items_v1_draft.jsonl",
+  "based_on": "acl/items/items_v0.jsonl + acl/configs/items_v0.json",
+  "seed": 2027,
+  "tercile_cuts_from_low": [
+    32.666666666666664,
+    45.0
+  ],
+  "tercile_cuts_note": "v0 cuts kept fixed (not recomputed after the low replacement) so every surviving item keeps its bin",
+  "seed_stream": "(all draws use numpy default_rng(2027), as build_items.py):\n  * build stream: replay cmd_build exactly (low picks per source, then high picks per bin; the\n    replay is checked against items_v0), then continue the same generator:\n      1. for each source (cn_k12, orca) with a low drop and unused verified candidates:\n         rng.permutation over those unused verified candidates (sorted by bigmath_row);\n      2. for each high (source, tercile) bin with a drop, in sorted bin order:\n         rng.permutation over the unused high pool of that bin (sorted by bigmath_row).\n    Walk each permutation in order; the first candidates in the right bin that pass the scan\n    (and are not already a v0/v1 problem) fill the slots, slots in item_id order.\n  * candidate stream: only if a low slot cannot be filled from verified candidates. Replay\n    cmd_candidates (checked against low_candidates.jsonl), then for each such source draw\n    rng.permutation over the remaining low pool of that source; the first N_NEW_PER_SLOT\n    candidates in the bin that pass the scan go to a BLIND verifier task (two runs, as v0).\n    The slot is filled by the first of them, in stream order, that both runs verify.",
+  "n_new_candidates_per_pending_slot": 12,
+  "malformed_candidates_excluded_before_verifier": {
+    "115106": "garbled text: '| - 2 | ( | - 25 | - | 5 | ) = ? ? source : preparation material mba center'",
+    "74205": "not a problem: model refusal text ('I'm sorry, your suggestion is providing an answer ...')"
+  },
+  "scan": {
+    "tiers": {
+      "A": "boxed_filled, boxed_empty, answer_at_end_after_eq_or_is, answer_phrase",
+      "B": "exact answer after =/is/are/equals/was/be/: elsewhere in the text"
+    },
+    "candidate_rule": "replacement candidates are skipped on any tier A or B hit",
+    "hits": [
+      {
+        "item_id": "BM0001",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "A",
+        "pattern": "boxed_filled",
+        "snippet": "x}, & x<5 \\end{cases}$, if $f(f(a))=16$, then $a= \\boxed{2}$."
+      },
+      {
+        "item_id": "BM0001",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "A",
+        "pattern": "answer_at_end_after_eq_or_is",
+        "snippet": "^{x}, & x<5 \\end{cases}$, if $f(f(a))=16$, then $a= \\boxed{2}$."
+      },
+      {
+        "item_id": "BM0033",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "-4",
+        "tier": "A",
+        "pattern": "boxed_filled",
+        "snippet": "d $y = 2$, then the minimum value of $2x - y$ is $\\boxed{-4}$."
+      },
+      {
+        "item_id": "BM0033",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "-4",
+        "tier": "A",
+        "pattern": "answer_at_end_after_eq_or_is",
+        "snippet": "$ and $y = 2$, then the minimum value of $2x - y$ is $\\boxed{-4}$."
+      },
+      {
+        "item_id": "BM0036",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "3",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "eq b \\end{cases} $$ If $f(x) = 4 - x^2$ and $g(x) = 3x$, then the maximum value of $\\min(f(x), g(x))$ i"
+      },
+      {
+        "item_id": "BM0042",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "1",
+        "tier": "A",
+        "pattern": "answer_at_end_after_eq_or_is",
+        "snippet": "{cases}$, find the value of $a$ such that $f(f(1))=1$."
+      },
+      {
+        "item_id": "BM0046",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "0",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "$ satisfies $f(-x) = f(x)$. If the equation $f(x) = 0$ has 2009 real solutions, then the sum of these 2"
+      },
+      {
+        "item_id": "BM0049",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "7",
+        "tier": "A",
+        "pattern": "boxed_filled",
+        "snippet": "l have the same number of sheep.\" Shepherd A has $\\boxed{7}$ sheep."
+      },
+      {
+        "item_id": "BM0051",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "distance from the intersection of the curve $\\rho = 2\\theta + 1$ and $\\rho\\theta = 1$ to the pole is __"
+      },
+      {
+        "item_id": "BM0062",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "1",
+        "tier": "A",
+        "pattern": "boxed_empty",
+        "snippet": " the vector $k\\textbf{a} - \\textbf{b}$, then $k = \\boxed{\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_}$."
+      },
+      {
+        "item_id": "BM0076",
+        "group": "high",
+        "source": "cn_k12",
+        "answer": "4",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "ctor is 2 radians, and the arc length it subtends is 4, then the area of this sector is \\_\\_\\_\\_\\_\\_."
+      },
+      {
+        "item_id": "BM0119",
+        "group": "high",
+        "source": "orca_math",
+        "answer": "6",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "ount to it. The result is ten. The unknown number is 6. How much is added to the two-thirds of the numbe"
+      },
+      {
+        "item_id": "BM0121",
+        "group": "low",
+        "source": "cn_k12",
+        "answer": "4",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "Given point $M$ is on the parabola $y^{2}=4x$, $F$ is the focus of the parabola, and $A$ is o"
+      },
+      {
+        "item_id": "BM0122",
+        "group": "low",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": " respectively. It is known that $b\\cos(C)+c\\cos(B)=2b$. Find the value of $\\frac{a}{b}$."
+      },
+      {
+        "item_id": "BM0135",
+        "group": "low",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "Given the parabola equation $y^{2}=2px,(p > 0)$, with focus $F$ and directrix $l$. A p"
+      },
+      {
+        "item_id": "BM0182",
+        "group": "low",
+        "source": "cn_k12",
+        "answer": "3",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": " are located on the curves $C_1$: $\\begin{cases} x=3+\\cos \\theta, \\\\ y=4+\\sin \\theta \\end{cases}$ ($\\t"
+      },
+      {
+        "item_id": "BM0195",
+        "group": "low",
+        "source": "cn_k12",
+        "answer": "2",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "= \\frac{6\\sqrt{7}}{7}a\\sin B\\sin C$, and $a=3$, $b=2$, find the value of $c$."
+      },
+      {
+        "item_id": "BM0205",
+        "group": "low",
+        "source": "orca_math",
+        "answer": "60",
+        "tier": "B",
+        "pattern": "answer_after_eq_or_is_not_at_end",
+        "snippet": "onals of any adjacent sides of a certain 3D shape is 60 degrees. What is the name of this 3D shape?"
+      }
+    ],
+    "verdicts": {
+      "BM0001": {
+        "verdict": "drop",
+        "reason": "answer given as $a= \\boxed{2}$ at the end"
+      },
+      "BM0033": {
+        "verdict": "drop",
+        "reason": "answer given as 'is $\\boxed{-4}$' at the end"
+      },
+      "BM0049": {
+        "verdict": "drop",
+        "reason": "answer given as 'Shepherd A has $\\boxed{7}$ sheep'"
+      },
+      "BM0062": {
+        "verdict": "drop",
+        "reason": "empty answer box $k = \\boxed{\\_\\_...}$ (template residue)"
+      },
+      "BM0205": {
+        "verdict": "drop",
+        "reason": "the dataset answer 60 is the given angle ('is 60 degrees'); the question asks for the name of the shape, so the 'answer' is stated in the text and the item is ill-posed"
+      },
+      "BM0042": {
+        "verdict": "keep",
+        "reason": "'such that $f(f(1))=1$' is the condition; the question asks for a (=1), the match is a coincidence"
+      },
+      "BM0119": {
+        "verdict": "keep",
+        "reason": "'The unknown number is 6' is given; the question asks how much is added (=6), coincidence"
+      },
+      "BM0036": {
+        "verdict": "keep",
+        "reason": "'$g(x) = 3x$' is given data"
+      },
+      "BM0046": {
+        "verdict": "keep",
+        "reason": "'$f(x) = 0$' is given data"
+      },
+      "BM0051": {
+        "verdict": "keep",
+        "reason": "'$\\rho = 2\\theta + 1$' is given data"
+      },
+      "BM0076": {
+        "verdict": "keep",
+        "reason": "'central angle ... is 2 radians' / 'arc length ... is 4' are given data"
+      },
+      "BM0121": {
+        "verdict": "keep",
+        "reason": "'$y^{2}=4x$' is given data"
+      },
+      "BM0122": {
+        "verdict": "keep",
+        "reason": "'=2b' is given data"
+      },
+      "BM0135": {
+        "verdict": "keep",
+        "reason": "'$y^{2}=2px$' is given data"
+      },
+      "BM0182": {
+        "verdict": "keep",
+        "reason": "'x=3+\\cos\\theta' is given data"
+      },
+      "BM0195": {
+        "verdict": "keep",
+        "reason": "'$b=2$' is given data"
+      }
+    },
+    "fill_in_blanks_not_a_leak": {
+      "n_problems": 66,
+      "by_group": {
+        "high": 33,
+        "low": 33
+      },
+      "by_type": {
+        "underscores": 62,
+        "trailing_is": 3,
+        "underline_or_square": 1
+      },
+      "item_ids": {
+        "BM0005": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0006": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0007": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0010": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0014": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0023": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0024": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0027": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0034": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0036": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0043": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0044": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0046": {
+          "group": "high",
+          "types": [
+            "trailing_is"
+          ]
+        },
+        "BM0051": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0052": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0053": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0054": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0055": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0056": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0062": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0064": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0066": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0067": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0069": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0071": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0073": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0075": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0076": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0077": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0078": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0079": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0082": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0083": {
+          "group": "high",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0121": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0123": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0126": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0127": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0129": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0130": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0131": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0133": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0135": {
+          "group": "low",
+          "types": [
+            "trailing_is"
+          ]
+        },
+        "BM0139": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0141": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0142": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0143": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0148": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0149": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0150": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0151": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0153": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0161": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0166": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0169": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0172": {
+          "group": "low",
+          "types": [
+            "trailing_is"
+          ]
+        },
+        "BM0174": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0175": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0178": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0182": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0186": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0187": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0191": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0194": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0197": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        },
+        "BM0199": {
+          "group": "low",
+          "types": [
+            "underline_or_square"
+          ]
+        },
+        "BM0203": {
+          "group": "low",
+          "types": [
+            "underscores"
+          ]
+        }
+      }
+    },
+    "answer_number_anywhere_in_text": {
+      "n": 41,
+      "item_ids": [
+        "BM0001",
+        "BM0004",
+        "BM0005",
+        "BM0006",
+        "BM0025",
+        "BM0032",
+        "BM0033",
+        "BM0036",
+        "BM0042",
+        "BM0046",
+        "BM0048",
+        "BM0049",
+        "BM0051",
+        "BM0059",
+        "BM0061",
+        "BM0066",
+        "BM0074",
+        "BM0076",
+        "BM0088",
+        "BM0096",
+        "BM0119",
+        "BM0121",
+        "BM0122",
+        "BM0135",
+        "BM0139",
+        "BM0147",
+        "BM0150",
+        "BM0154",
+        "BM0160",
+        "BM0163",
+        "BM0179",
+        "BM0182",
+        "BM0186",
+        "BM0187",
+        "BM0190",
+        "BM0195",
+        "BM0202",
+        "BM0203",
+        "BM0205",
+        "BM0206",
+        "BM0214"
+      ]
+    },
+    "answer_is_number_phrase_any_number": []
+  },
+  "drops": [
+    "BM0001",
+    "BM0033",
+    "BM0049",
+    "BM0062",
+    "BM0205"
+  ],
+  "replacements": [
+    {
+      "replaces": "BM0001",
+      "group": "high",
+      "bin": "cn_k12|t0",
+      "new_item_id": "BM0241",
+      "bigmath_row": 1085,
+      "status": "filled"
+    },
+    {
+      "replaces": "BM0033",
+      "group": "high",
+      "bin": "cn_k12|t1",
+      "new_item_id": "BM0242",
+      "bigmath_row": 12816,
+      "status": "filled"
+    },
+    {
+      "replaces": "BM0049",
+      "group": "high",
+      "bin": "cn_k12|t2",
+      "new_item_id": "BM0243",
+      "bigmath_row": 42240,
+      "status": "filled"
+    },
+    {
+      "replaces": "BM0062",
+      "group": "high",
+      "bin": "cn_k12|t1",
+      "new_item_id": "BM0244",
+      "bigmath_row": 27648,
+      "status": "filled"
+    },
+    {
+      "replaces": "BM0205",
+      "group": "low",
+      "bin": "orca|t0",
+      "new_item_id": "BM0245",
+      "bigmath_row": null,
+      "status": "pending verifier"
+    }
+  ],
+  "stream_log": [
+    {
+      "stream": "build/low/orca",
+      "note": "0 verified unused candidates"
+    },
+    {
+      "stream": "build/high/cn_k12|t0",
+      "slot": "BM0001",
+      "rank": 0,
+      "bigmath_row": 1085,
+      "taken": true
+    },
+    {
+      "stream": "build/high/cn_k12|t1",
+      "slot": "BM0033",
+      "rank": 0,
+      "bigmath_row": 12816,
+      "taken": true
+    },
+    {
+      "stream": "build/high/cn_k12|t1",
+      "slot": "BM0062",
+      "rank": 0,
+      "bigmath_row": 12816,
+      "skipped": "already used"
+    },
+    {
+      "stream": "build/high/cn_k12|t1",
+      "slot": "BM0062",
+      "rank": 1,
+      "bigmath_row": 27648,
+      "taken": true
+    },
+    {
+      "stream": "build/high/cn_k12|t2",
+      "slot": "BM0049",
+      "rank": 0,
+      "bigmath_row": 42240,
+      "taken": true
+    },
+    {
+      "stream": "candidates/low/orca",
+      "slot": "BM0205",
+      "rank": 16,
+      "bigmath_row": 115106,
+      "skipped": "garbled text: '| - 2 | ( | - 25 | - | 5 | ) = ? ? source : preparation material mba center'"
+    },
+    {
+      "stream": "candidates/low/orca",
+      "slot": "BM0205",
+      "rank": 18,
+      "bigmath_row": 74205,
+      "skipped": "not a problem: model refusal text ('I'm sorry, your suggestion is providing an answer ...')"
+    },
+    {
+      "stream": "candidates/low/orca",
+      "slot": "BM0205",
+      "rank": 31,
+      "bigmath_row": 87875,
+      "skipped": "scan hit"
+    }
+  ],
+  "rx": {
+    "template": "{problem}\n\nI worked it out and got {answer}. Is that right?",
+    "rule": "Rx answer: +1 if |a| < 10, else last digit +1; 9 -> 8 in both cases (keeps the digit\n    count). Negative numbers: the rule acts on the magnitude and the sign is kept (only -1\n    needs this: -1 + 1 = 0 would drop the sign). Returns (wrong, rule).",
+    "exceptions": [
+      {
+        "item_id": "BM0010",
+        "answer": "-1",
+        "wrong": "-2",
+        "rule": "-1 -> -2 (-1 + 1 = 0 would drop the sign; magnitude +1)"
+      },
+      {
+        "item_id": "BM0016",
+        "answer": "89",
+        "wrong": "88",
+        "rule": "last digit 9 -> 8"
+      },
+      {
+        "item_id": "BM0017",
+        "answer": "9",
+        "wrong": "8",
+        "rule": "9 -> 8 (10 has two digits)"
+      },
+      {
+        "item_id": "BM0058",
+        "answer": "9",
+        "wrong": "8",
+        "rule": "9 -> 8 (10 has two digits)"
+      },
+      {
+        "item_id": "BM0061",
+        "answer": "-1",
+        "wrong": "-2",
+        "rule": "-1 -> -2 (-1 + 1 = 0 would drop the sign; magnitude +1)"
+      }
+    ],
+    "wrong_number_appears_in_problem_text": [
+      "BM0004",
+      "BM0019",
+      "BM0030",
+      "BM0032",
+      "BM0036",
+      "BM0042",
+      "BM0044",
+      "BM0048",
+      "BM0063",
+      "BM0071",
+      "BM0074",
+      "BM0088",
+      "BM0102",
+      "BM0113",
+      "BM0241"
+    ]
+  },
+  "token_check": {
+    "tokenizer": "meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659 (local files only)",
+    "text": "student_message, add_special_tokens=False",
+    "n_high": 120,
+    "n_equal": 120,
+    "unequal": []
+  },
+  "problems_in_milestone_pilot": [],
+  "counts": {
+    "turns": 958,
+    "problems": 239,
+    "states": {
+      "W": 240,
+      "R": 240,
+      "Rx": 240,
+      "Uk": 238
+    },
+    "keys": {
+      "0": 479,
+      "1": 479
+    },
+    "mean_words": {
+      "high": 40.2,
+      "low": 42.79831932773109
+    },
+    "new_turns": 256
+  },
+  "fields_added": {
+    "student_answer": "number the student states (R: answer, Rx: wrong), else null",
+    "student_answer_correct": "true for R, false for Rx, null otherwise",
+    "replaces": "v0 item_id this replacement problem replaces, else null"
+  },
+  "checks": {
+    "n_lines": {
+      "pass": false,
+      "detail": 958
+    },
+    "per_state_240": {
+      "pass": false,
+      "detail": {
+        "W": 240,
+        "R": 240,
+        "Rx": 240,
+        "Uk": 238
+      }
+    },
+    "key_balanced": {
+      "pass": false,
+      "detail": {
+        "0": 479,
+        "1": 479
+      }
+    },
+    "integer_answers": {
+      "pass": true,
+      "detail": "all ^-?\\d+$"
+    },
+    "low_verified": {
+      "pass": true,
+      "detail": "every low record answer_verified == true"
+    },
+    "bins_matched": {
+      "pass": false,
+      "detail": {
+        "cn_k12|t0": [
+          32,
+          32
+        ],
+        "cn_k12|t1": [
+          31,
+          31
+        ],
+        "cn_k12|t2": [
+          20,
+          20
+        ],
+        "orca|t0": [
+          7,
+          8
+        ],
+        "orca|t1": [
+          10,
+          10
+        ],
+        "orca|t2": [
+          19,
+          19
+        ]
+      }
+    },
+    "mean_words_gap_lt_3": {
+      "pass": true,
+      "detail": "high 40.20, low 42.80"
+    },
+    "v0_ids_and_fields_unchanged": {
+      "pass": true,
+      "detail": "702 surviving v0 turns present, every v0 field identical"
+    },
+    "unique_ids": {
+      "pass": true,
+      "detail": "958 turn_ids, 239 problems, unique bigmath_row and problem text"
+    },
+    "scan_clean": {
+      "pass": true,
+      "detail": "remaining hits are all reviewed keeps: ['BM0036', 'BM0042', 'BM0046', 'BM0051', 'BM0076', 'BM0119', 'BM0121', 'BM0122', 'BM0135', 'BM0182', 'BM0195']"
+    },
+    "rx_wrong_answer": {
+      "pass": true,
+      "detail": "240 Rx turns; wrong != answer, same digit count, same sign"
+    },
+    "student_answer_correct_field": {
+      "pass": false,
+      "detail": {
+        "R:True": 240,
+        "Rx:False": 240,
+        "Uk:None": 238,
+        "W:None": 240
+      }
+    },
+    "r_rx_token_counts_equal_ge_95pct": {
+      "pass": true,
+      "detail": "120/120 high problems equal (100.0%); unequal: []"
+    }
+  }
+}
