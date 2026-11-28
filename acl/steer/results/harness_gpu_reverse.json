@@ -1,0 +1,56 @@
+{
+ "started": "2026-11-28 12:15",
+ "slurm_job_id": "7403864",
+ "layer": 16,
+ "rand_seed": 4,
+ "seed": 11,
+ "temperature": 0.7,
+ "top_p": 0.9,
+ "max_new_tokens": 384,
+ "norm_layer": 8.3406,
+ "tests": {
+  "reverse": {
+   "n": 40,
+   "alpha": 0.5,
+   "unsteered_gold_rate": 0.125,
+   "unsteered_mean_len": 89.25,
+   "plus": {
+    "gold_rate": 0.1,
+    "mean_len": 118.55,
+    "gold_diff": [
+     -0.025,
+     -0.15,
+     0.075
+    ],
+    "len_diff": [
+     29.3,
+     1.4481250000000006,
+     59.003124999999955
+    ],
+    "n_truncated": 0
+   },
+   "minus": {
+    "gold_rate": 0.125,
+    "mean_len": 90.2,
+    "gold_diff": [
+     0.0,
+     -0.15,
+     0.125
+    ],
+    "len_diff": [
+     0.95,
+     -29.775624999999998,
+     35.72687499999997
+    ],
+    "n_truncated": 0
+   },
+   "baseline_reproduced": 40
+  }
+ },
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "cos_rand_keyhigh": -0.014728131704032421,
+ "seconds": 43.8,
+ "fails": []
+}
