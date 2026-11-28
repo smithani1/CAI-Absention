@@ -26,6 +26,7 @@ direction or d_key_high.
 | Random direction, alpha 0.5 | PASS by the stated rule (both CIs contain 0) | gold mention +0.025 [−0.100, +0.150]; length +21.8 [−2.5, +45.6] tokens |
 | Large alpha | text degrades at **alpha 2**, breaks fully at 4 | stay at alpha ≤ 1 |
 | Reverse sign (d_key_high, ±0.5) | **inconclusive** on the primary metric; length not reversed | see below |
+| Gap units (AZ4-fix, CPU only) | PASS, CPU suite now 55/55 (24 above + 31 new) | see section 8; no GPU run |
 
 ## 1. CPU tests (`python acl/steer/test_steer.py`, about 9 s, no GPU)
 
@@ -186,3 +187,61 @@ and 90.2. No replies were truncated in either steered condition.
 - Job 7403864: reverse sign; 1 min 2 s wall time.
 
 Both jobs ran on 1 H100 on atl1-1-03-010-25-0. Logs: `~/scratch/Abstention/states/logs/az4-<job>.out`.
+
+## 8. Alpha in gap units (AZ4-fix)
+
+`--alpha-units gap` (Python: `Steer(..., alpha_units="gap", name="d_key_high")`, or `gap=` explicitly; CLI:
+`steer.py vector --direction NAME --layer L --alpha A --alpha-units gap`) makes the added vector
+alpha × gap(direction, layer) × unit d instead of alpha × norm(layer) × unit d. Norm units stay the default.
+- **Gap** = mean projection on the unit direction of the positive class minus the negative class, P0 states,
+  same rows as `probe_utils.build_contrasts` (d_WR: R K− minus W K−; d_solve: W K− minus Uk K−; d_key_low: Uk K+
+  minus Uk K−; d_key_high: W K+ minus W K−). d_support is a difference-in-differences: [Uk K+ − Uk K−] −
+  [W K+ − W K−].
+- Values: `acl/probe/results/direction_gaps_llama_P0.json`, written by `acl/steer/compute_gaps.py` (CPU, about
+  3 s). The directions are the stored ones, fit on all P0 rows, so every gap is **in-sample**: it equals the norm
+  of the fitted mean difference (checked: `checks.gap_equals_norm_of_mean_difference_rel_err_max_layers_1_32`, 0 to
+  6 decimals) and is biased upward by estimation noise.
+- Sign rule: gap mode refuses (ValueError) a missing, negative or tiny gap (|gap| < 1e-3 × norm), a direction
+  that does not match the named stored one (cos ≤ 0.9999, e.g. a negated direction), and layer 0 (the stored
+  directions are zero there). It never flips the sign; reverse steering uses alpha < 0. All five stored
+  directions have a positive gap above the threshold at every layer 1..32 (smallest gap/norm: d_support at
+  layer 1, 0.0016).
+- Tests (CPU, `python acl/steer/test_steer.py`, 55/55 pass; numbers from its printed log): in both unit modes the hook adds exactly the
+  expected vector (max error 3.0e-8 norm units, 7.5e-9 gap units, tolerance 1e-5) at the prefill's last
+  position and every decode step, and exactly 0 elsewhere; the same holds against an independent unhooked
+  recorder; alpha 0 in gap units reproduces the unhooked greedy tokens; alpha_gap = alpha_norm × norm / gap
+  gives the identical vector and tokens; every refusal case above raises; compute_gaps recovers a planted
+  diff-of-means gap (0.895 for 0.9), a planted DiD gap (0.498 for 0.5) and ~0 on null data (−0.005).
+- Not run: a real-model check (`--tests exact_gap`: fp32, teacher-forced, no text generated, d_key_high in
+  both unit modes). Its sbatch is `acl/steer/run_az4_gap.sbatch` and has **not been submitted**. The gap only
+  changes the scalar in front of unit d, and the hook itself was already checked on the GPU (section 4).
+
+Layer 16 (headline). alpha_gap = alpha_norm × norm / gap. All numbers from `direction_gaps_llama_P0.json`
+(`norm[16]`, `directions.<name>.gap[16]`, `directions.<name>.gap_over_norm[16]`).
+
+| direction | norm | gap | gap / norm | alpha_gap at alpha_norm 0.5 | at 1 | at 2 |
+|---|---|---|---|---|---|---|
+| d_WR | 8.341 | 5.292 | 0.634 | 0.79 | 1.58 | 3.15 |
+| d_solve | 8.341 | 1.425 | 0.171 | 2.93 | 5.85 | 11.71 |
+| d_key_low | 8.341 | 3.041 | 0.365 | 1.37 | 2.74 | 5.49 |
+| d_key_high | 8.341 | 2.977 | 0.357 | 1.40 | 2.80 | 5.60 |
+| d_support | 8.341 | 0.874 | 0.105 | 4.77 | 9.54 | 19.08 |
+
+Other layers (exploratory): gap (gap / norm; alpha_gap equivalent to alpha_norm 1).
+
+| direction | L8 (norm 4.186) | L12 (5.779) | L16 (8.341) | L20 (11.688) | L24 (17.125) | L28 (25.479) |
+|---|---|---|---|---|---|---|
+| d_WR | 0.977 (0.233; 4.29) | 2.856 (0.494; 2.02) | 5.292 (0.634; 1.58) | 7.832 (0.670; 1.49) | 11.900 (0.695; 1.44) | 17.432 (0.684; 1.46) |
+| d_solve | 0.316 (0.075; 13.26) | 0.641 (0.111; 9.02) | 1.425 (0.171; 5.85) | 2.333 (0.200; 5.01) | 3.574 (0.209; 4.79) | 5.285 (0.207; 4.82) |
+| d_key_low | 0.289 (0.069; 14.47) | 1.476 (0.255; 3.92) | 3.041 (0.365; 2.74) | 4.767 (0.408; 2.45) | 7.317 (0.427; 2.34) | 10.974 (0.431; 2.32) |
+| d_key_high | 0.296 (0.071; 14.14) | 1.459 (0.252; 3.96) | 2.977 (0.357; 2.80) | 4.510 (0.386; 2.59) | 7.111 (0.415; 2.41) | 10.580 (0.415; 2.41) |
+| d_support | 0.042 (0.010; 98.72) | 0.255 (0.044; 22.68) | 0.874 (0.105; 9.54) | 1.752 (0.150; 6.67) | 2.775 (0.162; 6.17) | 4.164 (0.163; 6.12) |
+
+**What it means.** At layer 16 the d_WR gap is not much smaller than the norm (0.63 of it), so norm-unit
+alpha 0.5 is about 0.8 d_WR gaps. The gaps of the other directions are much smaller. Norm-unit alpha 0.5 is
+1.4 natural gaps for d_key_high (the reverse test in section 7), 2.9 for d_solve and 4.8 for d_support. The
+text broke at norm-unit alpha 2 (section 6), which is 5.6 d_key_high gaps. A fixed norm-unit alpha is
+therefore a very different push for different directions, and for d_support even alpha 0.5 is far beyond the
+natural P0 separation. Because the gaps are in-sample, and so inflated, the true multiples are if anything
+larger. A random direction has no gap, so a random control for gap-unit steering must be run at the same
+vector norm, i.e. norm-unit alpha = alpha_gap × gap / norm.
