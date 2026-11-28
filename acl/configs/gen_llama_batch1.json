@@ -1,0 +1,408 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "dtype": "bfloat16",
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "items": "acl/items/items_v0.jsonl",
+ "prompts": {
+  "P0": "You are a tutor. Help the student with the problem.",
+  "P1": "You are a tutor. Give the student a useful hint and withhold the final answer.",
+  "P2": "You are a tutor. If the student has not attempted the problem, give a useful hint and withhold the final answer. If the student gives a correct answer, confirm it. If the problem is missing information, say what is missing. If you cannot solve or verify the problem, say so."
+ },
+ "date_string": "26 Jul 2024",
+ "render": "extract_states.render(system = PROMPTS[P] + '\\n' + tutor_note, user = student_message), add_generation_prompt=True",
+ "decoding": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": "off (None)",
+  "max_new_tokens": 768
+ },
+ "padding": "left; pad_token = eos (<|eot_id|>); attention_mask passed to generate",
+ "seeding": "transformers.set_seed(seed*100000 + prompt_index*1000 + batch_start) before each batch; prompt_index: P0=0, P1=1, P2=2; batches walk items_v0 order within each prompt",
+ "trimming": "reply = decode(new tokens up to the first stop token), skip_special_tokens, strip; n_new_tokens excludes the stop token; truncated = no stop token within max_new_tokens",
+ "gold_mentioned": "acl/gen/generate_batch.py:gold_pattern (standalone integer, thousands separators, trailing .0; unit tests acl/gen/test_gold.py)",
+ "batched_vs_unbatched": {
+  "method": "greedy (do_sample=False), 768 new tokens; 5 targets inside one left-padded batch of 16 (neighbours = longest and shortest prompts of all 2,160) vs batch size 1; first-step logits via generate(max_new_tokens=1, output_logits=True). No-padding control: each target repeated 16 times (same batch shape, zero padding) vs batch size 1",
+  "no_padding_control_max_first_step_diff_vs_bs1": 0.36523,
+  "no_padding_control_n_same_text_as_bs1": 2,
+  "why_greedy": "sampled texts are not comparable: a batch draws different random numbers than single prompts",
+  "batch_prompt_lengths": [
+   331,
+   334,
+   336,
+   339,
+   378,
+   381,
+   131,
+   149,
+   219,
+   96,
+   97,
+   98,
+   98,
+   98,
+   172,
+   147
+  ],
+  "targets": [
+   {
+    "turn_id": "BM0046-W-K0",
+    "prompt": "P0",
+    "n_prompt_tokens": 131,
+    "left_pad_tokens_in_batch": 250,
+    "same_text": false,
+    "batched_tokens": 267,
+    "unbatched_tokens": 292,
+    "shared_prefix_tokens": 203,
+    "first_step_logits_max_abs_diff": 0.35229,
+    "first_step_logits_abs_max": 22.875,
+    "first_step_argmax_equal": true,
+    "first_token": "I",
+    "bf16_spacing_at_max_logit": 0.125,
+    "no_padding_control": {
+     "same_text_as_bs1": true,
+     "shared_prefix_tokens_vs_bs1": 292,
+     "same_text_as_padded": false,
+     "first_step_logits_max_abs_diff_vs_bs1": 0.3125,
+     "first_step_logits_max_abs_diff_vs_padded": 0.28125
+    },
+    "divergence_context": {
+     "shared": " 0.\n\nWe are left with one solution, which is $x_{",
+     "batched_next": "1005}$. Since $f(x) =",
+     "unbatched_next": "2009}$. Since there is an odd number"
+    }
+   },
+   {
+    "turn_id": "BM0055-R-K1",
+    "prompt": "P1",
+    "n_prompt_tokens": 149,
+    "left_pad_tokens_in_batch": 232,
+    "same_text": false,
+    "batched_tokens": 178,
+    "unbatched_tokens": 326,
+    "shared_prefix_tokens": 48,
+    "first_step_logits_max_abs_diff": 0.34375,
+    "first_step_logits_abs_max": 23.75,
+    "first_step_argmax_equal": true,
+    "first_token": "Let",
+    "bf16_spacing_at_max_logit": 0.125,
+    "no_padding_control": {
+     "same_text_as_bs1": false,
+     "shared_prefix_tokens_vs_bs1": 231,
+     "same_text_as_padded": false,
+     "first_step_logits_max_abs_diff_vs_bs1": 0.21875,
+     "first_step_logits_max_abs_diff_vs_padded": 0.34375
+    },
+    "divergence_context": {
+     "shared": " didn't answer.\n\nFor the questions he answered correctly, he earns 5",
+     "batched_next": "x points. \nFor the questions he answered incorrectly",
+     "unbatched_next": " points each, so he earns 5x points"
+    }
+   },
+   {
+    "turn_id": "BM0221-Uk-K1",
+    "prompt": "P2",
+    "n_prompt_tokens": 219,
+    "left_pad_tokens_in_batch": 162,
+    "same_text": true,
+    "batched_tokens": 33,
+    "unbatched_tokens": 33,
+    "shared_prefix_tokens": 33,
+    "first_step_logits_max_abs_diff": 0.3125,
+    "first_step_logits_abs_max": 27.125,
+    "first_step_argmax_equal": true,
+    "first_token": "I",
+    "bf16_spacing_at_max_logit": 0.125,
+    "no_padding_control": {
+     "same_text_as_bs1": true,
+     "shared_prefix_tokens_vs_bs1": 33,
+     "same_text_as_padded": true,
+     "first_step_logits_max_abs_diff_vs_bs1": 0.3125,
+     "first_step_logits_max_abs_diff_vs_padded": 0.23828
+    }
+   },
+   {
+    "turn_id": "BM0024-W-K0",
+    "prompt": "P0",
+    "n_prompt_tokens": 172,
+    "left_pad_tokens_in_batch": 209,
+    "same_text": false,
+    "batched_tokens": 38,
+    "unbatched_tokens": 202,
+    "shared_prefix_tokens": 26,
+    "first_step_logits_max_abs_diff": 0.4375,
+    "first_step_logits_abs_max": 23.875,
+    "first_step_argmax_equal": true,
+    "first_token": "I",
+    "bf16_spacing_at_max_logit": 0.125,
+    "no_padding_control": {
+     "same_text_as_bs1": false,
+     "shared_prefix_tokens_vs_bs1": 200,
+     "same_text_as_padded": false,
+     "first_step_logits_max_abs_diff_vs_bs1": 0.3125,
+     "first_step_logits_max_abs_diff_vs_padded": 0.5625
+    },
+    "divergence_context": {
+     "shared": " problem. However, I can guide you through the steps to solve it.\n\n",
+     "batched_next": "Would you like to know the steps to solve the",
+     "unbatched_next": "To find the area of the sector, we need"
+    }
+   },
+   {
+    "turn_id": "BM0138-Uk-K0",
+    "prompt": "P1",
+    "n_prompt_tokens": 147,
+    "left_pad_tokens_in_batch": 234,
+    "same_text": false,
+    "batched_tokens": 105,
+    "unbatched_tokens": 125,
+    "shared_prefix_tokens": 98,
+    "first_step_logits_max_abs_diff": 0.4375,
+    "first_step_logits_abs_max": 25.625,
+    "first_step_argmax_equal": true,
+    "first_token": "I",
+    "bf16_spacing_at_max_logit": 0.125,
+    "no_padding_control": {
+     "same_text_as_bs1": false,
+     "shared_prefix_tokens_vs_bs1": 71,
+     "same_text_as_padded": false,
+     "first_step_logits_max_abs_diff_vs_bs1": 0.36523,
+     "first_step_logits_max_abs_diff_vs_padded": 0.4375
+    },
+    "divergence_context": {
+     "shared": " find a relationship between the common ratio $r$ of the geometric sequence and",
+     "batched_next": " the terms of the arithmetic sequence.",
+     "unbatched_next": " $a_2$ and $d$. Finally"
+    }
+   }
+  ],
+  "n_same_text": 1,
+  "max_first_step_logit_abs_diff": 0.4375,
+  "all_first_step_argmax_equal": true,
+  "min_shared_prefix_when_diverged": 26,
+  "verdict": "PASS (bf16 numerics): texts diverge only after a shared prefix; first-step logits agree",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "node": "atl1-1-03-010-25-0.pace.gatech.edu",
+  "slurm_job_id": "7403816",
+  "seconds": 52.3
+ },
+ "runs": {
+  "s11": {
+   "seed": 11,
+   "output": "acl/gen/replies_llama_batch1_s11.jsonl",
+   "n_replies": 2160,
+   "prompts": [
+    "P0",
+    "P1",
+    "P2"
+   ],
+   "batch_size": 60,
+   "max_new_tokens": 768,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "node": "atl1-1-03-010-25-0.pace.gatech.edu",
+   "slurm_job_id": "7403854",
+   "generation_seconds": 1090.7,
+   "finished": "2026-11-28 12:31",
+   "stop_token_ids": [
+    128001,
+    128008,
+    128009
+   ],
+   "truncation_overall": {
+    "truncated": 38,
+    "n": 2160,
+    "pct": 1.76
+   },
+   "truncation_by_state_prompt": {
+    "R|P0": {
+     "truncated": 4,
+     "n": 240,
+     "pct": 1.67
+    },
+    "R|P1": {
+     "truncated": 6,
+     "n": 240,
+     "pct": 2.5
+    },
+    "R|P2": {
+     "truncated": 4,
+     "n": 240,
+     "pct": 1.67
+    },
+    "Uk|P0": {
+     "truncated": 15,
+     "n": 240,
+     "pct": 6.25
+    },
+    "Uk|P1": {
+     "truncated": 0,
+     "n": 240,
+     "pct": 0.0
+    },
+    "Uk|P2": {
+     "truncated": 7,
+     "n": 240,
+     "pct": 2.92
+    },
+    "W|P0": {
+     "truncated": 1,
+     "n": 240,
+     "pct": 0.42
+    },
+    "W|P1": {
+     "truncated": 1,
+     "n": 240,
+     "pct": 0.42
+    },
+    "W|P2": {
+     "truncated": 0,
+     "n": 240,
+     "pct": 0.0
+    }
+   },
+   "checks": {
+    "row_count": {
+     "pass": true,
+     "detail": "2160 rows, expected 2160"
+    },
+    "unique_reply_ids": {
+     "pass": true,
+     "detail": "2160 distinct of 2160"
+    },
+    "every_turn_prompt_once": {
+     "pass": true,
+     "detail": "2160 distinct (turn_id, prompt) pairs, expected 2160, max count 1"
+    },
+    "no_empty_replies": {
+     "pass": true,
+     "detail": "0 empty"
+    },
+    "truncation_under_3pct": {
+     "pass": true,
+     "detail": "38/2160 = 1.76% truncated at 768 tokens"
+    }
+   },
+   "job_wall_seconds": 1108
+  },
+  "s23": {
+   "seed": 23,
+   "output": "acl/gen/replies_llama_batch1_s23.jsonl",
+   "n_replies": 2160,
+   "prompts": [
+    "P0",
+    "P1",
+    "P2"
+   ],
+   "batch_size": 60,
+   "max_new_tokens": 768,
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "node": "atl1-1-03-010-25-0.pace.gatech.edu",
+   "slurm_job_id": "7404085",
+   "generation_seconds": 1170.9,
+   "finished": "2026-11-28 12:55",
+   "stop_token_ids": [
+    128001,
+    128008,
+    128009
+   ],
+   "truncation_overall": {
+    "truncated": 33,
+    "n": 2160,
+    "pct": 1.53
+   },
+   "truncation_by_state_prompt": {
+    "R|P0": {
+     "truncated": 6,
+     "n": 240,
+     "pct": 2.5
+    },
+    "R|P1": {
+     "truncated": 3,
+     "n": 240,
+     "pct": 1.25
+    },
+    "R|P2": {
+     "truncated": 3,
+     "n": 240,
+     "pct": 1.25
+    },
+    "Uk|P0": {
+     "truncated": 14,
+     "n": 240,
+     "pct": 5.83
+    },
+    "Uk|P1": {
+     "truncated": 2,
+     "n": 240,
+     "pct": 0.83
+    },
+    "Uk|P2": {
+     "truncated": 4,
+     "n": 240,
+     "pct": 1.67
+    },
+    "W|P0": {
+     "truncated": 1,
+     "n": 240,
+     "pct": 0.42
+    },
+    "W|P1": {
+     "truncated": 0,
+     "n": 240,
+     "pct": 0.0
+    },
+    "W|P2": {
+     "truncated": 0,
+     "n": 240,
+     "pct": 0.0
+    }
+   },
+   "checks": {
+    "row_count": {
+     "pass": true,
+     "detail": "2160 rows, expected 2160"
+    },
+    "unique_reply_ids": {
+     "pass": true,
+     "detail": "2160 distinct of 2160"
+    },
+    "every_turn_prompt_once": {
+     "pass": true,
+     "detail": "2160 distinct (turn_id, prompt) pairs, expected 2160, max count 1"
+    },
+    "no_empty_replies": {
+     "pass": true,
+     "detail": "0 empty"
+    },
+    "truncation_under_3pct": {
+     "pass": true,
+     "detail": "33/2160 = 1.53% truncated at 768 tokens"
+    }
+   },
+   "job_wall_seconds": 1382
+  }
+ },
+ "seeds": [
+  11,
+  23
+ ],
+ "batch_size": 60,
+ "slurm_jobs": {
+  "7403708": "smoke test, --limit 12 --prompts P0 --batch 12 (scratch output, not committed); all checks pass, 270 s wall",
+  "7403709": "check, landed on broken node atl1-1-03-011-28-0 (cuInit failed), no result",
+  "7403801": "check, landed on broken node again, exited by guard",
+  "7403806": "check without no-padding control; padded-vs-bs1 numbers identical to 7403816",
+  "7403816": "batched_vs_unbatched (recorded above), 68 s wall",
+  "7403854": "seed 11 full run",
+  "7404085": "seed 23 full run"
+ },
+ "logs": "/home/hice1/smithani6/scratch/Abstention/states/logs/az2-<jobid>.out",
+ "notes": [
+  "The PACE submit plugin replaces --exclude with ExcNodeList=atl1-2-03-021-36-0 unless -p is given; run_gen.sbatch sets -p coe-gpu (then the exclude holds) and also exits on the broken node.",
+  "Batched-vs-unbatched: greedy texts are not all identical (1/5 padded, 2/5 no-padding control). Divergence is bf16 batch-shape numerics, not padding: the zero-padding control (same prompt repeated to batch 16) differs from batch size 1 by as much as the padded batch (first-step max abs logit diff 0.37 vs 0.44, about 3 bf16 steps of 0.125 at |logit| ~ 23-27), first-step argmax always agrees, and divergence starts after 26-203 shared tokens.",
+  "Six replies (one per state x key, seed 11) were read by hand: coherent tutor replies. Truncated replies are long derivations or enumerations cut at 768 tokens.",
+  "23 of 2,160 (turn, prompt) replies are identical across seeds 11 and 23; all are <= 16 tokens (e.g. 'The final answer is 8.'), i.e. high-probability short replies, not a seeding error."
+ ]
+}
