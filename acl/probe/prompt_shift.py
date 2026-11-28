@@ -161,7 +161,7 @@ def pct_within(x, null):
     return float(100.0 * (np.mean(null < x) + 0.5 * np.mean(null == x)))
 
 
-def null_record(proj, p_h, gap, nm, other):
+def null_record(proj, p_h, gap, nm):
     """Percentile of |p| within one null, matched per half, then averaged over the two halves.
 
     For measure half h: |S_h . d_fit(other h)| against |S_h . r_j| (r_j: n1 random, or n2 built from
@@ -300,8 +300,8 @@ def analyze(meta, X0, XP, n_boot=2000, n_null=1000, boot_seed=0, null_seed=2026,
                                                  "p_over_gap": pg_h["A"]},
                                "fitA_measureB": {"p": p_h["B"], "cos": c_h["B"], "gap": gap["B"][nm],
                                                  "p_over_gap": pg_h["B"]}},
-                    "n1": null_record(nullproj["n1"], p_h, gap, nm, other),
-                    "n2": null_record(nullproj["n2"], p_h, gap, nm, other),
+                    "n1": null_record(nullproj["n1"], p_h, gap, nm),
+                    "n2": null_record(nullproj["n2"], p_h, gap, nm),
                 }
             results[P][sname] = rec
 
@@ -364,6 +364,17 @@ NOTES = [
     "percentile_abs_p_avgstat. median/p95 are the per-half null quantiles of |S_h . r| averaged over halves "
     "(raw units); *_gap_units divide each half's quantiles by |gap| on that half before averaging, matching "
     "p_over_gap.",
+    "Deviation from the work-order text: S5b there says d_support is 'the S4b direction fit on all problems'. "
+    "Per the orchestrator's task prompt every direction here, d_support_S4b included, is fit on one half and "
+    "measured on the other, to avoid circularity. Plain unit diff-means throughout (no DiD library call; the "
+    "equality check is only a cross-check).",
+    "Reading aid for the nulls: in d = 4096 a random unit direction picks up about |S|/sqrt(4096) of the shift, "
+    "so n1 is a weak reference and a percentile near 100 within n1 says little; n2 uses directions in the span "
+    "along which P0 states actually vary and is the stricter reference.",
+    "The bootstrap resamples problems with the directions held fixed, so the intervals do not include "
+    "direction-estimation uncertainty (the split-half averaging addresses circularity, not that). Because much "
+    "of the shift is shared by every turn, intervals on p are narrow; a narrow interval is not evidence of "
+    "alignment beyond the null comparison.",
     "Per-state subsets: W and R pool K- and K+ turns; 'all' is every turn of the measure half (360).",
 ]
 
@@ -417,7 +428,7 @@ def plot(R, path, model, layer):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, 4, figsize=(13.0, 3.8), sharey=False)
+    fig, axes = plt.subplots(1, 4, figsize=(13.0, 4.3), sharey=False)
     x = np.arange(len(FIG_SUBSETS))
     off = {"P1": -0.14, "P2": 0.14}
     for ax, nm in zip(axes, DIRS):
@@ -437,14 +448,10 @@ def plot(R, path, model, layer):
         ax.axhline(0, color="#bdbdbd", lw=0.8, zorder=0)
         ax.set_xticks(x)
         ax.set_xticklabels(FIG_SUBSETS)
-        ax.set_title(nm, fontsize=10)
+        ax.set_title("%s\n+ %s\n\u2212 %s" % (nm, SIGN[nm]["positive"], SIGN[nm]["negative"]), fontsize=8.5)
         ax.grid(axis="y", color="#ececec", lw=0.8)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
-        ax.text(0.02, 0.98, "+ " + SIGN[nm]["positive"], transform=ax.transAxes, fontsize=7, va="top",
-                color="#555555")
-        ax.text(0.02, 0.02, "- " + SIGN[nm]["negative"], transform=ax.transAxes, fontsize=7, va="bottom",
-                color="#555555")
     axes[0].set_ylabel("mean shift along P0 direction\n(units of its P0 gap)")
     h, l = axes[0].get_legend_handles_labels()
     h += [plt.Line2D([], [], color="#8a8a8a", ls=":"), plt.Line2D([], [], color="#8a8a8a", ls="-")]
