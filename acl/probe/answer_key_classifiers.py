@@ -12,11 +12,27 @@ import solvability_graded as sg
 from b3_utils import pu, si
 
 
+def std_single(kind, X, y, ids, gr, folds):
+    """Single model, test scores of a fold standardized with that fold's inner out-of-fold mean and SD (as the stacker does with its inputs). Amendment 3, post hoc."""
+    out = np.full(len(y), np.nan)
+    for tr, te in folds:
+        S = sg.inner_logit(kind, X, y, ids, gr, tr); j = sg.pick_C(S, y[tr]); a, b = sg.prep(kind, X, tr, te); sd = S[j].std()
+        out[te] = (sg.logit_scores(a, y[tr], b, sg.CS[j]) - S[j].mean()) / (sd if sd > 0 else 1.0)
+    return out
+
+
+def like_for_like(sc, T, X, y, ids, gr, folds, W):
+    t, h = std_single("text", T, y, ids, gr, folds), std_single("hidden", X, y, ids, gr, folds); q = {"text_only": b3.auc_ci(t, y, W), "state_only": b3.auc_ci(h, y, W), "stacked": b3.auc_ci(sc["stacked"], y, W)}
+    q["differences"] = {"stacked_minus_text": b3.diff(sc["stacked"], t, y, W), "state_minus_text": b3.diff(h, t, y, W), "stacked_minus_state": b3.diff(sc["stacked"], h, y, W)}
+    q["fold_sd_of_raw_scores"] = {k: [float(sc[s][te].std()) for _, te in folds] for k, s in (("text", "text"), ("state", "hidden"))}
+    return q
+
+
 def trio(T, X, y, ids, gr, folds, W):
     sc, ch = sg.nested_logit(["text", "hidden"], [T, X], y, ids, gr, folds, stack=True)
     r = {k: b3.auc_ci(sc[s], y, W) for k, s in (("text_only", "text"), ("state_only", "hidden"), ("stacked", "stacked"))}
     r["differences"] = {f"{a}_minus_{b}": b3.diff(sc[x], sc[z], y, W) for a, b, x, z in (("stacked", "text", "stacked", "text"), ("state", "text", "hidden", "text"), ("stacked", "state", "stacked", "hidden"))}
-    r["chosen_C"] = ch; return r
+    r["chosen_C"] = ch; r["like_for_like_post_hoc"] = like_for_like(sc, T, X, y, ids, gr, folds, W); return r
 
 
 def layer(l):
@@ -25,6 +41,16 @@ def layer(l):
     out["context_state_K+_textA"] = trio(S["TA"], h["K+"], P.g, P.items, P.group, P.folds, P.W)
     out["reading2"] = trio(S["T2"], np.r_[h["K+"], h["Kn"]], S["y2"], S["id2"], S["gr2"], S["f2"], S["W2"])
     return out
+
+
+def s4c_check():
+    """Same diagnostic for batch 2's S4c part 2 (items_v0, K-, P0): high vs low from problem text and K- state."""
+    meta = pu.load_prompts(b3.STATES, "llama", need=("P0",), check_others=False)["P0"]; X = pu.layer_matrix(pu.load_H(meta), sg.LAYER); items = {}
+    for r in sg.read_jsonl(sg.ITEMS):
+        items.setdefault(r["item_id"], r)
+    m = (meta["key"] == 0) & (((meta["group"] == "high") & (meta["state"] == "W")) | ((meta["group"] == "low") & (meta["state"] == "Uk"))); rows = np.where(m)[0]; rows = rows[np.argsort(meta["item_id"][rows], kind="mergesort")]
+    ids, gr = meta["item_id"][rows], meta["group"][rows]; T = np.array([items[i]["problem"] for i in ids]); y = (gr == "high").astype(int); folds = sg.strat_problem_folds(ids, gr, sg.K, sg.SEED)
+    return trio(T, X[rows], y, ids, gr, folds, pu.bootstrap_counts(ids, b3.N_BOOT, 0))
 
 
 def main():
@@ -36,7 +62,7 @@ def main():
     f2 = [(np.r_[tr, tr + 240], np.r_[te, te + 240]) for tr, te in P.folds]
     L = b4.pmap(layer, a.layers, a.procs, P=P, h=h, TA=T["K+"], TB=TB, T2=np.r_[T["K+"], T["Kn"]], y2=np.r_[np.ones(240, int), np.zeros(240, int)], id2=id2, gr2=gr2, f2=f2, W2=pu.bootstrap_counts(id2, b3.N_BOOT, 0))
     hl = {r["layer"]: r for r in L}[b3.LAYER]
-    pu.write_json({"layer16": hl, "by_layer": L, "config": b4.config(model="solvability_graded.nested_logit (S4c), unchanged"), "notes": [__doc__.strip()]}, a.out)
+    pu.write_json({"layer16": hl, "s4c_batch2_check": s4c_check(), "by_layer": L, "config": b4.config(model="solvability_graded.nested_logit (S4c), unchanged"), "notes": [__doc__.strip()]}, a.out)
     for k in hl:
         if k != "layer":
             print(k, {m: round(hl[k][m]["auroc"], 3) for m in ("text_only", "state_only", "stacked")}, {d: [round(v["diff"], 3)] + [round(x, 3) for x in v["ci"]] for d, v in hl[k]["differences"].items()})

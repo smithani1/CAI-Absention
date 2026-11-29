@@ -144,3 +144,12 @@ Job 2 (7413824, commit 53ef781) failed its join check: clean P0 and P1 states di
 patched states were not analysed. Two things were seen: the per-layer differences between its clean states and the stored ones (the diagnosis), and the job log's attention effects along d_int at hidden layer 20 (0.16, 0.21, 0.36, 0.07, 0.04 for blocks 13-17), which pick the head blocks. Likely cause:
 the script called the model without the attention mask (and without the key-value cache) that the extraction passes. Sahil approved one rerun of the same 9,741 passes with the extraction's call. The join check
 now runs right after the 240 clean passes and aborts the job if it fails. Nothing else changes: same sample, blocks, components, rule, seeds. The rerun writes new files (`*_r2`); the failed run stays on disk and is not used. The head blocks are chosen again from the rerun.
+
+---
+
+## Amendment 3 (2026-11-29, AFTER the answer-key classifier results at layer 16 were seen; not pre-registered)
+
+The registered models (S4c `nested_logit`, unchanged) pool single-model scores across folds without rescaling, while the stacker standardizes its inputs fold by fold. C is chosen per fold, so the single models' score scale differs by fold
+(state SD per fold 1.9 to 8.1 at layer 16), which lowers their pooled AUROC and inflates "stacked minus single". Seen at layer 16: "stacked - state" was +0.025 [0.007, 0.044] with text A and +0.021 [0.006, 0.038] with a near-chance text B (the two notes).
+The registered numbers stay in the JSON and the report. Added next to them, labelled post hoc: the same three comparisons with each single model's test scores standardized by that fold's inner out-of-fold mean and SD. The report leads with the like-for-like version and says why.
+The same function produced batch 2's S4c part 2 and its batch 3 difference intervals; the same diagnostic is run on them (new file, no old JSON is changed).

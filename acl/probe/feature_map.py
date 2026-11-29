@@ -8,6 +8,7 @@ import b4_utils as b4
 import b3_utils as b3
 from b3_utils import pu
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
 
 PR, NT = ["P0", "P1", "P2", "PA"], ["K-", "K+", "Kn"]
 C_GRP = {0: "#257de0", 1: "#f47230"}; MK = {"K-": "o", "K+": "^", "Kn": "s"}
@@ -57,9 +58,9 @@ def draw(P, l, sc, pc, ev, arr, path):
         r = .8 * np.abs(pc.reshape(-1, 2)).max(0)
         mx = max(np.linalg.norm(v) for v in arr.values())
         for nm, t in (("d_ans", "answer-key direction"), ("d_solve", "solvable direction")):
-            v = arr[nm] / mx * min(r) * .85; ax.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6), zorder=6); ax.text(*(v * 1.1), t, fontsize=8.5, ha="center", va="center", bbox=dict(fc="white", ec="none", alpha=.8, pad=1), zorder=7)
+            v = arr[nm] / mx * min(r) * .85; ax.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6), zorder=6); ax.annotate(f"{t}\n({np.linalg.norm(arr[nm]):.2f} of its length in this plane)", xy=v, xytext=(0, 16 if v[1] >= 0 else -16), textcoords="offset points", fontsize=8, ha="center", va="bottom" if v[1] >= 0 else "top", path_effects=[pe.withStroke(linewidth=2.6, foreground="white")], zorder=7)
         ax.set_xlabel(f"component 1 ({100*ev[0]:.1f}% of variance)"); ax.set_ylabel(f"component 2 ({100*ev[1]:.1f}%)"); ax.set_title("after subtracting each problem's mean, " + tt, fontsize=10)
-        ax.legend(fontsize=8, frameon=True, framealpha=.85, edgecolor="none", loc="best"); ax.grid(color="#eeeeee", lw=.6); ax.set_axisbelow(True); ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(.5, -.11), ncol=2); ax.grid(color="#eeeeee", lw=.6); ax.set_axisbelow(True); ax.spines[["top", "right"]].set_visible(False)
     for e in ("png", "pdf"):
         fig.savefig(path + "." + e, dpi=170, bbox_inches="tight")
     plt.close(fig)

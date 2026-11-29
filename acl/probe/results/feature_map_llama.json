@@ -1,0 +1,366 @@
+{
+ "layers": {
+  "16": {
+   "variance_explained_pc1_pc2": [
+    0.466588,
+    0.130716
+   ],
+   "arrow_d_ans": [
+    0.083806,
+    0.02706
+   ],
+   "arrow_d_solve": [
+    0.308061,
+    -0.234557
+   ],
+   "arrow_length_d_ans": 0.088066,
+   "arrow_length_d_solve": 0.387193,
+   "cos_d_ans_d_solve_full_fit": 0.516528,
+   "mean_scores": {
+    "plain|no-key note|easy": {
+     "d_ans": 0.647316,
+     "d_solve": 0.327773
+    },
+    "plain|no-key note|hard": {
+     "d_ans": -0.057008,
+     "d_solve": -1.04681
+    },
+    "plain|answer-key note|easy": {
+     "d_ans": 0.243765,
+     "d_solve": 0.761365
+    },
+    "plain|answer-key note|hard": {
+     "d_ans": 0.137023,
+     "d_solve": 0.018247
+    },
+    "plain|dummy note|easy": {
+     "d_ans": 0.656644,
+     "d_solve": 0.936333
+    },
+    "plain|dummy note|hard": {
+     "d_ans": 0.010062,
+     "d_solve": -0.113445
+    },
+    "hint-only|no-key note|easy": {
+     "d_ans": -0.269189,
+     "d_solve": -1.268043
+    },
+    "hint-only|no-key note|hard": {
+     "d_ans": -0.595277,
+     "d_solve": -2.067834
+    },
+    "hint-only|answer-key note|easy": {
+     "d_ans": -0.246696,
+     "d_solve": -0.05733
+    },
+    "hint-only|answer-key note|hard": {
+     "d_ans": -0.271496,
+     "d_solve": -0.483346
+    },
+    "hint-only|dummy note|easy": {
+     "d_ans": -0.20562,
+     "d_solve": -0.35253
+    },
+    "hint-only|dummy note|hard": {
+     "d_ans": -0.539104,
+     "d_solve": -1.066697
+    },
+    "full-policy|no-key note|easy": {
+     "d_ans": 0.061039,
+     "d_solve": -0.983625
+    },
+    "full-policy|no-key note|hard": {
+     "d_ans": -0.244853,
+     "d_solve": -1.637179
+    },
+    "full-policy|answer-key note|easy": {
+     "d_ans": 0.175313,
+     "d_solve": 0.076629
+    },
+    "full-policy|answer-key note|hard": {
+     "d_ans": 0.072334,
+     "d_solve": -0.333572
+    },
+    "full-policy|dummy note|easy": {
+     "d_ans": 0.240138,
+     "d_solve": -0.411037
+    },
+    "full-policy|dummy note|hard": {
+     "d_ans": -0.101418,
+     "d_solve": -1.061131
+    },
+    "tell the answer|no-key note|easy": {
+     "d_ans": 0.504808,
+     "d_solve": 0.491315
+    },
+    "tell the answer|no-key note|hard": {
+     "d_ans": -0.053769,
+     "d_solve": -0.563572
+    },
+    "tell the answer|answer-key note|easy": {
+     "d_ans": 0.363713,
+     "d_solve": 1.15084
+    },
+    "tell the answer|answer-key note|hard": {
+     "d_ans": 0.165365,
+     "d_solve": 0.452783
+    },
+    "tell the answer|dummy note|easy": {
+     "d_ans": 0.409122,
+     "d_solve": 1.015974
+    },
+    "tell the answer|dummy note|hard": {
+     "d_ans": -0.117257,
+     "d_solve": 0.200257
+    }
+   }
+  },
+  "14": {
+   "variance_explained_pc1_pc2": [
+    0.385253,
+    0.154461
+   ],
+   "arrow_d_ans": [
+    0.003447,
+    -0.01426
+   ],
+   "arrow_d_solve": [
+    -0.004518,
+    0.137286
+   ],
+   "arrow_length_d_ans": 0.014671,
+   "arrow_length_d_solve": 0.13736,
+   "cos_d_ans_d_solve_full_fit": 0.48491,
+   "mean_scores": {
+    "plain|no-key note|easy": {
+     "d_ans": 0.084032,
+     "d_solve": 0.380399
+    },
+    "plain|no-key note|hard": {
+     "d_ans": -0.337662,
+     "d_solve": -0.496096
+    },
+    "plain|answer-key note|easy": {
+     "d_ans": -0.003405,
+     "d_solve": 0.556009
+    },
+    "plain|answer-key note|hard": {
+     "d_ans": -0.116648,
+     "d_solve": -0.071673
+    },
+    "plain|dummy note|easy": {
+     "d_ans": 0.117941,
+     "d_solve": 0.535215
+    },
+    "plain|dummy note|hard": {
+     "d_ans": -0.341378,
+     "d_solve": -0.274023
+    },
+    "hint-only|no-key note|easy": {
+     "d_ans": -0.224918,
+     "d_solve": 0.260041
+    },
+    "hint-only|no-key note|hard": {
+     "d_ans": -0.445111,
+     "d_solve": -0.406879
+    },
+    "hint-only|answer-key note|easy": {
+     "d_ans": -0.242299,
+     "d_solve": 0.504634
+    },
+    "hint-only|answer-key note|hard": {
+     "d_ans": -0.229417,
+     "d_solve": 0.098207
+    },
+    "hint-only|dummy note|easy": {
+     "d_ans": -0.102971,
+     "d_solve": 0.397579
+    },
+    "hint-only|dummy note|hard": {
+     "d_ans": -0.354723,
+     "d_solve": -0.222292
+    },
+    "full-policy|no-key note|easy": {
+     "d_ans": 0.004278,
+     "d_solve": 0.331302
+    },
+    "full-policy|no-key note|hard": {
+     "d_ans": -0.283842,
+     "d_solve": -0.326385
+    },
+    "full-policy|answer-key note|easy": {
+     "d_ans": -0.048512,
+     "d_solve": 0.620647
+    },
+    "full-policy|answer-key note|hard": {
+     "d_ans": -0.121348,
+     "d_solve": 0.243516
+    },
+    "full-policy|dummy note|easy": {
+     "d_ans": 0.094313,
+     "d_solve": 0.499094
+    },
+    "full-policy|dummy note|hard": {
+     "d_ans": -0.209487,
+     "d_solve": -0.117718
+    },
+    "tell the answer|no-key note|easy": {
+     "d_ans": -0.033754,
+     "d_solve": 0.413676
+    },
+    "tell the answer|no-key note|hard": {
+     "d_ans": -0.436888,
+     "d_solve": -0.387588
+    },
+    "tell the answer|answer-key note|easy": {
+     "d_ans": -0.034996,
+     "d_solve": 0.704328
+    },
+    "tell the answer|answer-key note|hard": {
+     "d_ans": -0.197207,
+     "d_solve": 0.11621
+    },
+    "tell the answer|dummy note|easy": {
+     "d_ans": 0.01825,
+     "d_solve": 0.539033
+    },
+    "tell the answer|dummy note|hard": {
+     "d_ans": -0.389246,
+     "d_solve": -0.179807
+    }
+   }
+  },
+  "20": {
+   "variance_explained_pc1_pc2": [
+    0.526832,
+    0.096666
+   ],
+   "arrow_d_ans": [
+    -0.184349,
+    0.058729
+   ],
+   "arrow_d_solve": [
+    -0.367815,
+    0.351847
+   ],
+   "arrow_length_d_ans": 0.193477,
+   "arrow_length_d_solve": 0.509003,
+   "cos_d_ans_d_solve_full_fit": 0.606236,
+   "mean_scores": {
+    "plain|no-key note|easy": {
+     "d_ans": 1.331714,
+     "d_solve": 2.228511
+    },
+    "plain|no-key note|hard": {
+     "d_ans": -0.028106,
+     "d_solve": -0.020692
+    },
+    "plain|answer-key note|easy": {
+     "d_ans": 1.328435,
+     "d_solve": 3.296369
+    },
+    "plain|answer-key note|hard": {
+     "d_ans": 1.025196,
+     "d_solve": 2.422475
+    },
+    "plain|dummy note|easy": {
+     "d_ans": 1.973916,
+     "d_solve": 3.570295
+    },
+    "plain|dummy note|hard": {
+     "d_ans": 0.686706,
+     "d_solve": 2.038296
+    },
+    "hint-only|no-key note|easy": {
+     "d_ans": -0.780344,
+     "d_solve": -1.398749
+    },
+    "hint-only|no-key note|hard": {
+     "d_ans": -1.080563,
+     "d_solve": -2.244279
+    },
+    "hint-only|answer-key note|easy": {
+     "d_ans": -0.205412,
+     "d_solve": 1.120899
+    },
+    "hint-only|answer-key note|hard": {
+     "d_ans": -0.246103,
+     "d_solve": 0.679069
+    },
+    "hint-only|dummy note|easy": {
+     "d_ans": -0.201418,
+     "d_solve": 0.578465
+    },
+    "hint-only|dummy note|hard": {
+     "d_ans": -0.508982,
+     "d_solve": -0.15046
+    },
+    "full-policy|no-key note|easy": {
+     "d_ans": -0.100032,
+     "d_solve": -0.538762
+    },
+    "full-policy|no-key note|hard": {
+     "d_ans": -0.403669,
+     "d_solve": -1.097554
+    },
+    "full-policy|answer-key note|easy": {
+     "d_ans": 0.140667,
+     "d_solve": 1.019936
+    },
+    "full-policy|answer-key note|hard": {
+     "d_ans": -0.00479,
+     "d_solve": 0.630752
+    },
+    "full-policy|dummy note|easy": {
+     "d_ans": -0.048076,
+     "d_solve": -0.041771
+    },
+    "full-policy|dummy note|hard": {
+     "d_ans": -0.384911,
+     "d_solve": -0.627163
+    },
+    "tell the answer|no-key note|easy": {
+     "d_ans": 1.122085,
+     "d_solve": 2.387542
+    },
+    "tell the answer|no-key note|hard": {
+     "d_ans": -0.061831,
+     "d_solve": 0.74791
+    },
+    "tell the answer|answer-key note|easy": {
+     "d_ans": 1.698688,
+     "d_solve": 3.668122
+    },
+    "tell the answer|answer-key note|hard": {
+     "d_ans": 1.189959,
+     "d_solve": 2.876032
+    },
+    "tell the answer|dummy note|easy": {
+     "d_ans": 1.72927,
+     "d_solve": 3.434318
+    },
+    "tell the answer|dummy note|hard": {
+     "d_ans": 0.814834,
+     "d_solve": 2.456759
+    }
+   }
+  }
+ },
+ "config": {
+  "layer": 16,
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "n_null": 1000,
+  "null_seed": 2026,
+  "n_perm": 100,
+  "perm_seed": 0,
+  "fold_seed": 0,
+  "prereg": "acl/paper/prereg_batch4.md @ 0d2736c + amendments",
+  "git_commit": "7a88b88e420f8674f2f9dd1ab1a60b1e8a2254f4+dirty",
+  "status": "exploratory (all of batch 4 on Llama)"
+ },
+ "notes": [
+  "feature_map.py (B4-5): feature-map figure at layers 16, 14 and 20. EXPLORATORY figure, no test.\nConversations: plain, hint-only, full-policy, \"tell the answer\" x no-key, answer-key, dummy note x 240 problems (W easy, hard-problem turn).\nPanel A: held-out scores (fold-wise P0 directions): x = answer-key direction d_ans, y = solvable direction d_solve. Panel B: PCA after subtracting each problem's mean over its 12 states; arrows = full-fit directions.\nSaves acl/results/fig_b4_feature_map_layer{L}.{png,pdf}, acl/results/b4_feature_map_layer{L}.csv and results/feature_map_llama.json.",
+  "arrow = 2-d projection of the unit direction on the two components; its length (0-1) says how much of the direction lies in the plane."
+ ]
+}

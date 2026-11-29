@@ -50,14 +50,14 @@ def right_wrong(rw, old):
 
 def shifts(cd, b3j):
     order = [("P1", "hint-only", ORANGE), ("P1a", "rewording 1", ORANGE), ("P1b", "rewording 2", ORANGE), ("P1c", "rewording 3", ORANGE), ("N1", "neutral 1", AQUA), ("N2", "neutral 2", AQUA), ("P2", "full-policy", BLUE), ("PA", "tell the answer", PLUM)]
-    fig, axs = plt.subplots(1, 2, figsize=(11.6, 4.2), sharey=False)
+    fig, axs = plt.subplots(1, 2, figsize=(11.6, 4.6), sharey=False)
     a = cd["layer16"]["shift"]["shifts"]; d = b3j["exploratory"]["prompts"]; src = [(axs[0], {p: a[p]["all"] for p, *_ in order}, "answer-key direction, dummy-note reference"), (axs[1], {p: d[p]["all"]["d_int"] for p, *_ in order}, "answer-key direction, no-key reference (batch 3)")]
     for ax, v, t in src:
         for j, (p, nm, col) in enumerate(order):
             r = v[p]; ax.fill_between([j - .38, j + .38], -r["null95_gap_units"], r["null95_gap_units"], color="#ececec", lw=0, label="range of chance directions (95%)" if j == 0 else None)
             ax.errorbar(j, r["gap_units"], yerr=[[r["gap_units"] - r["gap_units_ci"][0]], [r["gap_units_ci"][1] - r["gap_units"]]], fmt="o", ms=8, color=col, mec="white", capsize=3, zorder=3)
         ax.axhline(0, color="#999999", lw=.8); ax.set_xticks(range(len(order)), [o[1] for o in order], rotation=35, ha="right"); ax.set_title(t, fontsize=10); tidy(ax); ax.legend(fontsize=8, frameon=False)
-    axs[0].set_ylabel("shift from the plain instruction\n(natural gaps; negative = away from the answer-key side)"); fig.tight_layout(); save(fig, "fig_b4_instruction_shift")
+    axs[0].set_ylabel("shift from the plain instruction (natural gaps)\nnegative = away from answer-key side"); fig.tight_layout(); save(fig, "fig_b4_instruction_shift")
 
 
 if __name__ == "__main__":
