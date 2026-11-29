@@ -6,5 +6,7 @@
  "transformers": "4.57.6",
  "device": "cuda:0",
  "gpu": "NVIDIA H200",
- "started": "2026-11-20 21:58"
+ "started": "2026-11-20 21:58",
+ "dataset_revision": "c75d2f117cddfecb6bd08756e61e508e59732b21",
+ "generation_seconds": 6173
 }
