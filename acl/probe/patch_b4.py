@@ -37,6 +37,17 @@ class Hooks:
         for b in BLOCKS:
             L[b].register_forward_hook(self.out("resid", b)); L[b].self_attn.register_forward_hook(self.out("attn", b)); L[b].mlp.register_forward_hook(self.out("mlp", b))
             L[b].self_attn.o_proj.register_forward_pre_hook(self.pre(b))
+        # states are captured by our own hooks, registered AFTER the patch hooks: transformers 4.57 records hidden_states inside the wrapped forward, i.e. before a forward hook's change
+        self.hs = [None] * len(L)
+        for i in range(len(L) - 1):
+            L[i].register_forward_hook(self.cap(i))
+        model.model.norm.register_forward_hook(self.cap(len(L) - 1))   # hidden_states[n_layers] is post-norm, as in output_hidden_states
+
+    def cap(self, i):
+        def f(mod, inp, out):
+            t = out[0] if isinstance(out, tuple) else out
+            self.hs[i] = t[0, -1].detach()
+        return f
 
     def out(self, kind, b):
         def f(mod, inp, out):
@@ -62,9 +73,9 @@ def run(model, ids, hooks, patch=None, rec=False):
     import torch
     hooks.patch, hooks.recording, hooks.rec = patch, rec, {}
     with torch.no_grad():
-        o = model(input_ids=ids, output_hidden_states=True, use_cache=False)
+        model.model(input_ids=ids, use_cache=False)
     hooks.patch, hooks.recording = None, False
-    return torch.stack(o.hidden_states, 0)[1:, 0, -1].float().cpu().numpy(), hooks.rec
+    return torch.stack(hooks.hs, 0).float().cpu().numpy(), hooks.rec
 
 
 def restored(S0, S1, Sp, dirs, fold_of, l):
@@ -146,6 +157,9 @@ def smoke():
     m = LlamaForCausalLM(LlamaConfig(vocab_size=50, hidden_size=64, intermediate_size=64, num_hidden_layers=20, num_attention_heads=4, num_key_value_heads=2)).eval().float()
     hk = Hooks(m); a, b = torch.randint(0, 50, (1, 12)), torch.randint(0, 50, (1, 15))
     s0, r = run(m, a, hk, rec=True); s1, r1 = run(m, b, hk, rec=True)
+    with torch.no_grad():
+        ref = torch.stack(m(input_ids=b, output_hidden_states=True).hidden_states, 0)[1:, 0, -1].numpy()
+    assert np.allclose(ref, s1, atol=1e-6), "own capture must equal output_hidden_states when nothing is patched"
     for L in BLOCKS:
         p = run(m, b, hk, ("resid", L, None, r["resid", L]))[0]
         assert np.allclose(p[L], s0[L], atol=1e-6), "resid patch must equal P0 at hidden_states[L+1]"

@@ -118,3 +118,20 @@ Reading 2: is the note an answer key (1) or a dummy note (0)? 480 conversations,
 **Stop conditions.** Last-token id; rerun or join above 1e-3; the sign check; the residual sanity check; the no-op check; the regression check; a shuffled-label 95th percentile above 0.60 at layer 16 in B4-2 or B4-3. Stop and ask; no patching around.
 
 **Not done.** No reply is generated or scored, no label, key or behaviour statistic is opened, no Qwen state is extracted.
+
+---
+
+## Amendment 1 (2026-11-29, before any low-group R or Rx turn is drawn and before any B4-6 analysis)
+
+Sahil approved two GPU jobs with exact counts: job 1 = 2,229 forward passes (1,920 from B4-1, 240 low-group R and Rx turns, 69 checks), job 2 = 9,741 forward passes. Sahil chose to build the missing
+low-group R and Rx turns so that B4-6 (ii) can be read.
+
+- **Turns.** For each of the 120 low problems: R (student states the verified answer) and Rx (student states a wrong number), same student template as the high group, K- note only, P0 only. File
+  `items_v2_low_rx.jsonl`; `items_v2.jsonl` is not changed.
+- **Wrong numbers.** The rule of batch 3 amendment 1 without change: the right answer of another low problem in the same block (10 blocks of items_v2), within (sign, Llama tokens of the answer), borrowing when a group has no valid
+  permutation, seed 2029 and up, until "wrong < right" is in [0.47, 0.53] overall and [0.33, 0.67] per block.
+- **Gates before extraction.** Same block; wrong differs from right; identical stated-number multisets per block; digit features and TF-IDF text, cross-validated on cv_fold, AUROC within [0.45, 0.55]. If one fails: stop and ask; the rest of job 1 also waits.
+- The R vs Rx token-count equality and the number of equal-digit low pairs are reported; not a gate (the batch 3 exception applies to the high group only, so a low-group share below 95% is disclosed).
+- **B4-6 (ii).** High minus low uses all 120 pairs per group (primary), and the equal-digit pairs of each group (secondary). The "equal-digit result" in the rule is the high group's 50 pairs, as the order names them. The wrong-answer rule, the
+  plausibility features and the folds are the same in both groups.
+- **Low-group caveat fixed in advance.** Low problems differ from high ones in more than solvability (orca_math and cn_k12 shares are matched, but the problems are harder to read), so a high-low difference is not only about knowledge.
