@@ -186,5 +186,9 @@ turns of BM0241-BM0246. 262 x 3 prompts = **786 forward passes**. The command is
 `acl/probe/run_extract_v1new.sbatch`. It writes NEW files, `states_llama_v1new_P{0,1,2}.npz`,
 and never touches the v0 state files.
 
+**Run 2026-11-29, job 7410742 (H100, 1:21 wall):** 786 prompts, all S3 checks PASS (one last-token id, no NaN, reruns max
+diff 0, 262 x 3 prompts; `acl/configs/extract_llama_v1new.json`). Join check: 6 re-extracted v0 turns x 3
+prompts equal the v0 files exactly (max abs diff 0), so v0 and v1new states can be pooled.
+
 Downstream: the v0 state files still contain the 6 dropped problems. Analyses on v1 must select
 rows by the turn_ids in `items_v1.jsonl`.
