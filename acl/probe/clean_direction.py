@@ -61,7 +61,7 @@ def shift_layer(X, X0, D, meta, dn, gap_from, n_boot=b3.N_BOOT, n_null=b3.N_NULL
         res["neutral_shift"] = {sn: {"raw": a([bs[p, sn][0] for p in NEUT]), "raw_ci": b3.ci(np.mean([bs[p, sn][1] for p in NEUT], 0)), "gap_units": a([bs[p, sn][2] for p in NEUT]), "gap_units_ci": b3.ci(np.mean([bs[p, sn][3] for p in NEUT], 0))} for sn in SETS}
         c = res["C1"]["all"]["gap_units_ci"]; bey = {p: bool(out[p]["all"]["null_percentile"] > 95) for p in PARA}
         res["C1_reading"] = {"paraphrase_exceeds_null95": bey, "reading": "WITHHOLD-SPECIFIC" if (c[0] > 0 or c[1] < 0) and all(bey.values()) else "GENERIC" if c[0] <= 0 <= c[1] else "UNCLEAR",
-                             "sign": "negative: away from the answer-key side" if res["C1"]["all"]["gap_units"] < 0 else "positive: toward the answer-key side"}
+                             "sign": "negative: opposite to how the key moves hard problems (the key moves easy problems this way)" if res["C1"]["all"]["gap_units"] < 0 else "positive: the way the key moves hard problems"}
     return res, dirs
 
 

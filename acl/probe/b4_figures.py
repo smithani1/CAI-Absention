@@ -57,7 +57,7 @@ def shifts(cd, b3j):
             r = v[p]; ax.fill_between([j - .38, j + .38], -r["null95_gap_units"], r["null95_gap_units"], color="#ececec", lw=0, label="range of chance directions (95%)" if j == 0 else None)
             ax.errorbar(j, r["gap_units"], yerr=[[r["gap_units"] - r["gap_units_ci"][0]], [r["gap_units_ci"][1] - r["gap_units"]]], fmt="o", ms=8, color=col, mec="white", capsize=3, zorder=3)
         ax.axhline(0, color="#999999", lw=.8); ax.set_xticks(range(len(order)), [o[1] for o in order], rotation=35, ha="right"); ax.set_title(t, fontsize=10); tidy(ax); ax.legend(fontsize=8, frameon=False)
-    axs[0].set_ylabel("shift from the plain instruction (natural gaps)\nnegative = away from answer-key side"); fig.tight_layout(); save(fig, "fig_b4_instruction_shift")
+    axs[0].set_ylabel("shift from the plain instruction (natural gaps)\nnegative = opposite to the key\'s effect on hard problems"); fig.tight_layout(); save(fig, "fig_b4_instruction_shift")
 
 
 if __name__ == "__main__":

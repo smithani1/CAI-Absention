@@ -95,6 +95,23 @@ Pre-registration: `acl/paper/prereg_batch3.md` (337d779, amendments 13183c5 and 
 - **Abdel (label columns for S7):** `acl/probe/behaviour_link.py` reads `reply_id`, `admits_no_support`, `gives_hint`, `confirms_answer` (0/1/blank).
 - **All three:** sign `acl/paper/prereg_qwen.md` and choose the item-group option before any Qwen state exists. Araz: do not extract Qwen states before that.
 
+## Batch 4 (2026-11-29): notes for Araz and Abdel (exploratory on Llama)
+
+Pre-registration `acl/paper/prereg_batch4.md` (0d2736c, amendments 359173d, f05cdf7, and a post hoc amendment 3). Report revision 5 (Sahil has it); source in `acl/report/`.
+
+| Part | Rule reading (layer 16) | JSON (`acl/probe/results/`) |
+|---|---|---|
+| Retention of the dummy-reference direction, P1 and P2 | UNCLEAR and UNCLEAR | `clean_direction_llama.json` |
+| Contrast of rewordings against neutral instructions | UNCLEAR | `clean_direction_llama.json` |
+| Which note carries the effect | no-key note contributes | `note_contributions_llama.json` |
+| Where hint-only acts | no head or attention block; MLP 16 on one direction | `patching_llama.json` |
+| Right vs wrong without a key | plausibility | `right_wrong_nokey_llama.json` |
+| Text, state and stacked classifiers | state beats text; stacking adds nothing like-for-like | `answer_key_classifiers_llama.json` |
+
+- The S4c stacked increment in batch 2 (0.202) is an overstatement from unscaled pooling; like-for-like it is in `answer_key_classifiers_llama.json :: s4c_batch2_check`. Poster panel 5 still shows the old number.
+- `prereg_qwen.md` was revised (primary direction d_ans, layer profile, headline index 14). Three choices and all signatures are open. **Araz: no Qwen state before that.**
+- No state arrays are in git (Sahil's scratch: `states_llama_b4*.npz`).
+
 ## Environment that produced these
 
 `acl/configs/env_sahil.json`: Llama-3.1-8B-Instruct at revision `0e9e39f249a16976918f6564b8830bc894c89659`, torch 2.9.0+cu128, transformers 4.57.1, H100 through sbatch.

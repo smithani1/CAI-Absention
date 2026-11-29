@@ -29,3 +29,11 @@
 | 2026-11-29 | Claude Code (Claude Opus 5.5) | PREREG-QWEN: prereg_qwen.md | Layer count read from the model config; awaits team sign-off |
 | 2026-11-29 | Claude Code (Claude Opus 5.5) | DQ: dataset_dispute_handcheck.csv | Seeded draw; answers not judged |
 | 2026-11-29 | Claude Code (Claude Opus 5.5) | REPORT: revision 4 (not in git), poster (PDF and PowerPoint) and course-paper updates on their branches | Report build fails on any unresolved JSON path; poster sources.md; check_tex 0 errors; Sahil to read and rewrite |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-0/B4-1: inventory, extract_states_b4.py, low-group R/Rx builder, job 7413823 (2,229 passes, approved) | All job checks PASS; text gates pass; amendment 1 pushed before the draw |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-2, B4-3: clean_direction.py, note_contributions.py, tests, JSON, CSV | Regression check reproduces batch 3 to 1e-6; synthetic tests; independent script |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-4: patch_b4.py, patching_analysis.py; job 7413824 failed its join check and was stopped, rerun 7413930 (9,741 passes, approved) passes all checks | Smoke test on a tiny model; residual sanity 1.00; no-op 0; independent script on 48 restored values |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-5, B4-7: feature_map.py, b4_figures.py, PNG, PDF, CSV | Figures viewed; palette validated; numbers come from the JSONs |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-6: right_wrong_nokey.py | Easy AUROC equals batch 3; rule reading plausibility; independent script |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | Sahil's added line: answer_key_classifiers.py | Pooling-scale artefact found and disclosed (amendment 3, post hoc); affects batch 2 S4c numbers |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | B4-8: prereg_qwen.md revised | Nothing run; sign-off and three choices open |
+| 2026-11-29 | Claude Code (Claude Opus 5.5) | REPORT: revision 5 (docx not in git; source acl/report/build_report_rev5.js) | Build fails on any unresolved JSON path; docx schema validation passes; Sahil to read |
