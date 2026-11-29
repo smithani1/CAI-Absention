@@ -61,8 +61,8 @@ REVIEW = {
     "BM0205": ("drop", "the dataset answer 60 is the given angle ('is 60 degrees'); the question asks "
                        "for the name of the shape, so the 'answer' is stated in the text and the item "
                        "is ill-posed"),
-    "BM0042": ("keep", "'such that $f(f(1))=1$' is the condition; the question asks for a (=1), "
-                       "the match is a coincidence"),
+    "BM0042": ("drop", "literal hit: the text ends '$f(f(1))=1$' and the answer is 1 (here the 1 is a "
+                       "given condition; dropped under the work order's literal rule, Sahil 2026-11-29)"),
     "BM0119": ("keep", "'The unknown number is 6' is given; the question asks how much is added (=6), "
                        "coincidence"),
     "BM0036": ("keep", "'$g(x) = 3x$' is given data"),
@@ -76,10 +76,12 @@ REVIEW = {
     "BM0195": ("keep", "'$b=2$' is given data"),
 }
 
-# New low candidates read before any verifier call (2026-11-28) and excluded as malformed:
-# they are not well-formed problems, so a matching verifier answer would mean nothing.
+# Replacement candidates read before any verifier call or state extraction and excluded as
+# malformed or ambiguous (low: a matching verifier answer would mean nothing; high: no unique answer).
 MALFORMED_CANDIDATES = {
     115106: "garbled text: '| - 2 | ( | - 25 | - | 5 | ) = ? ? source : preparation material mba center'",
+    337: "ambiguous high candidate (read 2026-11-29): 'moving 4 units along the number line' from -2 gives "
+        "2 or -6, so the dataset answer 2 is not unique",
     74205: "not a problem: model refusal text ('I'm sorry, your suggestion is providing an answer ...')",
 }
 
@@ -370,6 +372,8 @@ def cmd_build(a):
                     continue                      # other bin: not a candidate for this slot
                 elif not clean(p):
                     reason = "scan hit: " + ",".join(h["pattern"] for h in scan_problem(p["problem"], str(p["answer"])))
+                elif p["bigmath_row"] in MALFORMED_CANDIDATES:
+                    reason = "malformed: " + MALFORMED_CANDIDATES[p["bigmath_row"]]
                 if reason:
                     stream_log.append({"stream": label, "slot": slot[0], "rank": rank,
                                        "bigmath_row": p["bigmath_row"], "skipped": reason})

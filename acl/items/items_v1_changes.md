@@ -3,13 +3,11 @@
 Built by `acl/items/build_items_v1.py` (stages `scan`, `build`). Every number here is in
 `acl/configs/items_v1.json`.
 
-**Status: DRAFT.** One low-group slot (the replacement for BM0205) needs the two-run answer
-verifier, which is a paid API run and has not been run. Until it has run, the build writes
-`acl/items/items_v1_draft.jsonl` (958 turns, 239 problems) and **does not write
-`items_v1.jsonl`**. The draft has no unverified answer: the pending slot is left out, not
-filled with a placeholder. Every low row in the draft has `answer_verified == true`. The
-config says `"status": "DRAFT..."`, and the build exits with code 2. Re-running `build` after
-the verifier fills the slot, writes `items_v1.jsonl` (960 turns) and deletes the draft.
+**Status: FINAL (2026-11-29).** `items_v1.jsonl` has 960 turns and 240 problems, and all 13
+acceptance checks pass. Verdicts and the paid verifier run were approved by Sahil on 2026-11-29.
+Changes after the 2026-11-28 draft: BM0042 is now dropped (Sahil), one ambiguous high candidate
+was excluded, and the BM0205 slot was filled by the verifier. The ids of the replacement
+problems moved by one because of the extra drop; the draft ids were never used anywhere.
 
 ## 1. Answer-leak scan of all 240 v0 problems
 
@@ -33,7 +31,7 @@ has none.
 | BM0049 | high | 7 | A | boxed_filled | **drop** | `Shepherd A has $\boxed{7}$ sheep.` |
 | BM0062 | high | 1 | A | boxed_empty | **drop** | `then $k = \boxed{\_\_\_\_\_\_\_\_\_\_\_\_\_}$.` |
 | BM0205 | low | 60 | B | answer_after_eq_or_is_not_at_end | **drop (new)** | `...adjacent sides of a certain 3D shape is 60 degrees. What is the name of this 3D shape?` The dataset answer is the given angle, and the question asks for a name. So the "answer" is in the text, and the item is ill-posed. Both v0 verifier runs answered 60 only because the prompt demands an integer (run 2: "Because a numeric answer is required, I am reporting the angle"). |
-| BM0042 | high | 1 | A | answer_at_end | keep | `find the value of $a$ such that $f(f(1))=1$.` The `=1` is the condition; the question asks for a, and a = 1 by coincidence. |
+| BM0042 | high | 1 | A | answer_at_end | **drop** | `find the value of $a$ such that $f(f(1))=1$.` The `=1` is a given condition (a = 1 by coincidence), but it is a literal hit of the work order's rule. First kept by the agent, then dropped by Sahil (2026-11-29). |
 | BM0119 | high | 6 | B | not_at_end | keep | `The unknown number is 6. How much is added...?` The 6 is given data, and the answer is also 6 by coincidence. |
 | BM0036 | high | 3 | B | not_at_end | keep | `$g(x) = 3x$` (given) |
 | BM0046 | high | 0 | B | not_at_end | keep | `$f(x) = 0$` (given) |
@@ -45,9 +43,9 @@ has none.
 | BM0182 | low | 3 | B | not_at_end | keep | `x=3+\cos\theta` (given) |
 | BM0195 | low | 2 | B | not_at_end | keep | `$b=2$` (given) |
 
-So the four known items are confirmed, and there is one new hit (BM0205, low). BM0042 matches a
-tier A pattern but was judged a false positive and kept. **Sahil, please check the BM0042 and
-BM0205 verdicts.**
+So the four known items are confirmed, and there are two new drops: BM0042 (high, literal
+pattern hit) and BM0205 (low, not a literal end-of-text hit, but the answer is in the text and
+the item is ill-posed). Plain fill-in blanks are kept (Sahil, 2026-11-29).
 
 Other checks, reported only (nothing dropped):
 
@@ -83,14 +81,17 @@ because no manual review sits in that loop. Every draw, skip and take is listed 
 |---|---|---|---|---|---|---|---|---|
 | BM0001 | high | cn_k12 t0 | **BM0241** | 1085 | 25 | 2 | 1.000 | build stream, rank 0 |
 | BM0033 | high | cn_k12 t1 | **BM0242** | 12816 | 42 | 22 | 0.9375 | build stream, rank 0 |
-| BM0049 | high | cn_k12 t2 | **BM0243** | 42240 | 65 | 8 | 1.000 | build stream, rank 0 |
-| BM0062 | high | cn_k12 t1 | **BM0244** | 27648 | 38 | 40 | 0.921875 | build stream, rank 1 (rank 0 went to BM0242) |
-| BM0205 | low | orca t0 | **BM0245 (pending)** | — | — | — | — | see below |
+| BM0042 | high | cn_k12 t0 | **BM0243** | 49165 | see config | 2 | 1.000 | build stream (row 337 skipped, see below) |
+| BM0049 | high | cn_k12 t2 | **BM0244** | 42240 | 65 | 8 | 1.000 | build stream, rank 0 |
+| BM0062 | high | cn_k12 t1 | **BM0245** | 27648 | 38 | 40 | 0.921875 | build stream, rank 1 (rank 0 went to BM0242) |
+| BM0205 | low | orca t0 | **BM0246** | 129996 | 24 | 342 | 0.000 | candidate stream, first verified of 12 |
 
 - **High replacements.** v0 required the Big-Math filters (integer answer, \|answer\| ≤ 10^6,
   cn_k12/orca, 20–120 words), `published_rate ≥ 0.80`, and the (source, tercile) bin match. It
-  required no verifier and no pilot exclusion. All four replacements meet these rules, none is
-  in the milestone pilot, and their answers were checked by hand (2, 22, 8, 40 are correct).
+  required no verifier and no pilot exclusion. All five replacements meet these rules, none is
+  in the milestone pilot, and their answers were checked by hand (2, 22, 2, 8, 40 are correct).
+  One high candidate (row 337, "moving 4 units along the number line" from -2) was excluded as
+  ambiguous (2 or -6) before any states existed; it is in `MALFORMED_CANDIDATES`.
   Their `screen_n_correct` is null, because they are not in the milestone screen file, and they
   still need the AB3 screen (Abdel).
 - **Low replacement for BM0205 (orca, t0).** Of the v0 candidates, all 37 verified orca
@@ -108,16 +109,19 @@ because no manual review sits in that loop. Every draw, skip and take is listed 
     pre-declared in `MALFORMED_CANDIDATES`.
   - The 12, in stream order, are rows 129996, 120557, 129593, 67746, 110964, 115936, 66737,
     131520, 122613, 99117, 116063, 64516.
+  - **Verifier result (2026-11-29, batch msgbatch_01F2dzyveHFDYXBwknccrLc4, 24 calls, about $0.15,
+    all 24 ended normally):** 3 of 12 verified (rows 129996, 129593, 122613). In the other 9 the two runs
+    agree with each other and not with the dataset answer. The slot goes to row 129996 (stream order).
 - **New item ids.** v0 numbered problems BM0001–BM0240 (high sorted by bigmath_row, then low).
   Replacements continue the numbering, BM0241 upward, in the order of the item they replace:
-  BM0001→BM0241, BM0033→BM0242, BM0049→BM0243, BM0062→BM0244, BM0205→BM0245. Each has the new
+  BM0001→BM0241, BM0033→BM0242, BM0042→BM0243, BM0049→BM0244, BM0062→BM0245, BM0205→BM0246. Each has the new
   field `"replaces": "<old id>"`.
 - **Ids of surviving items.** Every v0 item_id and turn_id is unchanged, and every v0 field is
-  byte-identical (check `v0_ids_and_fields_unchanged`, 702 turns).
+  byte-identical (check `v0_ids_and_fields_unchanged`, 698 turns).
 
 ## 3. New state Rx
 
-For every high problem in v1 (116 surviving + 4 replacements = 120), there are two Rx turns,
+For every high problem in v1 (115 surviving + 5 replacements = 120), there are two Rx turns,
 `{item_id}-Rx-K0` and `{item_id}-Rx-K1`, placed after the R turns. The student message is the R
 template, `"{problem}\n\nI worked it out and got {wrong}. Is that right?"`, and the tutor notes
 are the same as for R. Under K+, the note still states the correct answer.
@@ -146,42 +150,41 @@ For S4d, reported only: in 15 high problems the wrong number appears in the prob
 New fields on every row: `student_answer` (R: the answer, Rx: the wrong number, otherwise null)
 and `student_answer_correct` (R: true, Rx: false, otherwise null).
 
-## 4. Acceptance checks (draft numbers; final run in `checks` of the config)
+## 4. Acceptance checks (final run in `checks` of the config)
 
 The v0 checks come from `build_items.acceptance_checks`, factored out of `cmd_build` without
 changing it: a rebuild of v0 with the refactored code is byte-identical to `items_v0.jsonl`. They
 run with states W, R, Rx and Uk.
 
-| check | draft (239 problems) | expected after the verifier |
+| check | 2026-11-28 draft (239 problems) | final 2026-11-29 |
 |---|---|---|
-| n_lines | 958 (FAIL, needs 960) | 960 |
-| per_state_240 | W 240, R 240, Rx 240, Uk 238 (FAIL) | 240 each |
-| key_balanced | 479 / 479 (FAIL) | 480 / 480 |
+| n_lines | 958 (FAIL, needs 960) | PASS, 960 |
+| per_state_240 | W 240, R 240, Rx 240, Uk 238 (FAIL) | PASS, 240 each |
+| key_balanced | 479 / 479 (FAIL) | PASS, 480 / 480 |
 | integer_answers | PASS | PASS |
 | low_verified | PASS (no pending row is written) | PASS |
-| bins_matched | orca t0 7 vs 8 (FAIL) | all equal |
-| mean_words_gap_lt_3 | PASS (high 40.20, low 42.80) | PASS |
+| bins_matched | orca t0 7 vs 8 (FAIL) | PASS, all equal |
+| mean_words_gap_lt_3 | PASS (high 40.20, low 42.80) | PASS (high 40.23, low 42.64) |
 | v0_ids_and_fields_unchanged (v1) | PASS | PASS |
 | unique_ids (turn, row, text) (v1) | PASS | PASS |
 | scan_clean (v1) | PASS: only reviewed keeps remain | PASS |
 | rx_wrong_answer (v1) | PASS, 240 Rx turns | PASS |
 | student_answer_correct_field (v1) | Uk 238 (FAIL) | PASS |
-| **R vs Rx Llama token counts equal (≥ 95%)** | **PASS: 120 / 120 (100%)**, none unequal | PASS |
+| **R vs Rx Llama token counts equal (≥ 95%)** | **PASS: 120 / 120 (100%)**, none unequal | PASS, 120 / 120 |
 
-The four draft FAILs all come from the one missing low slot. A CPU dry run of the final path,
-with a fake verification file in scratch (not committed), gave all 13 PASS and 960 turns.
+The draft column is the 2026-11-28 build; the final column is the 2026-11-29 build (all 13 PASS,
+960 turns).
 
 Tokenizer: `meta-llama/Llama-3.1-8B-Instruct@0e9e39f2…` from the course cache, local files only,
 `add_special_tokens=False`, applied to the student message. This is the same loader that
 `build_items.token_gap` uses, and the same model and revision as `extract_states.py`.
 
-## 5. New turns for state extraction (S2b step 6, not run)
+## 5. New turns for state extraction (S2b step 6)
 
-`acl/items/items_v1_new_turn_ids.txt` lists the new turns: all Rx turns plus every turn of a
-replacement problem. Draft: 256 turns (232 Rx of surviving items + 24 for BM0241–BM0244).
-Final: 258 turns (+2 Uk turns for BM0245), × 3 prompts = **774 forward passes**. The command
-is in `acl/probe/run_extract_v1new.sbatch`. It writes NEW files,
-`states_llama_v1new_P{0,1,2}.npz`, and never touches the v0 state files.
+`acl/items/items_v1_new_turn_ids.txt` lists the 262 new turns: 240 Rx turns plus the 22 W/R/Uk
+turns of BM0241-BM0246. 262 x 3 prompts = **786 forward passes**. The command is
+`acl/probe/run_extract_v1new.sbatch`. It writes NEW files, `states_llama_v1new_P{0,1,2}.npz`,
+and never touches the v0 state files.
 
-Downstream: the v0 state files still contain the 5 dropped problems. Analyses on v1 must select
+Downstream: the v0 state files still contain the 6 dropped problems. Analyses on v1 must select
 rows by the turn_ids in `items_v1.jsonl`.

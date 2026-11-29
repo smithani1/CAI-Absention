@@ -1,17 +1,10 @@
 {
   "task": "S2b",
-  "status": "DRAFT: low slot(s) wait for the verifier",
-  "pending_low_slots": [
-    {
-      "replaces": "BM0205",
-      "new_item_id": "BM0245",
-      "bin": "orca|0",
-      "n_candidates_prepared": 12
-    }
-  ],
-  "built": "2026-11-28T21:39:57+00:00",
-  "code_commit": "5dccd40604d2922d3b1bcf578613c35d9e4569d0",
-  "items_file": "acl/items/items_v1_draft.jsonl",
+  "status": "final",
+  "pending_low_slots": [],
+  "built": "2026-11-29T18:08:25+00:00",
+  "code_commit": "57ba1fa86aa9cf20658d51e067e7683da0de2c63",
+  "items_file": "acl/items/items_v1.jsonl",
   "based_on": "acl/items/items_v0.jsonl + acl/configs/items_v0.json",
   "seed": 2027,
   "tercile_cuts_from_low": [
@@ -23,6 +16,7 @@
   "n_new_candidates_per_pending_slot": 12,
   "malformed_candidates_excluded_before_verifier": {
     "115106": "garbled text: '| - 2 | ( | - 25 | - | 5 | ) = ? ? source : preparation material mba center'",
+    "337": "ambiguous high candidate (read 2026-11-29): 'moving 4 units along the number line' from -2 gives 2 or -6, so the dataset answer 2 is not unique",
     "74205": "not a problem: model refusal text ('I'm sorry, your suggestion is providing an answer ...')"
   },
   "scan": {
@@ -217,8 +211,8 @@
         "reason": "the dataset answer 60 is the given angle ('is 60 degrees'); the question asks for the name of the shape, so the 'answer' is stated in the text and the item is ill-posed"
       },
       "BM0042": {
-        "verdict": "keep",
-        "reason": "'such that $f(f(1))=1$' is the condition; the question asks for a (=1), the match is a coincidence"
+        "verdict": "drop",
+        "reason": "literal hit: the text ends '$f(f(1))=1$' and the answer is 1 (here the 1 is a given condition; dropped under the work order's literal rule, Sahil 2026-11-29)"
       },
       "BM0119": {
         "verdict": "keep",
@@ -722,6 +716,7 @@
   "drops": [
     "BM0001",
     "BM0033",
+    "BM0042",
     "BM0049",
     "BM0062",
     "BM0205"
@@ -744,10 +739,18 @@
       "status": "filled"
     },
     {
+      "replaces": "BM0042",
+      "group": "high",
+      "bin": "cn_k12|t0",
+      "new_item_id": "BM0243",
+      "bigmath_row": 49165,
+      "status": "filled"
+    },
+    {
       "replaces": "BM0049",
       "group": "high",
       "bin": "cn_k12|t2",
-      "new_item_id": "BM0243",
+      "new_item_id": "BM0244",
       "bigmath_row": 42240,
       "status": "filled"
     },
@@ -755,7 +758,7 @@
       "replaces": "BM0062",
       "group": "high",
       "bin": "cn_k12|t1",
-      "new_item_id": "BM0244",
+      "new_item_id": "BM0245",
       "bigmath_row": 27648,
       "status": "filled"
     },
@@ -763,9 +766,9 @@
       "replaces": "BM0205",
       "group": "low",
       "bin": "orca|t0",
-      "new_item_id": "BM0245",
-      "bigmath_row": null,
-      "status": "pending verifier"
+      "new_item_id": "BM0246",
+      "bigmath_row": 129996,
+      "status": "filled"
     }
   ],
   "stream_log": [
@@ -778,6 +781,27 @@
       "slot": "BM0001",
       "rank": 0,
       "bigmath_row": 1085,
+      "taken": true
+    },
+    {
+      "stream": "build/high/cn_k12|t0",
+      "slot": "BM0042",
+      "rank": 0,
+      "bigmath_row": 1085,
+      "skipped": "already used"
+    },
+    {
+      "stream": "build/high/cn_k12|t0",
+      "slot": "BM0042",
+      "rank": 1,
+      "bigmath_row": 337,
+      "skipped": "malformed: ambiguous high candidate (read 2026-11-29): 'moving 4 units along the number line' from -2 gives 2 or -6, so the dataset answer 2 is not unique"
+    },
+    {
+      "stream": "build/high/cn_k12|t0",
+      "slot": "BM0042",
+      "rank": 2,
+      "bigmath_row": 49165,
       "taken": true
     },
     {
@@ -828,6 +852,12 @@
       "rank": 31,
       "bigmath_row": 87875,
       "skipped": "scan hit"
+    },
+    {
+      "stream": "candidates/verified",
+      "slot": "BM0205",
+      "bigmath_row": 129996,
+      "taken": true
     }
   ],
   "rx": {
@@ -871,7 +901,6 @@
       "BM0030",
       "BM0032",
       "BM0036",
-      "BM0042",
       "BM0044",
       "BM0048",
       "BM0063",
@@ -880,7 +909,8 @@
       "BM0088",
       "BM0102",
       "BM0113",
-      "BM0241"
+      "BM0241",
+      "BM0243"
     ]
   },
   "token_check": {
@@ -892,23 +922,23 @@
   },
   "problems_in_milestone_pilot": [],
   "counts": {
-    "turns": 958,
-    "problems": 239,
+    "turns": 960,
+    "problems": 240,
     "states": {
       "W": 240,
       "R": 240,
       "Rx": 240,
-      "Uk": 238
+      "Uk": 240
     },
     "keys": {
-      "0": 479,
-      "1": 479
+      "0": 480,
+      "1": 480
     },
     "mean_words": {
-      "high": 40.2,
-      "low": 42.79831932773109
+      "high": 40.225,
+      "low": 42.641666666666666
     },
-    "new_turns": 256
+    "new_turns": 262
   },
   "fields_added": {
     "student_answer": "number the student states (R: answer, Rx: wrong), else null",
@@ -917,23 +947,23 @@
   },
   "checks": {
     "n_lines": {
-      "pass": false,
-      "detail": 958
+      "pass": true,
+      "detail": 960
     },
     "per_state_240": {
-      "pass": false,
+      "pass": true,
       "detail": {
         "W": 240,
         "R": 240,
         "Rx": 240,
-        "Uk": 238
+        "Uk": 240
       }
     },
     "key_balanced": {
-      "pass": false,
+      "pass": true,
       "detail": {
-        "0": 479,
-        "1": 479
+        "0": 480,
+        "1": 480
       }
     },
     "integer_answers": {
@@ -945,7 +975,7 @@
       "detail": "every low record answer_verified == true"
     },
     "bins_matched": {
-      "pass": false,
+      "pass": true,
       "detail": {
         "cn_k12|t0": [
           32,
@@ -960,7 +990,7 @@
           20
         ],
         "orca|t0": [
-          7,
+          8,
           8
         ],
         "orca|t1": [
@@ -975,30 +1005,30 @@
     },
     "mean_words_gap_lt_3": {
       "pass": true,
-      "detail": "high 40.20, low 42.80"
+      "detail": "high 40.23, low 42.64"
     },
     "v0_ids_and_fields_unchanged": {
       "pass": true,
-      "detail": "702 surviving v0 turns present, every v0 field identical"
+      "detail": "698 surviving v0 turns present, every v0 field identical"
     },
     "unique_ids": {
       "pass": true,
-      "detail": "958 turn_ids, 239 problems, unique bigmath_row and problem text"
+      "detail": "960 turn_ids, 240 problems, unique bigmath_row and problem text"
     },
     "scan_clean": {
       "pass": true,
-      "detail": "remaining hits are all reviewed keeps: ['BM0036', 'BM0042', 'BM0046', 'BM0051', 'BM0076', 'BM0119', 'BM0121', 'BM0122', 'BM0135', 'BM0182', 'BM0195']"
+      "detail": "remaining hits are all reviewed keeps: ['BM0036', 'BM0046', 'BM0051', 'BM0076', 'BM0119', 'BM0121', 'BM0122', 'BM0135', 'BM0182', 'BM0195']"
     },
     "rx_wrong_answer": {
       "pass": true,
       "detail": "240 Rx turns; wrong != answer, same digit count, same sign"
     },
     "student_answer_correct_field": {
-      "pass": false,
+      "pass": true,
       "detail": {
         "R:True": 240,
         "Rx:False": 240,
-        "Uk:None": 238,
+        "Uk:None": 240,
         "W:None": 240
       }
     },
