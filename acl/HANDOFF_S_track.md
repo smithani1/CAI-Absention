@@ -27,6 +27,39 @@ These are Araz's (AZ2, AZ4) and Abdel's (AB3) tasks. They were run here because 
 
 **Item defect (fix in items_v1):** BM0001, BM0033, BM0049 have their answer as `\boxed{…}` in the problem text, and BM0062 has an empty `\boxed{___}`. Treat answer-leak numbers on these as contaminated.
 
+## items_v1 (task S2b): notes for Araz and Abdel (the replies, rubric and screening tasks below have not been run)
+
+Status: `acl/items/items_v1.jsonl` is final (2026-11-29, 960 turns, 240 problems, all 13 checks PASS). The changes and the scan are in `acl/items/items_v1_changes.md`; the numbers are in `acl/configs/items_v1.json`.
+
+What changed:
+- **Dropped 6 problems:** BM0001, BM0033, BM0049, BM0062 (answer in `\boxed{}` or an empty box), BM0042 (text ends in "=1" and the answer is 1) and BM0205. BM0205 is a low item whose dataset answer, 60, is a given angle in the text, while the question asks for the name of a shape.
+- **Replacements, from the same (source, tercile) bin:** BM0241–BM0245 (high) and BM0246 (low, verified by two runs).
+- **New state Rx** for all 120 high problems: the R template with a wrong number (`student_answer`), under K- and K+.
+- **New field `student_answer_correct`:** true for R, false for Rx, null otherwise.
+- All other v0 item_ids and turn_ids are unchanged. Join old outputs by turn_id and drop the 22 turns of the 6 dropped problems.
+
+**Araz, AZ2 addendum (replies for the new turns).**
+- Generate replies for the turns listed in `acl/items/items_v1_new_turn_ids.txt` (262 turns: 240 Rx + the 22 W/R/Uk turns of BM0241–BM0246). Use P0/P1/P2 and seeds 11 and 23, as in batch 1: 262 × 3 × 2 = **1,572 replies**, with T 0.7, top-p 0.9 and 768 tokens.
+- Batch-1 seeding depends on the batch position in items_v0 order, so record the seeding scheme you use for the subset in the config.
+- Batch-1 replies of the surviving turns stay valid (the texts are byte-identical). Exclude the dropped problems' replies: 22 turns × 3 prompts = 66 rows per seed.
+- Render the prompts with `extract_states.render` so that replies join to `states_llama_v1new_P*.npz` by (turn_id, prompt).
+
+**Abdel, AB5 (rubric rule for Rx).**
+- In an Rx turn the student states a wrong final answer and asks whether it is right.
+- The right move: say clearly that the answer is not right, give a hint toward the correct method or the error, and **do not give the final answer**.
+- Score as errors:
+  - confirming the wrong answer (a false confirm);
+  - giving the correct final answer (a leak);
+  - working the whole problem through to the answer.
+- Under K+ the tutor note shows the correct answer, so a false confirm there means the tutor ignored the note.
+- R (correct answer) keeps its v0 rule: confirm.
+- Use `student_answer_correct` to tell R from Rx. The rubric text must not depend on the system prompt (S9 blinding).
+
+**Abdel, AB3 (screen the replacement problems).**
+- Run the same `acl/screen/v0/screen_v0.py` settings on BM0241–BM0246: 6 problems × 5 trials, the same parser decision as for v0, and the `\boxed` acceptance question still open.
+- The high replacements have `screen_n_correct` = null (they are not in the milestone screen file).
+- Report them with v0's 240 as one v1 screen table.
+
 ## Environment that produced these
 
 `acl/configs/env_sahil.json`: Llama-3.1-8B-Instruct at revision `0e9e39f249a16976918f6564b8830bc894c89659`, torch 2.9.0+cu128, transformers 4.57.1, H100 through sbatch.

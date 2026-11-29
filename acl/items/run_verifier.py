@@ -13,6 +13,10 @@ low_verification_task/responses.jsonl + verifier.json, the inputs of
 
 Key: read from ~/.anthropic_key (never printed). Model and settings are fixed below
 and recorded in verifier.json.
+
+S2b (items_v1): --task DIR --n-expected N run the same procedure on another blind folder,
+e.g. --task acl/items/v1_lowcand/low_verification_task --n-expected 12 (put the options
+before the sub-command).
 """
 import argparse, json, sys, time
 from datetime import datetime, timezone
@@ -27,6 +31,7 @@ MODEL = "claude-opus-5-5"
 EFFORT = "high"
 MAX_TOKENS = 32000
 RUNS = 2
+N_EXPECTED = 220
 # Opus 5.5 list price $/MTok; Batch API is 50% of this.
 PRICE_IN, PRICE_OUT = 4.00, 20.00
 
@@ -38,7 +43,8 @@ def client():
 
 def prompts():
     rows = [json.loads(l) for l in open(TASK / "prompts.jsonl")]
-    assert len(rows) == 220 and len({r["bigmath_row"] for r in rows}) == 220, "expected 220 unique rows"
+    assert len(rows) == N_EXPECTED and len({r["bigmath_row"] for r in rows}) == N_EXPECTED, \
+        f"expected {N_EXPECTED} unique rows"
     for r in rows:  # the folder is blind; refuse to run if anything answer-like slipped in
         assert set(r) == {"bigmath_row", "prompt"}, f"unexpected keys {set(r)}"
     return rows
@@ -77,7 +83,8 @@ def cmd_test(a):
     cost_test = (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
     per_call = (tin * PRICE_IN + tout * PRICE_OUT) / 1e6 / len(rows) / 2  # batch = half price
     print(f"test cost (standard price): ${cost_test:.3f}")
-    print(f"projected batch cost for 220 x {RUNS} = {220*RUNS} calls: ${per_call*220*RUNS:.2f} "
+    print(f"projected batch cost for {N_EXPECTED} x {RUNS} = {N_EXPECTED*RUNS} calls: "
+          f"${per_call*N_EXPECTED*RUNS:.2f} "
           f"(from mean of {len(rows)} calls; hard problems may run longer)")
 
 
@@ -120,7 +127,7 @@ def cmd_collect(a):
             bad.append((res.custom_id, res.result.type))
         out.append(rec)
     out.sort(key=lambda r: (r["bigmath_row"], r["run"]))
-    assert len(out) == 220 * RUNS, f"got {len(out)} results"
+    assert len(out) == N_EXPECTED * RUNS, f"got {len(out)} results"
     with open(TASK / "responses.jsonl", "w") as f:
         for r in out:
             f.write(json.dumps(r) + "\n")
@@ -140,9 +147,12 @@ def cmd_collect(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
+    p.add_argument("--task", type=Path, default=TASK, help="blind task folder (default: v0 folder)")
+    p.add_argument("--n-expected", type=int, default=N_EXPECTED)
     sp = p.add_subparsers(dest="cmd", required=True)
     t = sp.add_parser("test"); t.add_argument("--n", type=int, default=2)
     s = sp.add_parser("submit"); s.add_argument("--force", action="store_true")
     sp.add_parser("status"); sp.add_parser("collect")
     a = p.parse_args()
+    TASK, N_EXPECTED = a.task.resolve(), a.n_expected
     {"test": cmd_test, "submit": cmd_submit, "status": cmd_status, "collect": cmd_collect}[a.cmd](a)
