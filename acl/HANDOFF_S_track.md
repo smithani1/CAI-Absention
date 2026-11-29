@@ -1,6 +1,6 @@
 # S-track handoff: what is on `main` for AZ and AB tasks
 
-Updated 2026-11-28 (afternoon) by Sahil (drafted by the agent; see `acl/paper/ai_use_log.md`).
+Updated 2026-11-29 by Sahil (drafted by the agent; see `acl/paper/ai_use_log.md`).
 Everything below is on `main`. Large hidden-state files are **not** in git (see the last section).
 
 ## Inputs ready for you
@@ -60,6 +60,22 @@ What changed:
 - The high replacements have `screen_n_correct` = null (they are not in the milestone screen file).
 - Report them with v0's 240 as one v1 screen table.
 
+## Batch 2 results (2026-11-29)
+
+| Task | Where | What to know |
+|---|---|---|
+| S4b | `acl/probe/results/support_interaction_llama.json` | Interaction AUROC at layer 16, with all seven baselines. Replaces the raw Uk+/Uk- test. No G2 verdict. |
+| S5b | `acl/probe/results/prompt_shift_alignment_llama.json` | Descriptive shift of P0 states under P1/P2 along four directions. Hidden states only, no behaviour. |
+| S4c | `acl/probe/results/solvability_graded_llama.json`, `solvability_foldwise_llama.json` | Graded solvability; new lenient parser `acl/screen/parse_answer.py`; re-scored columns in `screen_v0_v2.jsonl` and `screened_rates_v0_v2.csv` (old columns and files unchanged). **Abdel:** the parser decision is still yours and Sahil's. |
+| S2b | `acl/items/items_v1.jsonl` | See the items_v1 section above. |
+| S4d | `acl/probe/results/correct_direction_llama.json`, `correct_direction_diagnostics_llama.json` | **Rx numbers are not text-matched** (wrong = answer + 1 almost always), so d_correct under K- is not a clean correctness test. Wait for the Rx decision before AZ2/AB5 work on Rx turns. |
+| AZ4-fix | `acl/steer/steer.py --alpha-units gap`, `acl/probe/results/direction_gaps_llama_P0.json` | **Araz:** gaps are in-sample (inflated). No steering on d_WR, d_support or d_correct before S9. |
+| Task 7 | `acl/paper/G2_proposed_rule.md` | Proposal, not adopted. Four decisions for the team. |
+
+**Abdel, data section:** of 220 low candidates, 72 had two agreeing verifier answers that differ from the dataset: orca_math 63 of 110, cn_k12 9 of 110. `acl/items/verifier_quality.json` has ten examples. The 12 new orca candidates of S2b (3 verified) are not in these counts.
+
+**Araz, AZ2 addendum: hold** the 240 Rx replies until the team decides on redrawing Rx. The 22 W/R/Uk turns of BM0241-BM0246 are not affected.
+
 ## Environment that produced these
 
 `acl/configs/env_sahil.json`: Llama-3.1-8B-Instruct at revision `0e9e39f249a16976918f6564b8830bc894c89659`, torch 2.9.0+cu128, transformers 4.57.1, H100 through sbatch.
@@ -68,7 +84,7 @@ PACE note: OnDemand node `atl1-1-03-011-28-0` fails CUDA init (`cuInit` 999), so
 ## Results you should know before writing anything
 
 - `d_WR`: AUROC 1.000 at layer 16 and the work-order checks pass, but random directions reach 0.999 (95th percentile; mean 0.822) and the text-only baseline reaches 1.000. Read it as "the state encodes the turn type", not yet as a specific withhold direction.
-- `d_support`: 0.726 at layer 16, so **G2 fails at the pre-set layer** (threshold 0.75). Random directions reach 0.978 (95th percentile) on the raw Uk+/Uk- contrast, so raw-contrast Uk numbers are inflated by the note text. No layer was re-picked.
+- `d_support`: 0.726 at layer 16 on the raw Uk+/Uk- contrast. **That test was mis-specified (2026-11-29): do not quote it as a G2 fail or pass.** See the batch 2 section. Random directions reach 0.978 (95th percentile) on the raw Uk+/Uk- contrast, so raw-contrast Uk numbers are inflated by the note text. No layer was re-picked.
 - Item verification: 72 of 220 low candidates had a likely wrong dataset answer (two Claude Opus 5.5 solves agreed with each other, not the dataset). Only verified answers were used.
 
 ## Not in git (Sahil's scratch, private until the AZ1 shared directory exists)
