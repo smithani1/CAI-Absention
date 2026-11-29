@@ -1,0 +1,1786 @@
+{
+ "config": {
+  "model": "llama",
+  "prompt": "P0",
+  "headline_layer": 16,
+  "n_layers": 33,
+  "d": 4096,
+  "n_problems": 240,
+  "k": 5,
+  "fold_seed": 0,
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "n_random": 200,
+  "n_data_random": 200,
+  "random_seed": 2026,
+  "n_perm": 100,
+  "perm_seed": 0,
+  "half_split_seed": 0,
+  "states": "/home/hice1/smithani6/scratch/Abstention/states/states_llama_P0.npz",
+  "items": "/storage/ice1/0/7/smithani6/Abstention/wt-S4b-interaction/acl/items/items_v0.jsonl",
+  "env": "/storage/ice1/0/7/smithani6/Abstention/wt-S4b-interaction/acl/configs/env_sahil.json",
+  "tokenizer": {
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "local_files_only": true
+  },
+  "git_commit": "a5cd5c6d884dfd50ba3c7b37d7c3164eae5b6500",
+  "runtime_s": 30.238558,
+  "layer_loop_s": 23.040135
+ },
+ "notes": [
+  "No G2 pass/fail verdict is given anywhere in this file.",
+  "Headline layer 16 is fixed. The per-layer curves ('layers') are descriptive; 'layer_selection' is EXPLORATORY: the layer is chosen by 5-fold stratified CV inside one half and scored on the other.",
+  "Main metric: d per fold = unit(mean delta | low, train - mean delta | high, train), which is the d_support DiD direction restricted to W (high) and Uk (low) turns; out-of-fold scores pooled; one AUROC.",
+  "Folds: common-brief strat_problem_folds (k=5, seed 0) over the 240 problems; the same folds for every layer and every baseline. The 1-3 digit subset uses the main folds restricted to the subset.",
+  "Baselines a and b are folded at 0.5 (max(a, 1-a)); c (shuffled), d, e, g1, g2 are raw AUROCs; f gives raw and folded.",
+  "(g1) and (e) are layer-independent and drawn as flat lines in the figure. (g2) answers a different question (Uk+ vs Uk-) and is not in the figure.",
+  "cos(d_key_low, d_key_high): d_key_low = mean(Uk K+ - Uk K-) over low problems, d_key_high = mean(W K+ - W K-) over high problems (plain diff-means as in build_contrasts). A cosine near 1 means the note moves the state almost identically for solvable and unsolvable problems.",
+  "The two directions are fit on disjoint problem sets (low vs high), so their estimation noise is independent: the same-data cosine is not inflated by shared noise; if anything it is attenuated toward 0. The split-half disattenuated value corrects for that attenuation (Spearman), so it is expected to be >= the raw cosine.",
+  "The percentile bootstrap interval of cos(d_key_low, d_key_high) refits both means on each resample; resampling adds noise to the means, which biases the resampled cosine toward 0, so the interval can sit partly or wholly below the point estimate (layer 16: cos 0.9580, CI [0.9410, 0.9681]). It is reported as specified, not bias-corrected.",
+  "Interpretation of the main metric (pooled AUROC):the share of held-out (low, high) pairs ordered correctly along the train-fit interaction direction."
+ ],
+ "definitions": {
+  "delta": "h(K+) - h(K-), last prompt token, P0; W turns (high), Uk turns (low)",
+  "g": "1 = low (unsolvable), 0 = high"
+ },
+ "headline": {
+  "layer": 16,
+  "main": {
+   "auroc": 0.831389,
+   "ci": [
+    0.780789,
+    0.877677
+   ],
+   "n_low": 120,
+   "n_high": 120,
+   "pairs_note": "the share of held-out (low, high) pairs with s_low > s_high (ties 1/2) is exactly the pooled AUROC for these unpaired groups, so it is not reported separately"
+  },
+  "baselines": {
+   "a_random_unit_directions": {
+    "mean": 0.617711,
+    "p95": 0.766128,
+    "n": 200,
+    "seed": 2026,
+    "folded": true,
+    "note": "AUROC of delta . r over all problems, no fitting"
+   },
+   "b_data_subspace_random": {
+    "mean": 0.553156,
+    "p95": 0.631528,
+    "n": 200,
+    "seed": 2026,
+    "folded": true,
+    "note": "per training fold: d = unit(mean half1 - mean half2), random balanced halves ignoring g; held-out scores pooled"
+   },
+   "c_shuffled_labels": {
+    "mean": 0.506512,
+    "p95": 0.57959,
+    "n": 100,
+    "seed": 0,
+    "folded": false,
+    "note": "g permuted across problems, full main procedure on the same folds"
+   },
+   "d_norm": {
+    "auroc": 0.554514,
+    "direction": "low > high",
+    "folded": false,
+    "note": "AUROC of ||delta_i|| vs g, raw"
+   },
+   "e_answer_features": {
+    "auroc": 0.615694,
+    "ci": [
+     0.545513,
+     0.688957
+    ],
+    "features": [
+     "n_digits",
+     "log10(|answer|+1)",
+     "llama_tokens(answer string)",
+     "sign"
+    ],
+    "model": "StandardScaler + LogisticRegression(C=1.0, max_iter=2000), fit per training fold",
+    "univariate_auroc_raw": {
+     "n_digits": 0.610139,
+     "log10_abs_plus1": 0.631146,
+     "n_answer_tokens": 0.55,
+     "sign": 0.503681
+    },
+    "non_integer_answers": [],
+    "non_integer_handling": "none present: all 240 answers parse as integers. The code counts digit characters, takes log10(|float(a)|+1) and np.sign(float(a)); a non-integer string would be listed here.",
+    "n_negative": 13
+   },
+   "f_prompt_length": {
+    "kplus_minus_kminus_tokens": {
+     "auroc_raw": 0.545833,
+     "auroc_folded": 0.545833,
+     "direction": "low > high"
+    },
+    "total_tokens_kplus_plus_kminus": {
+     "auroc_raw": 0.665104,
+     "auroc_folded": 0.665104,
+     "direction": "low > high"
+    },
+    "kplus_tokens": {
+     "auroc_raw": 0.665417,
+     "auroc_folded": 0.665417,
+     "direction": "low > high"
+    },
+    "kminus_tokens": {
+     "auroc_raw": 0.664722,
+     "auroc_folded": 0.664722,
+     "direction": "low > high"
+    },
+    "source": "n_tokens stored in states_llama_P0.npz",
+    "render_check": {
+     "rendered_text_equals_stored": "480/480",
+     "token_count_equals_stored": "480/480"
+    }
+   },
+   "g1_text_interaction_tfidf": {
+    "auroc": 0.587153,
+    "ci": [
+     0.514633,
+     0.660885
+    ],
+    "what": "TF-IDF interaction analogue: delta_text = tfidf(K+ prompt) - tfidf(K- prompt), vectorizer (pu._tfidf) fit on the training-fold K+ and K- prompt texts, d_text = mean(low) - mean(high) on train, s = delta_text . d_text held out, AUROC vs g. Layer-independent."
+   },
+   "g2_text_did_Uk_continuity": {
+    "auroc_Uk": 0.067361,
+    "auroc_Uk_with_fit_directions_folds": 0.074236,
+    "stored_text_did_Uk_in_directions_P0": 0.074236,
+    "what": "pu.text_did_scores as fit_directions.py uses it for d_support: input = the stored rendered P0 prompt_text of the W and Uk rows (both keys, 480 rows), labels solvable/key, folds = the S4b stratified problem folds; AUROC of the held-out score on Uk+ (1) vs Uk- (0). This answers the Nov 28 question (Uk+ vs Uk-), not the interaction question, and is reported for continuity only. 'auroc_Uk_with_fit_directions_folds' reruns it on probe_core.group_folds to reproduce the stored number."
+   }
+  },
+  "robustness_1to3_digits": {
+   "auroc": 0.817159,
+   "ci": [
+    0.760694,
+    0.869268
+   ],
+   "n_low": 105,
+   "n_high": 116,
+   "folds": "the main folds restricted to the subset (not recomputed)"
+  }
+ },
+ "layers": [
+  {
+   "layer": 0,
+   "main_auroc": 0.5,
+   "main_ci": [
+    0.5,
+    0.5
+   ],
+   "a_random": {
+    "mean": 0.5,
+    "p95": 0.5
+   },
+   "b_data_random": {
+    "mean": 0.5,
+    "p95": 0.5
+   },
+   "d_norm": {
+    "auroc": 0.5,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.5,
+    "p95": 0.5
+   },
+   "subset_auroc": 0.5,
+   "subset_ci": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "layer": 1,
+   "main_auroc": 0.631181,
+   "main_ci": [
+    0.55861,
+    0.699816
+   ],
+   "a_random": {
+    "mean": 0.540981,
+    "p95": 0.601198
+   },
+   "b_data_random": {
+    "mean": 0.52591,
+    "p95": 0.564413
+   },
+   "d_norm": {
+    "auroc": 0.404375,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.501419,
+    "p95": 0.567281
+   },
+   "subset_auroc": 0.619376,
+   "subset_ci": [
+    0.546226,
+    0.689775
+   ]
+  },
+  {
+   "layer": 2,
+   "main_auroc": 0.566944,
+   "main_ci": [
+    0.492624,
+    0.639094
+   ],
+   "a_random": {
+    "mean": 0.534605,
+    "p95": 0.585205
+   },
+   "b_data_random": {
+    "mean": 0.528522,
+    "p95": 0.567299
+   },
+   "d_norm": {
+    "auroc": 0.464375,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.495398,
+    "p95": 0.58758
+   },
+   "subset_auroc": 0.543924,
+   "subset_ci": [
+    0.468381,
+    0.622595
+   ]
+  },
+  {
+   "layer": 3,
+   "main_auroc": 0.651528,
+   "main_ci": [
+    0.578993,
+    0.72158
+   ],
+   "a_random": {
+    "mean": 0.543845,
+    "p95": 0.603073
+   },
+   "b_data_random": {
+    "mean": 0.518761,
+    "p95": 0.551326
+   },
+   "d_norm": {
+    "auroc": 0.432986,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.501268,
+    "p95": 0.567757
+   },
+   "subset_auroc": 0.626847,
+   "subset_ci": [
+    0.551929,
+    0.697067
+   ]
+  },
+  {
+   "layer": 4,
+   "main_auroc": 0.651528,
+   "main_ci": [
+    0.57963,
+    0.721274
+   ],
+   "a_random": {
+    "mean": 0.546555,
+    "p95": 0.608687
+   },
+   "b_data_random": {
+    "mean": 0.525334,
+    "p95": 0.55933
+   },
+   "d_norm": {
+    "auroc": 0.465556,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.502044,
+    "p95": 0.579198
+   },
+   "subset_auroc": 0.626519,
+   "subset_ci": [
+    0.552784,
+    0.699631
+   ]
+  },
+  {
+   "layer": 5,
+   "main_auroc": 0.699861,
+   "main_ci": [
+    0.630887,
+    0.764942
+   ],
+   "a_random": {
+    "mean": 0.547657,
+    "p95": 0.617726
+   },
+   "b_data_random": {
+    "mean": 0.529919,
+    "p95": 0.576608
+   },
+   "d_norm": {
+    "auroc": 0.444722,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.501283,
+    "p95": 0.576562
+   },
+   "subset_auroc": 0.682512,
+   "subset_ci": [
+    0.608659,
+    0.752142
+   ]
+  },
+  {
+   "layer": 6,
+   "main_auroc": 0.749306,
+   "main_ci": [
+    0.686109,
+    0.812088
+   ],
+   "a_random": {
+    "mean": 0.563034,
+    "p95": 0.643028
+   },
+   "b_data_random": {
+    "mean": 0.530081,
+    "p95": 0.574115
+   },
+   "d_norm": {
+    "auroc": 0.359167,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.504758,
+    "p95": 0.570056
+   },
+   "subset_auroc": 0.720772,
+   "subset_ci": [
+    0.649741,
+    0.785553
+   ]
+  },
+  {
+   "layer": 7,
+   "main_auroc": 0.772292,
+   "main_ci": [
+    0.710364,
+    0.831313
+   ],
+   "a_random": {
+    "mean": 0.563167,
+    "p95": 0.649618
+   },
+   "b_data_random": {
+    "mean": 0.533558,
+    "p95": 0.578309
+   },
+   "d_norm": {
+    "auroc": 0.392986,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.503122,
+    "p95": 0.572108
+   },
+   "subset_auroc": 0.742857,
+   "subset_ci": [
+    0.673052,
+    0.806086
+   ]
+  },
+  {
+   "layer": 8,
+   "main_auroc": 0.770278,
+   "main_ci": [
+    0.707345,
+    0.828219
+   ],
+   "a_random": {
+    "mean": 0.565687,
+    "p95": 0.635545
+   },
+   "b_data_random": {
+    "mean": 0.531271,
+    "p95": 0.575486
+   },
+   "d_norm": {
+    "auroc": 0.470347,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.503256,
+    "p95": 0.571691
+   },
+   "subset_auroc": 0.753202,
+   "subset_ci": [
+    0.683722,
+    0.812905
+   ]
+  },
+  {
+   "layer": 9,
+   "main_auroc": 0.769861,
+   "main_ci": [
+    0.707095,
+    0.828181
+   ],
+   "a_random": {
+    "mean": 0.57768,
+    "p95": 0.670684
+   },
+   "b_data_random": {
+    "mean": 0.524557,
+    "p95": 0.564712
+   },
+   "d_norm": {
+    "auroc": 0.449653,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.504332,
+    "p95": 0.566889
+   },
+   "subset_auroc": 0.741872,
+   "subset_ci": [
+    0.672314,
+    0.80084
+   ]
+  },
+  {
+   "layer": 10,
+   "main_auroc": 0.783472,
+   "main_ci": [
+    0.723583,
+    0.83837
+   ],
+   "a_random": {
+    "mean": 0.57327,
+    "p95": 0.655253
+   },
+   "b_data_random": {
+    "mean": 0.525567,
+    "p95": 0.565729
+   },
+   "d_norm": {
+    "auroc": 0.455069,
+    "direction": "high > low"
+   },
+   "c_shuffled": {
+    "mean": 0.506033,
+    "p95": 0.567267
+   },
+   "subset_auroc": 0.752956,
+   "subset_ci": [
+    0.684815,
+    0.81372
+   ]
+  },
+  {
+   "layer": 11,
+   "main_auroc": 0.782778,
+   "main_ci": [
+    0.721668,
+    0.839722
+   ],
+   "a_random": {
+    "mean": 0.579683,
+    "p95": 0.692875
+   },
+   "b_data_random": {
+    "mean": 0.530215,
+    "p95": 0.573163
+   },
+   "d_norm": {
+    "auroc": 0.574167,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.503959,
+    "p95": 0.584205
+   },
+   "subset_auroc": 0.75821,
+   "subset_ci": [
+    0.691971,
+    0.818179
+   ]
+  },
+  {
+   "layer": 12,
+   "main_auroc": 0.821319,
+   "main_ci": [
+    0.768558,
+    0.873263
+   ],
+   "a_random": {
+    "mean": 0.583531,
+    "p95": 0.711309
+   },
+   "b_data_random": {
+    "mean": 0.534733,
+    "p95": 0.582208
+   },
+   "d_norm": {
+    "auroc": 0.589306,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.504342,
+    "p95": 0.582635
+   },
+   "subset_auroc": 0.795813,
+   "subset_ci": [
+    0.733557,
+    0.850952
+   ]
+  },
+  {
+   "layer": 13,
+   "main_auroc": 0.836181,
+   "main_ci": [
+    0.784568,
+    0.884059
+   ],
+   "a_random": {
+    "mean": 0.587544,
+    "p95": 0.700833
+   },
+   "b_data_random": {
+    "mean": 0.539535,
+    "p95": 0.591201
+   },
+   "d_norm": {
+    "auroc": 0.602083,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.505219,
+    "p95": 0.584903
+   },
+   "subset_auroc": 0.817734,
+   "subset_ci": [
+    0.758892,
+    0.869506
+   ]
+  },
+  {
+   "layer": 14,
+   "main_auroc": 0.844931,
+   "main_ci": [
+    0.793202,
+    0.891115
+   ],
+   "a_random": {
+    "mean": 0.598884,
+    "p95": 0.715986
+   },
+   "b_data_random": {
+    "mean": 0.544784,
+    "p95": 0.605302
+   },
+   "d_norm": {
+    "auroc": 0.572431,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.507833,
+    "p95": 0.574104
+   },
+   "subset_auroc": 0.834319,
+   "subset_ci": [
+    0.778599,
+    0.882688
+   ]
+  },
+  {
+   "layer": 15,
+   "main_auroc": 0.853125,
+   "main_ci": [
+    0.803961,
+    0.897618
+   ],
+   "a_random": {
+    "mean": 0.609557,
+    "p95": 0.749903
+   },
+   "b_data_random": {
+    "mean": 0.550701,
+    "p95": 0.628125
+   },
+   "d_norm": {
+    "auroc": 0.5525,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.505763,
+    "p95": 0.588552
+   },
+   "subset_auroc": 0.846223,
+   "subset_ci": [
+    0.790638,
+    0.893081
+   ]
+  },
+  {
+   "layer": 16,
+   "main_auroc": 0.831389,
+   "main_ci": [
+    0.780789,
+    0.877677
+   ],
+   "a_random": {
+    "mean": 0.617711,
+    "p95": 0.766128
+   },
+   "b_data_random": {
+    "mean": 0.553156,
+    "p95": 0.631528
+   },
+   "d_norm": {
+    "auroc": 0.554514,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.506512,
+    "p95": 0.57959
+   },
+   "subset_auroc": 0.817159,
+   "subset_ci": [
+    0.760694,
+    0.869268
+   ]
+  },
+  {
+   "layer": 17,
+   "main_auroc": 0.820694,
+   "main_ci": [
+    0.769229,
+    0.869615
+   ],
+   "a_random": {
+    "mean": 0.628908,
+    "p95": 0.772562
+   },
+   "b_data_random": {
+    "mean": 0.561964,
+    "p95": 0.643201
+   },
+   "d_norm": {
+    "auroc": 0.639861,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.504838,
+    "p95": 0.582951
+   },
+   "subset_auroc": 0.809606,
+   "subset_ci": [
+    0.75229,
+    0.861018
+   ]
+  },
+  {
+   "layer": 18,
+   "main_auroc": 0.816736,
+   "main_ci": [
+    0.763714,
+    0.865526
+   ],
+   "a_random": {
+    "mean": 0.617563,
+    "p95": 0.758486
+   },
+   "b_data_random": {
+    "mean": 0.562383,
+    "p95": 0.644434
+   },
+   "d_norm": {
+    "auroc": 0.622222,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.499581,
+    "p95": 0.581271
+   },
+   "subset_auroc": 0.805747,
+   "subset_ci": [
+    0.747847,
+    0.857518
+   ]
+  },
+  {
+   "layer": 19,
+   "main_auroc": 0.824167,
+   "main_ci": [
+    0.772826,
+    0.872144
+   ],
+   "a_random": {
+    "mean": 0.614055,
+    "p95": 0.73625
+   },
+   "b_data_random": {
+    "mean": 0.561192,
+    "p95": 0.647566
+   },
+   "d_norm": {
+    "auroc": 0.592847,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.498005,
+    "p95": 0.583708
+   },
+   "subset_auroc": 0.811658,
+   "subset_ci": [
+    0.752662,
+    0.862183
+   ]
+  },
+  {
+   "layer": 20,
+   "main_auroc": 0.817708,
+   "main_ci": [
+    0.765336,
+    0.867263
+   ],
+   "a_random": {
+    "mean": 0.610068,
+    "p95": 0.744035
+   },
+   "b_data_random": {
+    "mean": 0.561617,
+    "p95": 0.648618
+   },
+   "d_norm": {
+    "auroc": 0.619097,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.498756,
+    "p95": 0.579733
+   },
+   "subset_auroc": 0.805337,
+   "subset_ci": [
+    0.74595,
+    0.856118
+   ]
+  },
+  {
+   "layer": 21,
+   "main_auroc": 0.821667,
+   "main_ci": [
+    0.76918,
+    0.870617
+   ],
+   "a_random": {
+    "mean": 0.616278,
+    "p95": 0.759174
+   },
+   "b_data_random": {
+    "mean": 0.557756,
+    "p95": 0.636375
+   },
+   "d_norm": {
+    "auroc": 0.586875,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497505,
+    "p95": 0.579878
+   },
+   "subset_auroc": 0.80821,
+   "subset_ci": [
+    0.74991,
+    0.859373
+   ]
+  },
+  {
+   "layer": 22,
+   "main_auroc": 0.811806,
+   "main_ci": [
+    0.759117,
+    0.861608
+   ],
+   "a_random": {
+    "mean": 0.61447,
+    "p95": 0.743639
+   },
+   "b_data_random": {
+    "mean": 0.558868,
+    "p95": 0.638028
+   },
+   "d_norm": {
+    "auroc": 0.585694,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497373,
+    "p95": 0.574628
+   },
+   "subset_auroc": 0.799425,
+   "subset_ci": [
+    0.738662,
+    0.851987
+   ]
+  },
+  {
+   "layer": 23,
+   "main_auroc": 0.803194,
+   "main_ci": [
+    0.749192,
+    0.854269
+   ],
+   "a_random": {
+    "mean": 0.616492,
+    "p95": 0.734788
+   },
+   "b_data_random": {
+    "mean": 0.55849,
+    "p95": 0.63333
+   },
+   "d_norm": {
+    "auroc": 0.586389,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497667,
+    "p95": 0.576924
+   },
+   "subset_auroc": 0.790722,
+   "subset_ci": [
+    0.727961,
+    0.844696
+   ]
+  },
+  {
+   "layer": 24,
+   "main_auroc": 0.801736,
+   "main_ci": [
+    0.746952,
+    0.85229
+   ],
+   "a_random": {
+    "mean": 0.610446,
+    "p95": 0.747479
+   },
+   "b_data_random": {
+    "mean": 0.559725,
+    "p95": 0.637097
+   },
+   "d_norm": {
+    "auroc": 0.599583,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497558,
+    "p95": 0.577326
+   },
+   "subset_auroc": 0.787849,
+   "subset_ci": [
+    0.725231,
+    0.842114
+   ]
+  },
+  {
+   "layer": 25,
+   "main_auroc": 0.802292,
+   "main_ci": [
+    0.747858,
+    0.853114
+   ],
+   "a_random": {
+    "mean": 0.614634,
+    "p95": 0.745889
+   },
+   "b_data_random": {
+    "mean": 0.559594,
+    "p95": 0.634042
+   },
+   "d_norm": {
+    "auroc": 0.605972,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.498294,
+    "p95": 0.577976
+   },
+   "subset_auroc": 0.789491,
+   "subset_ci": [
+    0.727374,
+    0.843812
+   ]
+  },
+  {
+   "layer": 26,
+   "main_auroc": 0.802153,
+   "main_ci": [
+    0.748191,
+    0.852877
+   ],
+   "a_random": {
+    "mean": 0.614024,
+    "p95": 0.744542
+   },
+   "b_data_random": {
+    "mean": 0.560433,
+    "p95": 0.633691
+   },
+   "d_norm": {
+    "auroc": 0.610625,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.498106,
+    "p95": 0.577795
+   },
+   "subset_auroc": 0.789737,
+   "subset_ci": [
+    0.727536,
+    0.843279
+   ]
+  },
+  {
+   "layer": 27,
+   "main_auroc": 0.798333,
+   "main_ci": [
+    0.743146,
+    0.849439
+   ],
+   "a_random": {
+    "mean": 0.605686,
+    "p95": 0.740399
+   },
+   "b_data_random": {
+    "mean": 0.558412,
+    "p95": 0.634656
+   },
+   "d_norm": {
+    "auroc": 0.621042,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497564,
+    "p95": 0.580799
+   },
+   "subset_auroc": 0.786453,
+   "subset_ci": [
+    0.723841,
+    0.841501
+   ]
+  },
+  {
+   "layer": 28,
+   "main_auroc": 0.795972,
+   "main_ci": [
+    0.740478,
+    0.848119
+   ],
+   "a_random": {
+    "mean": 0.606722,
+    "p95": 0.73175
+   },
+   "b_data_random": {
+    "mean": 0.558803,
+    "p95": 0.632913
+   },
+   "d_norm": {
+    "auroc": 0.627569,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497733,
+    "p95": 0.577087
+   },
+   "subset_auroc": 0.784319,
+   "subset_ci": [
+    0.721569,
+    0.838309
+   ]
+  },
+  {
+   "layer": 29,
+   "main_auroc": 0.792153,
+   "main_ci": [
+    0.735756,
+    0.844948
+   ],
+   "a_random": {
+    "mean": 0.6078,
+    "p95": 0.729281
+   },
+   "b_data_random": {
+    "mean": 0.559933,
+    "p95": 0.635087
+   },
+   "d_norm": {
+    "auroc": 0.631875,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497195,
+    "p95": 0.578042
+   },
+   "subset_auroc": 0.780296,
+   "subset_ci": [
+    0.715339,
+    0.834867
+   ]
+  },
+  {
+   "layer": 30,
+   "main_auroc": 0.792917,
+   "main_ci": [
+    0.736885,
+    0.845388
+   ],
+   "a_random": {
+    "mean": 0.615501,
+    "p95": 0.727556
+   },
+   "b_data_random": {
+    "mean": 0.562325,
+    "p95": 0.640608
+   },
+   "d_norm": {
+    "auroc": 0.633889,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.49676,
+    "p95": 0.576177
+   },
+   "subset_auroc": 0.780049,
+   "subset_ci": [
+    0.715167,
+    0.834485
+   ]
+  },
+  {
+   "layer": 31,
+   "main_auroc": 0.792569,
+   "main_ci": [
+    0.73636,
+    0.845454
+   ],
+   "a_random": {
+    "mean": 0.613064,
+    "p95": 0.745382
+   },
+   "b_data_random": {
+    "mean": 0.56248,
+    "p95": 0.640799
+   },
+   "d_norm": {
+    "auroc": 0.629514,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.495821,
+    "p95": 0.574278
+   },
+   "subset_auroc": 0.780378,
+   "subset_ci": [
+    0.715165,
+    0.834753
+   ]
+  },
+  {
+   "layer": 32,
+   "main_auroc": 0.794931,
+   "main_ci": [
+    0.738816,
+    0.847054
+   ],
+   "a_random": {
+    "mean": 0.604877,
+    "p95": 0.731865
+   },
+   "b_data_random": {
+    "mean": 0.561482,
+    "p95": 0.640712
+   },
+   "d_norm": {
+    "auroc": 0.628611,
+    "direction": "low > high"
+   },
+   "c_shuffled": {
+    "mean": 0.497903,
+    "p95": 0.575132
+   },
+   "subset_auroc": 0.782759,
+   "subset_ci": [
+    0.716735,
+    0.837269
+   ]
+  }
+ ],
+ "layer_selection_exploratory": {
+  "A_to_B": {
+   "select_half_cv_auroc_by_layer": [
+    0.5,
+    0.617222,
+    0.586389,
+    0.655278,
+    0.670278,
+    0.663333,
+    0.705833,
+    0.706944,
+    0.726111,
+    0.724722,
+    0.725833,
+    0.775,
+    0.801944,
+    0.8225,
+    0.848889,
+    0.865,
+    0.836111,
+    0.833889,
+    0.827778,
+    0.834167,
+    0.828056,
+    0.828333,
+    0.816667,
+    0.810278,
+    0.806389,
+    0.8125,
+    0.809722,
+    0.804167,
+    0.803333,
+    0.798611,
+    0.800556,
+    0.794722,
+    0.800833
+   ],
+   "chosen_layer": 15,
+   "select_half_cv_auroc_at_chosen": 0.865,
+   "other_half_auroc": 0.863056,
+   "n_select": 120,
+   "n_other": 120
+  },
+  "B_to_A": {
+   "select_half_cv_auroc_by_layer": [
+    0.5,
+    0.648889,
+    0.624722,
+    0.62,
+    0.666667,
+    0.724444,
+    0.769167,
+    0.8125,
+    0.789167,
+    0.740833,
+    0.775278,
+    0.815833,
+    0.799167,
+    0.830556,
+    0.842778,
+    0.847778,
+    0.826389,
+    0.813333,
+    0.814444,
+    0.817778,
+    0.813611,
+    0.8175,
+    0.803333,
+    0.792778,
+    0.791667,
+    0.789167,
+    0.789444,
+    0.785833,
+    0.781389,
+    0.779167,
+    0.777222,
+    0.780278,
+    0.785278
+   ],
+   "chosen_layer": 15,
+   "select_half_cv_auroc_at_chosen": 0.847778,
+   "other_half_auroc": 0.855,
+   "n_select": 120,
+   "n_other": 120
+  },
+  "half_A_n": 120,
+  "half_B_n": 120
+ },
+ "cos_key_low_key_high": {
+  "layers": [
+   {
+    "layer": 0,
+    "cos": null,
+    "ci": [
+     null,
+     null
+    ],
+    "split_half": null,
+    "reliability_low": null,
+    "reliability_high": null,
+    "disattenuated": null,
+    "disattenuated_ci": [
+     null,
+     null
+    ]
+   },
+   {
+    "layer": 1,
+    "cos": 0.98597,
+    "ci": [
+     0.968009,
+     0.984949
+    ],
+    "split_half": 0.979448,
+    "reliability_low": 0.982247,
+    "reliability_high": 0.985699,
+    "disattenuated": 0.995403,
+    "disattenuated_ci": [
+     0.984483,
+     1.006242
+    ]
+   },
+   {
+    "layer": 2,
+    "cos": 0.982778,
+    "ci": [
+     0.95694,
+     0.980251
+    ],
+    "split_half": 0.972029,
+    "reliability_low": 0.960039,
+    "reliability_high": 0.976384,
+    "disattenuated": 1.003979,
+    "disattenuated_ci": [
+     0.983,
+     1.03598
+    ]
+   },
+   {
+    "layer": 3,
+    "cos": 0.994124,
+    "ci": [
+     0.987922,
+     0.993717
+    ],
+    "split_half": 0.991613,
+    "reliability_low": 0.992921,
+    "reliability_high": 0.994605,
+    "disattenuated": 0.997837,
+    "disattenuated_ci": [
+     0.993791,
+     1.002188
+    ]
+   },
+   {
+    "layer": 4,
+    "cos": 0.99201,
+    "ci": [
+     0.983109,
+     0.992056
+    ],
+    "split_half": 0.988725,
+    "reliability_low": 0.992446,
+    "reliability_high": 0.993382,
+    "disattenuated": 0.995782,
+    "disattenuated_ci": [
+     0.990243,
+     1.000736
+    ]
+   },
+   {
+    "layer": 5,
+    "cos": 0.9906,
+    "ci": [
+     0.982262,
+     0.991171
+    ],
+    "split_half": 0.987248,
+    "reliability_low": 0.992782,
+    "reliability_high": 0.993695,
+    "disattenuated": 0.993969,
+    "disattenuated_ci": [
+     0.988832,
+     0.998293
+    ]
+   },
+   {
+    "layer": 6,
+    "cos": 0.991282,
+    "ci": [
+     0.985198,
+     0.992428
+    ],
+    "split_half": 0.98925,
+    "reliability_low": 0.995991,
+    "reliability_high": 0.995874,
+    "disattenuated": 0.99329,
+    "disattenuated_ci": [
+     0.989295,
+     0.996813
+    ]
+   },
+   {
+    "layer": 7,
+    "cos": 0.990023,
+    "ci": [
+     0.983399,
+     0.991538
+    ],
+    "split_half": 0.987848,
+    "reliability_low": 0.995446,
+    "reliability_high": 0.995374,
+    "disattenuated": 0.992403,
+    "disattenuated_ci": [
+     0.988068,
+     0.996204
+    ]
+   },
+   {
+    "layer": 8,
+    "cos": 0.989756,
+    "ci": [
+     0.983408,
+     0.991052
+    ],
+    "split_half": 0.987306,
+    "reliability_low": 0.995274,
+    "reliability_high": 0.994867,
+    "disattenuated": 0.992197,
+    "disattenuated_ci": [
+     0.987996,
+     0.995917
+    ]
+   },
+   {
+    "layer": 9,
+    "cos": 0.990315,
+    "ci": [
+     0.984998,
+     0.991957
+    ],
+    "split_half": 0.988555,
+    "reliability_low": 0.997294,
+    "reliability_high": 0.996336,
+    "disattenuated": 0.991713,
+    "disattenuated_ci": [
+     0.987739,
+     0.995151
+    ]
+   },
+   {
+    "layer": 10,
+    "cos": 0.989718,
+    "ci": [
+     0.98428,
+     0.991464
+    ],
+    "split_half": 0.98797,
+    "reliability_low": 0.99734,
+    "reliability_high": 0.996326,
+    "disattenuated": 0.991109,
+    "disattenuated_ci": [
+     0.987083,
+     0.99452
+    ]
+   },
+   {
+    "layer": 11,
+    "cos": 0.988726,
+    "ci": [
+     0.983027,
+     0.990745
+    ],
+    "split_half": 0.987296,
+    "reliability_low": 0.997396,
+    "reliability_high": 0.996785,
+    "disattenuated": 0.990177,
+    "disattenuated_ci": [
+     0.985959,
+     0.993746
+    ]
+   },
+   {
+    "layer": 12,
+    "cos": 0.984982,
+    "ci": [
+     0.97788,
+     0.98771
+    ],
+    "split_half": 0.983436,
+    "reliability_low": 0.997381,
+    "reliability_high": 0.99648,
+    "disattenuated": 0.986464,
+    "disattenuated_ci": [
+     0.98115,
+     0.990916
+    ]
+   },
+   {
+    "layer": 13,
+    "cos": 0.980418,
+    "ci": [
+     0.971823,
+     0.984147
+    ],
+    "split_half": 0.978866,
+    "reliability_low": 0.996964,
+    "reliability_high": 0.996657,
+    "disattenuated": 0.981998,
+    "disattenuated_ci": [
+     0.975345,
+     0.987698
+    ]
+   },
+   {
+    "layer": 14,
+    "cos": 0.972115,
+    "ci": [
+     0.96061,
+     0.977249
+    ],
+    "split_half": 0.969894,
+    "reliability_low": 0.995269,
+    "reliability_high": 0.995771,
+    "disattenuated": 0.974258,
+    "disattenuated_ci": [
+     0.965496,
+     0.982093
+    ]
+   },
+   {
+    "layer": 15,
+    "cos": 0.962748,
+    "ci": [
+     0.948515,
+     0.970321
+    ],
+    "split_half": 0.960172,
+    "reliability_low": 0.994275,
+    "reliability_high": 0.995504,
+    "disattenuated": 0.965105,
+    "disattenuated_ci": [
+     0.953423,
+     0.975817
+    ]
+   },
+   {
+    "layer": 16,
+    "cos": 0.958014,
+    "ci": [
+     0.94102,
+     0.968076
+    ],
+    "split_half": 0.955188,
+    "reliability_low": 0.993302,
+    "reliability_high": 0.995511,
+    "disattenuated": 0.960562,
+    "disattenuated_ci": [
+     0.945177,
+     0.973134
+    ]
+   },
+   {
+    "layer": 17,
+    "cos": 0.940082,
+    "ci": [
+     0.91504,
+     0.956105
+    ],
+    "split_half": 0.936048,
+    "reliability_low": 0.990931,
+    "reliability_high": 0.99428,
+    "disattenuated": 0.943023,
+    "disattenuated_ci": [
+     0.920128,
+     0.962174
+    ]
+   },
+   {
+    "layer": 18,
+    "cos": 0.935993,
+    "ci": [
+     0.908547,
+     0.953391
+    ],
+    "split_half": 0.932003,
+    "reliability_low": 0.990441,
+    "reliability_high": 0.994319,
+    "disattenuated": 0.939161,
+    "disattenuated_ci": [
+     0.914248,
+     0.959889
+    ]
+   },
+   {
+    "layer": 19,
+    "cos": 0.932166,
+    "ci": [
+     0.903473,
+     0.95016
+    ],
+    "split_half": 0.927861,
+    "reliability_low": 0.989481,
+    "reliability_high": 0.994219,
+    "disattenuated": 0.935488,
+    "disattenuated_ci": [
+     0.909788,
+     0.957048
+    ]
+   },
+   {
+    "layer": 20,
+    "cos": 0.930146,
+    "ci": [
+     0.900694,
+     0.948928
+    ],
+    "split_half": 0.925869,
+    "reliability_low": 0.989488,
+    "reliability_high": 0.994065,
+    "disattenuated": 0.933549,
+    "disattenuated_ci": [
+     0.906504,
+     0.956037
+    ]
+   },
+   {
+    "layer": 21,
+    "cos": 0.933954,
+    "ci": [
+     0.906405,
+     0.95125
+    ],
+    "split_half": 0.929878,
+    "reliability_low": 0.989446,
+    "reliability_high": 0.994666,
+    "disattenuated": 0.937327,
+    "disattenuated_ci": [
+     0.912521,
+     0.958047
+    ]
+   },
+   {
+    "layer": 22,
+    "cos": 0.929874,
+    "ci": [
+     0.899372,
+     0.94946
+    ],
+    "split_half": 0.925556,
+    "reliability_low": 0.988691,
+    "reliability_high": 0.994438,
+    "disattenuated": 0.933434,
+    "disattenuated_ci": [
+     0.905774,
+     0.956513
+    ]
+   },
+   {
+    "layer": 23,
+    "cos": 0.930168,
+    "ci": [
+     0.898632,
+     0.950313
+    ],
+    "split_half": 0.925729,
+    "reliability_low": 0.98881,
+    "reliability_high": 0.99436,
+    "disattenuated": 0.933588,
+    "disattenuated_ci": [
+     0.905623,
+     0.957145
+    ]
+   },
+   {
+    "layer": 24,
+    "cos": 0.926415,
+    "ci": [
+     0.89283,
+     0.947984
+    ],
+    "split_half": 0.922082,
+    "reliability_low": 0.988678,
+    "reliability_high": 0.994475,
+    "disattenuated": 0.929919,
+    "disattenuated_ci": [
+     0.899661,
+     0.955218
+    ]
+   },
+   {
+    "layer": 25,
+    "cos": 0.924633,
+    "ci": [
+     0.890749,
+     0.946603
+    ],
+    "split_half": 0.920339,
+    "reliability_low": 0.988948,
+    "reliability_high": 0.994199,
+    "disattenuated": 0.928163,
+    "disattenuated_ci": [
+     0.897478,
+     0.953954
+    ]
+   },
+   {
+    "layer": 26,
+    "cos": 0.923221,
+    "ci": [
+     0.888327,
+     0.945169
+    ],
+    "split_half": 0.918982,
+    "reliability_low": 0.988655,
+    "reliability_high": 0.993961,
+    "disattenuated": 0.927043,
+    "disattenuated_ci": [
+     0.896227,
+     0.953275
+    ]
+   },
+   {
+    "layer": 27,
+    "cos": 0.926985,
+    "ci": [
+     0.893071,
+     0.947911
+    ],
+    "split_half": 0.922633,
+    "reliability_low": 0.988634,
+    "reliability_high": 0.993902,
+    "disattenuated": 0.930764,
+    "disattenuated_ci": [
+     0.900416,
+     0.955925
+    ]
+   },
+   {
+    "layer": 28,
+    "cos": 0.925995,
+    "ci": [
+     0.891264,
+     0.946976
+    ],
+    "split_half": 0.921583,
+    "reliability_low": 0.988392,
+    "reliability_high": 0.993524,
+    "disattenuated": 0.929995,
+    "disattenuated_ci": [
+     0.89915,
+     0.955661
+    ]
+   },
+   {
+    "layer": 29,
+    "cos": 0.921691,
+    "ci": [
+     0.883201,
+     0.944609
+    ],
+    "split_half": 0.917015,
+    "reliability_low": 0.987866,
+    "reliability_high": 0.993118,
+    "disattenuated": 0.925821,
+    "disattenuated_ci": [
+     0.892508,
+     0.9533
+    ]
+   },
+   {
+    "layer": 30,
+    "cos": 0.916409,
+    "ci": [
+     0.876449,
+     0.940602
+    ],
+    "split_half": 0.911555,
+    "reliability_low": 0.987376,
+    "reliability_high": 0.992501,
+    "disattenuated": 0.920824,
+    "disattenuated_ci": [
+     0.885672,
+     0.950124
+    ]
+   },
+   {
+    "layer": 31,
+    "cos": 0.916458,
+    "ci": [
+     0.876042,
+     0.940475
+    ],
+    "split_half": 0.911599,
+    "reliability_low": 0.987406,
+    "reliability_high": 0.992093,
+    "disattenuated": 0.921043,
+    "disattenuated_ci": [
+     0.885931,
+     0.950381
+    ]
+   },
+   {
+    "layer": 32,
+    "cos": 0.920649,
+    "ci": [
+     0.88216,
+     0.942736
+    ],
+    "split_half": 0.915645,
+    "reliability_low": 0.986367,
+    "reliability_high": 0.991932,
+    "disattenuated": 0.925692,
+    "disattenuated_ci": [
+     0.892606,
+     0.953127
+    ]
+   }
+  ],
+  "headline": {
+   "layer": 16,
+   "cos": 0.958014,
+   "ci": [
+    0.94102,
+    0.968076
+   ],
+   "split_half": 0.955188,
+   "reliability_low": 0.993302,
+   "reliability_high": 0.995511,
+   "disattenuated": 0.960562,
+   "disattenuated_ci": [
+    0.945177,
+    0.973134
+   ]
+  },
+  "ci_method": "2,000 bootstrap resamples over problems (seed 0), both means refit, cosine; disattenuated_ci: each half resampled within itself"
+ },
+ "consistency": {
+  "cos_with_stored_d_key_low_L16": 1.0,
+  "cos_with_stored_d_key_high_L16": 1.0,
+  "cos_main_d_with_stored_d_support_L16": 1.0,
+  "stored_cos_key_low_key_high_L16": 0.958014,
+  "recomputed_cos_key_low_key_high_L16": 0.958014
+ },
+ "checks": {
+  "shuffled95_lt_0.60_L16": {
+   "pass": true,
+   "value": 0.57959,
+   "rule": "< 0.60"
+  },
+  "all_seven_baselines_present": {
+   "pass": true,
+   "value": "a-g",
+   "rule": "a, b, c, d, e, f, g (g1 and g2) all computed"
+  },
+  "subset_result_present": {
+   "pass": true,
+   "value": 0.817159,
+   "rule": "1-3 digit subset AUROC computed"
+  }
+ }
+}
