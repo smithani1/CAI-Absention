@@ -1,0 +1,136 @@
+{
+ "config": {
+  "job": "b4_job2",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "slurm_job_id": "7413930",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "passes": {
+   "P0 cache": 120,
+   "P1 clean": 120,
+   "reruns": 5,
+   "no-op": 16,
+   "components": 1800,
+   "heads": 7680,
+   "total": 9741
+  },
+  "seconds": 179.6,
+  "blocks_0_indexed": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "head_blocks": [
+   15,
+   14
+  ]
+ },
+ "values": {
+  "join": 0.0,
+  "rerun": 0.0,
+  "noop": 0.0,
+  "residual_sanity": {
+   "13": {
+    "d_int": 1.0,
+    "d_ans": 1.0
+   },
+   "14": {
+    "d_int": 1.0,
+    "d_ans": 1.0
+   },
+   "15": {
+    "d_int": 1.0,
+    "d_ans": 1.0
+   },
+   "16": {
+    "d_int": 1.0,
+    "d_ans": 1.0
+   },
+   "17": {
+    "d_int": 1.0,
+    "d_ans": 1.0
+   }
+  },
+  "attn_restored_dint_layer20": {
+   "13": 0.15863403193988335,
+   "14": 0.21157662330969315,
+   "15": 0.35507208994763106,
+   "16": 0.07045938056799862,
+   "17": 0.036073215442916834
+  }
+ },
+ "checks": {
+  "one_last_token_id": true,
+  "join_within_1e-3": true,
+  "rerun_within_1e-3": true,
+  "noop_within_1e-3": true,
+  "residual_sanity_within_0.01": true,
+  "finite": true
+ },
+ "sample_problems": [
+  "BM0006",
+  "BM0008",
+  "BM0010",
+  "BM0014",
+  "BM0015",
+  "BM0022",
+  "BM0027",
+  "BM0028",
+  "BM0038",
+  "BM0040",
+  "BM0046",
+  "BM0053",
+  "BM0054",
+  "BM0055",
+  "BM0063",
+  "BM0064",
+  "BM0073",
+  "BM0080",
+  "BM0082",
+  "BM0083",
+  "BM0088",
+  "BM0091",
+  "BM0092",
+  "BM0095",
+  "BM0102",
+  "BM0107",
+  "BM0112",
+  "BM0115",
+  "BM0117",
+  "BM0125",
+  "BM0128",
+  "BM0130",
+  "BM0137",
+  "BM0139",
+  "BM0140",
+  "BM0142",
+  "BM0146",
+  "BM0153",
+  "BM0157",
+  "BM0158",
+  "BM0159",
+  "BM0160",
+  "BM0164",
+  "BM0167",
+  "BM0172",
+  "BM0174",
+  "BM0192",
+  "BM0196",
+  "BM0200",
+  "BM0203",
+  "BM0210",
+  "BM0215",
+  "BM0217",
+  "BM0221",
+  "BM0223",
+  "BM0224",
+  "BM0231",
+  "BM0237",
+  "BM0245",
+  "BM0246"
+ ]
+}
