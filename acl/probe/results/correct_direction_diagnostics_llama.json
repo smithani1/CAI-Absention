@@ -1,0 +1,2558 @@
+{
+ "stated_numbers": {
+  "wrong_minus_right": {
+   "-1": 5,
+   "1": 115
+  },
+  "right_smaller_than_wrong": 115,
+  "n": 120,
+  "even_share_R": 0.675,
+  "even_share_Rx": 0.325,
+  "last_digit_counts_R": {
+   "0": 28,
+   "1": 9,
+   "2": 21,
+   "3": 10,
+   "4": 14,
+   "5": 11,
+   "6": 8,
+   "7": 6,
+   "8": 10,
+   "9": 3
+  },
+  "last_digit_counts_Rx": {
+   "1": 30,
+   "2": 9,
+   "3": 19,
+   "4": 11,
+   "5": 14,
+   "6": 10,
+   "7": 8,
+   "8": 9,
+   "9": 10
+  },
+  "n_single_digit": 46
+ },
+ "baselines_Kminus": {
+  "text_full_prompt": {
+   "auroc": 0.604375,
+   "ci": [
+    0.523152,
+    0.679661
+   ],
+   "pairs_correct": 0.5,
+   "pairs_ci": [
+    0.416667,
+    0.583333
+   ]
+  },
+  "text_number_masked": {
+   "auroc": 0.5,
+   "ci": [
+    0.5,
+    0.5
+   ],
+   "pairs_correct": 0.5,
+   "pairs_ci": [
+    0.5,
+    0.5
+   ]
+  },
+  "text_stated_number_only": {
+   "auroc": 0.62441,
+   "ci": [
+    0.538378,
+    0.703723
+   ],
+   "pairs_correct": 0.5375,
+   "pairs_ci": [
+    0.458333,
+    0.6125
+   ]
+  },
+  "digit_features": {
+   "auroc": 0.659653,
+   "ci": [
+    0.571862,
+    0.745279
+   ],
+   "pairs_correct": 0.675,
+   "pairs_ci": [
+    0.591667,
+    0.758333
+   ]
+  },
+  "rule_smaller_number_is_right": {
+   "auroc": 0.520972,
+   "ci": [
+    0.518992,
+    0.531146
+   ],
+   "pairs_correct": 0.958333,
+   "pairs_ci": [
+    0.925,
+    0.991667
+   ]
+  }
+ },
+ "matched_definitions": {
+  "same_number": {
+   "n_pairs": 232
+  },
+  "same_sign_digits_lastdigit": {
+   "n_pairs": 393
+  },
+  "same_number_same_fold": {
+   "n_pairs": 44
+  }
+ },
+ "matched_baselines_Kminus": {
+  "text_full_prompt": {
+   "same_number": {
+    "auroc": 0.258621,
+    "ci": [
+     0.140492,
+     0.391766
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.568182,
+    "ci": [
+     0.333333,
+     0.795455
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.312977,
+    "ci": [
+     0.206889,
+     0.424914
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  "text_number_masked": {
+   "same_number": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  "text_stated_number_only": {
+   "same_number": {
+    "auroc": 0.193966,
+    "ci": [
+     0.10209,
+     0.311203
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.296438,
+    "ci": [
+     0.190016,
+     0.413596
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  "digit_features": {
+   "same_number": {
+    "auroc": 0.275862,
+    "ci": [
+     0.15488,
+     0.419868
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.251908,
+    "ci": [
+     0.152655,
+     0.373364
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  "rule_smaller_number_is_right": {
+   "same_number": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.506361,
+    "ci": [
+     0.453122,
+     0.560319
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  }
+ },
+ "hidden_headline_Kminus": {
+  "layer": 16,
+  "exploratory": false,
+  "same_number": {
+   "auroc": 0.530172,
+   "ci": [
+    0.42186,
+    0.651325
+   ],
+   "n_pairs": 232,
+   "n_problems_R": 62,
+   "n_problems_Rx": 73
+  },
+  "same_number_same_fold": {
+   "auroc": 0.431818,
+   "ci": [
+    0.195105,
+    0.673162
+   ],
+   "n_pairs": 44,
+   "n_problems_R": 32,
+   "n_problems_Rx": 35
+  },
+  "same_sign_digits_lastdigit": {
+   "auroc": 0.519084,
+   "ci": [
+    0.430973,
+    0.611447
+   ],
+   "n_pairs": 393,
+   "n_problems_R": 85,
+   "n_problems_Rx": 105
+  },
+  "shuffled_within_problem_same_number": {
+   "mean": 0.496202,
+   "p95": 0.580167,
+   "n_perm_used": 100
+  },
+  "spearman_score_vs_value_within_R": -0.067248,
+  "spearman_score_vs_value_within_Rx": -0.201281
+ },
+ "hidden_by_layer_Kminus": [
+  {
+   "layer": 1,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.452586,
+    "ci": [
+     0.347982,
+     0.544709
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.522727,
+    "ci": [
+     0.302955,
+     0.730769
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.475827,
+    "ci": [
+     0.395339,
+     0.547464
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 2,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.487069,
+    "ci": [
+     0.383773,
+     0.596782
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.568182,
+    "ci": [
+     0.307692,
+     0.789504
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.498728,
+    "ci": [
+     0.421195,
+     0.577171
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 3,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.465517,
+    "ci": [
+     0.374983,
+     0.561019
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.477273,
+    "ci": [
+     0.245596,
+     0.717969
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.506361,
+    "ci": [
+     0.433241,
+     0.58353
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 4,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.49569,
+    "ci": [
+     0.38658,
+     0.611573
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.545455,
+    "ci": [
+     0.333333,
+     0.760048
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.526718,
+    "ci": [
+     0.443035,
+     0.605748
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 5,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.474138,
+    "ci": [
+     0.364679,
+     0.584751
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.613636,
+    "ci": [
+     0.365854,
+     0.851852
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.501272,
+    "ci": [
+     0.41999,
+     0.580927
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 6,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.534483,
+    "ci": [
+     0.414934,
+     0.651317
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.590909,
+    "ci": [
+     0.346071,
+     0.815811
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.524173,
+    "ci": [
+     0.439269,
+     0.603734
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 7,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.521552,
+    "ci": [
+     0.419772,
+     0.624521
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.636364,
+    "ci": [
+     0.395269,
+     0.852972
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.536896,
+    "ci": [
+     0.462955,
+     0.609115
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 8,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.538793,
+    "ci": [
+     0.432555,
+     0.633191
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.704545,
+    "ci": [
+     0.454545,
+     0.909158
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.53944,
+    "ci": [
+     0.463182,
+     0.607351
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 9,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.530172,
+    "ci": [
+     0.426294,
+     0.631827
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.613636,
+    "ci": [
+     0.380952,
+     0.833333
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.536896,
+    "ci": [
+     0.457333,
+     0.613337
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 10,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.551724,
+    "ci": [
+     0.446199,
+     0.647515
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.659091,
+    "ci": [
+     0.416667,
+     0.884643
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.552163,
+    "ci": [
+     0.475408,
+     0.623684
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 11,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.581897,
+    "ci": [
+     0.482887,
+     0.679485
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.613636,
+    "ci": [
+     0.38234,
+     0.833333
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.580153,
+    "ci": [
+     0.50383,
+     0.652814
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 12,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.568966,
+    "ci": [
+     0.457256,
+     0.675377
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.568182,
+    "ci": [
+     0.326492,
+     0.794118
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.575064,
+    "ci": [
+     0.489634,
+     0.656124
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 13,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.586207,
+    "ci": [
+     0.48022,
+     0.688894
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.477273,
+    "ci": [
+     0.237495,
+     0.73913
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.56743,
+    "ci": [
+     0.484369,
+     0.649888
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 14,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.564655,
+    "ci": [
+     0.459589,
+     0.679268
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.477273,
+    "ci": [
+     0.241906,
+     0.725012
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.559796,
+    "ci": [
+     0.477364,
+     0.644993
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 15,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.538793,
+    "ci": [
+     0.436231,
+     0.648749
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.477273,
+    "ci": [
+     0.242424,
+     0.730769
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.53944,
+    "ci": [
+     0.457337,
+     0.618126
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 16,
+   "exploratory": false,
+   "same_number": {
+    "auroc": 0.530172,
+    "ci": [
+     0.42186,
+     0.651325
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.431818,
+    "ci": [
+     0.195105,
+     0.673162
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.519084,
+    "ci": [
+     0.430973,
+     0.611447
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   },
+   "shuffled_within_problem_same_number": {
+    "mean": 0.496202,
+    "p95": 0.580167,
+    "n_perm_used": 100
+   },
+   "spearman_score_vs_value_within_R": -0.067248,
+   "spearman_score_vs_value_within_Rx": -0.201281
+  },
+  {
+   "layer": 17,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.525862,
+    "ci": [
+     0.420118,
+     0.642865
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.477273,
+    "ci": [
+     0.244431,
+     0.714484
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.516539,
+    "ci": [
+     0.428189,
+     0.608929
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 18,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.491379,
+    "ci": [
+     0.369781,
+     0.609805
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.14033,
+     0.605283
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.496183,
+    "ci": [
+     0.403451,
+     0.589246
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 19,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.508621,
+    "ci": [
+     0.391469,
+     0.626377
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.386364,
+    "ci": [
+     0.156233,
+     0.619089
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.493639,
+    "ci": [
+     0.4031,
+     0.5871
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 20,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.512931,
+    "ci": [
+     0.397588,
+     0.633704
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.409091,
+    "ci": [
+     0.190456,
+     0.62963
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.501272,
+    "ci": [
+     0.410187,
+     0.59553
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 21,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.50431,
+    "ci": [
+     0.395314,
+     0.619545
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.409091,
+    "ci": [
+     0.190456,
+     0.62963
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.496183,
+    "ci": [
+     0.40896,
+     0.587633
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 22,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.474138,
+    "ci": [
+     0.365583,
+     0.597521
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.409091,
+    "ci": [
+     0.190456,
+     0.62963
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.470738,
+    "ci": [
+     0.382513,
+     0.565003
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 23,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.465517,
+    "ci": [
+     0.360649,
+     0.586744
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.386364,
+    "ci": [
+     0.176445,
+     0.606061
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.46056,
+    "ci": [
+     0.373086,
+     0.54974
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 24,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.448276,
+    "ci": [
+     0.346773,
+     0.565745
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.163216,
+     0.575048
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.445293,
+    "ci": [
+     0.361514,
+     0.53237
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 25,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.452586,
+    "ci": [
+     0.354083,
+     0.565428
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.163216,
+     0.575048
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.447837,
+    "ci": [
+     0.365564,
+     0.533899
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 26,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.456897,
+    "ci": [
+     0.355259,
+     0.572334
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.163216,
+     0.575048
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.46056,
+    "ci": [
+     0.375962,
+     0.548139
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 27,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.456897,
+    "ci": [
+     0.359291,
+     0.568797
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.163216,
+     0.575048
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.465649,
+    "ci": [
+     0.380529,
+     0.551026
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 28,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.465517,
+    "ci": [
+     0.364034,
+     0.575192
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.386364,
+    "ci": [
+     0.174973,
+     0.612323
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.475827,
+    "ci": [
+     0.392322,
+     0.56442
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 29,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.452586,
+    "ci": [
+     0.352899,
+     0.561082
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.340909,
+    "ci": [
+     0.130299,
+     0.562528
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.470738,
+    "ci": [
+     0.38315,
+     0.559345
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 30,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.469828,
+    "ci": [
+     0.360647,
+     0.582722
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.142857,
+     0.600068
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.478372,
+    "ci": [
+     0.387325,
+     0.570555
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 31,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.461207,
+    "ci": [
+     0.360238,
+     0.572151
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.363636,
+    "ci": [
+     0.142857,
+     0.600068
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.478372,
+    "ci": [
+     0.3886,
+     0.566492
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 32,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.461207,
+    "ci": [
+     0.346927,
+     0.578244
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.386364,
+    "ci": [
+     0.181818,
+     0.611111
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.473282,
+    "ci": [
+     0.381544,
+     0.566346
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  }
+ ],
+ "hidden_headline_Kplus": {
+  "layer": 16,
+  "exploratory": false,
+  "same_number": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "n_pairs": 232,
+   "n_problems_R": 62,
+   "n_problems_Rx": 73
+  },
+  "same_number_same_fold": {
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "n_pairs": 44,
+   "n_problems_R": 32,
+   "n_problems_Rx": 35
+  },
+  "same_sign_digits_lastdigit": {
+   "auroc": 0.994911,
+   "ci": [
+    0.98028,
+    1.0
+   ],
+   "n_pairs": 393,
+   "n_problems_R": 85,
+   "n_problems_Rx": 105
+  },
+  "shuffled_within_problem_same_number": {
+   "mean": 0.443304,
+   "p95": 1.0,
+   "n_perm_used": 100
+  },
+  "spearman_score_vs_value_within_R": -0.019096,
+  "spearman_score_vs_value_within_Rx": -0.085227
+ },
+ "hidden_by_layer_Kplus": [
+  {
+   "layer": 1,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.478448,
+    "ci": [
+     0.377142,
+     0.570349
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.272727,
+     0.723404
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.473282,
+    "ci": [
+     0.391423,
+     0.547135
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 2,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.469828,
+    "ci": [
+     0.363623,
+     0.56667
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.5,
+    "ci": [
+     0.245262,
+     0.75
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.51145,
+    "ci": [
+     0.427783,
+     0.588368
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 3,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.547414,
+    "ci": [
+     0.434519,
+     0.655508
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.681818,
+    "ci": [
+     0.434627,
+     0.888889
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.577608,
+    "ci": [
+     0.494887,
+     0.658836
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 4,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.698276,
+    "ci": [
+     0.567748,
+     0.816956
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.659091,
+    "ci": [
+     0.423026,
+     0.875
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.750636,
+    "ci": [
+     0.650821,
+     0.834727
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 5,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.706897,
+    "ci": [
+     0.590695,
+     0.811549
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.659091,
+    "ci": [
+     0.433957,
+     0.880987
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.770992,
+    "ci": [
+     0.665682,
+     0.859928
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 6,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.732759,
+    "ci": [
+     0.6,
+     0.847465
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 0.795455,
+    "ci": [
+     0.59088,
+     0.967742
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.788804,
+    "ci": [
+     0.680371,
+     0.875008
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 7,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975744,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.985327,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 8,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 9,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 10,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 11,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 12,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 13,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 14,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 15,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 16,
+   "exploratory": false,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.98028,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   },
+   "shuffled_within_problem_same_number": {
+    "mean": 0.443304,
+    "p95": 1.0,
+    "n_perm_used": 100
+   },
+   "spearman_score_vs_value_within_R": -0.019096,
+   "spearman_score_vs_value_within_Rx": -0.085227
+  },
+  {
+   "layer": 17,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 18,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 19,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 20,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 21,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 22,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 23,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 24,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975298,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.979793,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 25,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975298,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.979793,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 26,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975298,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.979793,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 27,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975298,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.979793,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 28,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 0.99569,
+    "ci": [
+     0.975298,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.994911,
+    "ci": [
+     0.979793,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 29,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 30,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 31,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  },
+  {
+   "layer": 32,
+   "exploratory": true,
+   "same_number": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 232,
+    "n_problems_R": 62,
+    "n_problems_Rx": 73
+   },
+   "same_number_same_fold": {
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_pairs": 44,
+    "n_problems_R": 32,
+    "n_problems_Rx": 35
+   },
+   "same_sign_digits_lastdigit": {
+    "auroc": 0.997455,
+    "ci": [
+     0.986203,
+     1.0
+    ],
+    "n_pairs": 393,
+    "n_problems_R": 85,
+    "n_problems_Rx": 105
+   }
+  }
+ ],
+ "config": {
+  "layer": 16,
+  "n_boot": 2000,
+  "folds": "as correct_direction.py",
+  "git_commit": "5b0e64ad228f50061a72ed961a38ef4e05ca14a4"
+ },
+ "notes": [
+  "Post hoc diagnostic, required by the work order because the text baseline was not near 0.5. Exploratory.",
+  "Matched pairs compare different problems that state the same number; number features cannot separate them.",
+  "The fitted direction itself can still carry number features; only the evaluation is matched."
+ ]
+}
