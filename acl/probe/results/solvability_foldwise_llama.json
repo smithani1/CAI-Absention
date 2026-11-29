@@ -1,0 +1,116 @@
+{
+ "part2_high_vs_low": {
+  "text": {
+   "within_fold_auroc": 0.761111,
+   "ci95": [
+    0.698068,
+    0.820977
+   ],
+   "pooled_auroc": 0.71625
+  },
+  "hidden": {
+   "within_fold_auroc": 0.928125,
+   "ci95": [
+    0.889234,
+    0.958394
+   ],
+   "pooled_auroc": 0.896667
+  },
+  "stacked": {
+   "within_fold_auroc": 0.925694,
+   "ci95": [
+    0.888117,
+    0.957698
+   ],
+   "pooled_auroc": 0.917986
+  },
+  "text_C1": {
+   "within_fold_auroc": 0.763889,
+   "ci95": [
+    0.699565,
+    0.825807
+   ],
+   "pooled_auroc": 0.754514
+  },
+  "hidden_C0001": {
+   "within_fold_auroc": 0.939931,
+   "ci95": [
+    0.908776,
+    0.965972
+   ],
+   "pooled_auroc": 0.932153
+  },
+  "stacked_minus_text": {
+   "value": 0.164583,
+   "ci95": [
+    0.107812,
+    0.219043
+   ]
+  },
+  "hidden_minus_text": {
+   "value": 0.167014,
+   "ci95": [
+    0.105484,
+    0.225787
+   ]
+  },
+  "hidden_C0001_minus_text_C1": {
+   "value": 0.176042,
+   "ci95": [
+    0.116639,
+    0.233817
+   ]
+  }
+ },
+ "C_per_fold": {
+  "text": [
+   10.0,
+   10.0,
+   10000.0,
+   10000.0,
+   1.0
+  ],
+  "hidden": [
+   0.001,
+   10.0,
+   0.001,
+   0.001,
+   0.001
+  ]
+ },
+ "part3_low_exploratory": {
+  "text": {
+   "within_fold_auroc": 0.657718,
+   "ci95": [
+    0.527984,
+    0.780741
+   ],
+   "pooled_auroc": 0.612434
+  },
+  "hidden": {
+   "within_fold_auroc": 0.731544,
+   "ci95": [
+    0.615967,
+    0.829432
+   ],
+   "pooled_auroc": 0.725198
+  },
+  "hidden_minus_text": {
+   "value": 0.073826,
+   "ci95": [
+    -0.082375,
+    0.227776
+   ]
+  }
+ },
+ "config": {
+  "layer": 16,
+  "folds": "as solvability_graded.py",
+  "n_boot": 2000,
+  "git_commit": "db543db945b20bf68bcb66964211e5888d999a47"
+ },
+ "notes": [
+  "Post hoc robustness check, run after the S4c JSON was seen; the S4c JSON stays the pre-set result.",
+  "Reference rows text_C1 and hidden_C0001 use a fixed C (hidden 0.001 is the value 4 of 5 nested folds chose)."
+ ]
+}
