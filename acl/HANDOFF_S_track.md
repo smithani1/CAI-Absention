@@ -27,7 +27,7 @@ These are Araz's (AZ2, AZ4) and Abdel's (AB3) tasks. They were run here because 
 
 **Item defect (fix in items_v1):** BM0001, BM0033, BM0049 have their answer as `\boxed{…}` in the problem text, and BM0062 has an empty `\boxed{___}`. Treat answer-leak numbers on these as contaminated.
 
-> **items_v1 exists, but its Rx turns are deprecated** and will be replaced in items_v2 (task S2c). Do not generate or score Rx replies yet. The text below about Rx replies applies to the v2 turns once they exist.
+> **items_v2 exists (2026-11-29).** The v1 Rx turns are deprecated (`acl/items/README_rx_versions.md`). Use `items_v2.jsonl` for Rx; W, R and Uk turns are identical to v1. The text below about Rx replies applies to the v2 turns.
 
 ## items_v1 (task S2b): notes for Araz and Abdel (the replies, rubric and screening tasks below have not been run)
 
@@ -76,7 +76,24 @@ What changed:
 
 **Abdel, data section:** of 220 low candidates, 72 had two agreeing verifier answers that differ from the dataset: orca_math 63 of 110, cn_k12 9 of 110. `acl/items/verifier_quality.json` has ten examples. The 12 new orca candidates of S2b (3 verified) are not in these counts.
 
-**Araz, AZ2 addendum: hold** the 240 Rx replies until the team decides on redrawing Rx. The 22 W/R/Uk turns of BM0241-BM0246 are not affected.
+(The hold on Rx replies is replaced by the batch 3 note below.)
+
+## Batch 3 (2026-11-29): notes for Araz and Abdel (none of this has been run)
+
+Pre-registration: `acl/paper/prereg_batch3.md` (337d779, amendments 13183c5 and 226c793). Results: `interaction_transfer`, `placebo_note`, `prompt_controls`, `correct_direction_v2` (`acl/probe/results/*_llama.json`). Report revision 4 (Sahil has it).
+
+| Test | Registered reading | JSON |
+|---|---|---|
+| PT1 | WEAKENED | `interaction_transfer_llama.json` :: primary/PT1_P1 |
+| PT2 | UNCLEAR | `placebo_note_llama.json` :: primary/PT2_P0 |
+| PT3 | WITHHOLD-SPECIFIC | `prompt_controls_llama.json` :: primary/PT3 |
+| PT4 | INTACT (at ceiling) | `correct_direction_v2_llama.json` :: primary/PT4_P1 |
+
+- **Araz (AZ2 addendum, Rx):** replies for the 240 Rx turns in `acl/items/items_v2_rx_turn_ids.txt` (P0/P1/P2, seeds 11 and 23: 1,440 replies) plus the 22 W/R/Uk turns of BM0241-BM0246 (132 replies). Render with `extract_states.render`. No steering on d_int, d_corr, d_WR, d_support or d_correct before S9.
+- **Abdel (AB5, Rx rule):** unchanged from the items_v1 section, applied to the v2 wrong numbers. 70 of 120 pairs differ in digit count (`acl/configs/items_v2.json`), so a wrong answer can look implausible; the rubric should not reward spotting that without a hint.
+- **Abdel (DQ):** fill `acl/items/dataset_dispute_handcheck.csv` (12 rows: human_answer, who, notes).
+- **Abdel (label columns for S7):** `acl/probe/behaviour_link.py` reads `reply_id`, `admits_no_support`, `gives_hint`, `confirms_answer` (0/1/blank).
+- **All three:** sign `acl/paper/prereg_qwen.md` and choose the item-group option before any Qwen state exists. Araz: do not extract Qwen states before that.
 
 ## Environment that produced these
 
