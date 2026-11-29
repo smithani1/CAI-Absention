@@ -200,3 +200,12 @@ Implementation, fixed now:
   112/120 (93.3%). It is kept, will be reported as it comes out, and goes to Sahil before GPU job 2. Negative answers borrow without changing the in-context token count.
 - **Natural gap.** Measuring half is primary (confirmed); the fitting-half version and the raw unscaled shift with its interval are reported next to it.
 - **GPU work** is split: job 1 (S4e notes, six prompts on W/R/Uk turns), job 2 (v2 Rx turns under nine prompts, after the check above).
+
+---
+
+## Amendment 2 (2026-11-29, before any Rx state is extracted)
+
+Sahil accepts the 112/120 R-vs-Rx token-count result as a documented exception to the 95% check (v2 draw, seed 2029). PT4 keeps all 120
+problems as registered. An exploratory sensitivity result without the 8 unequal pairs (BM0031, BM0038, BM0072, BM0073, BM0096, BM0098,
+BM0106, BM0109) is reported next to it. GPU jobs approved by Sahil with exact counts: job 1 = 5,788 passes, job 2 = 2,183 passes.
+At the time of this amendment PT1 had been computed (it uses no Rx state); PT2, PT3 and PT4 had not.
