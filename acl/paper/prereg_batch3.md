@@ -126,3 +126,77 @@ stops.
 
 **Stop conditions** (from the order): last-token-id assertion, sign assertion, S2c chance-level check, placebo note length check, any
 shuffled-label 95th percentile above 0.60 at layer 16 in a primary analysis.
+
+---
+
+## Amendment 1 (2026-11-29, before any batch 3 state or analysis exists)
+
+Trigger: the S2c chance-level check failed on the original whole-group derangement (digit features 0.333, text 0.114;
+`acl/configs/items_v2_FAILED_chance_check.json`). No Rx state was extracted from that draft. Sahil's decisions, verbatim:
+
+```
+DECISIONS
+
+1. Rx redraw: use the same-fold rule, with three changes. Commit them as a dated amendment to
+   acl/paper/prereg_batch3.md before any Rx state is extracted. PT4 itself is unchanged.
+
+   a. Blocks, not just folds. The split-half rule would reintroduce the leak across halves.
+      Split each of the 5 registered folds into 2 sub-blocks (stratified, seed 2029), giving 10
+      blocks of about 12 high problems. Half A = sub-block 0 of every fold, half B = sub-block 1.
+      Draw each wrong answer from another problem in the SAME BLOCK. Write "cv_fold", "half"
+      and "block" into items_v2.jsonl. Every later analysis that touches R or Rx must use these
+      folds and halves. The 5 folds themselves do not change, so PT4's folds stay as registered.
+
+   b. Group by (sign, number of TOKENS of the answer), not by digit count. A 1-3 digit number
+      is one token for this tokenizer, so most problems fall in one group, borrowing becomes
+      rare, and the token-count check holds by construction. Report how many problems still
+      borrow and how many pairs differ in digit count. Differing digit counts are acceptable:
+      the number distributions of R and Rx are still identical inside every block.
+
+   c. Constrained randomization for "is smaller". Redraw the permutation (seeds 2029, 2030, ...)
+      until: no fixed point; wrong value differs from the right value; the share of problems
+      whose wrong answer is smaller than the right one is within [0.47, 0.53] overall and
+      within [0.33, 0.67] in every block. This constraint uses only the numbers, never a hidden
+      state or a model output. Record how many draws it took and the final seed.
+
+   Acceptance check, amended: digit features without "is smaller" and TF-IDF text, each
+   cross-validated on the registered folds, within [0.45, 0.55]. "Is smaller" is a pair-level
+   property and is controlled by constraint c; report its share, do not run it as a classifier
+   gate. Reason for the amendment, to state in the file: with 120 pairs the sampling noise of a
+   proportion is about 0.046, so the original band was too tight for that feature, and the
+   original whole-group derangement let numbers seen in training folds reappear in test folds.
+
+   Do not change the fold assignment and do not drop PT4.
+
+2. Yes, carry on now with everything that does not use Rx: S5c (PT1), PREREG-QWEN, DQ, S7-prep,
+   then S4e. The stop condition applied only to extracting Rx states.
+   Split the GPU work into two jobs: job 1 now for the new notes (S4e) and the six new system
+   prompts on the W, R and Uk turns (S5d); job 2 for the v2 Rx turns under all nine prompts,
+   after the amended S2c check passes. Send me the exact pass counts before each job.
+
+3. Natural gap: the measuring half is correct, as you pre-registered. The direction is fit on
+   the other half, so the gap on the measuring half is out-of-sample and unbiased; the
+   fitting-half gap is inflated. My split-half sentence was wrong on that point. Keep the
+   measuring half as primary, report the fitting-half version as a secondary column, and also
+   report the raw shift (no scaling) with its interval, because the gap is small and the ratio
+   will be noisy. PT3's reading depends on the sign and interval of contrast C1, which does
+   not depend on the scaling.
+```
+
+Reasons, as Sahil states them: with 120 pairs the sampling noise of a proportion is about 0.046, so the original band was too tight for "is smaller";
+and the original whole-group derangement let numbers seen in training folds reappear in test folds.
+
+Implementation, fixed now:
+- **Sub-blocks.** All 240 problems get cv_fold (the registered folds), half and block. Within each fold and group, problems sorted by id are shuffled (one
+  rng, seed 2029, folds in order, high then low) and cut in two; first part = half A (sub-block 0), second = half B. block = 2 x cv_fold + half.
+- **Scope.** Analyses that touch R or Rx turns use these halves. PT3 and the S5d shift analyses include R turns, so they use these halves
+  in place of pu.half_split seed 0. The folds do not change. PT1 and PT2 use folds only.
+- **Draw.** For seed s = 2029, 2030, ...: one rng; blocks in order; in each block, groups (sign, Llama tokens of the answer string) in sorted order; a group with no
+  valid permutation is merged into the largest other group of the block (before any draw); rejection-sample a permutation with no fixed point and no equal value. The
+  first seed whose "wrong < right" share is in [0.47, 0.53] overall and in [0.33, 0.67] in every block is used.
+- **Gates.** Digit features (value, digits, last digit, parity) and TF-IDF text on the registered folds, AUROC within [0.45, 0.55].
+- **Known before drawing.** Four high answers have two tokens and a positive sign (BM0106, BM0098, BM0038, BM0031) and they fall in four different folds, so each must borrow under any
+  same-block rule. Each borrow makes two problems differ in token count. So the v1 check "R and Rx token counts equal for >= 95%" can reach at most
+  112/120 (93.3%). It is kept, will be reported as it comes out, and goes to Sahil before GPU job 2. Negative answers borrow without changing the in-context token count.
+- **Natural gap.** Measuring half is primary (confirmed); the fitting-half version and the raw unscaled shift with its interval are reported next to it.
+- **GPU work** is split: job 1 (S4e notes, six prompts on W/R/Uk turns), job 2 (v2 Rx turns under nine prompts, after the check above).
