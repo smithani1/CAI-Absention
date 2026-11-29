@@ -1,0 +1,109 @@
+{
+ "config": {
+  "job": "b4_job1",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16, stored float16",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "slurm_job_id": "7413823",
+  "passes": 2229,
+  "low_rx": true,
+  "files": [
+   "states_llama_b4kn_N1.npz",
+   "states_llama_b4kn_N2.npz",
+   "states_llama_b4kn_P1a.npz",
+   "states_llama_b4kn_P1b.npz",
+   "states_llama_b4kn_P1c.npz",
+   "states_llama_b4kn_PA.npz",
+   "states_llama_b4nonote_P0.npz",
+   "states_llama_b4nonote_P1.npz",
+   "states_llama_b4lowrx_P0.npz"
+  ],
+  "seconds": 56.0,
+  "date_string": "26 Jul 2024"
+ },
+ "token_lengths": {
+  "b4kn|N1": {
+   "n": 240,
+   "mean_tokens": 147.69583333333333,
+   "min": 105,
+   "max": 339
+  },
+  "b4kn|N2": {
+   "n": 240,
+   "mean_tokens": 149.69583333333333,
+   "min": 107,
+   "max": 341
+  },
+  "b4kn|P1a": {
+   "n": 240,
+   "mean_tokens": 150.69583333333333,
+   "min": 108,
+   "max": 342
+  },
+  "b4kn|P1b": {
+   "n": 240,
+   "mean_tokens": 152.69583333333333,
+   "min": 110,
+   "max": 344
+  },
+  "b4kn|P1c": {
+   "n": 240,
+   "mean_tokens": 153.69583333333333,
+   "min": 111,
+   "max": 345
+  },
+  "b4kn|PA": {
+   "n": 240,
+   "mean_tokens": 143.69583333333333,
+   "min": 101,
+   "max": 335
+  },
+  "b4nonote|P0": {
+   "n": 240,
+   "mean_tokens": 127.61666666666666,
+   "min": 85,
+   "max": 318
+  },
+  "b4nonote|P1": {
+   "n": 240,
+   "mean_tokens": 132.61666666666667,
+   "min": 90,
+   "max": 323
+  },
+  "b4lowrx|P0": {
+   "n": 240,
+   "mean_tokens": 146.875,
+   "min": 100,
+   "max": 330
+  }
+ },
+ "checks": {
+  "one_last_token_id": {
+   "pass": true,
+   "detail": "[271]"
+  },
+  "no_nan": {
+   "pass": true,
+   "detail": "0"
+  },
+  "layer16_norm_range": {
+   "pass": true,
+   "detail": "min 7.63 median 8.34 max 9.80"
+  },
+  "rerun_within_1e-3": {
+   "pass": true,
+   "detail": "15 reruns, max 0.00e+00"
+  },
+  "join_within_1e-3": {
+   "pass": true,
+   "detail": "54 passes, max 0.00e+00"
+  },
+  "n_prompts": {
+   "pass": true,
+   "detail": "2160"
+  }
+ }
+}

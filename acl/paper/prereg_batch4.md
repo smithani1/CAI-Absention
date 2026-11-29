@@ -135,3 +135,12 @@ low-group R and Rx turns so that B4-6 (ii) can be read.
 - **B4-6 (ii).** High minus low uses all 120 pairs per group (primary), and the equal-digit pairs of each group (secondary). The "equal-digit result" in the rule is the high group's 50 pairs, as the order names them. The wrong-answer rule, the
   plausibility features and the folds are the same in both groups.
 - **Low-group caveat fixed in advance.** Low problems differ from high ones in more than solvability (orca_math and cn_k12 shares are matched, but the problems are harder to read), so a high-low difference is not only about knowledge.
+
+---
+
+## Amendment 2 (2026-11-29, before the rerun of job 2)
+
+Job 2 (7413824, commit 53ef781) failed its join check: clean P0 and P1 states differ from the stored ones by up to 0.625 (limit 1e-3), in all 120 conversations. Reruns, no-op and residual sanity were exact. The stop rule applied; its
+patched states were not analysed. Two things were seen: the per-layer differences between its clean states and the stored ones (the diagnosis), and the job log's attention effects along d_int at hidden layer 20 (0.16, 0.21, 0.36, 0.07, 0.04 for blocks 13-17), which pick the head blocks. Likely cause:
+the script called the model without the attention mask (and without the key-value cache) that the extraction passes. Sahil approved one rerun of the same 9,741 passes with the extraction's call. The join check
+now runs right after the 240 clean passes and aborts the job if it fails. Nothing else changes: same sample, blocks, components, rule, seeds. The rerun writes new files (`*_r2`); the failed run stays on disk and is not used. The head blocks are chosen again from the rerun.

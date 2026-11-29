@@ -5,7 +5,7 @@ Sample: 6 low + 6 high problems per registered fold (60), W (high) / Uk (low) tu
 of the same conversation under P0, of one component of one block (0-indexed model.layers[13..17]):
   resid = block output (hidden_states[L+1]), attn = self_attn output, mlp = mlp output; heads = one 128-wide slice of the o_proj input.
 Heads: the two attention blocks with the largest restored along d_int at hidden layer 20 (prereg), chosen in this job with fold-wise P0 directions from the stored states.
-Saved: fp16 hidden states 1..32 at the last token for every run -> states_llama_b4patch.npz (components), states_llama_b4patch_heads.npz. Not in git.
+Saved: fp16 hidden states 1..32 at the last token for every run -> states_llama_b4patch_r2.npz (components), states_llama_b4patch_r2_heads.npz. Not in git.
 Checks (exit 1): last-token id; clean P0 and P1 states equal the stored ones within 1e-3; 5 reruns within 1e-3; no-op patch within 1e-3; residual patch restores 1 +/- 0.01 at L+1.
 --count prints the exact number of passes; --smoke runs the component part on a tiny random Llama on CPU (hook test, no GPU).
 """
@@ -73,7 +73,7 @@ def run(model, ids, hooks, patch=None, rec=False):
     import torch
     hooks.patch, hooks.recording, hooks.rec = patch, rec, {}
     with torch.no_grad():
-        model.model(input_ids=ids, use_cache=False)
+        model.model(input_ids=ids, attention_mask=torch.ones_like(ids))      # mask passed and cache left at its default, exactly as in extract_states.forward (run 7413824 omitted both and failed the join check)
     hooks.patch, hooks.recording = None, False
     return torch.stack(hooks.hs, 0).float().cpu().numpy(), hooks.rec
 
@@ -101,7 +101,7 @@ def main():
         return smoke()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     import transformers
-    fs = [os.path.join(a.out, "states_llama_b4patch.npz"), os.path.join(a.out, "states_llama_b4patch_heads.npz")]
+    fs = [os.path.join(a.out, "states_llama_b4patch_r2.npz"), os.path.join(a.out, "states_llama_b4patch_r2_heads.npz")]
     for f in fs:
         if os.path.exists(f):
             sys.exit(f"refusing to overwrite {f}")
@@ -118,6 +118,9 @@ def main():
         s, r = run(model, e0, hooks, rec=True); S0.append(s); rec.append(r); S1.append(run(model, e1, hooks)[0])
     S0, S1 = np.stack(S0), np.stack(S1)
     join = max(float(np.abs(S.astype(np.float16).astype(np.float32) - st.get(tid, q)[:, 1:].astype(np.float32)).max()) for q, S in (("P0", S0), ("P1", S1)))
+    print(f"join check after {2 * n_conv} clean passes: {join:.2e}", flush=True)
+    if not join <= 1e-3:
+        sys.exit("ABORT: join check failed after the clean passes; nothing else was run and nothing was saved")
     rerun = max(float(np.abs(run(model, enc["P1"][i], hooks)[0] - S1[i]).max()) for i in np.linspace(0, n_conv - 1, 5).astype(int))
     r1 = {}
     s, r1 = run(model, enc["P1"][0], hooks, rec=True)
@@ -145,7 +148,7 @@ def main():
            "residual_sanity_within_0.01": all(abs(v - 1) <= .01 for s in san.values() for v in s.values()), "finite": bool(np.isfinite(Hh).all() and all(np.isfinite(v).all() for v in C.values()))}
     json.dump({"config": {"job": "b4_job2", "model": mid, "revision": rev, "gpu": torch.cuda.get_device_name(0), "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "torch": torch.__version__, "transformers": transformers.__version__,
                           "passes": count(n_conv), "seconds": round(time.time() - t0, 1), "blocks_0_indexed": BLOCKS, "head_blocks": top}, "values": {"join": join, "rerun": rerun, "noop": noop, "residual_sanity": san, "attn_restored_dint_layer20": eff}, "checks": chk,
-               "sample_problems": [str(P.items[i]) for i in sel]}, open(os.path.join(b3.REPO, "acl/configs/patch_llama_b4_job2.json"), "w"), indent=1)
+               "sample_problems": [str(P.items[i]) for i in sel]}, open(os.path.join(b3.REPO, "acl/configs/patch_llama_b4_job2_r2.json"), "w"), indent=1)
     print(chk); sys.exit(0 if all(chk.values()) else 1)
 
 
