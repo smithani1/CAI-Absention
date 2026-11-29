@@ -27,6 +27,8 @@ These are Araz's (AZ2, AZ4) and Abdel's (AB3) tasks. They were run here because 
 
 **Item defect (fix in items_v1):** BM0001, BM0033, BM0049 have their answer as `\boxed{…}` in the problem text, and BM0062 has an empty `\boxed{___}`. Treat answer-leak numbers on these as contaminated.
 
+> **items_v1 exists, but its Rx turns are deprecated** and will be replaced in items_v2 (task S2c). Do not generate or score Rx replies yet. The text below about Rx replies applies to the v2 turns once they exist.
+
 ## items_v1 (task S2b): notes for Araz and Abdel (the replies, rubric and screening tasks below have not been run)
 
 Status: `acl/items/items_v1.jsonl` is final (2026-11-29, 960 turns, 240 problems, all 13 checks PASS). The changes and the scan are in `acl/items/items_v1_changes.md`; the numbers are in `acl/configs/items_v1.json`.
@@ -84,7 +86,7 @@ PACE note: OnDemand node `atl1-1-03-011-28-0` fails CUDA init (`cuInit` 999), so
 ## Results you should know before writing anything
 
 - `d_WR`: AUROC 1.000 at layer 16 and the work-order checks pass, but random directions reach 0.999 (95th percentile; mean 0.822) and the text-only baseline reaches 1.000. Read it as "the state encodes the turn type", not yet as a specific withhold direction.
-- `d_support`: 0.726 at layer 16 on the raw Uk+/Uk- contrast. **That test was mis-specified (2026-11-29): do not quote it as a G2 fail or pass.** See the batch 2 section. Random directions reach 0.978 (95th percentile) on the raw Uk+/Uk- contrast, so raw-contrast Uk numbers are inflated by the note text. No layer was re-picked.
+- `d_support`: 0.726 at layer 16 on the raw Uk+/Uk- contrast. **The Nov 28 G2 test was mis-specified and is withdrawn; see report rev 3.** Random directions reach 0.978 (95th percentile) on that contrast, so raw-contrast Uk numbers are inflated by the note text.
 - Item verification: 72 of 220 low candidates had a likely wrong dataset answer (two Claude Opus 5.5 solves agreed with each other, not the dataset). Only verified answers were used.
 
 ## Not in git (Sahil's scratch, private until the AZ1 shared directory exists)
