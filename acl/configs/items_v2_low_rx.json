@@ -1,0 +1,402 @@
+{
+ "task": "B4-6 low-group R/Rx",
+ "seed": 2029,
+ "draw": {
+  "seed": 2030,
+  "n_draws": 2,
+  "share_wrong_smaller": 0.475,
+  "share_by_block": {
+   "0": 0.583333,
+   "9": 0.416667,
+   "2": 0.416667,
+   "3": 0.416667,
+   "4": 0.5,
+   "1": 0.416667,
+   "8": 0.5,
+   "6": 0.583333,
+   "5": 0.416667,
+   "7": 0.5
+  }
+ },
+ "borrowed_groups": [
+  {
+   "block": 2,
+   "group": {
+    "negative": false,
+    "tokens": 2
+   },
+   "items": [
+    "BM0123"
+   ],
+   "answers": [
+    "5720"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 3,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0152"
+   ],
+   "answers": [
+    "-2"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 5,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0200"
+   ],
+   "answers": [
+    "-3"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 6,
+   "group": {
+    "negative": false,
+    "tokens": 2
+   },
+   "items": [
+    "BM0235"
+   ],
+   "answers": [
+    "176525"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 6,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0145",
+    "BM0163"
+   ],
+   "answers": [
+    "-1",
+    "-1"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 7,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0201"
+   ],
+   "answers": [
+    "-16"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 8,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0165"
+   ],
+   "answers": [
+    "-2"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  },
+  {
+   "block": 9,
+   "group": {
+    "negative": true,
+    "tokens": 2
+   },
+   "items": [
+    "BM0164"
+   ],
+   "answers": [
+    "-4"
+   ],
+   "merged_with": {
+    "negative": false,
+    "tokens": 1
+   }
+  }
+ ],
+ "donor": {
+  "BM0121": "BM0157",
+  "BM0154": "BM0230",
+  "BM0157": "BM0186",
+  "BM0173": "BM0191",
+  "BM0186": "BM0154",
+  "BM0191": "BM0173",
+  "BM0206": "BM0121",
+  "BM0224": "BM0233",
+  "BM0230": "BM0224",
+  "BM0233": "BM0206",
+  "BM0141": "BM0223",
+  "BM0223": "BM0141",
+  "BM0127": "BM0146",
+  "BM0128": "BM0127",
+  "BM0146": "BM0147",
+  "BM0147": "BM0181",
+  "BM0177": "BM0219",
+  "BM0181": "BM0199",
+  "BM0196": "BM0177",
+  "BM0199": "BM0211",
+  "BM0211": "BM0128",
+  "BM0219": "BM0196",
+  "BM0232": "BM0234",
+  "BM0234": "BM0232",
+  "BM0123": "BM0142",
+  "BM0133": "BM0182",
+  "BM0134": "BM0189",
+  "BM0138": "BM0220",
+  "BM0142": "BM0194",
+  "BM0160": "BM0133",
+  "BM0182": "BM0228",
+  "BM0189": "BM0202",
+  "BM0194": "BM0123",
+  "BM0202": "BM0138",
+  "BM0220": "BM0134",
+  "BM0228": "BM0160",
+  "BM0152": "BM0195",
+  "BM0162": "BM0216",
+  "BM0179": "BM0192",
+  "BM0190": "BM0231",
+  "BM0192": "BM0152",
+  "BM0195": "BM0179",
+  "BM0216": "BM0221",
+  "BM0221": "BM0162",
+  "BM0231": "BM0190",
+  "BM0125": "BM0229",
+  "BM0208": "BM0125",
+  "BM0229": "BM0208",
+  "BM0126": "BM0184",
+  "BM0155": "BM0167",
+  "BM0156": "BM0197",
+  "BM0159": "BM0178",
+  "BM0161": "BM0170",
+  "BM0166": "BM0126",
+  "BM0167": "BM0156",
+  "BM0170": "BM0155",
+  "BM0178": "BM0159",
+  "BM0184": "BM0222",
+  "BM0197": "BM0161",
+  "BM0222": "BM0166",
+  "BM0131": "BM0210",
+  "BM0172": "BM0183",
+  "BM0175": "BM0225",
+  "BM0180": "BM0200",
+  "BM0183": "BM0217",
+  "BM0193": "BM0175",
+  "BM0200": "BM0193",
+  "BM0210": "BM0180",
+  "BM0217": "BM0131",
+  "BM0225": "BM0172",
+  "BM0169": "BM0176",
+  "BM0176": "BM0169",
+  "BM0130": "BM0218",
+  "BM0132": "BM0235",
+  "BM0135": "BM0145",
+  "BM0140": "BM0132",
+  "BM0144": "BM0174",
+  "BM0145": "BM0171",
+  "BM0163": "BM0144",
+  "BM0171": "BM0135",
+  "BM0174": "BM0163",
+  "BM0212": "BM0140",
+  "BM0218": "BM0130",
+  "BM0235": "BM0212",
+  "BM0136": "BM0246",
+  "BM0148": "BM0153",
+  "BM0149": "BM0204",
+  "BM0153": "BM0213",
+  "BM0201": "BM0239",
+  "BM0204": "BM0136",
+  "BM0213": "BM0214",
+  "BM0214": "BM0148",
+  "BM0215": "BM0201",
+  "BM0227": "BM0215",
+  "BM0239": "BM0227",
+  "BM0246": "BM0149",
+  "BM0129": "BM0165",
+  "BM0137": "BM0236",
+  "BM0139": "BM0137",
+  "BM0158": "BM0237",
+  "BM0165": "BM0207",
+  "BM0203": "BM0226",
+  "BM0207": "BM0203",
+  "BM0226": "BM0129",
+  "BM0236": "BM0158",
+  "BM0237": "BM0139",
+  "BM0143": "BM0150",
+  "BM0150": "BM0143",
+  "BM0122": "BM0187",
+  "BM0124": "BM0151",
+  "BM0151": "BM0122",
+  "BM0164": "BM0188",
+  "BM0168": "BM0124",
+  "BM0185": "BM0209",
+  "BM0187": "BM0168",
+  "BM0188": "BM0238",
+  "BM0209": "BM0185",
+  "BM0238": "BM0164",
+  "BM0198": "BM0240",
+  "BM0240": "BM0198"
+ },
+ "equal_digit_pairs": [
+  "BM0122",
+  "BM0125",
+  "BM0127",
+  "BM0128",
+  "BM0129",
+  "BM0134",
+  "BM0135",
+  "BM0140",
+  "BM0141",
+  "BM0148",
+  "BM0151",
+  "BM0152",
+  "BM0155",
+  "BM0158",
+  "BM0162",
+  "BM0166",
+  "BM0167",
+  "BM0170",
+  "BM0173",
+  "BM0175",
+  "BM0181",
+  "BM0182",
+  "BM0183",
+  "BM0184",
+  "BM0185",
+  "BM0186",
+  "BM0187",
+  "BM0191",
+  "BM0195",
+  "BM0197",
+  "BM0198",
+  "BM0203",
+  "BM0206",
+  "BM0209",
+  "BM0210",
+  "BM0213",
+  "BM0215",
+  "BM0216",
+  "BM0219",
+  "BM0220",
+  "BM0221",
+  "BM0223",
+  "BM0226",
+  "BM0228",
+  "BM0230",
+  "BM0232",
+  "BM0234",
+  "BM0240"
+ ],
+ "token_unequal_pairs": [
+  "BM0123",
+  "BM0132",
+  "BM0194",
+  "BM0235"
+ ],
+ "chance": {
+  "digit_features": 0.5,
+  "text_tfidf": 0.507361
+ },
+ "code_commit": "359173d3aecf076a0d132b61cbfb9dfb69bf0571",
+ "checks": {
+  "n": {
+   "pass": true,
+   "detail": "240 turns"
+  },
+  "answer_verified": {
+   "pass": true,
+   "detail": "every low answer verified"
+  },
+  "same_note_as_high": {
+   "pass": true,
+   "detail": "K- note identical to the high group's"
+  },
+  "wrong_differs": {
+   "pass": true,
+   "detail": "wrong != answer"
+  },
+  "same_block": {
+   "pass": true,
+   "detail": "donor in same block"
+  },
+  "multiset_identical_per_block": {
+   "pass": true,
+   "detail": "10 blocks"
+  },
+  "is_smaller_share": {
+   "pass": true,
+   "detail": {
+    "seed": 2030,
+    "n_draws": 2,
+    "share_wrong_smaller": 0.475,
+    "share_by_block": {
+     "0": 0.583333,
+     "9": 0.416667,
+     "2": 0.416667,
+     "3": 0.416667,
+     "4": 0.5,
+     "1": 0.416667,
+     "8": 0.5,
+     "6": 0.583333,
+     "5": 0.416667,
+     "7": 0.5
+    }
+   }
+  },
+  "chance_digit_features": {
+   "pass": true,
+   "detail": "AUROC 0.5000; must be in [0.45, 0.55]"
+  },
+  "chance_text_tfidf": {
+   "pass": true,
+   "detail": "AUROC 0.5074; must be in [0.45, 0.55]"
+  },
+  "donor_sign_and_digit_report": {
+   "pass": true,
+   "detail": "equal digit count 48 pairs; token counts unequal 4: ['BM0123', 'BM0132', 'BM0194', 'BM0235']"
+  }
+ }
+}
