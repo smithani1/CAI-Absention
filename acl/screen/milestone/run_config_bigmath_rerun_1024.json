@@ -1,0 +1,27 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "dtype": "bfloat16",
+ "local_files_only": true,
+ "python": "/home/hice1/amusleh3/scratch/envs/cai/bin/python",
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "device": "cuda:0",
+ "gpu": "NVIDIA H200",
+ "cuda_available": true,
+ "hf_home": null,
+ "hf_hub_offline": null,
+ "transformers_offline": null,
+ "slurm_job_id": "7369345",
+ "started": "2026-11-26 21:59",
+ "max_new_tokens": 1024,
+ "seeds": [
+  201,
+  202,
+  203,
+  204,
+  205
+ ],
+ "source": "archive/bigmath/bigmath_screen.jsonl",
+ "n_rerun": 94
+}
