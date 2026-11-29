@@ -1,0 +1,5 @@
+group,version,trials,cut_off,no_final_line
+low,512 (milestone),500,260,277
+low,corrected,500,119,166
+high,512 (milestone),500,9,18
+high,corrected,500,4,12

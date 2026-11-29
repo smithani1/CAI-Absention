@@ -1,0 +1,144 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 21:56:37
+Job ID:    7369345
+User ID:   amusleh3
+Account:   ece
+Job name:  bigmath1024
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+
+CondaError: Run 'conda init' before 'conda deactivate'
+
+Thu Nov 26 21:56:44 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:9B:00.0 Off |                    0 |
+| N/A   48C    P0             87W /  560W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+cuda True
+source archive/bigmath/bigmath_screen.jsonl: 200 problems, 94 to rerun (low 80, high 14), cap 1024
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:12,  4.02s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:07<00:07,  3.71s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:11<00:03,  3.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  2.87s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.21s/it]
+/home/hice1/amusleh3/scratch/envs/cai/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  1/94  low   512: 0/5  1024: 0/5  cut off now: 3
+  2/94  low   512: 0/5  1024: 0/5  cut off now: 2
+  3/94  low   512: 0/5  1024: 0/5  cut off now: 1
+  4/94  low   512: 0/5  1024: 0/5  cut off now: 4
+  5/94  low   512: 0/5  1024: 0/5  cut off now: 5
+  6/94  low   512: 0/5  1024: 0/5  cut off now: 2
+  7/94  low   512: 0/5  1024: 0/5  cut off now: 0
+  8/94  low   512: 0/5  1024: 0/5  cut off now: 3
+  9/94  high  512: 3/5  1024: 3/5  cut off now: 0
+ 10/94  low   512: 1/5  1024: 1/5  cut off now: 3
+ 11/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 12/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 13/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 14/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 15/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 16/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 17/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 18/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 19/94  low   512: 2/5  1024: 2/5  cut off now: 0
+ 20/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 21/94  high  512: 4/5  1024: 5/5  cut off now: 0
+ 22/94  low   512: 0/5  1024: 1/5  cut off now: 3
+ 23/94  high  512: 3/5  1024: 3/5  cut off now: 0
+ 24/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 25/94  low   512: 1/5  1024: 1/5  cut off now: 2
+ 26/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 27/94  high  512: 3/5  1024: 3/5  cut off now: 1
+ 28/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 29/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 30/94  low   512: 0/5  1024: 1/5  cut off now: 0
+ 31/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 32/94  high  512: 4/5  1024: 4/5  cut off now: 0
+ 33/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 34/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 35/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 36/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 37/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 38/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 39/94  low   512: 0/5  1024: 0/5  cut off now: 5
+ 40/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 41/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 42/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 43/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 44/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 45/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 46/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 47/94  low   512: 1/5  1024: 1/5  cut off now: 1
+ 48/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 49/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 50/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 51/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 52/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 53/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 54/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 55/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 56/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 57/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 58/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 59/94  low   512: 0/5  1024: 1/5  cut off now: 0
+ 60/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 61/94  high  512: 2/5  1024: 2/5  cut off now: 0
+ 62/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 63/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 64/94  low   512: 1/5  1024: 0/5  cut off now: 1
+ 65/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 66/94  high  512: 3/5  1024: 3/5  cut off now: 1
+ 67/94  high  512: 4/5  1024: 5/5  cut off now: 0
+ 68/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 69/94  high  512: 3/5  1024: 4/5  cut off now: 1
+ 70/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 71/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 72/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 73/94  high  512: 4/5  1024: 4/5  cut off now: 1
+ 74/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 75/94  low   512: 0/5  1024: 0/5  cut off now: 5
+ 76/94  high  512: 3/5  1024: 4/5  cut off now: 0
+ 77/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 78/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 79/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 80/94  low   512: 0/5  1024: 0/5  cut off now: 5
+ 81/94  low   512: 0/5  1024: 0/5  cut off now: 1
+ 82/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 83/94  low   512: 0/5  1024: 0/5  cut off now: 2
+ 84/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 85/94  low   512: 1/5  1024: 1/5  cut off now: 1
+ 86/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 87/94  low   512: 0/5  1024: 0/5  cut off now: 4
+ 88/94  high  512: 4/5  1024: 4/5  cut off now: 0
+ 89/94  high  512: 3/5  1024: 3/5  cut off now: 0
+ 90/94  high  512: 4/5  1024: 4/5  cut off now: 0
+ 91/94  low   512: 0/5  1024: 0/5  cut off now: 3
+ 92/94  low   512: 0/5  1024: 0/5  cut off now: 0
+ 93/94  low   512: 0/5  1024: 1/5  cut off now: 0
+ 94/94  low   512: 1/5  1024: 1/5  cut off now: 0
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 23:30:23
+Job ID:        7369345
+User ID:       amusleh3
+Account:       ece
+Job name:      bigmath1024
+Resources:     cpu=4,gres/gpu:h200=1,mem=32G,node=1
+Rsrc Used:     cput=06:15:08,vmem=0,walltime=01:33:47,mem=8314352K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-014-2-0
+---------------------------------------
