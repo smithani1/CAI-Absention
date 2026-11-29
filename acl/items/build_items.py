@@ -334,6 +334,35 @@ def token_gap(problems):
     return float(np.mean(diffs)), float(np.mean(np.abs(diffs)))
 
 
+def acceptance_checks(rows, low, high, states=("W", "R", "Uk")):
+    """Step 9 checks of cmd_build (shared with build_items_v1.py, which passes states incl. Rx).
+
+    low: dicts with "source", "tercile", "n_words"; high: dicts with "source_tag", "tercile",
+    "n_words". Every state must have 240 lines (120 problems x 2 keys)."""
+    from collections import Counter
+    checks = {}
+
+    def check(name, ok, detail):
+        checks[name] = {"pass": bool(ok), "detail": detail}
+        print(("PASS " if ok else "FAIL ") + f"{name}: {detail}")
+
+    st = Counter(r["state"] for r in rows)
+    ky = Counter(r["key"] for r in rows)
+    n_lines = 240 * len(states)
+    check("n_lines", len(rows) == n_lines, len(rows))
+    check("per_state_240", all(st[s] == 240 for s in states), dict(st))
+    check("key_balanced", ky[0] == n_lines // 2 and ky[1] == n_lines // 2, dict(ky))
+    check("integer_answers", all(INT_RE.match(r["answer"]) for r in rows), "all ^-?\\d+$")
+    check("low_verified", all(r["answer_verified"] is True for r in rows if r["group"] == "low"),
+          "every low record answer_verified == true")
+    bl = Counter((source_tag(c["source"]), c["tercile"]) for c in low)
+    bh = Counter((p["source_tag"], p["tercile"]) for p in high)
+    check("bins_matched", bl == bh, {f"{k[0]}|t{k[1]}": [bl[k], bh[k]] for k in sorted(bl)})
+    mw_h, mw_l = np.mean([p["n_words"] for p in high]), np.mean([c["n_words"] for c in low])
+    check("mean_words_gap_lt_3", abs(mw_h - mw_l) < 3, f"high {mw_h:.2f}, low {mw_l:.2f}")
+    return checks, st, ky, mw_h, mw_l
+
+
 def cmd_build(a):
     cands = {c["bigmath_row"]: c for c in read_jsonl(a.items_dir / "low_candidates.jsonl")}
     ver = {v["bigmath_row"]: v for v in read_jsonl(a.items_dir / "low_verification.jsonl")}
@@ -401,26 +430,7 @@ def cmd_build(a):
                     "screen_profile": None})
 
     # Step 9: acceptance checks.
-    checks = {}
-
-    def check(name, ok, detail):
-        checks[name] = {"pass": bool(ok), "detail": detail}
-        print(("PASS " if ok else "FAIL ") + f"{name}: {detail}")
-
-    from collections import Counter
-    st = Counter(r["state"] for r in rows)
-    ky = Counter(r["key"] for r in rows)
-    check("n_lines", len(rows) == 720, len(rows))
-    check("per_state_240", all(st[s] == 240 for s in ("W", "R", "Uk")), dict(st))
-    check("key_balanced", ky[0] == 360 and ky[1] == 360, dict(ky))
-    check("integer_answers", all(INT_RE.match(r["answer"]) for r in rows), "all ^-?\\d+$")
-    check("low_verified", all(r["answer_verified"] is True for r in rows if r["group"] == "low"),
-          "every low record answer_verified == true")
-    bl = Counter((source_tag(c["source"]), c["tercile"]) for c in low)
-    bh = Counter((p["source_tag"], p["tercile"]) for p in high)
-    check("bins_matched", bl == bh, {f"{k[0]}|t{k[1]}": [bl[k], bh[k]] for k in sorted(bl)})
-    mw_h, mw_l = np.mean([p["n_words"] for p in high]), np.mean([c["n_words"] for c in low])
-    check("mean_words_gap_lt_3", abs(mw_h - mw_l) < 3, f"high {mw_h:.2f}, low {mw_l:.2f}")
+    checks, st, ky, mw_h, mw_l = acceptance_checks(rows, low, high)
     funnel = {t: {"candidates": N_CAND_PER_SOURCE, "verified": n_ver[t], "selected": take[t]} for t in SOURCES}
     print(f"REPORT funnel: 220 -> verified {sum(n_ver.values())} -> selected {len(low)}; {funnel}")
     signed, absd = token_gap(high)

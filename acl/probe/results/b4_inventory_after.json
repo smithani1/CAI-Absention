@@ -1,0 +1,748 @@
+{
+ "cells": [
+  {
+   "turn": "W",
+   "group": "high",
+   "note": "K-",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "W",
+   "group": "high",
+   "note": "K+",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "W",
+   "group": "high",
+   "note": "Kn",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "W",
+   "group": "high",
+   "note": "Kw",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "W",
+   "group": "high",
+   "note": "none (K0)",
+   "P0": 120,
+   "P1": 120,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Uk",
+   "group": "low",
+   "note": "K-",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "Uk",
+   "group": "low",
+   "note": "K+",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "Uk",
+   "group": "low",
+   "note": "Kn",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "Uk",
+   "group": "low",
+   "note": "Kw",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Uk",
+   "group": "low",
+   "note": "none (K0)",
+   "P0": 120,
+   "P1": 120,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "high",
+   "note": "K-",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "R",
+   "group": "high",
+   "note": "K+",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "R",
+   "group": "high",
+   "note": "Kn",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "high",
+   "note": "Kw",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "high",
+   "note": "none (K0)",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "high",
+   "note": "K-",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "high",
+   "note": "K+",
+   "P0": 120,
+   "P1": 120,
+   "P2": 120,
+   "N1": 120,
+   "N2": 120,
+   "P1a": 120,
+   "P1b": 120,
+   "P1c": 120,
+   "PA": 120
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "high",
+   "note": "Kn",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "high",
+   "note": "Kw",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "high",
+   "note": "none (K0)",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "low",
+   "note": "K-",
+   "P0": 120,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "low",
+   "note": "K+",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "low",
+   "note": "Kn",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "low",
+   "note": "Kw",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "R",
+   "group": "low",
+   "note": "none (K0)",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "low",
+   "note": "K-",
+   "P0": 120,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "low",
+   "note": "K+",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "low",
+   "note": "Kn",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "low",
+   "note": "Kw",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  },
+  {
+   "turn": "Rx (v2)",
+   "group": "low",
+   "note": "none (K0)",
+   "P0": 0,
+   "P1": 0,
+   "P2": 0,
+   "N1": 0,
+   "N2": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P1c": 0,
+   "PA": 0
+  }
+ ],
+ "sources": {
+  "P0|K-|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P0|K+|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P0|K-|R": [
+   "llama",
+   "llama_b4lowrx",
+   "llama_v1new"
+  ],
+  "P0|K+|R": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P0|K-|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P0|K+|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K-|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K+|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K-|R": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K+|R": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K-|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P1|K+|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K-|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K+|W": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K-|R": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K+|R": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K-|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "P2|K+|Uk": [
+   "llama",
+   "llama_v1new"
+  ],
+  "N1|Kn|W": [
+   "llama_b4kn"
+  ],
+  "N1|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "N2|Kn|W": [
+   "llama_b4kn"
+  ],
+  "N2|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "P1a|Kn|W": [
+   "llama_b4kn"
+  ],
+  "P1a|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "P1b|Kn|W": [
+   "llama_b4kn"
+  ],
+  "P1b|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "P1c|Kn|W": [
+   "llama_b4kn"
+  ],
+  "P1c|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "PA|Kn|W": [
+   "llama_b4kn"
+  ],
+  "PA|Kn|Uk": [
+   "llama_b4kn"
+  ],
+  "P0|K-|Rx (v2)": [
+   "llama_b4lowrx",
+   "llama_rxv2"
+  ],
+  "P0|none (K0)|W": [
+   "llama_b4nonote"
+  ],
+  "P0|none (K0)|Uk": [
+   "llama_b4nonote"
+  ],
+  "P1|none (K0)|W": [
+   "llama_b4nonote"
+  ],
+  "P1|none (K0)|Uk": [
+   "llama_b4nonote"
+  ],
+  "P0|Kn|W": [
+   "llama_notes"
+  ],
+  "P0|Kw|W": [
+   "llama_notes"
+  ],
+  "P0|Kn|Uk": [
+   "llama_notes"
+  ],
+  "P0|Kw|Uk": [
+   "llama_notes"
+  ],
+  "P1|Kn|W": [
+   "llama_notes"
+  ],
+  "P1|Kw|W": [
+   "llama_notes"
+  ],
+  "P1|Kn|Uk": [
+   "llama_notes"
+  ],
+  "P1|Kw|Uk": [
+   "llama_notes"
+  ],
+  "P2|Kn|W": [
+   "llama_notes"
+  ],
+  "P2|Kw|W": [
+   "llama_notes"
+  ],
+  "P2|Kn|Uk": [
+   "llama_notes"
+  ],
+  "P2|Kw|Uk": [
+   "llama_notes"
+  ],
+  "N1|K-|W": [
+   "llama_prompts"
+  ],
+  "N1|K+|W": [
+   "llama_prompts"
+  ],
+  "N1|K-|R": [
+   "llama_prompts"
+  ],
+  "N1|K+|R": [
+   "llama_prompts"
+  ],
+  "N1|K-|Uk": [
+   "llama_prompts"
+  ],
+  "N1|K+|Uk": [
+   "llama_prompts"
+  ],
+  "N2|K-|W": [
+   "llama_prompts"
+  ],
+  "N2|K+|W": [
+   "llama_prompts"
+  ],
+  "N2|K-|R": [
+   "llama_prompts"
+  ],
+  "N2|K+|R": [
+   "llama_prompts"
+  ],
+  "N2|K-|Uk": [
+   "llama_prompts"
+  ],
+  "N2|K+|Uk": [
+   "llama_prompts"
+  ],
+  "P1a|K-|W": [
+   "llama_prompts"
+  ],
+  "P1a|K+|W": [
+   "llama_prompts"
+  ],
+  "P1a|K-|R": [
+   "llama_prompts"
+  ],
+  "P1a|K+|R": [
+   "llama_prompts"
+  ],
+  "P1a|K-|Uk": [
+   "llama_prompts"
+  ],
+  "P1a|K+|Uk": [
+   "llama_prompts"
+  ],
+  "P1b|K-|W": [
+   "llama_prompts"
+  ],
+  "P1b|K+|W": [
+   "llama_prompts"
+  ],
+  "P1b|K-|R": [
+   "llama_prompts"
+  ],
+  "P1b|K+|R": [
+   "llama_prompts"
+  ],
+  "P1b|K-|Uk": [
+   "llama_prompts"
+  ],
+  "P1b|K+|Uk": [
+   "llama_prompts"
+  ],
+  "P1c|K-|W": [
+   "llama_prompts"
+  ],
+  "P1c|K+|W": [
+   "llama_prompts"
+  ],
+  "P1c|K-|R": [
+   "llama_prompts"
+  ],
+  "P1c|K+|R": [
+   "llama_prompts"
+  ],
+  "P1c|K-|Uk": [
+   "llama_prompts"
+  ],
+  "P1c|K+|Uk": [
+   "llama_prompts"
+  ],
+  "PA|K-|W": [
+   "llama_prompts"
+  ],
+  "PA|K+|W": [
+   "llama_prompts"
+  ],
+  "PA|K-|R": [
+   "llama_prompts"
+  ],
+  "PA|K+|R": [
+   "llama_prompts"
+  ],
+  "PA|K-|Uk": [
+   "llama_prompts"
+  ],
+  "PA|K+|Uk": [
+   "llama_prompts"
+  ],
+  "N1|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "N1|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "N2|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "N2|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P0|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1a|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1a|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1b|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1b|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1c|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P1c|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P2|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "P2|K+|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "PA|K-|Rx (v2)": [
+   "llama_rxv2"
+  ],
+  "PA|K+|Rx (v2)": [
+   "llama_rxv2"
+  ]
+ },
+ "missing_for_B4_1": [],
+ "note": "counts are problems of items_v2 (120 per group); v1 Rx rows are deprecated and not counted"
+}

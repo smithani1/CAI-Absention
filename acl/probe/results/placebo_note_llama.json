@@ -1,0 +1,1524 @@
+{
+ "primary": {
+  "PT2_P0": {
+   "Kplus_interaction": {
+    "auroc": 0.837292,
+    "ci": [
+     0.785977,
+     0.882398
+    ]
+   },
+   "A": {
+    "main": {
+     "auroc": 0.769514,
+     "ci": [
+      0.713163,
+      0.827611
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.607569,
+      "p95": 0.749705,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.547795,
+      "p95": 0.618038,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.509483,
+      "p95": 0.577069
+     },
+     "d_norm": {
+      "auroc": 0.724167,
+      "ci": [
+       0.658659,
+       0.786376
+      ]
+     },
+     "g_text": {
+      "auroc": 0.522153,
+      "ci": [
+       0.44935,
+       0.598598
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.545833,
+      "ci": [
+       0.513683,
+       0.58243
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668056,
+      "ci": [
+       0.595518,
+       0.734832
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": 0.019809,
+      "ci": [
+       -0.032448,
+       0.052512
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.151476,
+      "ci": [
+       0.080333,
+       0.173451
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.192444,
+      "ci": [
+       0.110602,
+       0.230059
+      ]
+     },
+     "d_norm": {
+      "diff": 0.045347,
+      "ci": [
+       -0.024602,
+       0.114209
+      ]
+     },
+     "g_text": {
+      "diff": 0.247361,
+      "ci": [
+       0.160151,
+       0.333916
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.159688,
+      "ci": [
+       0.05327,
+       0.265704
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.187535,
+      "ci": [
+       0.078967,
+       0.291617
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.223681,
+      "ci": [
+       0.153478,
+       0.291953
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.101458,
+      "ci": [
+       0.0273,
+       0.176837
+      ]
+     }
+    },
+    "difference_to_Kplus_interaction": {
+     "diff": -0.067778,
+     "ci": [
+      -0.097437,
+      -0.037831
+     ]
+    }
+   },
+   "B": {
+    "main": {
+     "auroc": 0.842431,
+     "ci": [
+      0.791673,
+      0.888397
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.589769,
+      "p95": 0.690431,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.537845,
+      "p95": 0.591837,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.500887,
+      "p95": 0.575497
+     },
+     "d_norm": {
+      "auroc": 0.519375,
+      "ci": [
+       0.445,
+       0.592345
+      ]
+     },
+     "g_text": {
+      "auroc": 0.587361,
+      "ci": [
+       0.515905,
+       0.661578
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "auroc": 0.600799,
+      "ci": [
+       0.527116,
+       0.673579
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668299,
+      "ci": [
+       0.59562,
+       0.735213
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": 0.152,
+      "ci": [
+       0.097156,
+       0.164433
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.250594,
+      "ci": [
+       0.173422,
+       0.265796
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.266934,
+      "ci": [
+       0.194462,
+       0.296984
+      ]
+     },
+     "d_norm": {
+      "diff": 0.323056,
+      "ci": [
+       0.228028,
+       0.41734
+      ]
+     },
+     "g_text": {
+      "diff": 0.255069,
+      "ci": [
+       0.173093,
+       0.335267
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.232604,
+      "ci": [
+       0.148304,
+       0.314229
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.260451,
+      "ci": [
+       0.179752,
+       0.339388
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "diff": 0.241632,
+      "ci": [
+       0.161006,
+       0.326987
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.342431,
+      "ci": [
+       0.291673,
+       0.388397
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.174132,
+      "ci": [
+       0.105271,
+       0.242321
+      ]
+     }
+    }
+   },
+   "PT2_inputs": {
+    "A": 0.769514,
+    "null95_A": 0.618038,
+    "Kplus": 0.837292,
+    "B": 0.842431,
+    "null95_B": 0.591837,
+    "B_difference_intervals": {
+     "data_subspace95": [
+      0.173422,
+      0.265796
+     ],
+     "answer_features": [
+      0.148304,
+      0.314229
+     ],
+     "text": [
+      0.173093,
+      0.335267
+     ]
+    }
+   },
+   "PT2_rule_result": "UNCLEAR",
+   "Kn_own_interaction_exploratory": {
+    "auroc": 0.808819,
+    "ci": [
+     0.756521,
+     0.859568
+    ],
+    "data_subspace_null": {
+     "mean": 0.547795,
+     "p95": 0.618038,
+     "n": 1000,
+     "folded": true
+    },
+    "minus_null95": {
+     "diff": 0.190781,
+     "ci": [
+      0.12361,
+      0.207878
+     ]
+    }
+   },
+   "Kw_exploratory": {
+    "projections_by_group": {
+     "Kn": {
+      "low": {
+       "mean_minus_Kminus": 0.815316,
+       "ci": [
+        0.74388,
+        0.891501
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.398741,
+       "ci": [
+        0.336882,
+        0.455763
+       ]
+      }
+     },
+     "Kw": {
+      "low": {
+       "mean_minus_Kminus": 0.592658,
+       "ci": [
+        0.471493,
+        0.715446
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": -0.236215,
+       "ci": [
+        -0.320945,
+        -0.151176
+       ]
+      }
+     },
+     "K+": {
+      "low": {
+       "mean_minus_Kminus": 0.600347,
+       "ci": [
+        0.481623,
+        0.719826
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": -0.236573,
+       "ci": [
+        -0.320919,
+        -0.152337
+       ]
+      }
+     },
+     "K-": {
+      "low": {
+       "mean_minus_Kminus": 0.0
+      },
+      "high": {
+       "mean_minus_Kminus": 0.0
+      }
+     }
+    },
+    "low_Kw_minus_Kplus": {
+     "mean": -0.007688,
+     "ci": [
+      -0.018767,
+      0.003315
+     ]
+    },
+    "high_Kw_minus_Kplus": {
+     "mean": 0.000359,
+     "ci": [
+      -0.014415,
+      0.015195
+     ]
+    },
+    "abs_high_minus_abs_low": {
+     "value": -0.007329,
+     "ci": [
+      -0.015181,
+      0.010863
+     ]
+    },
+    "low_prediction_held": true,
+    "high_prediction_held": false
+   },
+   "status": "CONFIRMATORY (PT2); Kn own interaction and Kw parts exploratory"
+  }
+ },
+ "exploratory": {
+  "P1": {
+   "Kplus_interaction": {
+    "auroc": 0.812986,
+    "ci": [
+     0.760961,
+     0.862927
+    ]
+   },
+   "A": {
+    "main": {
+     "auroc": 0.738056,
+     "ci": [
+      0.678011,
+      0.797359
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.576132,
+      "p95": 0.683972,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.521708,
+      "p95": 0.55842,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.507031,
+      "p95": 0.571358
+     },
+     "d_norm": {
+      "auroc": 0.526111,
+      "ci": [
+       0.45109,
+       0.596337
+      ]
+     },
+     "g_text": {
+      "auroc": 0.521528,
+      "ci": [
+       0.449089,
+       0.597194
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.545833,
+      "ci": [
+       0.513683,
+       0.58243
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668056,
+      "ci": [
+       0.595518,
+       0.734832
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": 0.054083,
+      "ci": [
+       -0.003866,
+       0.096149
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.179635,
+      "ci": [
+       0.084905,
+       0.206716
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.166698,
+      "ci": [
+       0.081746,
+       0.206116
+      ]
+     },
+     "d_norm": {
+      "diff": 0.211944,
+      "ci": [
+       0.1244,
+       0.302306
+      ]
+     },
+     "g_text": {
+      "diff": 0.216528,
+      "ci": [
+       0.13171,
+       0.301936
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.128229,
+      "ci": [
+       0.021002,
+       0.237353
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.156076,
+      "ci": [
+       0.049824,
+       0.265069
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.192222,
+      "ci": [
+       0.11733,
+       0.262247
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.07,
+      "ci": [
+       -0.001637,
+       0.142265
+      ]
+     }
+    },
+    "difference_to_Kplus_interaction": {
+     "diff": -0.074931,
+     "ci": [
+      -0.111351,
+      -0.039827
+     ]
+    }
+   },
+   "B": {
+    "main": {
+     "auroc": 0.811528,
+     "ci": [
+      0.759085,
+      0.864087
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.589806,
+      "p95": 0.713469,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.537144,
+      "p95": 0.592573,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.498535,
+      "p95": 0.592771
+     },
+     "d_norm": {
+      "auroc": 0.619931,
+      "ci": [
+       0.549172,
+       0.692254
+      ]
+     },
+     "g_text": {
+      "auroc": 0.58625,
+      "ci": [
+       0.514667,
+       0.660811
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "auroc": 0.600799,
+      "ci": [
+       0.527116,
+       0.673579
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668299,
+      "ci": [
+       0.59562,
+       0.735213
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": 0.098059,
+      "ci": [
+       0.053801,
+       0.125168
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.218955,
+      "ci": [
+       0.141002,
+       0.243647
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.218757,
+      "ci": [
+       0.158518,
+       0.266074
+      ]
+     },
+     "d_norm": {
+      "diff": 0.191597,
+      "ci": [
+       0.107529,
+       0.274546
+      ]
+     },
+     "g_text": {
+      "diff": 0.225278,
+      "ci": [
+       0.144312,
+       0.308963
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.201701,
+      "ci": [
+       0.112425,
+       0.293962
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.229549,
+      "ci": [
+       0.144342,
+       0.318359
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "diff": 0.210729,
+      "ci": [
+       0.124766,
+       0.301877
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.311528,
+      "ci": [
+       0.259085,
+       0.364087
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.143229,
+      "ci": [
+       0.082569,
+       0.206426
+      ]
+     }
+    }
+   },
+   "PT2_inputs": {
+    "A": 0.738056,
+    "null95_A": 0.55842,
+    "Kplus": 0.812986,
+    "B": 0.811528,
+    "null95_B": 0.592573,
+    "B_difference_intervals": {
+     "data_subspace95": [
+      0.141002,
+      0.243647
+     ],
+     "answer_features": [
+      0.112425,
+      0.293962
+     ],
+     "text": [
+      0.144312,
+      0.308963
+     ]
+    }
+   },
+   "PT2_rule_result": "UNCLEAR",
+   "Kn_own_interaction_exploratory": {
+    "auroc": 0.763194,
+    "ci": [
+     0.703752,
+     0.822053
+    ],
+    "data_subspace_null": {
+     "mean": 0.521708,
+     "p95": 0.55842,
+     "n": 1000,
+     "folded": true
+    },
+    "minus_null95": {
+     "diff": 0.204774,
+     "ci": [
+      0.100613,
+      0.23366
+     ]
+    }
+   },
+   "Kw_exploratory": {
+    "projections_by_group": {
+     "Kn": {
+      "low": {
+       "mean_minus_Kminus": 0.496168,
+       "ci": [
+        0.455722,
+        0.536527
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.300533,
+       "ci": [
+        0.264285,
+        0.336203
+       ]
+      }
+     },
+     "Kw": {
+      "low": {
+       "mean_minus_Kminus": 1.057779,
+       "ci": [
+        0.958287,
+        1.157903
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.419585,
+       "ci": [
+        0.34397,
+        0.487878
+       ]
+      }
+     },
+     "K+": {
+      "low": {
+       "mean_minus_Kminus": 1.05478,
+       "ci": [
+        0.957626,
+        1.151128
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.41871,
+       "ci": [
+        0.342184,
+        0.490097
+       ]
+      }
+     },
+     "K-": {
+      "low": {
+       "mean_minus_Kminus": 0.0
+      },
+      "high": {
+       "mean_minus_Kminus": 0.0
+      }
+     }
+    },
+    "low_Kw_minus_Kplus": {
+     "mean": 0.002999,
+     "ci": [
+      -0.006407,
+      0.012161
+     ]
+    },
+    "high_Kw_minus_Kplus": {
+     "mean": 0.000875,
+     "ci": [
+      -0.008067,
+      0.010438
+     ]
+    },
+    "abs_high_minus_abs_low": {
+     "value": -0.002124,
+     "ci": [
+      -0.009936,
+      0.007872
+     ]
+    },
+    "low_prediction_held": true,
+    "high_prediction_held": false
+   },
+   "status": "exploratory"
+  },
+  "P2": {
+   "Kplus_interaction": {
+    "auroc": 0.802847,
+    "ci": [
+     0.746615,
+     0.853253
+    ]
+   },
+   "A": {
+    "main": {
+     "auroc": 0.68625,
+     "ci": [
+      0.618235,
+      0.751321
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.588279,
+      "p95": 0.706556,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.530019,
+      "p95": 0.578097,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.506324,
+      "p95": 0.568128
+     },
+     "d_norm": {
+      "auroc": 0.655903,
+      "ci": [
+       0.590219,
+       0.722174
+      ]
+     },
+     "g_text": {
+      "auroc": 0.517986,
+      "ci": [
+       0.446048,
+       0.59375
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.545833,
+      "ci": [
+       0.513683,
+       0.58243
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668056,
+      "ci": [
+       0.595518,
+       0.734832
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": -0.020306,
+      "ci": [
+       -0.073875,
+       0.021816
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.108153,
+      "ci": [
+       0.019702,
+       0.138501
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.118122,
+      "ci": [
+       0.025281,
+       0.165233
+      ]
+     },
+     "d_norm": {
+      "diff": 0.030347,
+      "ci": [
+       -0.035701,
+       0.093506
+      ]
+     },
+     "g_text": {
+      "diff": 0.168264,
+      "ci": [
+       0.06631,
+       0.263334
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.076424,
+      "ci": [
+       -0.04182,
+       0.200752
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.104271,
+      "ci": [
+       -0.011662,
+       0.223936
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.140417,
+      "ci": [
+       0.05999,
+       0.217825
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.018194,
+      "ci": [
+       -0.063722,
+       0.101469
+      ]
+     }
+    },
+    "difference_to_Kplus_interaction": {
+     "diff": -0.116597,
+     "ci": [
+      -0.153513,
+      -0.080087
+     ]
+    }
+   },
+   "B": {
+    "main": {
+     "auroc": 0.843333,
+     "ci": [
+      0.792235,
+      0.89106
+     ]
+    },
+    "baselines": {
+     "a_random": {
+      "mean": 0.58341,
+      "p95": 0.689462,
+      "n": 200,
+      "folded": true
+     },
+     "b_data_subspace": {
+      "mean": 0.533302,
+      "p95": 0.579753,
+      "n": 1000,
+      "folded": true
+     },
+     "c_shuffled": {
+      "mean": 0.501055,
+      "p95": 0.573486
+     },
+     "d_norm": {
+      "auroc": 0.602014,
+      "ci": [
+       0.529992,
+       0.6752
+      ]
+     },
+     "g_text": {
+      "auroc": 0.586111,
+      "ci": [
+       0.513124,
+       0.657993
+      ]
+     },
+     "e_answer_features": {
+      "auroc": 0.609826,
+      "ci": [
+       0.533754,
+       0.682218
+      ]
+     },
+     "e2_m_features": {
+      "auroc": 0.581979,
+      "ci": [
+       0.506242,
+       0.651594
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "auroc": 0.600799,
+      "ci": [
+       0.527116,
+       0.673579
+      ]
+     },
+     "f_len_diff": {
+      "auroc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "f_len_total": {
+      "auroc": 0.668299,
+      "ci": [
+       0.59562,
+       0.735213
+      ]
+     }
+    },
+    "difference_vs": {
+     "a_random_p95": {
+      "diff": 0.153872,
+      "ci": [
+       0.098549,
+       0.178466
+      ]
+     },
+     "b_data_subspace_p95": {
+      "diff": 0.26358,
+      "ci": [
+       0.180683,
+       0.280863
+      ]
+     },
+     "c_shuffled_p95": {
+      "diff": 0.269847,
+      "ci": [
+       0.194006,
+       0.296893
+      ]
+     },
+     "d_norm": {
+      "diff": 0.241319,
+      "ci": [
+       0.15609,
+       0.325705
+      ]
+     },
+     "g_text": {
+      "diff": 0.257222,
+      "ci": [
+       0.178608,
+       0.335036
+      ]
+     },
+     "e_answer_features": {
+      "diff": 0.233507,
+      "ci": [
+       0.151578,
+       0.319157
+      ]
+     },
+     "e2_m_features": {
+      "diff": 0.261354,
+      "ci": [
+       0.177133,
+       0.342141
+      ]
+     },
+     "e3_answer_and_m_features": {
+      "diff": 0.242535,
+      "ci": [
+       0.161063,
+       0.327586
+      ]
+     },
+     "f_len_diff": {
+      "diff": 0.343333,
+      "ci": [
+       0.292235,
+       0.39106
+      ]
+     },
+     "f_len_total": {
+      "diff": 0.175035,
+      "ci": [
+       0.106104,
+       0.246488
+      ]
+     }
+    }
+   },
+   "PT2_inputs": {
+    "A": 0.68625,
+    "null95_A": 0.578097,
+    "Kplus": 0.802847,
+    "B": 0.843333,
+    "null95_B": 0.579753,
+    "B_difference_intervals": {
+     "data_subspace95": [
+      0.180683,
+      0.280863
+     ],
+     "answer_features": [
+      0.151578,
+      0.319157
+     ],
+     "text": [
+      0.178608,
+      0.335036
+     ]
+    }
+   },
+   "PT2_rule_result": "UNCLEAR",
+   "Kn_own_interaction_exploratory": {
+    "auroc": 0.731667,
+    "ci": [
+     0.671096,
+     0.791946
+    ],
+    "data_subspace_null": {
+     "mean": 0.530019,
+     "p95": 0.578097,
+     "n": 1000,
+     "folded": true
+    },
+    "minus_null95": {
+     "diff": 0.153569,
+     "ci": [
+      0.068522,
+      0.180115
+     ]
+    }
+   },
+   "Kw_exploratory": {
+    "projections_by_group": {
+     "Kn": {
+      "low": {
+       "mean_minus_Kminus": 0.587893,
+       "ci": [
+        0.529291,
+        0.648274
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.377875,
+       "ci": [
+        0.328521,
+        0.428522
+       ]
+      }
+     },
+     "Kw": {
+      "low": {
+       "mean_minus_Kminus": 0.823797,
+       "ci": [
+        0.726703,
+        0.92212
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.220445,
+       "ci": [
+        0.150016,
+        0.288729
+       ]
+      }
+     },
+     "K+": {
+      "low": {
+       "mean_minus_Kminus": 0.828466,
+       "ci": [
+        0.728618,
+        0.925619
+       ]
+      },
+      "high": {
+       "mean_minus_Kminus": 0.209522,
+       "ci": [
+        0.13905,
+        0.277815
+       ]
+      }
+     },
+     "K-": {
+      "low": {
+       "mean_minus_Kminus": 0.0
+      },
+      "high": {
+       "mean_minus_Kminus": 0.0
+      }
+     }
+    },
+    "low_Kw_minus_Kplus": {
+     "mean": -0.004669,
+     "ci": [
+      -0.015087,
+      0.006115
+     ]
+    },
+    "high_Kw_minus_Kplus": {
+     "mean": 0.010923,
+     "ci": [
+      -0.000634,
+      0.022236
+     ]
+    },
+    "abs_high_minus_abs_low": {
+     "value": 0.006254,
+     "ci": [
+      -0.008143,
+      0.017726
+     ]
+    },
+    "low_prediction_held": true,
+    "high_prediction_held": false
+   },
+   "status": "exploratory"
+  },
+  "curves_P0": [
+   {
+    "layer": 1,
+    "Kplus": 0.65625,
+    "A": 0.648472,
+    "B": 0.616944,
+    "Kn_own": 0.635278
+   },
+   {
+    "layer": 2,
+    "Kplus": 0.624931,
+    "A": 0.602014,
+    "B": 0.615833,
+    "Kn_own": 0.623194
+   },
+   {
+    "layer": 3,
+    "Kplus": 0.674722,
+    "A": 0.607986,
+    "B": 0.668333,
+    "Kn_own": 0.633958
+   },
+   {
+    "layer": 4,
+    "Kplus": 0.665694,
+    "A": 0.604306,
+    "B": 0.652639,
+    "Kn_own": 0.632778
+   },
+   {
+    "layer": 5,
+    "Kplus": 0.690972,
+    "A": 0.6425,
+    "B": 0.664444,
+    "Kn_own": 0.64875
+   },
+   {
+    "layer": 6,
+    "Kplus": 0.747083,
+    "A": 0.707014,
+    "B": 0.710972,
+    "Kn_own": 0.694653
+   },
+   {
+    "layer": 7,
+    "Kplus": 0.748472,
+    "A": 0.689097,
+    "B": 0.749167,
+    "Kn_own": 0.717917
+   },
+   {
+    "layer": 8,
+    "Kplus": 0.750556,
+    "A": 0.698264,
+    "B": 0.752083,
+    "Kn_own": 0.740069
+   },
+   {
+    "layer": 9,
+    "Kplus": 0.778889,
+    "A": 0.666736,
+    "B": 0.780486,
+    "Kn_own": 0.772708
+   },
+   {
+    "layer": 10,
+    "Kplus": 0.776181,
+    "A": 0.704028,
+    "B": 0.792292,
+    "Kn_own": 0.795069
+   },
+   {
+    "layer": 11,
+    "Kplus": 0.796042,
+    "A": 0.689861,
+    "B": 0.813958,
+    "Kn_own": 0.817153
+   },
+   {
+    "layer": 12,
+    "Kplus": 0.819375,
+    "A": 0.718264,
+    "B": 0.826319,
+    "Kn_own": 0.789861
+   },
+   {
+    "layer": 13,
+    "Kplus": 0.830903,
+    "A": 0.713056,
+    "B": 0.845347,
+    "Kn_own": 0.805833
+   },
+   {
+    "layer": 14,
+    "Kplus": 0.847917,
+    "A": 0.78375,
+    "B": 0.858958,
+    "Kn_own": 0.850278
+   },
+   {
+    "layer": 15,
+    "Kplus": 0.856528,
+    "A": 0.795347,
+    "B": 0.858194,
+    "Kn_own": 0.848125
+   },
+   {
+    "layer": 16,
+    "Kplus": 0.837292,
+    "A": 0.769514,
+    "B": 0.842431,
+    "Kn_own": 0.808819
+   },
+   {
+    "layer": 17,
+    "Kplus": 0.828264,
+    "A": 0.767847,
+    "B": 0.854514,
+    "Kn_own": 0.781944
+   },
+   {
+    "layer": 18,
+    "Kplus": 0.825139,
+    "A": 0.759028,
+    "B": 0.851806,
+    "Kn_own": 0.770069
+   },
+   {
+    "layer": 19,
+    "Kplus": 0.828472,
+    "A": 0.760486,
+    "B": 0.85,
+    "Kn_own": 0.779861
+   },
+   {
+    "layer": 20,
+    "Kplus": 0.821944,
+    "A": 0.750556,
+    "B": 0.856042,
+    "Kn_own": 0.767014
+   },
+   {
+    "layer": 21,
+    "Kplus": 0.826667,
+    "A": 0.757986,
+    "B": 0.854167,
+    "Kn_own": 0.780208
+   },
+   {
+    "layer": 22,
+    "Kplus": 0.818333,
+    "A": 0.755069,
+    "B": 0.851944,
+    "Kn_own": 0.774097
+   },
+   {
+    "layer": 23,
+    "Kplus": 0.810417,
+    "A": 0.752986,
+    "B": 0.849792,
+    "Kn_own": 0.769931
+   },
+   {
+    "layer": 24,
+    "Kplus": 0.807569,
+    "A": 0.752708,
+    "B": 0.846806,
+    "Kn_own": 0.766806
+   },
+   {
+    "layer": 25,
+    "Kplus": 0.808611,
+    "A": 0.749028,
+    "B": 0.849861,
+    "Kn_own": 0.761875
+   },
+   {
+    "layer": 26,
+    "Kplus": 0.808125,
+    "A": 0.755625,
+    "B": 0.846806,
+    "Kn_own": 0.765278
+   },
+   {
+    "layer": 27,
+    "Kplus": 0.803056,
+    "A": 0.743889,
+    "B": 0.850069,
+    "Kn_own": 0.758056
+   },
+   {
+    "layer": 28,
+    "Kplus": 0.803264,
+    "A": 0.746875,
+    "B": 0.851736,
+    "Kn_own": 0.762639
+   },
+   {
+    "layer": 29,
+    "Kplus": 0.799931,
+    "A": 0.749028,
+    "B": 0.849444,
+    "Kn_own": 0.76375
+   },
+   {
+    "layer": 30,
+    "Kplus": 0.801528,
+    "A": 0.749792,
+    "B": 0.850764,
+    "Kn_own": 0.766597
+   },
+   {
+    "layer": 31,
+    "Kplus": 0.800764,
+    "A": 0.753333,
+    "B": 0.850139,
+    "Kn_own": 0.7725
+   },
+   {
+    "layer": 32,
+    "Kplus": 0.803333,
+    "A": 0.745069,
+    "B": 0.853264,
+    "Kn_own": 0.773056
+   }
+  ]
+ },
+ "checks": {
+  "shuffled95_A_le_0.60": true,
+  "shuffled95_B_le_0.60": true
+ },
+ "config": {
+  "layer": 16,
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "n_null": 1000,
+  "null_seed": 2026,
+  "n_perm": 100,
+  "perm_seed": 0,
+  "fold_seed": 0,
+  "prereg": "acl/paper/prereg_batch3.md @ 337d779 + amendment 1 @ 13183c5",
+  "git_commit": "61d3007418d31b4c8372478fbf1407944f933fd4",
+  "notes": "acl/items/notes_s4e.jsonl"
+ },
+ "notes": [
+  "placebo_note.py (S4e): placebo note Kn and wrong-key note Kw. PT2 at layer 16 under P0 is confirmatory; the rest is exploratory.\n\nD_K = h(K+) - h(K-), D_n = h(Kn) - h(K-), D_w = h(Kw) - h(K-), D_B = h(K+) - h(Kn); W turn (high), Uk turn (low), 240 problems.\nA: P0 d_int (fit on training D_K) applied to held-out D_n. B: cross-validated interaction AUROC of D_B.\n\nKw PREDICTIONS, written and committed before any Kw state was analysed (exploratory):\n  LOW:  the model cannot check the key, so mean projection of Kw on d_int is near K+. \"Held\" = the paired interval of mean(Kw - K+) in the low group\n        includes 0, or |mean(Kw - K+)| < 0.2 x |mean(K+ - K-)| in the low group.\n  HIGH: the model can check it, so Kw may sit away from K+. \"Held\" = the paired interval of mean(Kw - K+) in the high group excludes 0 AND\n        |high difference| exceeds |low difference| with a bootstrap interval of that excess above 0.\nEach problem is projected on its own fold's direction (out of fold). Output: results/placebo_note_llama.json, results fig_placebo_note.pdf."
+ ]
+}

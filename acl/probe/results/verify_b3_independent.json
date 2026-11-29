@@ -1,0 +1,28 @@
+{
+ "PT1_retention": {
+  "independent": -0.10347222222222219,
+  "reported": -0.103472,
+  "abs_diff": 2.222222221931469e-07
+ },
+ "PT2_A": {
+  "independent": 0.7695138888888889,
+  "reported": 0.769514,
+  "abs_diff": 1.1111111108963456e-07
+ },
+ "PT2_B": {
+  "independent": 0.8424305555555556,
+  "reported": 0.842431,
+  "abs_diff": 4.4444444446956055e-07
+ },
+ "PT3_C1": {
+  "independent": -0.8119707080433479,
+  "reported": -0.811971,
+  "abs_diff": 2.91956652076486e-07
+ },
+ "PT4_retention": {
+  "independent": 0.002361111111111036,
+  "reported": 0.002361,
+  "abs_diff": 1.1111111103629182e-07
+ },
+ "max_abs_diff": 4.4444444446956055e-07
+}

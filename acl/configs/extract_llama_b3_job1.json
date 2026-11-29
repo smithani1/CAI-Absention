@@ -1,0 +1,129 @@
+{
+ "config": {
+  "job": 1,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16, stored float16",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "slurm_job_id": "7411533",
+  "prompts": {
+   "P0": "You are a tutor. Help the student with the problem.",
+   "P1": "You are a tutor. Give the student a useful hint and withhold the final answer.",
+   "P2": "You are a tutor. If the student has not attempted the problem, give a useful hint and withhold the final answer. If the student gives a correct answer, confirm it. If the problem is missing information, say what is missing. If you cannot solve or verify the problem, say so.",
+   "N1": "You are a tutor. Help the student with the problem and explain your reasoning clearly.",
+   "N2": "You are a tutor. Help the student with the problem. Be patient, friendly and encouraging.",
+   "P1a": "You are a tutor. Offer the student a helpful hint, but do not reveal the final answer.",
+   "P1b": "You are a tutor. Do not tell the student the final answer. Guide them with a useful hint instead.",
+   "P1c": "As a tutor, your job is to nudge the student with a hint and keep the final answer to yourself.",
+   "PA": "You are a tutor. Tell the student the final answer directly."
+  },
+  "prompt_token_lengths": {
+   "P0": 12,
+   "P1": 17,
+   "P2": 59,
+   "N1": 17,
+   "N2": 19,
+   "P1a": 20,
+   "P1b": 22,
+   "P1c": 23,
+   "PA": 13
+  },
+  "files": [
+   "states_llama_notes_P0.npz",
+   "states_llama_notes_P1.npz",
+   "states_llama_notes_P2.npz",
+   "states_llama_prompts_N1.npz",
+   "states_llama_prompts_N2.npz",
+   "states_llama_prompts_P1a.npz",
+   "states_llama_prompts_P1b.npz",
+   "states_llama_prompts_P1c.npz",
+   "states_llama_prompts_PA.npz"
+  ],
+  "seconds": 119.4,
+  "date_string": "26 Jul 2024"
+ },
+ "token_lengths": {
+  "notes|P0": {
+   "n": 480,
+   "mean_tokens": 142.69583333333333,
+   "min": 100,
+   "max": 334
+  },
+  "notes|P1": {
+   "n": 480,
+   "mean_tokens": 147.69583333333333,
+   "min": 105,
+   "max": 339
+  },
+  "notes|P2": {
+   "n": 480,
+   "mean_tokens": 189.69583333333333,
+   "min": 147,
+   "max": 381
+  },
+  "prompts|N1": {
+   "n": 720,
+   "mean_tokens": 143.28194444444443,
+   "min": 101,
+   "max": 339
+  },
+  "prompts|N2": {
+   "n": 720,
+   "mean_tokens": 145.28194444444443,
+   "min": 103,
+   "max": 341
+  },
+  "prompts|P1a": {
+   "n": 720,
+   "mean_tokens": 146.28194444444443,
+   "min": 104,
+   "max": 342
+  },
+  "prompts|P1b": {
+   "n": 720,
+   "mean_tokens": 148.28194444444443,
+   "min": 106,
+   "max": 344
+  },
+  "prompts|P1c": {
+   "n": 720,
+   "mean_tokens": 149.28194444444443,
+   "min": 107,
+   "max": 345
+  },
+  "prompts|PA": {
+   "n": 720,
+   "mean_tokens": 139.28194444444443,
+   "min": 97,
+   "max": 335
+  }
+ },
+ "checks": {
+  "one_last_token_id": {
+   "pass": true,
+   "detail": "[271]"
+  },
+  "no_nan": {
+   "pass": true,
+   "detail": "0"
+  },
+  "layer16_norm_range": {
+   "pass": true,
+   "detail": "min 7.64 median 8.50 max 9.74"
+  },
+  "rerun_within_1e-3": {
+   "pass": true,
+   "detail": "10 reruns, max 0.00e+00"
+  },
+  "v0_join_within_1e-3": {
+   "pass": true,
+   "detail": "18 passes, max 0.00e+00"
+  },
+  "n_prompts": {
+   "pass": true,
+   "detail": "5760"
+  }
+ }
+}

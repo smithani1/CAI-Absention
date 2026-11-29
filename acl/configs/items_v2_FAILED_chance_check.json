@@ -1,0 +1,345 @@
+{
+ "task": "S2c",
+ "rx_rule": "derangement_v2",
+ "seed": 2029,
+ "based_on": "acl/items/items_v1.jsonl",
+ "code_commit": "2a8caff4edba3430304d63626cd02ec49065d15d",
+ "groups": [
+  {
+   "negative": false,
+   "digits": 1,
+   "n": 41,
+   "tries": 26
+  },
+  {
+   "negative": false,
+   "digits": 2,
+   "n": 60,
+   "tries": 4
+  },
+  {
+   "negative": false,
+   "digits": 3,
+   "n": 10,
+   "tries": 2
+  },
+  {
+   "negative": false,
+   "digits": 4,
+   "n": 4,
+   "tries": 2
+  },
+  {
+   "negative": true,
+   "digits": 1,
+   "n": 5,
+   "tries": 1
+  }
+ ],
+ "borrowed_groups": [],
+ "donor": {
+  "BM0004": "BM0119",
+  "BM0005": "BM0037",
+  "BM0007": "BM0093",
+  "BM0011": "BM0103",
+  "BM0012": "BM0085",
+  "BM0013": "BM0032",
+  "BM0015": "BM0004",
+  "BM0017": "BM0096",
+  "BM0025": "BM0051",
+  "BM0032": "BM0115",
+  "BM0036": "BM0015",
+  "BM0037": "BM0102",
+  "BM0044": "BM0046",
+  "BM0046": "BM0076",
+  "BM0048": "BM0100",
+  "BM0051": "BM0097",
+  "BM0053": "BM0063",
+  "BM0058": "BM0241",
+  "BM0063": "BM0087",
+  "BM0071": "BM0012",
+  "BM0076": "BM0017",
+  "BM0078": "BM0053",
+  "BM0080": "BM0048",
+  "BM0085": "BM0094",
+  "BM0087": "BM0071",
+  "BM0088": "BM0044",
+  "BM0093": "BM0005",
+  "BM0094": "BM0109",
+  "BM0096": "BM0244",
+  "BM0097": "BM0080",
+  "BM0100": "BM0105",
+  "BM0102": "BM0007",
+  "BM0103": "BM0243",
+  "BM0105": "BM0058",
+  "BM0109": "BM0013",
+  "BM0112": "BM0025",
+  "BM0115": "BM0088",
+  "BM0119": "BM0011",
+  "BM0241": "BM0036",
+  "BM0243": "BM0078",
+  "BM0244": "BM0112",
+  "BM0002": "BM0043",
+  "BM0003": "BM0027",
+  "BM0006": "BM0092",
+  "BM0009": "BM0116",
+  "BM0014": "BM0050",
+  "BM0016": "BM0104",
+  "BM0018": "BM0077",
+  "BM0020": "BM0120",
+  "BM0021": "BM0022",
+  "BM0022": "BM0117",
+  "BM0023": "BM0089",
+  "BM0026": "BM0245",
+  "BM0027": "BM0029",
+  "BM0028": "BM0016",
+  "BM0029": "BM0082",
+  "BM0030": "BM0009",
+  "BM0034": "BM0026",
+  "BM0035": "BM0090",
+  "BM0039": "BM0018",
+  "BM0040": "BM0086",
+  "BM0041": "BM0057",
+  "BM0043": "BM0067",
+  "BM0045": "BM0064",
+  "BM0050": "BM0060",
+  "BM0052": "BM0118",
+  "BM0055": "BM0003",
+  "BM0056": "BM0041",
+  "BM0057": "BM0020",
+  "BM0059": "BM0021",
+  "BM0060": "BM0069",
+  "BM0064": "BM0079",
+  "BM0065": "BM0056",
+  "BM0067": "BM0030",
+  "BM0068": "BM0091",
+  "BM0069": "BM0242",
+  "BM0070": "BM0045",
+  "BM0072": "BM0002",
+  "BM0077": "BM0095",
+  "BM0079": "BM0059",
+  "BM0081": "BM0039",
+  "BM0082": "BM0084",
+  "BM0083": "BM0099",
+  "BM0084": "BM0023",
+  "BM0086": "BM0108",
+  "BM0089": "BM0068",
+  "BM0090": "BM0052",
+  "BM0091": "BM0072",
+  "BM0092": "BM0081",
+  "BM0095": "BM0111",
+  "BM0099": "BM0006",
+  "BM0104": "BM0113",
+  "BM0108": "BM0040",
+  "BM0111": "BM0028",
+  "BM0113": "BM0070",
+  "BM0116": "BM0055",
+  "BM0117": "BM0035",
+  "BM0118": "BM0065",
+  "BM0120": "BM0034",
+  "BM0242": "BM0014",
+  "BM0245": "BM0083",
+  "BM0008": "BM0114",
+  "BM0024": "BM0054",
+  "BM0047": "BM0073",
+  "BM0054": "BM0101",
+  "BM0066": "BM0110",
+  "BM0073": "BM0107",
+  "BM0101": "BM0024",
+  "BM0107": "BM0008",
+  "BM0110": "BM0066",
+  "BM0114": "BM0047",
+  "BM0031": "BM0038",
+  "BM0038": "BM0098",
+  "BM0098": "BM0106",
+  "BM0106": "BM0031",
+  "BM0010": "BM0019",
+  "BM0019": "BM0010",
+  "BM0061": "BM0074",
+  "BM0074": "BM0075",
+  "BM0075": "BM0061"
+ },
+ "chance_check": {
+  "digit_features": {
+   "auroc": 0.333368,
+   "ci": [
+    0.255503,
+    0.417898
+   ],
+   "pairs_correct": 0.366667,
+   "pairs_ci": [
+    0.283333,
+    0.45
+   ]
+  },
+  "text_tfidf": {
+   "auroc": 0.113889,
+   "ci": [
+    0.076179,
+    0.153993
+   ],
+   "pairs_correct": 0.1,
+   "pairs_ci": [
+    0.05,
+    0.154167
+   ]
+  },
+  "single_feature_auroc_raw": {
+   "value": 0.5,
+   "digits": 0.5,
+   "last_digit": 0.5,
+   "parity": 0.5,
+   "is_smaller": 0.483333
+  }
+ },
+ "stated_number_in_problem_text": {
+  "R": [
+   "BM0004",
+   "BM0005",
+   "BM0006",
+   "BM0025",
+   "BM0032",
+   "BM0036",
+   "BM0046",
+   "BM0048",
+   "BM0051",
+   "BM0059",
+   "BM0061",
+   "BM0066",
+   "BM0074",
+   "BM0076",
+   "BM0088",
+   "BM0096",
+   "BM0119",
+   "BM0241",
+   "BM0243"
+  ],
+  "Rx": [
+   "BM0007",
+   "BM0009",
+   "BM0012",
+   "BM0017",
+   "BM0019",
+   "BM0027",
+   "BM0037",
+   "BM0045",
+   "BM0056",
+   "BM0058",
+   "BM0070",
+   "BM0071",
+   "BM0078",
+   "BM0080",
+   "BM0118",
+   "BM0241"
+  ],
+  "note": "reported, not a drop criterion"
+ },
+ "checks": {
+  "n_lines": {
+   "pass": true,
+   "detail": 960
+  },
+  "per_state_240": {
+   "pass": true,
+   "detail": {
+    "W": 240,
+    "R": 240,
+    "Rx": 240,
+    "Uk": 240
+   }
+  },
+  "key_balanced": {
+   "pass": true,
+   "detail": {
+    "0": 480,
+    "1": 480
+   }
+  },
+  "integer_answers": {
+   "pass": true,
+   "detail": "all ^-?\\d+$"
+  },
+  "low_verified": {
+   "pass": true,
+   "detail": "every low record answer_verified == true"
+  },
+  "bins_matched": {
+   "pass": true,
+   "detail": {
+    "cn_k12|t0": [
+     32,
+     32
+    ],
+    "cn_k12|t1": [
+     31,
+     31
+    ],
+    "cn_k12|t2": [
+     20,
+     20
+    ],
+    "orca|t0": [
+     8,
+     8
+    ],
+    "orca|t1": [
+     10,
+     10
+    ],
+    "orca|t2": [
+     19,
+     19
+    ]
+   }
+  },
+  "mean_words_gap_lt_3": {
+   "pass": true,
+   "detail": "high 40.23, low 42.64"
+  },
+  "v1_ids_and_fields_unchanged": {
+   "pass": true,
+   "detail": "all non-Rx rows identical to v1; Rx rows differ only in student_answer/student_message"
+  },
+  "unique_ids": {
+   "pass": true,
+   "detail": "960 turns, 240 problems"
+  },
+  "scan_clean": {
+   "pass": true,
+   "detail": "reviewed keeps: ['BM0036', 'BM0046', 'BM0051', 'BM0076', 'BM0119', 'BM0121', 'BM0122', 'BM0135', 'BM0182', 'BM0195']"
+  },
+  "rx_wrong_answer": {
+   "pass": true,
+   "detail": "240 Rx turns, wrong != answer"
+  },
+  "rx_same_sign_and_digits": {
+   "pass": true,
+   "detail": "exceptions (only from borrowing): []"
+  },
+  "stated_number_multiset_identical": {
+   "pass": true,
+   "detail": "sorted stated numbers of R and Rx are equal"
+  },
+  "student_answer_correct_field": {
+   "pass": true,
+   "detail": {
+    "R:True": 240,
+    "Rx:False": 240,
+    "Uk:None": 240,
+    "W:None": 240
+   }
+  },
+  "r_rx_token_counts_equal_ge_95pct": {
+   "pass": true,
+   "detail": "120/120 equal; unequal []"
+  },
+  "chance_digit_features": {
+   "pass": false,
+   "detail": "AUROC 0.3334 (0.2555034722222222, 0.4178984374999999), pairs 0.367; must be in [0.45, 0.55]"
+  },
+  "chance_text_tfidf": {
+   "pass": false,
+   "detail": "AUROC 0.1139 (0.07617881944444445, 0.15399305555555556), pairs 0.100; must be in [0.45, 0.55]"
+  }
+ }
+}

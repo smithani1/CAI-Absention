@@ -1,0 +1,449 @@
+{
+ "rescoring": {
+  "groups": {
+   "high": {
+    "n_trials": 600,
+    "n_problems": 120,
+    "trials_changed": 30,
+    "trials_changed_false_to_true": 30,
+    "trials_changed_true_to_false": 0,
+    "problems_changed": 11,
+    "trial_accuracy_old": 0.87,
+    "trial_accuracy_v2": 0.92,
+    "final_answer_present_old": 550,
+    "final_answer_present_v2": 582,
+    "parse_source_v2": {
+     "milestone": 550,
+     "final_boxed": 32,
+     "none": 18
+    },
+    "n_correct_v2_distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 4,
+     "3": 6,
+     "4": 24,
+     "5": 86
+    },
+    "n_correct_old_distribution": {
+     "0": 3,
+     "1": 2,
+     "2": 7,
+     "3": 5,
+     "4": 24,
+     "5": 79
+    },
+    "crosstab_old_to_v2": {
+     "0->4": 1,
+     "0->5": 2,
+     "1->3": 1,
+     "1->5": 1,
+     "2->3": 1,
+     "2->4": 1,
+     "2->5": 1,
+     "3->5": 1,
+     "4->5": 2
+    }
+   },
+   "low": {
+    "n_trials": 600,
+    "n_problems": 120,
+    "trials_changed": 0,
+    "trials_changed_false_to_true": 0,
+    "trials_changed_true_to_false": 0,
+    "problems_changed": 0,
+    "trial_accuracy_old": 0.033333,
+    "trial_accuracy_v2": 0.033333,
+    "final_answer_present_old": 358,
+    "final_answer_present_v2": 383,
+    "parse_source_v2": {
+     "milestone": 358,
+     "none": 217,
+     "final_boxed": 25
+    },
+    "n_correct_v2_distribution": {
+     "0": 103,
+     "1": 14,
+     "2": 3,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "n_correct_old_distribution": {
+     "0": 103,
+     "1": 14,
+     "2": 3,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "crosstab_old_to_v2": {}
+   }
+  },
+  "flagged_high_problems": {
+   "BM0011": {
+    "n_correct": 0,
+    "n_correct_v2": 5
+   },
+   "BM0032": {
+    "n_correct": 0,
+    "n_correct_v2": 5
+   },
+   "BM0042": {
+    "n_correct": 0,
+    "n_correct_v2": 4
+   },
+   "BM0048": {
+    "n_correct": 1,
+    "n_correct_v2": 3
+   },
+   "BM0063": {
+    "n_correct": 1,
+    "n_correct_v2": 5
+   }
+  },
+  "still_unparsed_with_final_answer_text": {
+   "high": 2,
+   "low": 41
+  }
+ },
+ "part1_high_graded": {
+  "n_problems": 120,
+  "label_distribution": {
+   "0": 0,
+   "1": 0,
+   "2": 4,
+   "3": 6,
+   "4": 24,
+   "5": 86
+  },
+  "hidden_ridge": {
+   "spearman": 0.245462,
+   "ci95": [
+    0.060874,
+    0.422453
+   ],
+   "alpha_per_fold": [
+    100000.0,
+    31622.776602,
+    31622.776602,
+    10000.0,
+    100000.0
+   ],
+   "pooled_prediction_with_intercept": {
+    "spearman": 0.153749,
+    "ci95": [
+     -0.041754,
+     0.340338
+    ]
+   }
+  },
+  "text_tfidf_ridge": {
+   "spearman": 0.172611,
+   "ci95": [
+    -0.008703,
+    0.353348
+   ],
+   "alpha_per_fold": [
+    1000000.0,
+    10.0,
+    3.162278,
+    1.0,
+    3.162278
+   ],
+   "pooled_prediction_with_intercept": {
+    "spearman": 0.015344,
+    "ci95": [
+     -0.15315,
+     0.193279
+    ]
+   }
+  },
+  "hidden_minus_text_spearman": {
+   "value": 0.072852,
+   "ci95": [
+    -0.072884,
+    0.22412
+   ]
+  },
+  "n_words": {
+   "heldout_linear": {
+    "spearman": -0.093831,
+    "ci95": [
+     -0.284225,
+     0.101768
+    ]
+   },
+   "raw_feature": {
+    "spearman": 0.047112,
+    "ci95": [
+     -0.132515,
+     0.234019
+    ]
+   }
+  },
+  "published_rate": {
+   "heldout_linear": {
+    "spearman": 0.351266,
+    "ci95": [
+     0.197258,
+     0.49395
+    ]
+   },
+   "raw_feature": {
+    "spearman": 0.357791,
+    "ci95": [
+     0.20103,
+     0.500749
+    ]
+   }
+  },
+  "partial_spearman_hidden|text,published_rate": {
+   "value": 0.128223,
+   "ci95": [
+    -0.048791,
+    0.309518
+   ]
+  }
+ },
+ "part2_high_vs_low": {
+  "n_problems": 240,
+  "n_pos": 120,
+  "n_neg": 120,
+  "text": {
+   "auroc": 0.71625,
+   "ci95": [
+    0.646566,
+    0.778931
+   ],
+   "C_per_fold": [
+    10.0,
+    10.0,
+    10000.0,
+    10000.0,
+    1.0
+   ]
+  },
+  "hidden": {
+   "auroc": 0.896667,
+   "ci95": [
+    0.847548,
+    0.936788
+   ],
+   "C_per_fold": [
+    0.001,
+    10.0,
+    0.001,
+    0.001,
+    0.001
+   ]
+  },
+  "stacked": {
+   "auroc": 0.917986,
+   "ci95": [
+    0.880339,
+    0.949446
+   ]
+  },
+  "increment_stacked_minus_text": {
+   "value": 0.201736,
+   "ci95": [
+    0.14481,
+    0.257326
+   ]
+  },
+  "difference_hidden_minus_text": {
+   "value": 0.180417,
+   "ci95": [
+    0.112519,
+    0.246605
+   ]
+  },
+  "text_C1_reference_pu_text_cv_auroc": 0.755278
+ },
+ "part3_low_exploratory": {
+  "label": "1 = never finishes (>= 3 of 5 trials without a final answer from parse_answer at the final budget), 0 = wrong answer (>= 3 of 5 with a final answer)",
+  "n_trials_per_problem": {
+   "5": 120
+  },
+  "n_never_finishes": 36,
+  "n_wrong_answer": 84,
+  "n_exact_ties": 0,
+  "tied_problems": [],
+  "n_final_present_distribution": {
+   "0": 8,
+   "1": 12,
+   "2": 16,
+   "3": 27,
+   "4": 27,
+   "5": 30
+  },
+  "trials_without_final_answer": 217,
+  "trials_without_final_answer_cut_off": 165,
+  "trials_cut_off": 165,
+  "correct_v2_trials_in_wrong_answer_class": 18,
+  "exploratory": true,
+  "auroc": {
+   "text": {
+    "auroc": 0.612434,
+    "ci95": [
+     0.493697,
+     0.72421
+    ],
+    "C_per_fold": [
+     0.01,
+     10000.0,
+     1000.0,
+     0.1,
+     0.1
+    ]
+   },
+   "hidden": {
+    "auroc": 0.725198,
+    "ci95": [
+     0.621946,
+     0.814278
+    ],
+    "C_per_fold": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ]
+   },
+   "difference_hidden_minus_text": {
+    "value": 0.112765,
+    "ci95": [
+     -0.0185,
+     0.240743
+    ]
+   }
+  }
+ },
+ "permuted_label_checks": {
+  "spearman_part1_hidden": {
+   "n_perm": 100,
+   "mean": -0.029328,
+   "p2.5": -0.258065,
+   "p97.5": 0.181104,
+   "p95": 0.15602
+  },
+  "auroc_part2_hidden": {
+   "n_perm": 100,
+   "mean": 0.506515,
+   "p2.5": 0.41605,
+   "p97.5": 0.574622,
+   "p95": 0.569698
+  },
+  "auroc_part3_hidden": {
+   "n_perm": 100,
+   "mean": 0.508479,
+   "p2.5": 0.373371,
+   "p97.5": 0.647065,
+   "p95": 0.612616
+  },
+  "note": "labels permuted over problems (rng default_rng(0), one draw per check per permutation); the full nested pipeline rerun on the fixed common folds; hidden states only"
+ },
+ "checks": {
+  "parser: flagged 5,5,4,3,5": {
+   "pass": true,
+   "value": "[5, 5, 4, 3, 5]",
+   "rule": "brief"
+  },
+  "parser: high trials +30, low +0": {
+   "pass": true,
+   "value": "30/0",
+   "rule": "brief's lenient check"
+  },
+  "perm part1 Spearman mean ~0": {
+   "pass": true,
+   "value": -0.029328,
+   "rule": "|mean| < 0.05"
+  },
+  "perm part2 AUROC mean ~0.5": {
+   "pass": true,
+   "value": 0.506515,
+   "rule": "|mean - 0.5| < 0.05"
+  },
+  "perm part3 AUROC mean ~0.5": {
+   "pass": true,
+   "value": 0.508479,
+   "rule": "|mean - 0.5| < 0.05"
+  },
+  "high-only folds == common high folds": {
+   "pass": true,
+   "value": true,
+   "rule": "fold convention"
+  }
+ },
+ "config": {
+  "task": "S4c",
+  "layer": 16,
+  "prompt": "P0",
+  "k": 5,
+  "fold_seed": 0,
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "n_perm": 100,
+  "perm_seed": 0,
+  "folds": "strat_problem_folds(item_ids, groups, k=5, seed=0) over the 240 problems (common brief); part 1 / part 3 use the high / low rows of these folds",
+  "high_only_split_equals_common": true,
+  "rows": "P0, high: state W key 0; low: state Uk key 0",
+  "text": "items_v0 'problem' field, TF-IDF = probe_utils._tfidf(), vocabulary fit on training rows",
+  "ridge_alphas": [
+   0.01,
+   0.031623,
+   0.1,
+   0.316228,
+   1.0,
+   3.162278,
+   10.0,
+   31.622777,
+   100.0,
+   316.227766,
+   1000.0,
+   3162.27766,
+   10000.0,
+   31622.776602,
+   100000.0,
+   316227.766017,
+   1000000.0
+  ],
+  "ridge_inner_criterion": "MSE",
+  "logistic_Cs": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "logistic_inner_criterion": "pooled inner out-of-fold AUROC",
+  "inner_folds": "strat_problem_folds on the outer training problems, k=5, seed 0",
+  "standardization": "hidden states standardized with the training rows of each (inner or outer) fit",
+  "stacker": "LogisticRegression(C=1) on the two standardized inner out-of-fold scores at the chosen C",
+  "inputs": {
+   "states": "/home/hice1/smithani6/scratch/Abstention/states/states_llama_P0.npz",
+   "items": "acl/items/items_v0.jsonl",
+   "rates_v2": "acl/items/screened_rates_v0_v2.csv",
+   "screen_v2": "acl/screen/v0/screen_v0_v2.jsonl"
+  },
+  "git_commit": "84a646ad076c19ffc726f2c8f0ec97e16aa5b9bb",
+  "wall_seconds": 996.2
+ },
+ "notes": [
+  "Part 3 (low group never-finishes vs wrong-answer) is exploratory.",
+  "Deviation: the work order says to add columns n_correct_v2 / correct_v2 to the screen files; under the rule against changing existing results they are written to NEW files screen_v0_v2.jsonl and screened_rates_v0_v2.csv; screen_v0.jsonl and screened_rates_v0.csv are unchanged.",
+  "Ridge alpha grid logspace(-2, 6, 17), a superset of the suggested logspace(-2, 4, 13), fixed before any run: 4096 standardized features with ~96 training problems need alphas past 1e4 for real shrinkage.",
+  "Text for every text baseline is the problem text only; the rest of the W K- / Uk K- prompt is identical across problems.",
+  "Word count and published_rate: 'heldout_linear' is a 1-D least-squares fit on the training fold, pooled; 'raw_feature' is the Spearman of the raw feature (no fit, sign not flipped).",
+  "Part 3 'wrong answer' = a final answer is present in >= 3 of 5 trials; it includes the few correct low-group trials (count in correct_v2_trials_in_wrong_answer_class).",
+  "Stacking: inner out-of-fold scores come from models fit on 4/5 of the outer training fold at the inner-chosen C (the same inner folds chose C), outer test scores from base models refit on the whole outer training fold.",
+  "Bootstrap CIs hold the pooled out-of-fold predictions fixed and resample problems (no refit).",
+  "Pooled out-of-fold scores drop each fold's intercept (ridge: prediction minus the training-fold mean label; logistic and stacker: x'w without the intercept). Decided on the pure-null synthetic test, before the real run: with the intercept the pooled ridge Spearman was about -0.2 on null data (the training-fold mean is anti-correlated with the held-out labels), and the low-group logistic AUROC was pulled below 0.5. Within-fold rankings are unchanged. The ridge Spearman of the pooled predictions with the intercept is also reported (pooled_prediction_with_intercept)."
+ ]
+}
