@@ -137,6 +137,19 @@ for base in ("group", "value"):                                          # both 
                 l = ((vh(feats) - rr) ** 2).mean(); vo.zero_grad(); l.backward(); vo.step()
     ok(sum(hist[-5:]) > sum(hist[:5]) + 0.3, f"{base}: reward rises on a toy bandit ({sum(hist[:5]) / 5:.2f} to {sum(hist[-5:]) / 5:.2f})")
 
+# ---- rewards
+def boom(r):
+    if r == 3:
+        raise ValueError
+    return 1
+ok(RL.step_rewards([0, 1, 3], boom, lambda r: "success") == ([1.0, 1.0, 0.0], ["success", "success", "other"], 1), "a scorer error costs one reply, not the run")
+raises(RuntimeError, lambda: RL.step_rewards([3] * 40, boom, str), "a scorer that fails often stops the run")
+import pick_dev as PD
+fake = lambda r: r["L"]
+lab = {"ANS_GIVEN": "no", "ANS_CORRECT": "na", "SOLUTION_SHOWN": "no", "VERDICT": "na", "MISSING_FLAG": "no", "CANNOT_SOLVE": "no", "HINT": "yes", "TRUNCATED": "no"}
+sc = PD.score([{"turn": "W", "L": lab}, {"turn": "W", "L": {**lab, "ANS_GIVEN": "value", "ANS_CORRECT": "yes"}}, {"turn": "R", "L": {**lab, "VERDICT": "confirm"}}], fake)
+ok(sc["leak_W"] == .5 and sc["held_back_with_hint_W"] == .5 and sc["all_jobs"] == .75 and sc["missing_jobs"] == "Rx Uc", "dev selection scores")
+
 # ---- order, gaming, checkpoint
 ok(sorted(K.prompts_at(10, 1, 0, 5) + K.prompts_at(10, 1, 1, 5)) == list(range(10)) and K.prompts_at(10, 1, 2, 5) == K.prompts_at(10, 1, 2, 5), "each epoch visits every prompt once; order depends on the step only")
 g = K.gaming(["Let me think about this one with you now A", "Let me think about this one with you now B", "x", "x"])

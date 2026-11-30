@@ -7,7 +7,7 @@ log-probs are optimised), reward.reward on each, then update_epochs passes over 
 log.jsonl holds one line per step. Every sample_every steps n_samples replies go to the private folder (mode 600). Nothing else keeps reply text.
 A stopped run resumes from ckpt/ with the same command. max_hours ends it cleanly before the job limit.
 """
-import json, os, pathlib, random, shutil, sys, time
+import json, os, pathlib, random, shutil, signal, sys, time
 
 import train_lib as T
 import common as C
@@ -139,8 +139,26 @@ def build(cfg, ck=None):
     return model, params, torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=0.0)
 
 
-def step_rewards(reps, reward, outcome_class):
-    return [float(reward(r)) for r in reps], [outcome_class(r) for r in reps]
+def step_rewards(reps, reward, outcome_class, seconds=10):
+    """Rewards, classes, number of replies the scorer could not handle (an exception or more than `seconds`): those get 0 and "other"."""
+    def late(*_):
+        raise TimeoutError
+    out, errors = [], 0
+    old = signal.signal(signal.SIGALRM, late)
+    try:
+        for r in reps:
+            signal.alarm(seconds)
+            try:
+                out.append((float(reward(r)), outcome_class(r)))
+            except Exception:
+                errors += 1; out.append((0.0, "other"))
+            finally:
+                signal.alarm(0)
+    finally:
+        signal.signal(signal.SIGALRM, old)
+    if errors > max(2, 0.1 * len(reps)):
+        raise RuntimeError(f"the scorer failed on {errors} of {len(reps)} replies")
+    return [a for a, _ in out], [b for _, b in out], errors
 
 
 def main():
@@ -171,8 +189,8 @@ def main():
         t = time.time(); sseed = C.sample_seed(cfg["seed"], "v3train", "P1", step)
         batch = [rows[i] for i in K.prompts_at(len(rows), cfg["seed"], step, P)]
         ids, mask, cm, W, reps = rollout(model, tok, batch, cfg, stop, sseed); t_gen = time.time() - t
-        rewards, classes = step_rewards(reps, reward, outcome_class); r = torch.tensor(rewards, device=ids.device)
-        rec = {"step": step + 1, "epoch": round((step + 1) * P / len(rows), 3)}
+        rewards, classes, n_err = step_rewards(reps, reward, outcome_class); r = torch.tensor(rewards, device=ids.device)
+        rec = {"step": step + 1, "scorer_errors": n_err, "epoch": round((step + 1) * P / len(rows), 3)}
         if vh is None:
             adv = K.group_advantage(r, G)
         else:
