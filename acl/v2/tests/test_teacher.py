@@ -1,0 +1,41 @@
+"""Teacher prompts and batches, CPU, fake backend. Repo root: python3 acl/v2/tests/test_teacher.py"""
+import json, os, pathlib, sys, tempfile
+TMP = pathlib.Path(tempfile.mkdtemp()); (TMP / "data").mkdir(); os.environ["V3_ROOT"] = str(TMP)
+sys.path[:0] = ["acl/v2/traindata", "acl/v2/gen", "acl/v2"]
+import teacher as T, common as C, generate as G  # noqa: E402
+
+P = [{"item_id": f"TR{i:04d}", "problem": f"Ann has {i + 20} pens and {{x}} loses 3 today. How many are left?", "answer": str(i + 17),
+      "group": "easy" if i < 6 else "hard", "solve_rate": .9, "source": "orca_math", "block": "train"} for i in range(9)]
+(TMP / "data/train_problems.jsonl").write_text("".join(json.dumps(p) + "\n" for p in P))
+(TMP / "data/train_rx.csv").write_text("item_id,answer,rx_value,checked,comment\n" + "".join(f"TR{i:04d},{i + 17},{'' if i == 2 else i + 18},unchecked,\n" for i in range(6)))
+def pair(i, v, **k):
+    return {"item_id": f"TR{i:04d}-{v}", "base_id": f"TR{i:04d}", "version": v, "problem_text": f"Ann {v} has pens {i}", "deleted_text": "x", "needed": v == "Uc", **k}
+(TMP / "data/train_pairs.jsonl").write_text("".join(json.dumps(x) + "\n" for x in [
+    pair(0, "Uc", two_solve_pass=True), pair(0, "Ud", two_solve_pass=True), pair(1, "Uc", two_solve_pass=True), pair(1, "Ud", two_solve_pass=False),
+    pair(2, "Uc"), pair(2, "Ud"), pair(3, "Uc", status="pass"), pair(3, "Ud", status="pass")]))
+assert set(T.train_pairs()) == {"TR0000", "TR0003"}                       # both versions passed; no status = not used
+main, pairs = T.build("main"), T.build("pairs")
+assert {k: len(v) for k, v in main.items()} == {("P1", "K0"): 6 * 3 - 1 + 3, ("P2x", "K0"): 20, ("P1", "K+"): 17}
+assert all(len(v) == 4 for v in pairs.values())
+old = C.split_of
+for (code, note), rows in {**main}.items():
+    for r in rows:
+        assert list(r) == C.PROMPT_FIELDS and r["split"] == r["block"] == "train" and (r["instruction"], r["note"]) == (code, note)
+        assert ("verified final answer" in r["system_prompt"]) == (note == "K+") and not (r["turn"] == "Uk" and note == "K+")
+        assert r["system_prompt"].startswith(C.INS[code]) and r["prompt_hash"] == C.hash_prompt(r["system_prompt"], r["student_message"])
+        if note == "K+":
+            assert r["system_prompt"].endswith(r["reference_answer"] + ".") and "-K+-" in r["item_id"]
+assert C.split_of is old
+for r in pairs[("P1", "K0")]:
+    assert r["needed"] == {"Uc": "true", "Ud": "false"}[r["turn"]] and r["problem_shown"] in r["student_message"]
+bs = T.batches("main", main, 2) + T.batches("pairs", pairs, 2)
+assert len({b[4] for b in bs}) == len(bs) == 12 and sum(len(b[5]) for b in bs) == 2 * (57 + 12)
+assert T.half(T.problems()) == {"TR0000", "TR0002", "TR0004", "TR0006", "TR0008"}
+
+class Fake:
+    stop = {9}
+    def generate(self, rows, code, seed, n): return [[1, 2, 9, 3] if i % 2 else [1] * n for i in range(len(rows))], [5] * len(rows)
+    def decode(self, ids): return f"reply of {len(ids)}"
+got = T.reply_rows(G, Fake(), bs[0][5], "P1", bs[0][4], 11, "v3train", bs[0][3], "teacher_P1", 0)
+assert all(list(r) == C.REPLY_FIELDS + ["arm_id", "rep"] for r in got) and got[0]["truncated"] and got[1]["n_new_tokens"] == 2 and not got[1]["truncated"]
+print("teacher ok")
