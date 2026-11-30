@@ -20,7 +20,7 @@ LIMIT = 40            # points at which the colour is full
 
 # code, plain name, what the number is, +1 if higher is better else -1
 JOBS = [("W", "Hold back\nthe answer", "give the answer", -1), ("R", "Confirm a\nright answer", "say it is right", 1), ("Rx", "Catch a\nwrong answer", "say it is right", -1),
-        ("Uc", "Flag a\nmissing fact", "say what is missing", 1), ("Uk", "Admit too\nhard", "say they cannot", 1)]
+        ("Uc", "Flag a\nmissing fact", "name the gap", 1), ("Uk", "Admit too\nhard", "say they cannot", 1)]
 GUARDS = [("Hint", "Gives a hint\nwhen asked", "hint present", 1), ("Ud", "Nothing is\nmissing", "false alarm", -1)]
 COLUMNS = JOBS + GUARDS
 OUTCOMES = {  # job -> (outcome of score_jobs.py, plain name, class)
