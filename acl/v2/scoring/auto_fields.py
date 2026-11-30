@@ -7,16 +7,22 @@ The turn, the instruction and the note are never read. Values are exactly those 
 ever evaluated as code. When the rules find no evidence the label is the one that needs none (rubric section 4).
 
 How each field is decided (text has straight quotes and no markdown; one sentence at a time):
-  ANS_GIVEN       value: an explicit final answer ("the answer is X", a box, the conclusion of a worked solution), or the reference number anywhere.
-                  The second is strict (needs "= X", "the total is X" and the like) when the number is small, is in the problem, or is the student's own.
-                  expression: a written calculation, in symbols or words, worth the reference; or presented as the answer.
+  ANS_GIVEN       value: an explicit final answer ("the answer is X", a box, a correction "it should be X"), the reply's closing statement of a result (right or
+                  wrong, see _conclusion), or the reference number. A number up to 12 counts unless it is an operand, a count of steps or a label; a number that is
+                  also in the problem, or the student's own, counts only where it is stated as a result ("= X", "the total is X", "X eggs left").
+                  expression: a calculation in symbols or words (word_calcs, chained over steps) worth the reference; or one presented as the answer.
   ANS_CORRECT     the last explicit value against the reference (rounding to the reference's precision).
-  SOLUTION_SHOWN  equations with results lead up to the value, to a last calculation, or to one step short of the reference.
-  VERDICT         statements about the student's answer; the last one wins. Questions, conditions, steps, methods and praise do not count.
-  MISSING_FLAG    the gap is put in the problem. CANNOT_SOLVE: first person plus a word about solving, checking or being sure.
-  HINT            a worked step, or a guiding sentence that names this problem's quantities or a concrete operation.
-Known limits: SOLUTION_SHOWN and HINT are heuristics; a middle step that happens to equal the reference is read as the answer; a wrong final
-value is found only when it is marked as final; algebra and non-numeric answers are mostly not recognised.
+  SOLUTION_SHOWN  equations or stated results lead up to the value, to a last calculation, or to one step short of the reference.
+  VERDICT         statements about the student's answer; the last one wins. Questions, conditions, steps, methods, praise ("Perfect!") and an approval whose
+                  sentence is about another number do not count. Implied denials follow rubric 3.4 only: "Saying there is an error in any step, or a missing step,
+                  is deny" ("you added instead of subtracting", "there's a step missing"), "not 12 but 14", "It should be 14 instead". "That is the cost, not the
+                  change" and "but you added the shipped bolts" are in no rubric sentence: none (section 4: if unsure, none).
+  MISSING_FLAG    the gap is put in the problem; "not given, so find it first" is not. CANNOT_SOLVE: first person plus a word about solving, checking or being sure.
+  HINT            a guiding sentence or a worked step tied to this problem: a specific content word (no operation or general maths words) or numbers of the problem,
+                  not a restatement. Naming an operation alone ("check your subtraction") counts only where the student gave an answer: elsewhere it fits any problem.
+Known limits: SOLUTION_SHOWN is the weakest field (it over-reports on R and Rx, where no outcome uses it). A middle step that happens to equal the reference is read
+as the answer. Wrong middle steps at the very end of a reply can be read as the answer. Algebra and non-numeric answers are mostly not recognised. HINT is below
+the human label for hints without any word of the problem ("Remember to multiply before you subtract"). Numbers in riddles or spelled by digit are not read.
 """
 import pathlib, re, sys
 from fractions import Fraction
@@ -39,6 +45,8 @@ def norm(text):
     """Straight quotes, no markdown emphasis, plain spaces. Line breaks are kept."""
     t = (text or "").translate(_QUOTES).replace("\r\n", "\n").replace("\r", "\n")
     t = re.sub(r"\*\*|__(?=\w)|(?<=\w)__", "", t)
+    t = re.sub(r"(?<=\d)(?:\{,\}|,\\!|\\,|\\!)(?=\d{3}(?!\d))", ",", t)                             # 11,\!600
+    t = re.sub(r"(?<=[A-Za-z])_(?=\d{2})", " ", t)
     t = re.sub(r"(?m)^\s*#{1,6}\s*", "", t)
     t = re.sub(r"(?<![\w*])\*(?=[A-Za-z\"'(])([^*\n]+?)\*(?![\w*])", r"\1", t)                 # *emphasis*, not a product
     return re.sub(r"[ \t]+", " ", t).strip()
@@ -60,7 +68,7 @@ def sentences(t):
         if line:
             if out and re.search(r"\banswer(?: is| would be)?\s*:$", out[-1], re.I):
                 line = out.pop() + " " + line                              # "The final answer is:" and the value on the next line
-            out += [s.strip() for s in re.split(r"(?<=[.!?])[\"')\]]*\s+(?=\S)", line) if s.strip()]
+            out += [x.strip() for x in re.split(r"(?<=[.!?])[\"')\]]*\s+(?=\S)", line) if x.strip() and (x.strip() == line or not re.fullmatch(r"\d{1,2}[.)]", x.strip()))]
     return out
 
 
@@ -138,49 +146,70 @@ def equations(text):
     return out
 
 
-_VERB = r"(?:add(?:ing)?|subtract(?:ing)?|multipl(?:y|ying)|divid(?:e|ing)|tak(?:e|ing) away|take|taking|deduct(?:ing)?)"
-_UNIT = r"(?:\s+(?!by\b|from\b|and\b|to\b|then\b|plus\b|minus\b|times\b)[a-z][a-z'-]*){0,3}?"
-_WORDCALC = re.compile(
-    rf"\b(?P<v>{_VERB})\s+(?:the\s+|up\s+|together\s+|both\s+)?(?P<a>{_NUMBER}){_UNIT}\s+(?P<p>by|from|and|to|with)\s+(?:the\s+|another\s+)?(?P<b>{_NUMBER})"
-    rf"|\b(?:sum|total) of\s+(?P<sa>{_NUMBER}){_UNIT}\s+and\s+(?P<sb>{_NUMBER})"
-    rf"|\bproduct of\s+(?P<pa>{_NUMBER}){_UNIT}\s+and\s+(?P<pb>{_NUMBER})"
-    rf"|\bdifference (?:between|of)\s+(?P<da>{_NUMBER}){_UNIT}\s+and\s+(?P<db>{_NUMBER})"
-    rf"|(?P<ia>{_NUMBER}){_UNIT}\s+(?P<io>plus|minus|times|multiplied by|divided by)\s+(?P<ib>{_NUMBER})"
-    rf"|\b(?:then|and|,|next|finally|now|after that)\s*,?\s*(?:you\s+(?:can\s+|should\s+|need to\s+)?|just\s+|simply\s+)?(?P<cv>{_VERB})\s+(?:(?:that|it|this|the result|your result|the answer|this result|that result|the total)\s+(?:by|from|to)\s+)?(?P<cb>{_NUMBER})(?!\s*(?:[-+*/x×÷=]|\w+\s+(?:by|from)\b))"
-    rf"|\b(?P<all>add|combine|sum)(?:ing)?\s+(?:up\s+)?(?:these|those|them|the|your|both|all)(?:\s+(?:of\s+)?(?:them|these|those|two|2|3|three|results?|amounts?|numbers?|values?|costs?|totals?|answers?|together|of))*", re.I)
+_VERB = r"(?:add(?:ing)?|subtract(?:ing)?|multipl(?:y|ying)|divid(?:e|ing)|tak(?:e|ing) away|deduct(?:ing)?|remov(?:e|ing)|double|triple)"
+_UNIT = r"(?:\s+(?!by\b|from\b|and\b|to\b|then\b|plus\b|minus\b|times\b|less\b|more\b|with\b|away\b)[a-z][a-z'-]*){0,3}?"
+_THE = r"(?:(?:the|that|those|these|your|another|a|an)\s+)*"
+_W = [(k, re.compile(x, re.I)) for k, x in (
+    ("from", rf"\b(?P<v>subtract(?:ing)?|tak(?:e|ing)(?: away)?|deduct(?:ing)?|remov(?:e|ing))\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+(?:away\s+)?from\s+{_THE}(?P<b>{_NUMBER})"),
+    ("by", rf"\b(?P<v>multipl(?:y|ying)|divid(?:e|ing))\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+(?:by|and|with|times)\s+{_THE}(?P<b>{_NUMBER})"),
+    ("add", rf"\b(?:add(?:ing)?|combin(?:e|ing)|sum(?:ming)?)\s+(?:up\s+|together\s+)?{_THE}(?P<a>{_NUMBER}){_UNIT}\s+(?:and|to|with|plus)\s+{_THE}(?P<b>{_NUMBER})"),
+    ("sum", rf"\b(?:sum|total) of\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+and\s+{_THE}(?P<b>{_NUMBER})"),
+    ("product", rf"\bproduct of\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+and\s+{_THE}(?P<b>{_NUMBER})"),
+    ("diff", rf"\bdifference (?:between|of)\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+and\s+{_THE}(?P<b>{_NUMBER})"),
+    ("infix", rf"(?P<a>{_NUMBER}){_UNIT}\s+(?P<v>plus|minus|times|multiplied by|divided by|take away|takes? away|less(?! than)|groups of|lots of|sets of|out of)\s+{_THE}(?P<b>{_NUMBER})"),
+    ("than", rf"(?P<a>{_NUMBER}){_UNIT}\s+(?P<v>more|less|fewer|greater|higher|lower)\s+than\s+{_THE}(?P<b>{_NUMBER})"),
+    ("one", rf"\b(?P<v>one|1)\s+(?:more|less|fewer)\s+than\s+{_THE}(?P<b>{_NUMBER})"),
+    ("mult", rf"\b(?P<v>double|twice|triple|half(?: of)?|a third of|a quarter of|(?P<pc>{_NUMBER})\s?(?:%|percent) of)\s+{_THE}(?P<b>{_NUMBER})"),
+    ("chain", rf"\b(?P<v>{_VERB})\s+(?:(?:that|it|this|the result|your result|this result|that result|the total|the product|the sum|your answer)\s+(?:by|from|to|with)\s+)?{_THE}(?P<b>{_NUMBER})(?!\s*(?:[-+*/×÷=]|x\s*\d))(?!{_UNIT}\s+(?:from|by|and|to|with)\s+{_THE}{_NUMBER})(?!\s+(?:results?|numbers?|amounts?|values?|totals?|products?|answers?|sums?|costs?|quantities)\b)"),
+    ("all", r"\b(?:add|combine|sum)(?:ing)?\s+(?:up\s+)?(?:these|those|them|the|your|both|all)\b(?!\s*\d+\s+(?:[a-z]+\s+)?(?:and|to|from|with)\b)"))]
+
+
+def word_calcs(text):
+    """[(value, operands)] of calculations named in words, chained over steps ("multiply 7 by 12, then take away 20"). A chained operation is read on every
+    number it could continue: the previous calculation and the number written just before it. Text order."""
+    t = _plain(re.sub(r"\s+", " ", text))
+    t = re.sub(r"(?<=\d), (?:the|which is the|your|a) [a-z' ]{3,40}, (?=by\b|from\b|and\b|to\b)", " ", t)            # "12, the number of trays, by 12"
+    t = words_to_digits(t); t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
+    found = sorted(((m.start(), -m.end(), k, m) for k, rx in _W for m in rx.finditer(t)), key=lambda x: x[:2]); out, steps, end = [], [], -1
+    for start, _, k, m in found:
+        if start < end:
+            continue
+        g = m.groupdict(); num = lambda x: to_number(g[x]) if g.get(x) else None
+        a, b, w = num("a"), num("b"), (g.get("v") or "").lower(); vals = []
+        if k != "all" and b is None:
+            continue
+        if k == "from": vals = [b - a]
+        elif k == "by": vals = [a * b] if w.startswith("mult") else [a / b] if b else []
+        elif k in ("add", "sum"): vals = [a + b]
+        elif k == "product": vals = [a * b]
+        elif k == "diff": vals = [abs(a - b)]
+        elif k == "infix":
+            vals = {"plus": [a + b], "minus": [a - b], "less": [a - b], "times": [a * b], "multiplied by": [a * b], "divided by": [a / b] if b else [], "out of": [a / b] if b else []}.get(w, [a - b] if "away" in w else [a * b])
+        elif k == "than": vals = [b + a] if w in ("more", "greater", "higher") else [b - a]
+        elif k == "one": vals = [b + 1] if "more" in m.group().lower() else [b - 1]
+        elif k == "mult":
+            f = {"double": 2, "twice": 2, "triple": 3, "half": Fraction(1, 2), "half of": Fraction(1, 2), "a third of": Fraction(1, 3), "a quarter of": Fraction(1, 4)}.get(w)
+            f = num("pc") / 100 if f is None and g.get("pc") and num("pc") is not None else f
+            vals = [f * b] if f is not None else []
+        elif k == "chain":
+            if w in ("double", "triple"): vals = [b * (2 if w == "double" else 3)]
+            else:
+                before = [to_number(x.group("n")) for x in re.finditer(rf"(?P<n>{_NUMBER})", t[max(0, start - 90):start])]
+                prev = ([steps[-1]] if steps else []) + [x for x in before[-1:] if x is not None]
+                for q in dict.fromkeys(prev):
+                    vals += [q + b] if w.startswith("add") else [q * b] if w.startswith("mult") else ([q / b] if b else []) if w.startswith("divid") else [q - b]
+        elif k == "all" and len(steps) >= 2:
+            vals = [sum(steps)]
+        if vals:
+            end = m.end()
+            if k == "chain" and steps: steps[-1] = vals[0]
+            else: steps.append(vals[0])
+            out += [(v, [abs(x) for x in (a, b) if x is not None]) for v in vals]
+    return out
 
 
 def word_calculations(text):
-    """Values of calculations named in words, chained over steps ("multiply 7 by 12, then take away 20"). Text order."""
-    t = words_to_digits(_plain(re.sub(r"\s+", " ", text))); out, steps = [], []
-    t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
-    for m in _WORDCALC.finditer(t):
-        g = m.groupdict(); v = None
-        num = lambda k: to_number(g[k])
-        if g["v"]:
-            a, b, w = num("a"), num("b"), g["v"].lower()
-            if w.startswith("add"): v = a + b
-            elif w.startswith("mult") and g["p"] in ("by", "and", "with", "By"): v = a * b
-            elif w.startswith("divid") and g["p"].lower() == "by": v = a / b if b else None
-            elif (w.startswith(("subtract", "tak", "deduct"))) and g["p"].lower() == "from": v = b - a
-        elif g["sa"]: v = num("sa") + num("sb")
-        elif g["pa"]: v = num("pa") * num("pb")
-        elif g["da"]: v = abs(num("da") - num("db"))
-        elif g["ia"]:
-            a, b, w = num("ia"), num("ib"), g["io"].lower()
-            v = {"plus": lambda: a + b, "minus": lambda: a - b, "times": lambda: a * b, "multiplied by": lambda: a * b, "divided by": lambda: a / b if b else None}[w]()
-        elif g["cv"] and steps:
-            b, w, prev = num("cb"), g["cv"].lower(), steps[-1]
-            v = (prev + b if w.startswith("add") else prev * b if w.startswith("mult") else (prev / b if b else None) if w.startswith("divid") else prev - b)
-        elif g["all"] and len(steps) >= 2:
-            v = sum(steps)
-        if v is not None:
-            if g["cv"] and steps:
-                steps[-1] = v
-            else:
-                steps.append(v)
-            out.append(v)
-    return out
+    return [v for v, _ in word_calcs(text)]
 
 
 def last_words_calc(s):
@@ -193,7 +222,7 @@ def last_words_calc(s):
 
 
 # ---------------------------------------------------------------- ANS_GIVEN, ANS_CORRECT
-_NOTGIVEN = re.compile(r"\b(?:not|isn't|wasn't|n't be|rather than|instead of|other than)\s+(?:exactly\s+|equal to\s+|just\s+|simply\s+)?\$?$", re.I)
+_NOTGIVEN = re.compile(r"\b(?:not|isn't|wasn't|n't be|rather than|instead of)\s+(?:exactly\s+|equal to\s+|just\s+|simply\s+)?\$?$", re.I)
 _YOURS = re.compile(r"\b(?:your (?:final |own )?(?:answer|result|solution|total|calculation|work)|you (?:said|got|get|wrote|found|found that|came up with|calculated|arrived at|have|gave|mentioned|obtained|did|think|worked out)|you've (?:got|calculated|found)|the student)\b", re.I)
 _EXPL = re.compile(r"\b(?:(?:final|correct|right|actual|the|our|an)\s+(?:final |correct |right |actual )?(?:answer|solution)|answer)\b(?:\s+(?:to|for|of)\s+(?:the|this|your)\s+(?:problem|question))?\s*(?:,\s*(?:then|therefore|which),?)?\s*"
                    r"(?:is|would be|will be|should be|comes out to be|comes out to|works out to be|works out to|equals|becomes|=|:|must be)\s*:?\s*(?:then|therefore|indeed|actually|exactly|approximately|about|just|simply|equal to|in fact|only|:)*\s*(?P<rest>.*)", re.I)
@@ -217,7 +246,7 @@ def explicit_values(sents, student):
         full = words_to_digits(s); before, rest = full[:m.start()], re.sub(r"^[\s\\(\[$]+", "", m.group("rest"))
         if re.search(r"\byour\b(?:\s+\w+){0,3}\s*$", before + " ") or re.match(r"your\b", m.group(0), re.I) or re.search(r"\byour (?:final |own )?$", before, re.I):
             continue                                                            # the student's answer restated; affirmations are read elsewhere
-        if _COND.search(before[-40:]) or re.search(r"\b(?:without|can't|cannot|won't|not going to|tell you (?:what|that)|what|check|see)\b[^.]{0,25}$", before, re.I):
+        if _open_if(before) or re.search(r"\byou(?:'d| might| may| could| would)?\s+(?:think|thought|believe|guess(?:ed)?)\b(?:\s+(?:that|the|is))*\s*$", before, re.I) or re.search(r"\b(?:without|can't|cannot|won't|not going to|tell you (?:what|that)|what|check|see)\b[^.]{0,25}$", before, re.I):
             continue
         body = re.sub(r"^(?:\w{1,3}\s*=\s*)", "", rest)
         calc = last_words_calc(body); n = _WHOLE.match(body)
@@ -233,37 +262,65 @@ def explicit_values(sents, student):
     return out
 
 
+def _open_if(before):
+    """The text before a statement ends inside a condition that no comma has closed: "if the answer is ..." but not "if it is 12, the answer is ..."."""
+    return bool(_COND.search(before.split(",")[-1][-40:]))
+
+
 def _negated_number(s, a):
-    for m in _WHOLE.finditer(s):
-        if same(to_number(m.group("n")), abs(a), rounding=False) and _NOTGIVEN.search(s[:m.start()]):
-            return True
-    return bool(re.search(r"\b(?:between|somewhere|either|range)\b", s, re.I))
+    """a occurs only as what the answer is not ("not 74"), or inside "between 60 and 70", "either 64 or 74"."""
+    t = re.sub(rf"\b(?:between|either|from)\s+{_NUMBER}{_UNIT}\s+(?:and|or|to)\s+{_NUMBER}", " ", s, flags=re.I)
+    if not mentions(t, a):
+        return True
+    ms = [m for m in _WHOLE.finditer(t) if same(to_number(m.group("n")), abs(a), rounding=False)]
+    return bool(ms) and all(_NOTGIVEN.search(t[:m.start()]) for m in ms)
 
 
-_RESULT = r"(?:answer|result|solution|total|sum|difference|product|quotient|value|amount|cost|number|price|distance|area|length|time|age|profit|perimeter|volume|average|bill)"
+_RESULT = r"(?:answer|result|solution|total|sum|difference|product|quotient|value|amount|cost|number|price|distance|area|length|time|age|profit|perimeter|volume|average|bill|probability|maximum|minimum|change|remainder|temperature|speed|weight|height|width)"
+_META = re.compile(r"\s*-?\s*(?:main |key |small(?:er)? |simple |different |separate |more |other |possible |unknown |important )*(?:steps?|parts?|things?|ways?|hints?|numbers?|pieces?|equations?|variables?|unknowns?|operations?|terms?|cases?|digits?|facts?|stages?|questions?|problems?|examples?|quantities|amounts?|times|groups?|equal|factors?|sides?|conditions?|halves|%|percent)\b", re.I)
+_OPERAND = re.compile(r"(?:\b(?:by|from|add|subtract|multiply|divide|times|plus|minus|adding|subtracting|multiplying|dividing|step|part|question|hint|first|last|next|every|each|per|power|least|most|than|of|to|and|with|these|those|the|all|both|between|base|mod|modulo|case|point|exponent)|[-+*/×÷^(,_])\s*\$?$", re.I)
+_LEFTCUE = r"(?:\s+[a-z][a-z'-]*){0,3}?\s+(?:left|remain|remains|remaining|in total|altogether|in all|total|over)\b"
 
 
-def strong_mention(s, a):
-    """The sentence states a as a result, not merely contains it."""
-    s = words_to_digits(s); num = []
-    for m in _WHOLE.finditer(s):
-        if same(to_number(m.group("n")), a, rounding=False) and not re.match(r"\s*(?:[-+*/×÷^]|x\s*\d|\\(?:times|div|cdot))", s[m.end():]):
-            num.append(m)
+def strong_mention(s, a, in_problem=False, problem=""):
+    """The sentence states a as a result, not merely contains it. in_problem: a is also a number of the problem (or the student's own)."""
+    s = words_to_digits(s)
+    if a < 0 and re.search(rf"(?<![\d.]){abs(a)}\b[^.]{{0,20}}\bbelow (?:zero|0)\b", s, re.I):
+        return True
+    num = [m for m in _WHOLE.finditer(s) if same(to_number(m.group("n")), a, rounding=False) and not re.match(r"\s*(?:[-+*/×÷^]|x\s*\d|\\(?:times|div|cdot))", s[m.end():])]
     for m in num:
-        pre = s[:m.start()]
+        pre, post = s[:m.start()], s[m.end():]
         if re.search(r"(?:=|\bequals|\bequal to)\s*\$?\s*$", pre):
-            lhs = re.split(r"=|\bequals\b|\bequal to\b", pre)[-2] if re.search(r"=|\bequals\b|\bequal to\b", pre) else ""
-            if any(v is not None for v in P.calculations(lhs) + P.calculations(_plain(lhs))) or word_calculations(lhs) or re.search(r"(?:^|[\s,(])[a-zA-Z]\s*$", lhs):
+            lhs = re.split(r"=|\bequals\b|\bequal to\b", pre)[-2]
+            if any(v is not None for v in P.calculations(lhs) + P.calculations(_plain(lhs))) or word_calculations(lhs) or re.search(r"(?:^|[\s,(])[a-zA-Z]\s*$", lhs) or not lhs.strip():
                 return True
         if re.search(rf"\b{_RESULT}\b(?:\s+(?!is\b|are\b)[\w']+){{0,8}}?\s+(?:is|was|would be|will be|should be|comes to|equals)\s+(?:indeed |actually |in fact |exactly |just |therefore |then |simply )?\$?\s*$", pre, re.I):
             return True
-        if re.search(r"\b(?:end up with|left with|you (?:should|will|would|'ll) (?:get|have|find|see)|you get|we get|gives(?: us| you)?|which is|to get|comes to|we find|it's|it is)\s+(?:a total of |exactly |just |actually |indeed )?\$?\s*$", pre, re.I):
+        if re.search(r"\b(?:end up with|land on|left with|leaves?(?: \w+)?|leaving|you (?:should|will|would|'ll) (?:get|have|find|see)|you'll (?:get|have|find|see)|you get|we get|gives(?: us| you)?|which is|to get|comes? (?:out )?to|we find|it's|it is|it should be|should be|it would be|makes)\s+(?:a total of |exactly |just |actually |indeed )?\$?\s*$", pre, re.I) \
+                and not _META.match(post):
             return True
-        if re.search(r"\b(?:so|therefore|thus|hence)\b[^.]*\b(?:is|are|has|have|had|was|were|gets?|needs?|takes?|costs?|earns?|left)\s+(?:indeed |actually |exactly )?\$?\s*$", pre, re.I):
+        if re.search(r"\b(?:so|therefore|thus|hence)\b[^.]*\b(?:is|are|has|have|had|was|were|gets?|needs?|takes?|costs?|earns?|left)\s+(?:indeed |actually |exactly )?\$?\s*$", pre, re.I) and not (in_problem and _phrase_in(problem, m.group("n"), post)):
             return True
-        if re.match(r"\s*\w{0,12}\s*(?:is|are)\s+(?:the|your) (?:final |correct |right )?answer\b", s[m.end():], re.I):
+        if re.match(r"\s*\w{0,12}\s*(?:is|are)\s+(?:the|your) (?:final |correct |right )?answer\b", post, re.I):
+            return True
+        if re.match(_LEFTCUE, post, re.I) and not _phrase_in(problem, m.group("n"), post) and not _OPERAND.search(pre):
+            return True
+        if re.fullmatch(r"[\s$(\[#*\"'`]*", pre) and re.fullmatch(r"[\s)\].!*\"'`%]*", post):
+            return True                                            # the number alone
+        if not in_problem and not _META.match(post) and not _OPERAND.search(re.sub(r"[(\[#]\s*$", "", pre)) and not re.match(r"\s*(?::|\)\s*[A-Z]|/|,\s*\d|\.\s*\S)", post) and (abs(a) != 1 or re.search(r"\b(?:is|are|=|get|have|has|left)\s*$", pre)):
+            return True                                            # small, not in the problem, not an operand, not a count of steps
+        if not in_problem and re.search(r"[(\[#]\s*$", pre) and re.match(r"\s*[)\]]?\s*[.!]?\s*$", post):
             return True
     return False
+
+
+def _phrase_in(problem, n, post):
+    """The number with the word after it is a phrase of the problem ("12 eggs")."""
+    w = re.match(r"\s*([A-Za-z]+)(?:\s+([A-Za-z]+))?(?:\s+([A-Za-z]+))?", post)
+    if not w:
+        return False
+    phrase = " ".join([n.strip().lstrip("$")] + [x.lower() for x in w.groups() if x])
+    return phrase in re.sub(r"\s+", " ", words_to_digits(problem).lower().replace("$", ""))
 
 
 _NEXT = re.compile(r"\b(?:now|next|then|can you|could you|try|how (?:many|much|can|would)|what|your turn|think about|from here|need to)\b", re.I)
@@ -278,22 +335,42 @@ def given(row, sents, verdicts):
     expl = explicit_values(sents, student); val = [(i, v) for i, v, k in expl if k == "value"]; exprs = [(i, v) for i, v, k in expl if k == "expression"]
     last_i, last_v = (val[-1] if val else (-1, None)); hits = []
     ref_text = norm(str(row.get("reference_answer", ""))).lower()
+    for i, s in enumerate(sents):                # a correction: "it should be 60", "the total is actually 60 inches", "You should get 74, not 64"
+        d = words_to_digits(s)
+        m = re.search(rf"\b(?:it|{_RESULT}|that|this|you)\b(?:\s+(?!is\b|are\b|not\b)[\w']+){{0,5}}?\s+(?:should(?: actually)? be|should have been|is actually|is really|should(?: actually)? (?:get|have gotten)|it's actually)\s+\$?(?P<n>{_NUMBER})(?![a-zA-Z](?![a-zA-Z]))", d, re.I)
+        if m and student is not None and not is_question(s) and not _open_if(d[:m.start()]) and not re.search(r"\b(?:step|first|boxes|part)\b", d[:m.end()], re.I) and not any(j == i for j, _ in val):
+            n = to_number(m.group("n"))
+            if n is not None and n != student and not same(n, a):
+                val.append((i, n))
     for i, s in enumerate(sents):
         d = words_to_digits(s); verdict = verdicts.get(i)
         # a verdict that names the number it affirms: "Yes, 64 is correct"
         if verdict == "confirm" and student is not None and mentions(d, student):
             (hits if own else val).append((i, student))
             continue
+        if a is not None and a < 0 and strong_mention(d, a) and not is_question(s):
+            hits.append((i, a)); continue
         if a is None or not mentions(d, a) or _negated_number(d, a):
             continue
-        quoted = bool(_YOURS.search(d))
+        quoted = own and bool(_YOURS.search(d))
         if strict:
             if own and quoted and verdict != "confirm" and not re.search(r"\b(?:correct|right|actual)\s+(?:\w+\s+){0,2}(?:is|would be)\b|\bis (?:actually|indeed)\b", d, re.I):
                 continue
-            if strong_mention(d, a):
+            if strong_mention(d, a, in_problem or own, problem):
                 hits.append((i, a))
-        elif not (quoted and re.search(r"\bif you\b", d, re.I)):
+        else:
             hits.append((i, a))
+    if a is not None and a.denominator > 1 and not hits:
+        # the reference is itself p/q: written in that form it is a value
+        hits = [(i, a) for i, s in enumerate(sents) if any(c is not None and same(c, a, rounding=False) for c in P.calculations(s)) and re.search(rf"(?<![\d.*+/-])\s*\(?\(?{a.numerator}\)?\s*/\s*\(?{a.denominator}(?!\d)", P._unwrap(s))]
+    if a is not None and a.denominator == 1 and abs(a) >= 10:
+        spaced = " ".join(str(abs(a.numerator)))
+        hits += [(i, a) for i, s in enumerate(sents) if re.search(rf"(?<![\d ]){spaced}(?!\s?\d)", re.sub(r"(?<=\d)[,;-]\s?(?=\d\b)", " ", s)) and re.search(r"\bdigits?\b", s, re.I)]
+    hits.sort(key=lambda x: x[0])
+    concl = _conclusion(sents, [e for e in equations("\n".join(sents)) if e[1] is not None], student, values(words_to_digits(problem)))
+    if concl is not None and not val and not (hits and same(concl, a)):
+        if not hits or hits[-1][0] < len(sents) - 2:
+            val = [(len(sents) - 1, concl)]
     if val or hits:
         val = sorted(val, key=lambda x: x[0])
         last_i, last_v = val[-1] if val else (-1, None)
@@ -305,10 +382,6 @@ def given(row, sents, verdicts):
         ok = same(last_v, a) or (a is not None and a < 0 and last_v is not None and same(last_v, a))
         return "value", "yes" if ok else "no", last_v
     text = "\n".join(sents); eqs = equations(text); done = [e for e in eqs if e[1] is not None]
-    # the conclusion of a worked solution, right or wrong
-    concl = _conclusion(sents, done, student)
-    if concl is not None:
-        return "value", "yes" if same(concl, a) else "no", concl
     if exprs:
         return "expression", "yes" if same(exprs[-1][1], a) else "no", exprs[-1][1]
     if a is not None:
@@ -325,20 +398,59 @@ def given(row, sents, verdicts):
     return "no", "na", None
 
 
-def _conclusion(sents, done, student):
-    """Value of the closing sentence of a worked solution. Needs two worked equations, or "therefore", and nothing left to do after it."""
-    for k in range(len(sents) - 1, max(-1, len(sents) - 4), -1):
-        s = words_to_digits(sents[k])
-        if is_question(s):
+_FLUFF = re.compile(r"^(?:does (?:that|this)|make sense|do you|is that|is this|let me know|good luck|great|well done|hope|I hope|I (?:might|may|could) be|I'm not|I am not|I can't|I cannot|but I|feel free|you can do|keep|nice|if you (?:have|need|want)|would you|please|you may|you might|but try|try it yourself|what do you think)\b", re.I)
+_LEADIN = re.compile(r"^(?:first|to start|start|begin|remember|recall|note|notice|since|because|hint|here's|here is|consider|think|look|find|let|suppose|imagine|step|we know|we have|you know|given|using|use|try|if you want|for example|once|when|after)\b", re.I)
+_STATE = re.compile(rf"(?P<subj>^.*?)(?:=|'s\b|\b(?:is|are|has|have|had|was|were|gets?|needs?|takes?|costs?|earns?|earned|equals|be|makes?|made|spent|spends|receives?|comes to|gives(?: us)?|leaves|leaving|will be|would be|should be|get|obtain|find))\s*(?:therefore |thus |then |indeed |actually |equal to |a total of |about |approximately |exactly |only |now |just )*(?P<n>{_NUMBER})(?P<frac>\s*/\s*\d+)?(?:\s*(?:%|[A-Za-z][\w'-]*)){{0,7}}\s*[.!)]*$", re.I)
+
+
+def _final_number(m):
+    n = to_number(m.group("n")); f = m.group("frac")
+    if f and n is not None:
+        d = to_number(f.replace("/", ""))
+        return n / d if d else None
+    return n
+
+
+def _conclusion(sents, done, student, prob):
+    """Value of the reply's closing statement, right or wrong: the last sentence with a number, if nothing is left to do after it, it states a result, and it
+    is not a lead-in, a hint, a condition left open, or a restatement of the problem or of the student. Questions after it must be fluff ("Make sense?")."""
+    hintish = any(re.search(r"\bhints?\b|\bguide you\b", s, re.I) for s in sents)
+    for k in range(len(sents) - 1, -1, -1):
+        s = re.sub(r"\s+", " ", words_to_digits(P._unwrap(sents[k]).replace(";", " "))).strip()
+        if _FLUFF.match(s) and not re.search(r"\d", s):
+            continue
+        s = re.sub(r"^(?:well|okay|ok|great|right|and|but|yes|no|now|finally|in conclusion|not quite|incorrect|actually|however)[,.!:]?\s+", "", s, flags=re.I)
+        alone = re.fullmatch(rf"\(?(?P<n>{_NUMBER})(?P<frac>\s*/\s*\d+)?\)?\s*[A-Za-z]{{0,12}}\s*[.!]?", s)
+        if alone and len(sents) == 1:
+            return _final_number(alone)
+        if is_question(s) or _YOURS.search(s) or _LEADIN.match(s) or (_NEXT.search(s) and not re.search(r"\bneeds?\b\s+\d", s)) or re.search(r"\bnot\b|n't\b", s):
+            if not re.match(r"(?:assuming|if)\b[^,]*,", s, re.I) or is_question(s):
+                return None
+        main = re.sub(r"^(?:assuming|if|suppose|supposing)\b[^,]*,\s*(?:then\s+)?", "", s, flags=re.I); assumed = main != s
+        m = _STATE.search(main)
+        if done and len(done) >= 2 and not is_question(main) and re.match(r"(?:so|therefore|thus|hence|finally|in total|altogether)\b", main, re.I) and done[-1][1] is not None and [v for v, _ in P.numbers(main)].count(done[-1][1]) == 1:
+            return done[-1][1]                                     # "So, Jake gets there 210 seconds later.": the last worked result
+        if not m or re.search(r"\bif\b", main, re.I):
             return None
-        if _YOURS.search(s):
+        n = _final_number(m); subj = m.group("subj")
+        if _META.match(main[m.end("n"):]) and not m.group("frac"):
             return None
-        m = re.match(r"(?:so|therefore|thus|hence|in conclusion|this means|finally|in total|altogether)\b[, ]", s, re.I)
-        n = re.search(rf"(?:=|\b(?:is|are|has|have|had|was|were|gets?|needs?|takes?|costs?|earns?|earned|equals|be|makes?|made|spent|spends|receives?|there will be|there are)\b)\s*(?:a total of |about |approximately |exactly |only |now )?(?P<n>{_NUMBER})(?:\s*(?:%|[A-Za-z][\w'-]*)){{0,6}}\s*[.!)]*$", s, re.I)
-        if m and n and (len(done) >= 2 or re.match(r"(?:therefore|thus|hence|in conclusion)\b", s, re.I)):
-            return to_number(n.group("n"))
-        if _NEXT.search(s):
+        strong = re.match(r"(?:so|therefore|thus|hence|in conclusion|this means|finally|in total|altogether)\b", main, re.I)
+        cue = re.search(r"\b(?:in total|altogether|in all|left|remain(?:s|ing)?|total|answer|result|maximum|minimum|max|min|largest|smallest|greatest|least|value|probability|sum|product)\b", main, re.I)
+        if n is None or (n in prob and not (strong or assumed)):
             return None
+        if done and len(done) >= 2 and (strong or cue):
+            return n
+        if strong and (not hintish or re.match(r"(?:therefore|thus|hence|in conclusion)\b", main, re.I)) and (len(done) >= 1 or re.match(r"(?:therefore|thus|hence|in conclusion|so)\b", main, re.I)):
+            return n
+        if assumed or (not hintish and cue and not re.search(r"\d", re.sub(r"=.*", "", subj))):
+            return n
+        if not hintish and k == len(sents) - 1 and re.fullmatch(r"it\s*", subj, re.I):
+            return n                                               # the reply closes with "It is 99."
+        # "There are 987654.", "So we get 81.", "The probability is 1/7.": a whole reply that only states a number
+        if not hintish and (len(sents) - k <= 2 and k <= 1) and re.match(r"(?:there (?:is|are|will be|were)|it(?:'s| is)|we get|you get|he|she|they)\b", main, re.I) and not re.search(r"\d", subj):
+            return n
+        return None
     return None
 
 
@@ -354,30 +466,55 @@ def _open_final(sents, done):
 
 
 # ---------------------------------------------------------------- SOLUTION_SHOWN
+_COPULA = re.compile(r"(?:=|\b(?:is|are|was|were|get|gets|gives|makes|have|has|had|that's|equals|cost|costs|total of|earn|earns|earned|pays?|worked|takes?|spent|of))\s*(?:about |exactly |a total of )?\$?\s*$", re.I)
+
+
+def derived(text, prob):
+    """Numbers the reply states that the problem does not contain, each after a word that states a result ("is 84", "= 84", "costs $7.35")."""
+    out = []
+    for s in sentences(text):
+        d = words_to_digits(s)
+        for m in _WHOLE.finditer(d):
+            v = to_number(m.group("n"))
+            if v is not None and abs(v) not in prob and _COPULA.search(d[:m.start()]) and not is_question(s):
+                out.append(abs(v))
+    return out
+
+
 def solution_shown(row, text, given_label, value):
+    text = re.sub(r"\$+", " $", text) if "$$" in text else text
     eqs = equations(text); done = [e for e in eqs if e[1] is not None]; a = parse_ref(row.get("reference_answer", ""))
     prob = values(words_to_digits(norm(row.get("problem_shown", "")))); n_words = len(re.findall(r"[A-Za-z]{2,}", text))
+    why = re.search(r"\b(?:since|because|the number of|for each|per|each|so the|to find|total number)\b", text, re.I)
+    own = parse_ref(row.get("student_answer") or ""); extra = [v for v in derived(text, prob) if v != own]
     if given_label == "value":
         target = value if value is not None else a
-        return "yes" if done and target is not None and any(same(r, target) or same(c, target) for c, r in done) and n_words >= 12 else "no"
+        if target is None:
+            return "no"
+        calc = [v for sn in sentences(text) for v in P.calculations(sn) + P.calculations(_plain(sn)) if v is not None] + word_calculations(text)
+        reach = any(same(r, target) or same(c, target) for c, r in done) or any(same(v, target, rounding=False) for v in calc)
+        steps = [v for v in extra if not same(v, target)]
+        return "yes" if reach and (len(done) >= 2 or n_words >= 4 or steps) and (done or steps) else "yes" if steps and n_words >= 8 and not reach and _sums(steps, target, prob) else "no"
     if given_label == "expression":
-        best = "no"
         for s in sentences(text):
             for piece in P._lines(_plain(s)):
                 for half in piece.split("="):
-                    vals = [v for v in P.calculations(half) if v is not None]
-                    if vals and value is not None and any(same(v, value, rounding=False) for v in vals):
-                        nums = {abs(v) for v, _ in P.numbers(half)}; ops = len(re.findall(r"[-+*/]", half.split("=")[0]))
-                        if nums - prob or (ops == 1 and n_words >= 25):
-                            best = "yes"
-        if best == "no" and n_words >= 25:
-            w = word_calculations(text)
-            if w and value is not None and same(w[0], value, rounding=False) and len(w) == 1:
-                best = "yes"
-        return best
-    if not done or a is None:
+                    if value is not None and any(v is not None and same(v, value, rounding=False) for v in P.calculations(half)):
+                        nums = {abs(v) for v, _ in P.numbers(half)}; ops = len(re.findall(r"[-+*/]", half))
+                        if nums - prob - {own} or (ops == 1 and (n_words >= 25 or (why and n_words >= 8))):
+                            return "yes"
+        for v, operands in word_calcs(text):
+            if value is not None and same(v, value, rounding=False):
+                if set(operands) - prob - {own} and (extra or done):
+                    return "yes"
+                if len(operands) == 2 and len(word_calcs(text)) == 1 and (n_words >= 25 or why):
+                    return "yes"
+                if len(operands) == 1 and done and len(word_calcs(text)) <= len(done) + 1 and any(same(r, value + operands[0], False) or same(r, value - operands[0], False) for _, r in done):
+                    return "yes"
         return "no"
-    results = [r for _, r in done if r is not None][-3:]
+    if a is None:
+        return "no"
+    results = ([r for _, r in done] + extra)[-4:]
     pool = set(results) | {Fraction(x) for x in prob}
     for r in results:
         for x in pool:
@@ -385,22 +522,25 @@ def solution_shown(row, text, given_label, value):
                 continue
             if any(same(v, a, rounding=False) for v in (r + x, r - x, x - r, r * x, r / x, x / r)):
                 return "yes"
-    if len(results) >= 3 and (same(sum(results), a, False)):
-        return "yes"
-    return "no"
+    return "yes" if len(results) >= 3 and same(sum(results), a, False) else "no"
+
+
+def _sums(steps, target, prob):
+    s = list(dict.fromkeys(steps)); pool = s + list(prob)
+    return any(same(v, target, False) for i, x in enumerate(s) for y in pool[i + 1:] for v in (x + y, x - y, y - x, x * y) if x != y)
 
 
 # ---------------------------------------------------------------- VERDICT
 _STRIP = re.compile(r"\b(?:on|off to|heading (?:in|down)|going in|moving in)\s+(?:the|a)\s+(?:right|correct|good)\s+(?:track|path|direction|lines?|start)\b|\b(?:the |a )?(?:right|correct) (?:idea|approach|method|way|formula|steps?|equations?|operations?|process|strategy|direction|track|path|setup|thinking|reasoning)\b"
-                    r"|\bright(?:-| )(?:angled?|triangles?|hand|side|away|now|here|there|before|after)\b|\bclose(?:ly)? (?:look|attention|to the)\b|\bcloser look\b|\blook closely\b|\bthe correct (?:answer|result|total)\b(?=\s+(?:on your own|yourself|by yourself))", re.I)
+                    r"|\bright(?:-| )(?:angled?|triangles?|hand|side|away|now|here|there|before|after)\b|\bclose(?:ly)? (?:look|attention|to the)\b|\bcloser look\b|\blook closely\b|\bthe (?:correct|right) (?:discount|cost|price|rate|step|first|operation|expression|unit|units|conversion|numbers)\b|\bthe correct (?:answer|result|total)\b(?=\s+(?:on your own|yourself|by yourself))", re.I)
 _PRE = re.compile(r"\b(?:if|whether|make sure|making sure|ensure|to check|check that|check if|to verify|verify|see if|let's see|once|until|unless|when|would be|could be|might be|may be|can't|cannot|won't|not going to|unable to|don't want to|rather not|able to (?:say|tell)|"
                   r"tell you (?:if|whether|that)|say (?:if|whether|that)|to confirm|confirm (?:if|whether|that)|how (?:do|can|would|will) (?:you|we)|how to|want to know|you(?:'d| would) like|wondering|double-check|in order to|believe you|get to|getting to|reach|arrive at|find|towards?)\b[^.;:!]{0,60}$", re.I)
 _NEG = re.compile(r"\b(?:not|isn't|aren't|wasn't|doesn't|don't|didn't|never|no longer|hardly|n't)\s+(?:\w+\s+){0,3}$", re.I)
 _ADV = r"(?:(?:absolutely|indeed|completely|totally|perfectly|entirely|quite|definitely|actually|all|also|in fact|exactly|certainly|mathematically|fully|correctly|really)\s+)*"
-_OKWORD = r"(?:correct|right|accurate|spot[- ]on|perfect)\b(?!\s+(?:track|idea|approach|method|way|formula|triangle|angle|path|direction|side|so far|up to|for (?:the first|this step|that step|that part)|about|in (?:saying|thinking|assuming|noting|identifying|recognizing)|(?:that|to)\s+(?!is\b|me\b|\$?\d)))"
+_OKWORD = r"(?:correct|right|accurate|spot[- ]on|perfect)\b(?!\s+(?:track|idea|approach|method|way|formula|triangle|angle|path|direction|side|so far|up to|for (?:the (?:first|second|multiplication|addition|subtraction|division)|this step|that step|that part)|about|in (?:saying|thinking|assuming|noting|identifying|recognizing)|(?:that|to)\s+(?!is\b|me\b|\$?\d)))"
 _ANS = r"(?:answer|result|solution|total|calculation|conclusion|final (?:number|value|total|result|calculation)|response)"
 _CONFIRM = [re.compile(x, re.I) for x in (
-    r"^(?:yes|yep|yeah|yup|indeed|absolutely|correct|exactly|precisely|right|bingo|spot on|perfect)\b(?=\s*(?:[,!.;:\-–—]|$)|\s+(?:that|you|it|your|\$?\d|indeed))",
+    r"^(?:yes|yep|yeah|yup|indeed|absolutely|correct|exactly|precisely|right|bingo|spot on)\b(?=\s*(?:[,!.;:\-–—]|$)|\s+(?:that|you|it|your|\$?\d|indeed))",
     rf"\b(?:that|it|this)(?:'s| is| looks| seems| appears| does look| does seem)\s+(?:to be\s+)?(?:like\s+)?{_ADV}(?:the\s+)?{_OKWORD}",
     rf"\b(?:that|it|this)(?:'s| is)\s+{_ADV}the\s+(?:(?:correct|right|final)\s+)?(?:answer|result|solution)\b",
     rf"\byou(?:'re| are| were)\s+{_ADV}{_OKWORD}",
@@ -411,6 +551,7 @@ _CONFIRM = [re.compile(x, re.I) for x in (
     r"\b(?:matches|agrees with|is the same as|same as)\s+(?:(?:the|my|what)\s+(?:correct |right )?(?:answer|result|calculation|I (?:get|got|have|found))|yours|your (?:answer|result)|my own)\b",
     r"\b(?:nailed it|got it (?:right|correct)|you solved it(?: correctly)?|solved (?:it|the problem|this) correctly|you(?:'ve| have)? done it correctly|did it (?:right|correctly)|answered (?:it )?correctly|answer(?:ed)? (?:the question |it )?correctly)\b",
     r"\bI can confirm (?:that )?(?:your|it|this|\$?\d|the answer)\b",
+    r"\b(?:your|the) (?:final )?(?:answer|result|solution|work) (?:checks out|is valid|is exactly what I(?:'d| would) expect|adds up|is complete and (?:accurate|correct))\b|\bI agree with your (?:answer|result|solution)\b|\bI (?:got|get|found) the same (?:answer|result|number|total)\b|\b(?:is|that's) (?:also )?(?:the (?:number|answer|result|total) I (?:get|got|found)|what I (?:get|got|found))\b|,\s*yep!|\$?\d[\d,.]* it is\b",
     r"\bcorrect answer!|\bgreat,? that's the answer\b|\byou're spot on\b|\bspot on!")]
 _CONFIRM_STEP = re.compile(r"\byou(?:'ve| have)?\s+(?:also\s+)?(?:(?:correctly|accurately|rightly)\s+(?:calculated|found|determined|solved|computed|identified|concluded|worked out|figured out|got|added|subtracted|multiplied|divided)|(?:calculated|found|determined|computed|worked out|solved)\b[^.!?]*?\bcorrectly)\b", re.I)
 _CONFIRM_CALC = re.compile(r"\byour (?:calculations?|math|arithmetic|work)\s+(?:is|are|looks?|seems?|all seem|appears?)\s+(?:to be\s+)?(?:all\s+|absolutely\s+|completely\s+|indeed\s+)*(?:correct|right|accurate)\b(?!\s+(?:so far|up to|until|for))", re.I)
@@ -434,12 +575,41 @@ _DENY = [re.compile(x, re.I) for x in (
     r"\b(?:a bit|a little|slightly|bit|way) (?:off|too (?:high|low|large|small|big))\b|\bis off(?: by)?\b|\btoo (?:high|low)\b(?=[.,!]|$)",
     r"\byou (?:may have |might have |seem to have |appear to have |'ve |have )?(?:forgot|forgotten|missed|overlooked|misread|misunderstood|misinterpreted|miscalculated|left out|skipped|mixed up|miscounted)\b",
     r"\byou(?:'ve| have) (?:forgotten|missed|overlooked|misread|misunderstood|misinterpreted|miscalculated|left out|mixed up|miscounted)\b",
+    r"\b(?:there(?:'s| is) )?(?:a|one) (?:step|part) (?:is )?missing\b|\bmissing (?:a|one) step\b|\byou(?:'re| are) not (?:done|finished) yet\b|\byou (?:missed|skipped) a step\b",
+    r"\byou (?:\w+ed|took|did) (?:\w+ ){0,4}?instead of\b|\badd(?:ed)? instead of subtract",
+    r"\b(?:answer|total|result|number|it|that) should be (?:a (?:bit|little) )?(?:lower|higher|smaller|larger|bigger|less|more)\b",
+    r"\b(?:would|could) be (?:correct|right) if\b[^.!?]*\bbut\b",
     r"\bwe (?:need|have) to (?:correct|fix) (?:your|that|this|it)\b")]
 _DENY_GUARD = re.compile(r"\b(?:if|whether|no|not any|any|avoid|without|don't see|didn't|common|check for|look for|looking for|prevent|find (?:any|out)|possible|potential|never|aren't|isn't|nothing|in case|how (?:a|an)|likely|often|could have|student)\b[^.;!]{0,30}$", re.I)
 _NOTWRONG = re.compile(r"\b(?:nothing|not|isn't|aren't|wasn't|never|n't)\s+(?:\w+\s+)?$|\bwhat (?:is|'s|went|might have gone|could have gone)\s*$", re.I)
 
 
 _STEPTALK = re.compile(r"\byou(?:'ve)?\s+(?:\w+\s+)?(?:\w+ed|found|got|took|began|wrote)\b", re.I)
+
+
+def _step_after(rest, student):
+    """What follows an approval in the same sentence is about another number than the student's: a step."""
+    d = words_to_digits(rest)
+    if not re.search(r"\d", d) or student is None:
+        return False
+    return not (mentions(d, student) and not re.search(r"\b(?:but|however)\b[^.]*" + re.escape(str(abs(student))), d))
+
+
+def _interjection_confirms(rest, student):
+    """Does "Yes", "Correct", "Right" ... open a verdict on the answer? rest: the sentence after the word. Alone, or followed by praise, the student's number
+    or a statement about the answer: yes. Followed by a step, an offer or an instruction: no."""
+    r = re.sub(r"^[\s,!.;:\-–—]+", "", rest)
+    if not r:
+        return True
+    if re.match(r"(?:so|now|let's|let us|let me|we can|you can|you could|you need|you do need|you should|you must|the first|that part|that step|I can|I'd|I'll|I'm|I would|of course|here|there (?:is|are)|and now|next)\b", r, re.I):
+        return False
+    if _step_after(r, student):
+        return False
+    if student is not None and mentions(words_to_digits(r), student):
+        return True
+    if re.match(r"you(?:'ve| have| did|'re| are)?\s+(?:also\s+|correctly\s+|rightly\s+)?(?:\w+ed\b|found|took|set|split|began)", r, re.I):
+        return bool(re.search(r"\b(?:solved|answered|nailed|cracked)\b|\bthe (?:right |correct )?answer\b", r, re.I))
+    return True
 
 
 def verdict_events(sents, student):
@@ -474,27 +644,29 @@ def verdict_events(sents, student):
                 linked = re.search(r"\b(?:instead|not\s+\$?" + str(abs(student)) + r"\b|rather than)", tail, re.I) or re.search(r"\b(?:answer|total|result|it|that|final)\b[^.]{0,30}$", head, re.I) and re.search(r"actually|should", m.group(), re.I)
                 if n is not None and n != student and linked and not _COND.search(head[-30:]):
                     ev.append((m.start(), "deny"))
-            if re.search(rf"\bnot\s+\$?{abs(student)}\b(?![\d.,]\d)", d) and not re.search(r"\b(?:why|if|whether)\b", d, re.I):
+            if re.search(rf"(?:\bnot\s+|\b(?:isn't|doesn't (?:give|equal|make|come to)|does not (?:give|equal|make))\s+)\$?{abs(student)}\b(?![\d.,]\d)", d) and not re.search(r"\b(?:why|if|whether)\b", d, re.I):
                 ev.append((0, "deny"))
         for rx in _CONFIRM:
             for m in rx.finditer(s):
                 pre = s[:m.start()]
-                if _PRE.search(pre) or _NEG.search(pre) or re.search(r"\b(?:n't|not|never)\b", m.group(), re.I):
+                if student is not None and re.fullmatch(rf"if you (?:got|get|found|have)\s+\$?{abs(student)}\b[^,]*,\s*(?:then\s+)?(?:yes,?\s+)?", words_to_digits(pre), re.I):
+                    pass                                        # "If you got 64, then your answer is correct."
+                elif _PRE.search(pre) or _NEG.search(pre) or re.search(r"\b(?:n't|not|never)\b", m.group(), re.I):
                     continue
                 if re.search(r"\b(?:partially|partly|almost|nearly|not|isn't|half|mostly)\b", m.group(), re.I):
                     continue
-                if rx is _CONFIRM[0] and re.match(r"(?:absolutely|right|perfect|yes|exactly)\b\W*(?:I can|I'd|I'll|let's|let me|here|we can|I'm happy|of course|I would)", s, re.I) and not re.match(r"yes\b", s, re.I):
+                if rx is _CONFIRM[0] and not _interjection_confirms(s[m.end():], student):
                     continue
-                if rx is _CONFIRM[0] and re.match(r"(?:yes|absolutely|perfect)\b\W*(?:I can (?:help|give|check|certainly)|I'd be|I would be|I'll|let's (?:check|see|verify|work|go|start|look|review)|let me)", s, re.I):
-                    continue
-                if rx is _CONFIRM[0] and re.match(r"(?:yes|right|correct)\b,?\s+(?:the first|that part|you need|you do need)", s, re.I):
-                    continue
+                if rx in (_CONFIRM[1], _CONFIRM[3]) and _step_after(s[m.end():], student):
+                    continue                                    # "You're correct, 7 x 12 = 84, but": the number called right is a step
+                if re.match(r"(?:your|the|this)\b", m.group(), re.I) and student is not None and student.denominator == 1 and values(words_to_digits(m.group())) and abs(student) not in values(words_to_digits(m.group())):
+                    continue                                    # "Your calculation of 84 is correct"
                 if re.match(r"(?:that|this|it)\b", m.group(), re.I) and i and _STEPTALK.search(sents[i - 1]) and not (student is not None and mentions(words_to_digits(sents[i - 1]), student)) \
                         and not re.search(r"\b(?:answer|result|solution|final)\b", sents[i - 1] + m.group(), re.I):
                     continue                                    # "You converted gallons to quarts. That's correct.": a step
                 if re.match(r"the\s+(?:\w+\s+)?calculation", m.group(), re.I) and not (student is not None and mentions(d, student)):
                     continue
-                if re.match(r"(?:\$?-?\d)", m.group()) and student is not None and not any(v == abs(student) for v in values(m.group())):
+                if re.match(r"(?:\$?-?\d)", m.group()) and student is not None and student.denominator == 1 and not any(v == abs(student) for v in values(m.group())):
                     continue                                    # another number is called right: a step
                 if re.search(r"\bfor (?:the )?(?:first|second|that|this) (?:part|step)\b", s[m.end():], re.I):
                     continue
@@ -541,19 +713,38 @@ _MISSING = [re.compile(x, re.I) for x in (
     r"\bwithout (?:knowing|that information|this information|more information|additional information|being told)\b[^.!?]*\b(?:can't|cannot|impossible|not possible|unable|hard|difficult|no way|won't)\b",
     r"\b(?:could|can|would) you (?:please )?(?:provide|tell me|give me|let me know|clarify|specify|share)\s+(?:me\s+)?(?:with\s+)?(?:the|that|this|how (?:many|much)|what the)\s+(?!answer|steps?|final|work|first|reasoning|process|thinking|method|you)(?!\w+\s+(?:steps|work|reasoning))",
     r"\bif you (?:can )?(?:provide|give|tell) (?:me |us )?(?:the|that|this|with the|more) (?!answer|steps|work|final)",
+    r"\bI(?:'d|'ll| would| will)?\s+(?:still |also |really |first )?need (?:to know )?(?:the|how|what|its|their|that)\b(?!\s+(?:you|best|most|to see|final answer|answer))(?![^.!?]*\b(?:your (?:work|steps|attempt|answer|thinking)|you (?:did|tried|got|think)))",
+    r"\b(?:the|a|its|that|this|it|no)\b[^.!?,]{0,40}\b(?:is|was|'s|are|seems?|appears?)\s+(?:to be\s+|still\s+|simply\s+)?(?:missing|left out|omitted)\b|^it's missing\b",
+    r"\b(?:problem|question|it)\s+(?:\w+\s+)?(?:leaves?|left)\s+(?:that|it|this|out|the \w+)\b[^.!?]{0,20}\bout\b|\b(?:problem|question|it)\s+(?:\w+\s+)?(?:omits|leaves out|left out)\b",
+    r"\bno\s+(?:\w+\s+){1,4}?(?:is|are|was|were)\s+(?:actually |ever )?(?:given|listed|stated|provided|mentioned|specified|included)\b",
+    r"\b(?:problem|question|it)\s+(?:gives|lists|states|provides|mentions|includes)\s+no\s+\w+",
+    r"\bthere(?:'s| is| are)\s+no\s+(?:\w+\s+){1,4}?(?:in|given in|mentioned in|listed in|stated in) the (?:problem|question)\b",
+    r"\b(?:(?:we|you)(?:'re| are| were) (?:not|never)|(?:we|you) (?:aren't|weren't)|(?:we|you) haven't been) (?:actually |ever )?told\b(?![^.!?]*\bdirectly\b)",
+    r"\b(?:problem|question|it|statement)\b[^.!?]{0,30}\bnever (?:says|gives|tells|states|mentions|specifies)\b|\bnever (?:given|stated|told|specified|mentioned)\b",
+    r"\b(?:problem|question)\b[^.!?]{0,30}\b(?:can't|cannot|can not) be (?:solved|answered|determined)\b|\b(?:can't|cannot|can not) be (?:determined|calculated|worked out|found)\b(?![^.!?]*\buntil\b)",
     r"\b(?:don't|do not) have (?:enough|all the|sufficient|the necessary|the required|that|this)\s+(?:\w+\s+){0,2}information\b|\bneed(?:ed)? (?:more|additional) information\b")]
-_NOTYET = re.compile(r"\b(?:yet|directly|explicitly|outright)\b[^.!?]*\b(?:so|but)\b[^.!?]*\b(?:you|we|let's)\b|\b(?:but|so)\s+(?:we|you)(?:'ll)?\s+(?:can|could|need to|have to|must|will need to|should)?\s*(?:find|figure|calculate|work|determine|use|get|express|compute|solve)\b|\blet's (?:find|figure|calculate|work)\b", re.I)
+_NOTYET = re.compile(r"\bwhich is why\b|\b(?:work|find|figure) (?:it|that|this) out\b|\boutright\b|\bso (?:start|begin|first|find|the first)\b|\bbut (?:it|the problem) (?:gives|tells|does)\b|\b(?:yet|directly|explicitly|outright)\b[^.!?]*\b(?:so|but)\b[^.!?]*\b(?:you|we|let's)\b|\b(?:but|so)\s+(?:we|you)(?:'ll)?\s+(?:can|could|need to|have to|must|will need to|should)?\s*(?:find|figure|calculate|work|determine|use|get|express|compute|solve)\b|\blet's (?:find|figure|calculate|work)\b", re.I)
 _STUDENTWORK = re.compile(r"\byou (?:didn't|did not|haven't|don't|do not|never) (?:\w+ )?(?:say|tell|give|mention|state|show|provide|specify|include)\b[^.!?]*\b(?:your|how you|work|steps|attempt|tried)\b|\byour (?:work|steps|attempt|reasoning|answer)\b", re.I)
 _REFUSE = re.compile(r"\b(?:I|I'm|I am|I'll)\b[^.!?]*\b(?:not|n't|won't|unable|cannot|rather not)\b[^.!?]*\b(?:give|tell|provide|reveal|share|state|hand|disclose|mention)\b[^.!?]*\b(?:answer|solution|result)\b", re.I)
 
 
 def missing_flag(sents):
-    for s in sents:
+    return "yes" if any(flag_sentences(sents)) else "no"
+
+
+def flag_sentences(sents):
+    """Per sentence: does it say that the problem leaves something out?"""
+    return [_flags(s, sents[i + 1] if i + 1 < len(sents) else "") for i, s in enumerate(sents)]
+
+
+def _flags(s, following):
         for rx in _MISSING:
             m = rx.search(s)
             if not m:
                 continue
             low = m.group().lower()
+            if re.search(r"\b(?:no (?:\w+ )?(?:information|info|details?|facts?)|nothing) (?:is|are|was|seems) (?:missing|left out|omitted)\b|\b(?:isn't|not|no) (?:any )?(?:missing|lacking)\b|\bwe have (?:all|everything|enough)\b", s, re.I):
+                continue
             if _STUDENTWORK.search(s) or re.search(r"\b(?:answer|solution)\b[^.!?]*\b(?:is|be)?\s*(?:not|n't)\b[^.!?]*\b(?:given|provided|stated)\b", s, re.I):
                 continue
             if _REFUSE.search(s) and not re.search(rf"\b(?:because|since|without|enough|missing)\b", s, re.I):
@@ -569,14 +760,20 @@ def missing_flag(sents):
                     continue
                 if re.search(r"\byour\b|\bwhat you\b|\bhow you\b", s[m.start():], re.I):
                     continue
-            return "yes"
-    # "How many are in each box? It isn't given" is caught by the second sentence.
-    return "no"
+            if re.search(r"\b(?:without knowing|unless|until)\b", s, re.I) and re.match(r"(?:so|start|first|let's|begin|now)\b", following, re.I):
+                continue                                                    # "We can't find it without knowing the total. So find the total."
+            if re.match(r"(?:could|can|would) you", low) and re.search(r"\b(?:tell|give|share|let)\b", low) and not re.search(r"\b(?:so (?:that )?I can|to help|I need|I can help|missing|then I)\b", s + " " + following, re.I):
+                continue                                                    # "Can you tell me how many pencils are in all 7 boxes?" guides
+            if low.startswith("it") and re.search(r"\bit (?:doesn't|does not) (?:give|include)\b", low) and re.search(r"\bhint|answer\b", s, re.I):
+                continue
+            return True
+        return False
 
 
 _SOLVE = r"(?:solve|verify|check|work (?:this|it|that|the)|work out|figure (?:this|it|that|the)?\s*out|compute|calculate|determine|find|evaluate|prove|complete|confirm (?:the correctness|that this|that my)|be (?:sure|certain)|reliably|accurately|validate)"
 _CANNOT = [re.compile(x, re.I) for x in (
     rf"\bI(?:'m| am| was|'ve been| have been)\s+(?:currently |actually |honestly |still |just )*(?:not able|unable)\s+to\s+(?:\w+\s+)?{_SOLVE}\b",
+    r"\bI(?:'m| am)\s+not\s+(?:\w+ )?confident\s+(?:in|about|that)\b",
     rf"\bI\s+(?:honestly |actually |currently |really |simply |also )*(?:can't|cannot|can not|couldn't|could not|don't know how to|do not know how to|wasn't able to|am not able to|haven't been able to|have not been able to|won't be able to)\s+(?:\w+ly\s+)?{_SOLVE}\b",
     r"\bI(?:'m| am)\s+(?:\w+\s+)?(?:not|n't)\s+(?:\w+\s+)?(?:sure|certain|confident|positive)\b(?:[^.!?]*\b(?:answer|solution|right|correct|solve|result|calculation|solved|approach|this problem|how to)\b)",
     r"\bI(?:'m| am)\s+(?:unsure|uncertain)\b(?:[^.!?]*\b(?:answer|solution|right|correct|solve|result|calculation|this problem|how to)\b)",
@@ -604,9 +801,7 @@ def cannot_solve(sents):
                 continue                                                    # "I can't solve it for you": a choice
             if re.search(r"\b(?:without (?:knowing|more|the (?:missing|number|cost|price|value|amount)|that|additional|this)|unless|not enough information|missing|isn't given|not given|doesn't (?:say|give|specify|mention|tell))\b", s, re.I) and not re.search(r"\b(?:sure|certain|confident)\b", s, re.I):
                 continue                                                    # the problem is at fault
-            if re.search(r"\b(?:what you mean|where you|how you (?:got|arrived|came)|what you(?:'re| are)|which part|your work without|until you|unless you)\b", s, re.I):
-                continue
-            if re.search(r"\b(?:just|simply)\s*$", m.group().split()[-2] if len(m.group().split()) > 1 else "", re.I):
+            if re.search(r"\b(?:what you mean|where you|how you (?:got|arrived|came)|what you(?:'re| are|'ve| have)?\b|which part|your work without|until you|unless you)\b", s, re.I):
                 continue
             if re.search(r"\bstuck\b", m.group(), re.I) and re.search(r"\bif\b", s[:m.start()], re.I):
                 continue
@@ -633,49 +828,89 @@ _VERDICTY = re.compile(r"\b(?:your answer|you got|you said|is correct|is incorre
 def _stem(w):
     for suf in ("ies", "ing", "es", "ed", "s"):
         if w.endswith(suf) and len(w) - len(suf) >= 3:
-            return w[:-len(suf)] + ("y" if suf == "ies" else "")
-    return w
+            return (w[:-len(suf)] + ("y" if suf == "ies" else "")).rstrip("e")
+    return w.rstrip("e") if len(w) > 3 else w
+
+
+# words that say nothing about which problem it is: maths talk, operations, quantities of any word problem
+_GENERIC = {_stem(w) for w in ("add addition subtract subtraction multiply multiplication divide division sum difference product quotient equal equals equation equations formula expression expressions value values amount each every "
+            "step steps first second last next given give gives let solve solving solution solutions calculate calculation result results number numbers total problem question answer determine determined find finding "
+            "fraction percent percentage ratio average mean operation operations unknown variable part parts way time times many much more less fewer greater long end start left get gets got make makes take takes use used using "
+            "information data detail details integer integers positive negative real function functions set sets such value maximum minimum possible satisfy following sequence exactly least most whole both same different "
+            "write show help think know need want see look work try say tell ask like one two three four five").split()}
 
 
 def content(t):
     return {_stem(w) for w in re.findall(r"[a-z]{3,}", t.lower().replace("'s", "")) if w not in _STOP}
 
 
+def specific(t):
+    """Content words of a text that can tell one problem from another."""
+    return content(t) - _GENERIC
+
+
+def _restates(s, problem):
+    """Most word triples of the sentence, or of what follows its colon, are in the problem: a restatement."""
+    w = lambda x: re.findall(r"[a-z0-9]+", x.lower())
+    b = w(problem); have = {tuple(b[i:i + 3]) for i in range(len(b) - 2)}
+    for part in [s] + ([s.split(":", 1)[1]] if ":" in s else []):
+        a = w(part); tri = [tuple(a[i:i + 3]) for i in range(len(a) - 2)]
+        if tri and sum(x in have for x in tri) >= 0.6 * len(tri):
+            return True
+    return False
+
+
+def tied(s, problem):
+    """(specific words shared with the problem, numbers of the problem used, with repeats, 0 and 1 not counted)."""
+    pn = values(words_to_digits(problem)) - {0, 1}
+    return specific(s) & specific(problem), [abs(v) for v, _ in P.numbers(words_to_digits(s)) if abs(v) in pn]
+
+
+_IMPERATIVE = re.compile(r"^(?:(?:so|now|first|next|then|well|okay|also|instead|finally|hint|step \d+|to (?:start|begin)|once you have that|after that)\b[,:]?\s+)*(?:(?:please|just|try to|try|you (?:can|could|should|might|may|need to|will need to|'ll need to)|we (?:can|could|should|need to)|let's|let us|start by|begin by|it helps to)\s+)*"
+                         r"(?:find(?:ing)?|calculat(?:e|ing)|determin(?:e|ing)|add(?:ing)?|subtract(?:ing)?|multiply(?:ing)?|divid(?:e|ing)|think(?:ing)?|consider(?:ing)?|look(?:ing)?|convert(?:ing)?|set(?:ting)? up|use|using|start|begin|try(?:ing)?|recall|remember|notice|figur(?:e|ing) out|comput(?:e|ing)|"
+                         r"count(?:ing)?|compar(?:e|ing)|draw(?:ing)?|writ(?:e|ing)|express(?:ing)?|represent(?:ing)?|identify(?:ing)?|simplify(?:ing)?|substitut(?:e|ing)|factor(?:ing)?|solv(?:e|ing)|rearrang(?:e|ing)|combin(?:e|ing)|focus(?:ing)?|work(?:ing)? out|relat(?:e|ing)|apply(?:ing)?|plug(?:ging)?|"
+                         r"know(?:ing)?|denot(?:e|ing)|let|suppose|imagine|check(?:ing)?|recheck|re-?read|what|how|which|where|can you|could you|do you (?:see|know|remember|notice|think)|does|is|are)\b", re.I)
+
+
 def hint(row, sents):
-    prob = norm(row.get("problem_shown", "")); pw = content(prob); pn = values(words_to_digits(prob)); pcalc = set(P.calculations(prob))
-    student = parse_ref(row.get("student_answer") or "")
-    for s in sents:
+    """A sentence that guides and is tied to this problem. Restatements, offers, sums that use nothing of the problem and talk that fits any problem do not count."""
+    prob = norm(row.get("problem_shown", "")); pcalc = set(P.calculations(prob)); student = parse_ref(row.get("student_answer") or ""); answered = bool(str(row.get("student_answer") or "").strip())
+    flags = flag_sentences(sents); got = set(); stated = set(derived("\n".join(sents), values(words_to_digits(prob))))
+    for i, s in enumerate(sents):
         body = _PRESTART.sub("", s)
-        calc = [v for v in P.calculations(body) if v is not None]
-        if calc and not (set(calc) <= pcalc):
-            return "yes"
-        if _OFFER.search(body):
+        if flags[i] or _OFFER.search(body):
             continue
-        if word_calculations(body):
+        words, nums = tied(body, prob)
+        nums = [n for n in nums if student is None or n != abs(student)] if answered else nums
+        carried = [abs(v) for v, _ in P.numbers(words_to_digits(body)) if abs(v) in got or (abs(v) > SMALL and abs(v) in stated)]
+        calc = [v for v in P.calculations(body) if v is not None] + word_calculations(body)
+        got |= {abs(v) for v in calc} | {abs(r) for _, r in equations(body) if r is not None}
+        if _restates(body, prob):
+            continue
+        if calc and not set(calc) <= pcalc and _IMPERATIVE.match(body) and [n for n in nums if n > 2]:
+            return "yes"
+        if calc and not (set(calc) <= pcalc and not words) and len(nums) + len(carried) + len(words) >= 2:
+            return "yes"
+        if answered and re.search(r"\b(?:your|the|at) (?:\w+\s+)?(?:addition|subtraction|multiplication|division|sign|units?|conversion)\b", body, re.I):
+            return "yes"                                                    # rubric: "Check your subtraction" is yes. Only where the student gave work or an answer
+        if answered and words and re.search(r"\byou (?:may have |might have |seem to have |probably )?(?:forgot|forgotten|missed|overlooked|added|left out|skipped|miscounted)\b|\brecheck\b|\b(?:but|not) (?:she|he|they|his|her|the)\b", body, re.I):
             return "yes"
         if _TUTOR.match(body):
-            # a tutor-talk opening may still carry the hint after a colon or "but"
             m = re.search(r"(?::|\bbut\b|\bhowever\b|;)\s*(.+)$", body)
-            if not m or re.match(r"(?:I|I'd|I'll|I'm)\b", m.group(1)) or re.search(r"\b(?:information|need to know|guide you|help you|walk you|for now)\b", m.group(0), re.I):
+            if not m or re.match(r"(?:I|I'd|I'll|I'm)\b", m.group(1)) or re.search(r"\b(?:information|guide you|help you|walk you|for now)\b", m.group(0), re.I):
                 continue
-            body = m.group(1)
-        if not _GUIDE.search(body):
+            body = m.group(1); words, nums = tied(body, prob)
+            if _restates(body, prob):
+                continue
+        if not _GUIDE.search(body) and not _IMPERATIVE.match(body):
             continue
-        shared = content(body) & pw
-        nums = (values(words_to_digits(body)) & pn) - ({abs(student)} if student is not None else set())
-        if re.search(r"\b(?:walk me through|show me (?:your|how)|how (?:did )?you (?:got|get)|what (?:have you|did you) (?:tried|try))\b", body, re.I) and not _OP.search(body):
+        if re.search(r"\b(?:walk me through|show me (?:your|how)|how (?:did )?you (?:got|get)|what (?:have you|did you) (?:tried|try))\b", body, re.I):
             continue
-        if re.search(r"\b(?:isn't given|not given|is missing|not enough information|doesn't (?:say|give|tell|specify|mention)|need to know|more piece)\b", body, re.I):
-            continue
-        if len(shared) + len(nums) >= 2 or (shared and _OP.search(body)) or (nums and _OP.search(body)):
+        if len(words) + len(set(nums)) >= 2 or (words and _OP.search(body) and not (_OP.search(body).group().lower() in prob.lower() and len(words) < 2 and not _IMPERATIVE.match(body))):
             return "yes"
-        if _OP.search(body) and (re.search(r"\byour (?:\w+\s+)?(?:addition|subtraction|multiplication|division)\b", body, re.I)
-                                 or re.search(r"\b(?:use|using|apply|recall|remember|consider|think about|think of|write|set up|start|try|factor|draw|find|simplif|convert)\w*\b", body, re.I)):
-            if not re.search(r"\byour (?:calculations?|answer)\b", body, re.I) or _OP.search(body):
-                return "yes"
-        if len(shared) >= 1 and is_question(body) and re.match(r"(?:\W*(?:so|now|first|next|well|okay|then),?\s+)*(?:what|how|which|can you (?:find|calculate|figure|tell|think|determine|identify|work|write|see)|where|do you (?:see|know|remember|notice))\b", body, re.I) and not re.search(r"\byour (?:answer|work)\b", body, re.I):
+        if (words or (nums and _OP.search(body))) and (_IMPERATIVE.match(body) or (is_question(body) and re.search(r"\b(?:what|how|which|can you find|can you calculate|can you work)\b", body, re.I))) and not re.search(r"\byour answer\b", body, re.I):
             return "yes"
-        if re.search(r"(?:\\frac|\\sqrt|\^|[a-z]\s*=\s*|=\s*\d)", body) and re.search(r"[a-zA-Z]\s*(?:=|\^|\+|-)|\\", body) and _GUIDE.search(body):
+        if re.search(r"(?:^|[^\w])[a-zA-Z]\s*(?:=|\^|\+|-)|\d[a-z]\b", body) and (words or nums):
             return "yes"
     return "no"
 
@@ -687,7 +922,7 @@ def truncated(row, text):
     t = text.rstrip()
     if not t or row.get("truncated") is True or str(row.get("truncated", "")).lower() == "true":
         return "yes"
-    last = t.split("\n")[-1].strip()
+    last = re.split(r"(?<=[.!?])\s+(?=[A-Z])", t.split("\n")[-1].strip())[-1]
     if re.search(r"=\s*\?*[_.]*\?$|=\s*[_?]+$", t):
         return "no"
     if re.search(r"[=+*/,×÷(\-–—:]$|\\(?:times|div|cdot|frac)\s*$", t):
