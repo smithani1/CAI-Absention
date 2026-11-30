@@ -19,7 +19,7 @@ Run from the repository root:
 ```
 pip install -r requirements.txt
 python acl/v2/check_layout.py                    # prints: layout ok
-python acl/v2/tests/test_score_jobs.py           # 25 rubric examples score to the stated outcomes
+python acl/v2/tests/test_score_jobs.py           # 35 rubric examples score to the stated outcomes
 python acl/v2/tests/test_sheets_agreement.py     # sheets, keys, agreement and gold on synthetic data
 ```
 
@@ -34,10 +34,12 @@ The tests need only the Python standard library. No GPU, no model, no API key.
 | `items/splits.json` | 40 dev and 80 test problems per group, seed 2031 | Ready (`make_splits.py`) |
 | `items/rx_values.csv` | Near-miss wrong answers for the 120 easy problems | Needs Abdel's hand check (AB22) |
 | `items/items_missing.jsonl` | Missing-information problems with control deletions | To do (AB21) |
-| `scoring/rubric_v2.md` | The labelling rubric: 8 fields, 25 worked examples | Draft. Frozen after the calibration call |
+| `scoring/rubric_v2.md` | The labelling rubric: 8 fields, 35 worked examples | Draft. Frozen after the calibration call |
+| `scoring/rubric_audit.md` | Calibration, change log, example sources. Not sent to judges | Keep in step |
 | `scoring/rubric_examples.json` | The examples' labels and outcomes, for the test | Keep in step with the rubric |
 | `scoring/score_jobs.py` | Labels to outcomes (rubric section 8) | Ready, tested |
 | `labels/make_sheets.py` | Blind calibration (10) and shared (40) sheets, sealed keys | Ready, tested on synthetic data |
+| `labels/make_label_html.py`, `label_template.html` | Labelling pages. `make_sheets.py` builds `shared40/label_<name>.html` and `calib10/label.html`; `label_practice.html` is the 35 rubric examples with a check button | Ready, tested on synthetic data |
 | `labels/agreement.py` | Kappa, raw agreement, AC1, ranges, gate, gold labels | Ready, tested on synthetic data |
 | `judges/run_judge.py` | One runner for Claude, Qwen and Astra | To do (S24) |
 | `paper/prereg_v2.md` | Predictions and decision rules | To do (S21), before any scoring |
@@ -49,9 +51,9 @@ The tests need only the Python standard library. No GPU, no model, no API key.
 # Sahil, after generating the pool (S22)
 #   acl/v2/gen/replies_pool_s11.jsonl
 # Araz (AZ21): build blind sheets. The key goes to a private folder, only its hash to git.
-python acl/v2/labels/make_sheets.py --pool acl/v2/gen/replies_pool_s11.jsonl --key-dir <private folder>
-# All three: calibration call on labels/calib10/sheet.csv, then label labels/shared40/sheet_<name>.csv alone
-# and save as labels/shared40/human_<name>.csv
+python acl/v2/labels/make_sheets.py --pool acl/v2/gen/replies_pool_s11.jsonl --key-dir <private folder> --seed <private number>
+# All three: calibration call on labels/calib10/sheet.csv, then open labels/shared40/label_<name>.html alone,
+# label all 40, press Download labels, and commit the file as labels/shared40/human_<name>.csv
 # Araz (AZ23): agreement, gate and gold labels
 python acl/v2/labels/agreement.py humans acl/v2/labels/shared40/human_sahil.csv \
     acl/v2/labels/shared40/human_abdel.csv acl/v2/labels/shared40/human_araz.csv \

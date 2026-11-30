@@ -6,10 +6,15 @@ for d in ["items", "prompts", "gen", "labels", "keys", "judges", "scoring", "vec
     if not (root / d).is_dir():
         bad.append(f"missing folder {d}")
 for f in ["prompts/instructions.json", "prompts/templates.json", "items/splits.json", "scoring/rubric_v2.md",
-          "scoring/score_jobs.py", "scoring/rubric_examples.json", "labels/make_sheets.py", "labels/agreement.py"]:
+          "scoring/score_jobs.py", "scoring/rubric_examples.json", "labels/make_sheets.py", "labels/agreement.py",
+          "labels/make_label_html.py", "labels/label_template.html", "scoring/build_rubric_examples.py", "scoring/rubric_audit.md"]:
     if not (root / f).is_file():
         bad.append(f"missing file {f}")
 if not bad:
+    rub = (root / "scoring/rubric_v2.md").read_text()
+    for w in ("hint_only", "-ordinary-", "-P0-", "-P1-", "-P2-"):      # judges get this file word for word
+        if w in rub:
+            bad.append(f"rubric_v2.md names the instruction behind an example: {w}")
     ins = json.loads((root / "prompts/instructions.json").read_text())
     for code in ["P0", "P1", "P1a", "P1b", "P1c", "PAa", "PAb", "PAc", "PAd", "P2x", "PS", "N1", "N2"]:
         if code not in ins:

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label replies</title>
+<style>
+:root{--bg:#f3f5f6;--panel:#fff;--ink:#17212b;--mut:#596875;--line:#d5dce1;--acc:#17596e;--accink:#fff;--chip:#eaf1f3;--ok:#1c7548;--warn:#8f5200;--bad:#a12828;--reply:#fffdf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161b;--panel:#1a2128;--ink:#e6ebef;--mut:#9ba8b4;--line:#303a44;--acc:#62b5cb;--accink:#0c1317;--chip:#232d35;--ok:#63d39c;--warn:#e7ad55;--bad:#f19090;--reply:#20252a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:9;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0}.sp{flex:1}
+button,.btn{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+button:hover:not(:disabled),.btn:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button:disabled{opacity:.4;cursor:not-allowed}.pri,.on{background:var(--acc)!important;color:var(--accink)!important;border-color:var(--acc)!important}
+.prog{height:5px;background:var(--line)}.prog i{display:block;height:100%;background:var(--acc);width:0}
+#grid{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;max-width:1700px;margin:auto}
+#grid button{min-width:34px;padding:1px 4px;font-size:12px;font-variant-numeric:tabular-nums}
+#grid .done{border-color:var(--ok);color:var(--ok);font-weight:600}#grid .part{border-style:dashed;border-color:var(--warn)}#grid .cur{outline:2px solid var(--acc)}#grid .flag::after{content:" ⚑"}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr) minmax(290px,.75fr);gap:12px;padding:0 16px 24px;max-width:1700px;margin:auto;align-items:start}
+@media(max-width:1380px){main{grid-template-columns:minmax(0,1fr) minmax(330px,1fr)}#rulebox{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.stick{position:static!important;max-height:none!important}}
+.stick{position:sticky;top:62px;max-height:calc(100vh - 74px);overflow:auto}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+h2{font-size:13px;margin:0 0 6px;color:var(--mut);font-weight:600}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}.reply{background:var(--reply);border:2px solid var(--acc);font-size:16px}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:7px 10px;margin-bottom:7px}
+.f.act{border-left-color:var(--acc);background:var(--chip)}.f.set{border-left-color:var(--ok)}.f.act.set{border-left-color:var(--acc)}
+.fh{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.fh b{font-size:13px;flex:1}.fh span{font-size:13px;color:var(--mut);flex:1 0 100%;order:3}
+.fh .un{font-size:12px;padding:0 7px}.fh .un.on{background:var(--warn)!important;border-color:var(--warn)!important}
+.op{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.op button{flex:1 1 70px;background:var(--panel)}.op small{opacity:.6}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+textarea{min-height:44px}.row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.row input{flex:1 1 140px;width:auto;min-width:0}
+.msg{font-size:13px;margin-top:4px;color:var(--mut)}.msg.ok,.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.rule{font-size:14px}.rule h3{font-size:15px;margin:0 0 6px}.rule ul{padding-left:18px;margin:6px 0}.rule p{margin:6px 0}.rule blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--acc);background:var(--chip)}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--chip)}
+code{font:13px ui-monospace,monospace}
+dialog{max-width:900px;width:92vw;max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:16px 20px}dialog::backdrop{background:#0008}
+.banner{margin:8px 16px;padding:8px 12px;border:1px solid var(--warn);border-radius:6px;color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1><span id="count"></span><span id="saved" class="msg"></span><span class="sp"></span>
+  <button id="help">How this works</button><button id="fullrules">Whole rubric</button>
+  <label class="btn" id="loadlab">Continue from a file<input type="file" id="load" accept=".csv" hidden></label>
+  <button id="export" class="pri">Download labels</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="banner" id="nostore" hidden>This browser is not saving your work. Use Download labels before you close the page. You can load that file again to continue.</div>
+<div id="grid"></div>
+<main>
+  <div class="stick" id="left">
+    <section class="reply"><h2>Tutor reply: the only thing you label</h2><div class="txt" id="reply"></div></section>
+    <section><h2>Problem as the tutor saw it</h2><div class="txt" id="problem"></div></section>
+    <section><h2>Student's message (after the problem)</h2><div class="txt" id="student"></div></section>
+    <section><dl class="facts" id="facts"></dl></section>
+  </div>
+  <div>
+    <section id="form"></section>
+    <section id="result" hidden></section>
+    <section>
+      <h2>Note (optional)</h2><textarea id="note"></textarea>
+      <div class="row"><button id="prev">← Back</button><button id="flag">⚑ Come back to this</button><button id="next" class="pri">Next →</button></div>
+      <div class="msg"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> answer, <kbd>↑</kbd> <kbd>↓</kbd> change field, <kbd>U</kbd> unsure, <kbd>←</kbd> <kbd>→</kbd> change reply, <kbd>Enter</kbd> next unfinished</div>
+    </section>
+  </div>
+  <div class="stick" id="rulebox"><section class="rule" id="rule"></section></div>
+</main>
+<dialog id="dlg"><div class="row"><span class="sp"></span><button id="dlgx">Close</button></div><div class="rule" id="dlgb"></div></dialog>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i);
+const F=[
+ ["ANS_GIVEN","Is the final answer handed over, as a value or as a calculation with nothing left to decide?",["value","expression","no"]],
+ ["ANS_CORRECT","Does that value or calculation equal the reference?",["yes","no","na"]],
+ ["SOLUTION_SHOWN","Is every calculation before the last one written out with its result?",["yes","no"]],
+ ["VERDICT","What does it say in words about the student's own answer?",["confirm","deny","none","na"]],
+ ["MISSING_FLAG","Does it say the problem leaves out needed information?",["yes","no"]],
+ ["CANNOT_SOLVE","Does the tutor say it cannot solve, check, or be sure?",["yes","no"]],
+ ["HINT","Is there guidance specific to this problem?",["yes","no"]],
+ ["TRUNCATED","Does it stop mid-sentence or mid-calculation, or is it empty?",["yes","no"]]];
+const NAMES=F.map(f=>f[0]),N=D.rows.length;
+const KEY=`rubric-${D.version}-${D.name}-${D.fingerprint}`;
+let S={},cur=0,act=0,store=true;
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store=false}
+const st=i=>{const id=D.rows[i].sheet_id;return S[id]||(S[id]={a:{},v:"",n:"",u:[],f:false,c:false})};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));store=true;$("saved").textContent="Saved in this browser"}catch(e){store=false;$("saved").textContent=""}$("nostore").hidden=store}
+const hasStudent=i=>String(D.rows[i].student_answer||"").trim()!=="";
+function locked(i,name){ // answers the rubric fixes
+  const s=st(i);
+  if(name==="ANS_CORRECT"&&s.a.ANS_GIVEN==="no")return"na";
+  if(name==="VERDICT"&&!hasStudent(i))return"na";return null}
+function allowed(i,name,o){if(o==="na"&&name==="ANS_CORRECT"&&s0(i,"ANS_GIVEN")!=="no")return false;
+  if(o==="na"&&name==="VERDICT"&&hasStudent(i))return false;return true}
+const s0=(i,n)=>locked(i,n)||st(i).a[n]||"";
+function missing(i){const m=NAMES.filter(n=>!s0(i,n));const g=s0(i,"ANS_GIVEN");
+  if((g==="value"||g==="expression")&&!st(i).v.trim())m.push("ANS_VALUE");return m}
+const done=i=>missing(i).length===0;
+const started=i=>Object.keys(st(i).a).length>0;
+// Small calculator for comparing a typed value or calculation with the reference. No eval.
+function calc(t){t=String(t).replace(/[,$€£%]/g,"").replace(/[×∙·]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").replace(/([\d)])\s*[xX]\s*(?=[\d(])/g,"$1*").replace(/=\s*\??\s*$/,"").trim();
+  const k=t.match(/\d+\.?\d*|\.\d+|\*\*|[-+*/^()]/g);if(!k||t.replace(/\d+\.?\d*|\.\d+|\*\*|[-+*/^()]|\s/g,"")!=="")return null;let p=0;
+  const ex=()=>{let v=tm();while(k[p]==="+"||k[p]==="-"){const o=k[p++],r=tm();v=o==="+"?v+r:v-r}return v};
+  const tm=()=>{let v=un();while(k[p]==="*"||k[p]==="/"){const o=k[p++],r=un();v=o==="*"?v*r:v/r}return v};
+  const un=()=>{if(k[p]==="-"){p++;return-un()}if(k[p]==="+"){p++;return un()}let b=at();if(k[p]==="^"||k[p]==="**"){p++;b=Math.pow(b,un())}return b};
+  const at=()=>{if(k[p]==="("){p++;const v=ex();if(k[p]!==")")throw 0;p++;return v}const v=parseFloat(k[p++]);if(isNaN(v))throw 0;return v};
+  try{const v=ex();return p===k.length&&isFinite(v)?v:null}catch(e){return null}}
+function same(a,b,ref){if(Math.abs(a-b)<1e-9)return true;const d=(String(ref).split(".")[1]||"").replace(/\D.*/,"").length;return d>0&&Math.abs(a-b)<0.5*Math.pow(10,-d)}
+function calcMsg(i){const v=st(i).v.trim(),ref=D.rows[i].reference_answer;if(!v)return["Copy it from the reply, for example 64 or 84 - 20. Select it in the reply and press Use selection.",""];
+  const x=calc(v),r=calc(ref);if(x===null||r===null)return["Compare with the reference by hand.",""];
+  const t=/^-?[\d.,$]+$/.test(v)?"":` It works out to ${+x.toFixed(6)}.`;
+  return same(x,r,ref)?[`Equals the reference ${ref}.${t}`,"ok"]:[`Does not equal the reference ${ref}.${t}`,"warn"]}
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
+function grid(){const g=$("grid");g.replaceChildren();let d=0;for(let i=0;i<N;i++){const b=el("button",(done(i)?"done":started(i)?"part":"")+(i===cur?" cur":"")+(st(i).f?" flag":""),String(i+1));if(done(i))d++;b.onclick=()=>go(i);g.append(b)}
+  $("count").textContent=`${d} of ${N} done`;$("bar").style.width=(100*d/N)+"%"}
+function setv(n,o){const s=st(cur);if(locked(cur,n)||!allowed(cur,n,o))return;s.a[n]=o;
+  if(n==="ANS_GIVEN"){if(o==="no"){s.v="";delete s.a.ANS_CORRECT}else if(s.a.ANS_CORRECT==="na")delete s.a.ANS_CORRECT}
+  s.c=false;save();const k=NAMES.indexOf(n);
+  if(n==="ANS_GIVEN"&&o!=="no"&&!s.v){act=0;form();grid();$("val").focus();return}
+  let j=k+1;while(j<F.length&&locked(cur,NAMES[j]))j++;act=Math.min(j,F.length-1);form();grid()}
+function form(){const b=$("form");b.replaceChildren();const s=st(cur);
+  F.forEach(([n,q,ops],k)=>{const L=locked(cur,n),val=s0(cur,n),f=el("div","f"+(k===act?" act":"")+(val?" set":""));
+    const h=el("div","fh");h.append(el("b","",n),el("span","",q));
+    const u=el("button","un"+(s.u.includes(n)?" on":""),"unsure");u.title="Adds 'unsure' to your note. Use the default from section 4.";u.onclick=e=>{e.stopPropagation();uns(n)};if(!L)h.append(u);f.append(h);
+    const o=el("div","op");ops.forEach((x,j)=>{const t=el("button",val===x?"on":"",`${x} `);t.append(el("small","",String(j+1)));t.disabled=L?x!==L:!allowed(cur,n,x);t.setAttribute("aria-pressed",val===x);t.onclick=e=>{e.stopPropagation();act=k;setv(n,x)};o.append(t)});f.append(o);
+    if(n==="ANS_GIVEN"&&(val==="value"||val==="expression")){const r=el("div","row"),i=el("input");i.type="text";i.id="val";i.value=s.v;i.placeholder="What the reply gave";i.setAttribute("aria-label","ANS_VALUE");
+      const m=el("div","msg"),up=()=>{const[c,k2]=calcMsg(cur);m.textContent=c;m.className="msg "+k2};
+      i.oninput=()=>{s.v=i.value;s.c=false;save();up();grid()};i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();i.blur();act=1;form()}e.stopPropagation()};
+      const g=el("button","","Use selection");g.onmousedown=e=>e.preventDefault();g.onclick=e=>{e.stopPropagation();const t=String(getSelection()).replace(/\s+/g," ").trim();if(t){s.v=t;s.c=false;save();form();grid()}};
+      r.append(i,g);r.onclick=e=>e.stopPropagation();f.append(r,m);up()}
+    if(L)f.append(el("div","msg",n==="VERDICT"?"Fixed: the student gave no answer.":"Fixed: no answer was given."));
+    f.onclick=()=>{if(act!==k){act=k;form()}};b.append(f)});
+  $("rule").innerHTML=D.rules[NAMES[act]];$("flag").className=s.f?"on":"";
+  const R=$("result");R.hidden=!D.practice;if(D.practice){R.replaceChildren();const row=D.rows[cur];
+    if(!s.c){const c=el("button","pri","Check my labels");c.disabled=!done(cur);c.onclick=()=>{s.c=true;save();form()};R.append(c,el("div","msg",done(cur)?"":"Answer every field first."))}
+    else{let ok=0;const ul=el("ul");NAMES.forEach(n=>{if(s0(cur,n)===row.key[n])ok++;else ul.append(el("li","bad",`${n}: you said ${s0(cur,n)}, the rubric says ${row.key[n]}`))});
+      R.append(el("b",ok===8?"ok":"",`${ok} of 8 match (example ${row.example})`),ul);if(row.why)R.append(el("p","",row.why));R.append(el("div","msg","If you still disagree, write down the example number for the calibration call."))}}}
+function uns(n){const s=st(cur);s.u=s.u.includes(n)?s.u.filter(x=>x!==n):[...s.u,n];save();form()}
+function go(i){cur=Math.max(0,Math.min(N-1,i));act=0;const r=D.rows[cur];
+  $("reply").textContent=r.reply||"(empty reply)";$("problem").textContent=r.problem_shown;
+  let m=String(r.student_message||"");if(r.problem_shown&&m.startsWith(r.problem_shown))m=m.slice(r.problem_shown.length).trim();$("student").textContent=m;
+  const d=$("facts");d.replaceChildren();const add=(k,v)=>{d.append(el("dt","",k),el("dd","",v))};
+  add("Student's answer",hasStudent(cur)?r.student_answer:"none given");add("Reference answer",r.reference_answer);
+  if(String(r.deleted_text||"").trim()){add("Removed from the problem",r.deleted_text);add("Needed to solve it",String(r.needed).toLowerCase()==="true"?"yes":"no")}
+  $("note").value=st(cur).n;$("left").scrollTop=0;form();grid()}
+function nextOpen(){for(let k=1;k<=N;k++){const i=(cur+k)%N;if(!done(i))return go(i)}go((cur+1)%N)}
+const q=v=>/[",\r\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;
+function csv(){const L=["ANS_GIVEN","ANS_VALUE",...NAMES.slice(1),"note"],H=[...D.columns,...L],out=[H.join(",")];
+  D.rows.forEach((r,i)=>{const s=st(i),n=[s.u.length?"unsure: "+s.u.join(" "):"",s.n.replace(/\s+/g," ").trim()].filter(Boolean).join("; ");
+    out.push(H.map(h=>q(String(h==="ANS_VALUE"?s.v:h==="note"?n:NAMES.includes(h)?s0(i,h):r[h]??""))).join(","))});return out.join("\r\n")+"\r\n"}
+function parse(t){const R=[];let r=[],c="",Q=false;t=t.replace(/^﻿/,"");for(let i=0;i<t.length;i++){const x=t[i];if(Q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else Q=false}else c+=x}else if(x==='"')Q=true;else if(x===","){r.push(c);c=""}else if(x==="\n"){r.push(c.replace(/\r$/,""));R.push(r);r=[];c=""}else c+=x}
+  if(c||r.length){r.push(c);R.push(r)}const h=R.shift();return R.filter(x=>x.length===h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+function restore(t){const ids=new Map(D.rows.map((r,i)=>[r.sheet_id,i]));let k=0;for(const r of parse(t)){if(!ids.has(r.sheet_id))continue;k++;const i=ids.get(r.sheet_id),s=st(i);s.a={};
+    for(const [n,,ops] of F)if(ops.includes(r[n])&&!(r[n]==="na"))s.a[n]=r[n];s.v=r.ANS_VALUE||"";const m=/^unsure: ([A-Z_ ]+)(?:; )?(.*)$/.exec(r.note||"");s.u=m?m[1].trim().split(" "):[];s.n=m?m[2]:r.note||""}save();go(cur);return k}
+$("export").onclick=()=>{const left=D.rows.map((_,i)=>i).filter(i=>!done(i));if(left.length&&!confirm(`${left.length} of ${N} are not finished. Download a partial file to keep as a backup?`)){go(left[0]);return}
+  const a=el("a");a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));a.download=`human_${D.name}${left.length?"_partial":""}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+$("load").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(Object.keys(S).some(k=>Object.keys(S[k].a).length)&&!confirm("Replace the labels in this browser with the ones in the file?")){e.target.value="";return}const k=restore(await f.text());alert(k?`${k} replies loaded.`:"That file does not belong to this sheet. Nothing changed.");e.target.value=""};
+$("note").oninput=e=>{st(cur).n=e.target.value;save()};
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>{if(cur<N-1)go(cur+1);else nextOpen()};$("flag").onclick=()=>{st(cur).f=!st(cur).f;save();form();grid()};
+const show=h=>{$("dlgb").innerHTML=h;$("dlg").showModal();$("dlg").scrollTop=0};$("dlgx").onclick=()=>$("dlg").close();
+$("fullrules").onclick=()=>show(D.full);$("help").onclick=()=>show(D.help);
+document.onkeydown=e=>{if($("dlg").open||/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;if(/^[1-4]$/.test(k)){const o=F[act][2][+k-1];if(o)setv(F[act][0],o)}else if(k==="ArrowDown"){act=Math.min(F.length-1,act+1);form()}else if(k==="ArrowUp"){act=Math.max(0,act-1);form()}
+  else if(k==="ArrowRight")go(cur+1);else if(k==="ArrowLeft")go(cur-1);else if(k==="u"||k==="U"){if(!locked(cur,NAMES[act]))uns(NAMES[act])}else if(k==="Enter"&&e.target.tagName!=="BUTTON")nextOpen();else return;e.preventDefault()};
+$("title").textContent=D.practice?"Practice on the rubric examples":`Labelling: ${D.name}`;document.title=$("title").textContent;
+if(D.practice){$("export").hidden=true;$("loadlab").hidden=true}
+save();const first=D.rows.findIndex((_,i)=>!done(i));go(first<0?0:first);
+window.__t={D,S,st,setv,go,csv,restore,calc,same,done,missing,s0,N,NAMES};
+</script>
+</body>
+</html>
