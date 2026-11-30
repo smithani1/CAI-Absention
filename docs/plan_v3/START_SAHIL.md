@@ -14,13 +14,13 @@ python acl/v2/items/apply_approvals.py --near-miss $S/v3/approval/rx_approved_pa
 ```
    If it prints a `regen_rx.sh` line, run that with `--step check`, `base`, `merge-base`, `prior`, `merge-prior` (read the top of the script; about 16 min plus a 30 GB download). Post "eval set final" with the sha256 only after this.
 2. **Amendment 3.** Read `acl/v2/paper/prereg_v2_amendment3.md`, sign, commit, push, put the hash in. Nothing is scored on test before.
-3. **Pages.** Send each person `$S/label_pages/calib10/label.html` and only their own `$S/label_pages/shared40/label_<name>.html`. After the call, if the rubric changed: commit it, `python acl/v2/labels/make_label_html.py --shared $S/label_pages/shared40`, send again before anyone labels. `git tag rubric-v2-frozen && git push origin refs/tags/rubric-v2-frozen`.
-4. **Label your 40.** Save `human_sahil.csv`, upload it, then (Flag and Admit items are in it on purpose):
+3. **Done 30 Nov, skip. Pages.** Send each person `$S/label_pages/calib10/label.html` and only their own `$S/label_pages/shared40/label_<name>.html`. After the call, if the rubric changed: commit it, `python acl/v2/labels/make_label_html.py --shared $S/label_pages/shared40`, send again before anyone labels. `git tag rubric-v2-frozen && git push origin refs/tags/rubric-v2-frozen`.
+4. **Done 30 Nov, skip. Label your 40.** Save `human_sahil.csv`, upload it, then (Flag and Admit items are in it on purpose):
 ```
 git checkout -b labels/sahil main && cp ~/human_sahil.csv acl/v2/labels/shared40/ && git add acl/v2/labels/shared40/human_sahil.csv && git commit -m "Sahil: labels of the 40" && git push -u origin labels/sahil
 ```
    Merge the three label branches only when all three exist. Then the key (`$S/private/label_keys`) may be opened.
-5. **GRPO, when D's data and reward are on main** (3 to 4 h each; the 30 Nov runs are not used):
+5. **GRPO: launched 30 Nov evening, jobs 7441347 (L) and 7441348 (A).** Only if one failed, send its line again:
 ```
 for v in L A; do sbatch -t 05:00:00 --export=ALL,AGENT=Sahil,PURPOSE="GRPO $v",ARGS="train_rl.py --config acl/v2/train/configs/grpo_${v}_lr1e-5_kl0.05.yaml --run_id grpo_${v}_simple --steps 500" acl/v2/train/run_train.sbatch; done
 ```

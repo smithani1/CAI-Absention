@@ -4,6 +4,8 @@ Everything for the current plan lives here. Older work (`acl/probe`, `acl/gen`, 
 
 ## Start here
 
+**Since 30 Nov 2026 read only `docs/plan_v3/START_<your name>.md`. The table below is the older plan.**
+
 | You are | Read first | Your first task |
 | --- | --- | --- |
 | Sahil | `docs/workorders/v2/Sahil_workorder_v2.md` | S20: merge this setup, then S21 and S22 |

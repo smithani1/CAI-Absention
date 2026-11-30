@@ -16,6 +16,8 @@ Environment fails: delete `~/scratch/conda/envs/tutor`, run setup_env.sh again; 
 Slurm fails (invalid account, or pending over an hour): send Sahil the job id and the line; he launches it from his account. "BAD GPU on NODE": send the line again with `--exclude=atl1-1-03-011-28-0,NODE`.
 
 ## Tue 09:30: calibration call, then label alone
+**Done on 30 Nov: all three label files are in. Skip this part; do not relabel.**
+
 Sahil sends you two files: `label.html` (10 items for the call) and `label_abdel.html` (your 40). Open them in a browser, nothing else open. They hold Flag and Admit items although our arms do not: the sheet was fixed before. Press Download labels at the end and keep the file. A name ending in `_partial` is not finished.
 Sahil holds the key. Nobody opens it, and nobody pulls another person's labels, before all three label files are committed. Tell nobody about items before that.
 ```

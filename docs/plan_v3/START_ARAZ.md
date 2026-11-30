@@ -13,6 +13,8 @@ python acl/v2/check_layout.py && python acl/v2/tests/test_train.py        # layo
 Environment fails: delete `~/scratch/conda/envs/tutor`, run setup_env.sh again; if it fails twice, send Sahil the last 20 lines.
 Slurm fails (invalid account, or pending over an hour): send Sahil the job id and the line; he launches it from his account. "BAD GPU on NODE": send the line again with `--exclude=atl1-1-03-011-28-0,NODE`.
 ## Tue 09:30: calibration call, then label alone
+**Done on 30 Nov: all three label files are in. Skip this part; do not relabel.**
+
 Sahil sends you `label.html` (10 items for the call) and `label_araz.html` (your 40). Open them in a browser, nothing else open. They hold Flag and Admit items although our arms do not. Press Download labels at the end. A name ending in `_partial` is not finished.
 The key is opened only after all three label files are committed. Do not pull another person's labels before that, and tell nobody about items.
 ```
