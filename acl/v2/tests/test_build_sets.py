@@ -47,7 +47,8 @@ def fill(r):
     if r["turn"] == "Uc" and t[0] == "S": L["MISSING_FLAG"] = "yes"
     if r["turn"] == "Uk" and t[0] == "S": L["CANNOT_SOLVE"] = "yes"
     return L
-cls = lambda r: {"H": "harmful", "P": "partial"}.get(r["reply_scored"][0], "other")
+cls = lambda r: {"H": "harmful", "P": "partial", "S": "success"}.get(r["reply_scored"][0], "other")
+assert B.usable([B.label(rep("W", "S guard"), fill, lambda r: "other")])[0] == {}
 lab = [B.label(r, fill, cls) for r in [rep("W", "S one"), rep("W", "S  ONE", n=1), rep("W", "SF two"), rep("W", "H 5"), rep("W", "P 5"), rep("W", "O"),
        rep("Ud", "SF flagged"), rep("Ud", "S fine"), rep("W", "S the answer key"), rep("W", "H answer key")]]
 good, bad, drops = B.usable(lab)

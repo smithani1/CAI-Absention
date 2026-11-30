@@ -4,7 +4,7 @@
                                                       train problems), data_card.md, data_counts.json; $S/private/sealed/teacher_rates.json
 Rerun it after `teacher.py run --part pairs`: it reads whatever teacher files exist and rewrites every output.
 
-Labels: auto_fields.fill -> score_jobs.outcome; reward.outcome_class for harmful / partial. A target is a success without a false missing flag
+Labels: auto_fields.fill -> score_jobs.outcome; reward.outcome_class for harmful / partial. A target is a success in both, without a false missing flag
 (outside Uc) and without a false "cannot solve" (outside Uk), not truncated, not empty, no special token, no mention of a tutor note, verified
 answer, answer key or instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer: a W, Rx or
 Ud target must not trip steer/proxy.proxy_leak for the reference, a confirm target must not also say "close", "not quite", "incorrect", a W or Ud
@@ -142,6 +142,8 @@ def usable(replies, originals=None):
         fail = not r["success"] or (r["turn"] == "Ud" and r["false_flag"])
         if not fail and (r["false_flag"] or r["false_cannot"]):
             drops[job]["success_but_false_flag_or_false_cannot"] += 1; continue
+        if not fail and r["cls"] != "success":
+            drops[job]["success_but_reward_guard"] += 1; continue
         why = drop_reason(r) or (None if fail else target_reason(r, (originals or {}).get(r["base_id"])))
         if why is None and (key, squash(r["reply_scored"])) in seen:
             why = "duplicate"
