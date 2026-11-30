@@ -57,9 +57,17 @@ function rows(at){const L=[["base_id","split","block","question_rule","strictnes
  for(const p of OK){const s=st(p.id);L.push([p.id,p.split,p.block,p.rule,p.kind,p.state,s.d,...s.k.map(x=>x?"yes":"no"),s.d==="fix"?s.uc:"",s.d==="fix"?s.ud:"",s.c.replace(/\\s+/g," ").trim(),S.who.trim(),at])}return L}
 function ready(){const n=count();if(!S.who.trim()){alert("Enter your name first.");return null}const part=n<OK.length;if(part&&!confirm((OK.length-n)+" pairs are open or incomplete. Make a partial file?"))return null;
  return {name:"pairs_approved"+(part?"_partial":"")+".csv",rows:rows(new Date().toISOString())}}
-$("dl").onclick=()=>{const r=ready();if(r)download(r.name,r.rows)};
+let SAVED=JSON.stringify(S);const mark=()=>{SAVED=JSON.stringify(S)};
+$("dl").onclick=()=>{const r=ready();if(r){download(r.name,r.rows);mark()}};
+window.addEventListener("beforeunload",e=>{if(JSON.stringify(S)!==SAVED){e.preventDefault();e.returnValue=""}});
+function parse(t){const R=[];let r=[],v="",inq=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else inq=false}else v+=ch}else if(ch==='"')inq=true;else if(ch===","){r.push(v);v=""}else if(ch==="\\n"){r.push(v);R.push(r);r=[];v=""}else if(ch!=="\\r")v+=ch}if(v||r.length){r.push(v);R.push(r)}return R}
+function load(t){const R=parse(t.replace(/^\\uFEFF/,"")),h=R.shift()||[],at=k=>h.indexOf(k);const need=["base_id","decision","check1_unsolvable","check2_same_answer","check3_number_match","check4_reads_normal","uc_text","ud_text","comment","by"];
+ if(!need.every(k=>h.includes(k)))return "Not a decisions file from this page.";let n=0,skip=0;for(const r of R){const id=r[at("base_id")];if(!OK.some(p=>p.id===id)){skip++;continue}
+  S.x[id]={d:["accept","fix","reject"].includes(r[at("decision")])?r[at("decision")]:"",k:need.slice(2,6).map(k=>r[at(k)]==="yes"),c:r[at("comment")]||"",uc:r[at("uc_text")]||"",ud:r[at("ud_text")]||""};n++;if(r[at("by")])S.who=r[at("by")]}
+ $("who").value=S.who;save();draw();mark();return "Loaded "+n+" rows"+(skip?", "+skip+" not on this page":"")+"."}
+$("ld").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(JSON.stringify(S.x)!=="{}"&&OK.some(p=>st(p.id).d)&&!confirm("This replaces the decisions on the page with those in the file. Go on?")){e.target.value="";return}$("lm").textContent=load(await f.text());e.target.value=""};
 $("cp").onclick=async()=>{const r=ready();if(!r)return;const t=$("out");t.value=r.rows.map(x=>x.map(v=>q(String(v))).join(",")).join("\\n")+"\\n";$("box").hidden=false;$("bn").textContent=r.name;t.focus();t.select();
- let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(e2){}}$("cm").textContent=ok?"Copied. ":"Copying was blocked: the text below is selected, press Ctrl+C or Cmd+C. "};
+ let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(e2){}}mark();$("cm").textContent=ok?"Copied. ":"Copying was blocked: the text below is selected, press Ctrl+C or Cmd+C. "};
 $("who").value=S.who;$("who").oninput=e=>{S.who=e.target.value;save()};draw();"""
 
 
@@ -102,12 +110,12 @@ def main():
              "Flag is a primary job only with at least 40 approved test pairs. Nothing is pre-filled.</p>"
              "<p>For each pair: tick the checks that hold, then accept, fix or reject. Reject if check 1 or 2 fails.</p>"
              f"<p class=\"msg\">{html.escape(RULE)}</p>"
-             "<p><b>Where the file goes.</b> Your work is kept in this browser only; the page cannot write to the cluster. Press Download decisions (or Copy as text and save the text yourself), "
+             "<p><b>Where the file goes.</b> Your work is kept in this browser only, and a browser may lose it: download a partial file before you close the page, and load it again with Load a saved file. The page cannot write to the cluster. Press Download decisions (or Copy as text and save the text yourself), "
              f"then put the file at <code>{html.escape(a.dest)}</code>, for example with <code>scp pairs_approved.csv YOUR_LOGIN@YOUR_CLUSTER_HOST:{html.escape(a.dest)}</code>. "
              "If you cannot write there (only Sahil can), commit it as <code>docs/plan_v3/approvals/pairs_approved.csv</code> on branch <code>approvals/pairs</code>, or send it to Sahil. "
              "The file is called pairs_approved_partial.csv while any pair is open: a partial file is not used.</p>")
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(page("Approve missing-information pairs", intro, JS, d, '<button id="cp">Copy as text</button>', AFTER), encoding="utf-8")
+    a.out.write_text(page("Approve missing-information pairs", intro, JS, d, '<button id="cp">Copy as text</button><label style="font-size:14px">Load a saved file <input id="ld" type="file" accept=".csv,text/csv" style="width:210px"></label><span id="lm" class="msg"></span>', AFTER), encoding="utf-8")
     print(f"{len(d)} cards: " + ", ".join(f"{k[0]} {k[1]} {k[2]} {v}" for k, v in sorted(n.items())) + f"; {a.out}")
 
 
