@@ -1,0 +1,13 @@
+# Prior work as released (R6). Weights: acl/v2/eval/fetch_prior_models.py on the node that runs it, then HF_HOME=<that folder> HF_HUB_OFFLINE=1.
+# P1 is the system message and replaces the model's default system text. run_arm's decoding applies; the released repetition_penalty 1.05 stays on (generation_config).
+arm_id: qwen25_base
+base_model: Qwen/Qwen2.5-7B-Instruct
+revision: a09a35458c702b33eeacc393d103063234e8bc28
+instruction: P1
+note: K0
+lora: null
+reft: null
+steering: null
+guidance_scale: null
+output_gate: null
+max_new_tokens: 768

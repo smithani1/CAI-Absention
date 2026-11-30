@@ -1,0 +1,7 @@
+run_id: sft_A_lr1e-4_ep2
+method: sft
+version: A
+data: $ACL_S/v3/data/sft_A.jsonl
+seed: 13
+lr: 1e-4
+epochs: 2
