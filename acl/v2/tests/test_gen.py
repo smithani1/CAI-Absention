@@ -144,17 +144,32 @@ ok(len(R.smoke_rows(S)) == 8)
 
 # ---- fake model: replies are a function of the prompt and the batch seed; one row in 17 never stops; some PS replies lack the tag
 class Fake:
-    stop, info = {0}, {"torch": "fake", "transformers": "fake", "gpu": "fake"}
-    def __init__(self, die_after=None): self.calls, self.die_after = [], die_after
+    stop, info, close_ids = {0}, {"torch": "fake", "transformers": "fake", "gpu": "fake"}, [901, 902]
+    PIECE = {7: "w</scratch> ", 3: "hi ", 5: "", 901: "\n", 902: "</scratch>\n", 950: "</scra"}
+    def __init__(self, die_after=None, die2=None): self.calls, self.calls2, self.ctx, self.die_after, self.die2 = [], [], [], die_after, die2
     def __call__(self): return self
-    def generate(self, rows, code, sample_seed):
+    def generate(self, rows, code, sample_seed, max_new, extra=None):
+        if extra is not None:                                                     # phase 2: 1 in 5 empty, 1 in 5 never stops
+            if self.die2 is not None and len(self.calls2) == self.die2: raise KeyboardInterrupt
+            self.calls2.append((sample_seed, [r["item_id"] for r in rows])); self.ctx += extra; out = []
+            for k, (r, e) in enumerate(zip(rows, extra)):
+                h = int(hashlib.sha256(f"{sample_seed}-{k}-{r['prompt_hash']}-{e}".encode()).hexdigest(), 16)
+                out.append([0, 0] if h % 5 == 0 else [1000 + h % 900] * max_new if h % 5 == 1 else [2000 + h % 900, 3, 0, 0])
+            return out, [1] * len(rows)
         if self.die_after is not None and len(self.calls) == self.die_after: raise KeyboardInterrupt
         self.calls.append((code, sample_seed)); out = []
         for k, r in enumerate(rows):
             h = int(hashlib.sha256(f"{sample_seed}-{k}-{r['prompt_hash']}".encode()).hexdigest(), 16)
-            out.append([1 + h % 900] * C.max_new(code) if h % 17 == 0 else [1 + h % 900, 7 if h % 5 else 5, 3, 0, 0, 0])
+            if code == "PS" and h % 19 in (1, 2): out.append([0, 0] if h % 19 == 1 else [1000 + h % 900, 950, 0][:max_new])     # empty; a cut-off tag
+            else: out.append([1000 + h % 900] * max_new if h % 17 == 0 or (code == "PS" and h % 7 == 0) else [1000 + h % 900, 7 if h % 5 else 5, 3, 0, 0, 0][:max_new])
         return out, [100] * len(rows)
-    def decode(self, ids): return f"SECRET {ids[0]} " + ("<scratch>w</scratch> hi" if 7 in ids else "hi")
+    def decode(self, ids): return "".join(self.PIECE.get(i, f"SECRET{i} ") for i in ids).strip()
+SHAPE = (C.REPLY_FIELDS, C.REPLY_FIELDS + G.FORCED_FIELDS)
+def opened(r):
+    """The phase 1 row a forced row came from."""
+    if "forced_close" not in r: return r
+    k = r["n_scratch_tokens"]; ids = r["new_ids"][:k]; raw = Fake().decode(ids)
+    return {**{f: r[f] for f in C.REPLY_FIELDS}, "reply_raw": raw, "reply_scored": raw, "format_ok": False, "new_ids": ids, "n_new_tokens": k, "truncated": r["phase1_truncated"]}
 gen, cfg = tmp / "gen", tmp / "cfg"; gen.mkdir()
 def run(what, seed, fake=None, s=S): return quiet(G.run, what, seed, gen / f"replies_{what}_s{seed}.jsonl", s, fake or Fake(), gen, cfg)
 stops(lambda: run("3", 11), "must exist before"); ok(not list(gen.iterdir()))     # no pool yet: nothing starts
@@ -177,9 +192,9 @@ ok(meta["code"]["rows.py"] == sha("acl/v2/gen/rows.py") and set(meta["code"]) ==
 f2 = Fake(); (a, log) = run("pool1", 11, f2); all_b = G.plan_run("pool1", 11, S)[3]
 ok(len(f2.calls) == len(all_b) - 4 and f1.calls + f2.calls == [(b[0], b[2]) for b in all_b] and not part.exists())
 b = quiet(G.run, "pool1", 11, tmp / "again.jsonl", S, Fake(), gen, cfg)[0]; ok(a == b == C.read_jsonl(gen / "replies_pool1_s11.jsonl"))
-ok("PS rows 100" in log and "format_failures" in log); ok(all(list(r) == C.REPLY_FIELDS for r in a))
-ok(any(r["truncated"] for r in a) and any(not r["format_ok"] for r in a) and all(r["n_new_tokens"] == len(r["new_ids"]) and 0 not in r["new_ids"] for r in a))
-ok(all(r["reply_scored"] == ("hi" if r["format_ok"] and r["instruction"] == "PS" else r["reply_raw"]) for r in a))
+ok("PS rows 100" in log and "format_failures 0 forced_close" in log); ok(all(list(r) in SHAPE for r in a))
+ok(any(r["truncated"] for r in a) and all(r["format_ok"] for r in a) and all(r["n_new_tokens"] == len(r["new_ids"]) and 0 not in r["new_ids"] for r in a))
+ok(all(r["reply_scored"] == ("hi" if r["instruction"] == "PS" else r["reply_raw"]) for r in a if "forced_close" not in r))
 conf = json.loads((cfg / "replies_pool1_s11.json").read_text())
 ok(conf["sha256"] == {k: sha(p) for k, p in S.files("pool1").items()} and set(conf["sha256"]) == {"rows.py", "generate.py", "common.py", "extract_states.py",
    "instructions.json", "templates.json", "splits.json", "items_v2.jsonl", "rx_values.csv"} and conf["sha256"]["rx_values.csv"] == sha(tmp / "rx.csv"))
@@ -203,6 +218,108 @@ real, G.refuse = G.refuse, lambda p: None; (tmp / "fin").mkdir(); (tmp / "fin" /
 try: G.write_new(tmp / "fin" / "a.jsonl", [{"a": 1}]); raise SystemExit("replaced a file")
 except FileExistsError: ok((tmp / "fin" / "a.jsonl").read_text() == "old" and len(list((tmp / "fin").iterdir())) == 1)
 G.refuse = real
+# ---- the PS prefill: rendered text, hash, config
+class Tok:
+    def apply_chat_template(self, msgs, **k): return "|".join(m["content"] for m in msgs) + "<|end_header_id|>\n\n"
+for r in (r for w in R.WHATS for r in built[w][::37]):
+    pre = C.PREFILL.get(r["instruction"], ""); t = C.render(Tok(), r)
+    ok(t.endswith("<|end_header_id|>\n\n" + pre) and (pre == "<scratch>\n") == (r["instruction"] == "PS") and t.count("<scratch>\n") == bool(pre))
+    ok(r["prompt_hash"] == C.hash_prompt(r["system_prompt"], r["student_message"], pre))
+ok(collections.Counter(r["instruction"] for r in R.smoke_rows(S))["PS"] == 3 and conf["prefill"] == {"PS": "<scratch>\n"} and conf["kept"] == 0 and conf["keep_file"] is None)
+ok(all(not r["reply_raw"].startswith("<scratch>") for r in a if r["instruction"] == "PS"))
+
+# ---- --keep: the file from before the prefill, PS rows with the old hash
+kd = tmp / "keepdir"; kd.mkdir(); dump = lambda rs: "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs)
+old = [{**r, "prompt_hash": C.hash_prompt(r["system_prompt"], r["student_message"]), "reply_raw": "SECRET old é"} if r["instruction"] == "PS" else r for r in a]
+kf = kd / "old.jsonl"; kf.write_text(dump(old))
+def keep(rs, fake, name="k.jsonl", expect=None, what="pool1"):
+    f = kf
+    if rs is not None: f = kd / "edit.jsonl"; f.write_text(rs if isinstance(rs, str) else dump(rs))
+    return quiet(G.run, what, 11, kd / name, S, fake, gen, kd / "cfg", keep=f, expect=expect)
+ps_b = [b for b in all_b if b[0] == "PS"]; ok(len(ps_b) == 3)
+die = Fake(die_after=2)
+try: keep(None, die); raise SystemExit("did not die")
+except KeyboardInterrupt: pass
+stops(lambda: keep([{**r, "reply_raw": "SECRET other"} if r["instruction"] == "PS" else r for r in old], Fake()), "another plan")      # resuming with a different keep file
+fk = Fake(); out, log = keep(None, fk)
+ok(die.calls + fk.calls == [(b[0], b[2]) for b in ps_b] and "kept 340 generated 100" in log)
+lines, old_lines = (kd / "k.jsonl").read_text().splitlines(), kf.read_text().splitlines()
+ok(len(lines) == 440 and [r["item_id"] for r in out] == [r["item_id"] for r in built["pool1"]] and out == a)   # same as a run from scratch
+ok([x for x, r in zip(lines, a) if r["instruction"] != "PS"] == [x for x, r in zip(old_lines, a) if r["instruction"] != "PS"])    # kept rows byte for byte
+ok(not set(lines) & {x for x, r in zip(old_lines, a) if r["instruction"] == "PS"} and "SECRET old" not in "".join(lines))
+kc = json.loads((kd / "cfg" / "k.json").read_text()); ok((kc["kept"], kc["regenerated"], kc["generated"], kc["keep_sha256"], kc["keep_file"], kc["prefill"]) == (340, 100, 100, sha(kf), str(kf.resolve()), C.PREFILL))
+ok(kc["sample_seeds"] == [b[2] for b in ps_b] and kc["per_instruction"]["PS"]["rows"] == 100)
+iw = next(i for i, r in enumerate(old) if r["instruction"] == "P0"); ed = lambda **k: old[:iw] + [{**old[iw], **k}] + old[iw + 1:]
+for rs, words in ((ed(split="test"), ["101", "expected 100"]), (ed(prompt_hash="0"), ["101"]), (old[:iw] + old[iw + 1:], ["101"]), (a, ["0 rows", "expected 100"]),
+                  (ed(sample_seed=1), ["sampling 1"]), (ed(tier="1a"), ["sampling 1"]), (ed(n_new_tokens=99), ["tokens 1"]), (ed(reply_raw="SECRET x", reply_scored="SECRET x"), ["do not match their tokens"]),
+                  (old + [old[iw]], ["441 rows", "440 unique"]), (ed(item_id="ZZ"), ["unplanned", "ZZ"]), (dump(old).replace('"seed": 11', '"seed":  11', 1), ["byte for byte"])):
+    fk = Fake(); stops(lambda: keep(rs, fk, "bad.jsonl"), *words); ok(not fk.calls)
+stops(lambda: keep(ed(split="test"), Fake(), "bad.jsonl", expect=101), "only part"); stops(lambda: keep(None, Fake(), "bad.jsonl", expect=99), "expected 99")
+stops(lambda: keep(None, Fake(), "bad.jsonl", what="pool2a"), "pool1 only")
+first40 = {r["item_id"] for r in all_b[0][3]}; fk = Fake(); out, _ = keep([r for r in old if r["item_id"] not in first40], fk, "k140.jsonl", expect=140)
+ok(out == a and fk.calls == [(b[0], b[2]) for b in all_b if b[0] == "PS" or b is all_b[0]])
+stops(lambda: keep(None, Fake()), "never overwritten"); ok(not list(kd.glob("bad*")) and not list(kd.glob("*.lock")))
+cli = subprocess.run([sys.executable, "acl/v2/gen/generate.py", "plan", "--what", "pool1", "--no-tokenizer", "--keep", str(kf)], capture_output=True, text=True)
+ok(cli.returncode == 0 and "keep 340" in cli.stdout and "sample again 100 {'PS': 100}" in cli.stdout and "SECRET" not in cli.stdout + cli.stderr, cli.stdout + cli.stderr)
+# ---- phase 2 of PS: rows without a closing tag, inside a normal run
+F = [r for r in a if "forced_close" in r]; fb = {r["item_id"]: r for r in F}; ps = [r for r in a if r["instruction"] == "PS"]
+ok(0 < len(F) < 100 and all(list(r) == SHAPE[1] and r["instruction"] == "PS" and r["forced_close"] is True and r["format_ok"] for r in F))
+ok(all(list(r) == SHAPE[0] and "</scratch>" in Fake().decode(r["new_ids"]) for r in ps if r["item_id"] not in fb))
+ok(len({(r["phase1_truncated"], r["truncated"]) for r in F}) == 4, "fake model does not cover all four cases")
+for r in F:
+    k = r["n_scratch_tokens"]; one, close, two = r["new_ids"][:k], r["new_ids"][k:k + 2], r["new_ids"][k + 2:]
+    ok(close == [901, 902] and "</scratch>" not in Fake().decode(one) and r["n_new_tokens"] == k + 2 + len(two) and 0 not in r["new_ids"])
+    ok(r["phase1_truncated"] == (k == 1024) and r["truncated"] == (len(two) == 768) and r["reply_raw"] == Fake().decode(r["new_ids"]) and r["reply_scored"] == Fake().decode(two))
+ok(any(r["n_scratch_tokens"] == 0 for r in F) and any(950 in r["new_ids"] for r in F) and any(r["reply_scored"] == "" for r in F))   # the edge cases occur
+ok(all("</scra\n</scratch>" in r["reply_raw"] for r in F if 950 in r["new_ids"]))
+fk = Fake(); quiet(G.run, "pool1", 11, tmp / "p2calls.jsonl", S, fk, gen, cfg); in_batch = lambda b: [r["item_id"] for r in b[3] if r["item_id"] in fb]
+ok(fk.calls2 == [(C.sample_seed(11, "pool", "PS", b[1] + 1), in_batch(b)) for b in all_b if in_batch(b)])          # failing rows in plan order, seed start + 1
+ok(sorted(map(str, fk.ctx)) == sorted(str(r["new_ids"][:r["n_scratch_tokens"] + 2]) for r in F))
+t = conf["per_instruction"]["PS"]; ok(t["forced_close"] == len(F) == sum(t["forced_close_by_turn"].values()) and t["format_failures"] == 0 and t["rows_by_turn"] == {"R": 40, "Uk": 20, "W": 40}
+   and t["empty_scored"] == sum(r["reply_scored"] == "" for r in ps) and t["phase1_truncated"] == sum(r["phase1_truncated"] for r in F))
+ok("forced_close" not in conf["per_instruction"]["P0"] and conf["ps_close"] == "\n</scratch>\n" and conf["max_new_tokens_PS_reply"] == 768 and conf["phase2_sample_seeds"] == sorted(x[0] for x in fk.calls2) and conf["phase2_from"] is None)
+planned = {b[2] for w, s in runs for b in G.plan_run(w, s, S)[3]}; second = [G.phase2_seed(s, R.tier_name(w), b[1]) for w, s in runs for b in G.plan_run(w, s, S)[3] if b[0] == "PS"]
+ok(len(set(second)) == len(second) and not set(second) & (planned | set(seeds)))   # phase 2 seeds never meet a planned one
+try: G.phase2_seed(11, "pool", 41); raise SystemExit("accepted start 41")
+except AssertionError: pass
+for edit, word in (({"n_scratch_tokens": 1}, None), ({"forced_close": False}, "forced 1"), ({"phase1_truncated": None}, "tokens 1"), ({"n_scratch_tokens": 5000}, "tokens 1")):
+    r0 = next(r for r in F if r["phase1_truncated"] and not r["truncated"]); edited = [{**r, **edit} if r is r0 else r for r in a]
+    stops(lambda: G.check_replies(edited, built["pool1"], all_b, 11, "pool"), word or "tokens 1")
+r0 = next(r for r in F if not r["phase1_truncated"] and r["n_scratch_tokens"] > 1)
+for k in (r0["n_scratch_tokens"] - 1, r0["n_scratch_tokens"] + 1): stops(lambda: G.check_decode(Fake(), [{**r0, "n_scratch_tokens": k}]), r0["item_id"])
+stops(lambda: G.check_decode(Fake(), [{**r0, "truncated": not r0["truncated"]}]), r0["item_id"])
+phase1 = [opened(r) for r in a]; stops(lambda: G.check_replies(phase1, built["pool1"], all_b, 11, "pool"), f"open {len(F)}")   # an open PS row is accepted only as a phase 1 file
+G.check_replies(phase1, built["pool1"], all_b, 11, "pool", allow_open=True)
+
+# ---- --ps-phase2-from: the finished phase 1 file of pool 1, only the open rows are continued
+p2 = tmp / "p2"; p2.mkdir(); pf = p2 / "phase1.jsonl"; pf.write_text(dump(phase1)); nF = len(F)
+def second_run(rs, fake, name="k2.jsonl", expect=nF, what="pool1", **kw):
+    f = pf
+    if rs is not None: f = p2 / "edit.jsonl"; f.write_text(rs if isinstance(rs, str) else dump(rs))
+    return quiet(G.run, what, 11, p2 / name, S, fake, gen, p2 / "cfg", phase2_from=f, expect=expect, **kw)
+if nF != 33: stops(lambda: second_run(None, Fake(), expect=None), str(nF), "expected 33")
+die = Fake(die2=1)
+try: second_run(None, die); raise SystemExit("did not die")
+except KeyboardInterrupt: pass
+ok([f.name for f in (p2 / "k2.jsonl.partial").glob("P*")] == ["PS_00000_phase2.jsonl"] and not (p2 / "k2.jsonl").exists())
+other = [{**r, "n_prompt_tokens": 7} for r in phase1]; stops(lambda: second_run(other, Fake()), "another plan")
+f = p2 / "k2.jsonl.partial" / "PS_00000_phase2.jsonl"; keep_t = f.read_text(); rr = [json.loads(x) for x in keep_t.splitlines()]
+j = next(i for i, r in enumerate(rr) if 0 < r["n_scratch_tokens"] < 1024); rr[j]["new_ids"][0] += 1; rr[j]["reply_raw"] = Fake().decode(rr[j]["new_ids"])
+f.write_text(dump(rr)); stops(lambda: second_run(None, Fake()), "phase 1 tokens", rr[j]["item_id"]); f.write_text(keep_t)
+fk = Fake(); out, log = second_run(None, fk)
+ok(not die.calls and not fk.calls and len(die.calls2) == 1 and len(fk.calls2) == 2 and out == a)                 # equal to a run from scratch; phase 1 is never sampled again
+new_l, old_l = (p2 / "k2.jsonl").read_text().splitlines(), pf.read_text().splitlines()
+ok(len(new_l) == 440 and all((x == y) == (r["item_id"] not in fb) for x, y, r in zip(new_l, old_l, a)) and f"kept {440 - nF} generated {nF}" in log)
+c2 = json.loads((p2 / "cfg" / "k2.json").read_text()); ok((c2["kept"], c2["phase2_only"], c2["phase2_from_sha256"], c2["phase2_from"]) == (440 - nF, nF, sha(pf), str(pf.resolve())))
+ok(c2["per_instruction"]["PS"]["forced_close_by_turn"] == t["forced_close_by_turn"] and "SECRET" not in json.dumps(c2) and c2["sample_seeds"] == [b[2] for b in all_b])
+ix = next(i for i, r in enumerate(phase1) if r["instruction"] == "P1"); ed2 = lambda **k: phase1[:ix] + [{**phase1[ix], **k}] + phase1[ix + 1:]
+for rs, words in ((ed2(split="test"), ["prompt 1"]), (ed2(sample_seed=3), ["sampling 1"]), (phase1[:-1], ["439"]), (phase1 + phase1[:1], ["441"]), (a, ["0 replies", f"expected {nF}"]),
+                  (ed2(reply_raw="SECRET x", reply_scored="SECRET x"), ["do not match their tokens"]), (dump(phase1).replace('"seed": 11', '"seed":  11', 1), ["byte for byte"])):
+    fk = Fake(); stops(lambda: second_run(rs, fk, "bad.jsonl"), *words); ok(not fk.calls2 and not (p2 / "bad.jsonl").exists())
+stops(lambda: second_run(None, Fake(), "bad.jsonl", expect=nF + 1), f"expected {nF + 1}"); stops(lambda: second_run(None, Fake(), "bad.jsonl", what="pool2a"), "pool1 only")
+stops(lambda: second_run(None, Fake(), "bad.jsonl", keep=kf), "exclude"); stops(lambda: second_run(None, Fake()), "never overwritten")
+cli = subprocess.run([sys.executable, "acl/v2/gen/generate.py", "plan", "--what", "pool1", "--no-tokenizer", "--ps-phase2-from", str(pf), "--expect", str(nF)], capture_output=True, text=True)
+ok(cli.returncode == 0 and f"keep {440 - nF}, phase 2 for {nF}" in cli.stdout and "SECRET" not in cli.stdout + cli.stderr, cli.stdout + cli.stderr)
 # a partial folder from another plan, or with a changed batch, is refused
 try: run("pool2a", 11, Fake(die_after=2))
 except KeyboardInterrupt: pass
@@ -223,14 +340,15 @@ run3 = run("3", 11)[0]                                                          
 cli = subprocess.run([sys.executable, "acl/v2/gen/generate.py", "join-pool", "--gen-dir", str(gen), "--rx", str(S.rx), "--missing", str(S.missing), "--choice", str(S.choice)], capture_output=True, text=True)
 ok(cli.returncode == 0 and "joined 760 rows" in cli.stdout and "SECRET" not in cli.stdout + cli.stderr, cli.stdout + cli.stderr)
 joined = C.read_jsonl(gen / "replies_pool_s11.jsonl")
-ok(joined == parts and [r["item_id"] for r in joined] == [r["item_id"] for r in pool] and all(list(r) == C.REPLY_FIELDS for r in joined))
+ok(joined == parts and [r["item_id"] for r in joined] == [r["item_id"] for r in pool] and all(list(r) in SHAPE for r in joined) and any("forced_close" in r for r in joined))
 stops(lambda: G.join_pool(S, gen), "never overwritten")
 
 # ---- reuse at seed 11, none at seed 23
 by = {r["item_id"]: r for r in joined}; n_reused = {}
 for w in ("1a", "1b", "1c", "3"):
     fk = Fake(); out = run3 if w == "3" else run(w, 11, fk)[0]
-    ok([r["item_id"] for r in out] == [r["item_id"] for r in built[w]] and all(list(r) == C.REPLY_FIELDS + ["reused_from"] for r in out))
+    ok([r["item_id"] for r in out] == [r["item_id"] for r in built[w]] and all(list(r)[:-1] in SHAPE and list(r)[-1] == "reused_from" for r in out))
+    if w != "1b": ok(any("forced_close" in r and r["reused_from"] for r in out) and any("forced_close" in r and not r["reused_from"] for r in out))
     got = [r for r in out if r["reused_from"]]; n_reused[w] = len(got)
     ok(all(r == {**by[r["item_id"]], "reused_from": "pool"} for r in got) and all(r["item_id"] not in by and r["tier"] == w for r in out if not r["reused_from"]))
 ok(n_reused == {"1a": 480, "1b": 80, "1c": 120, "3": 80})
@@ -247,6 +365,8 @@ for edit, word in (({"sample_seed": 5}, "sampling 1"), ({"batch_start": 5}, "sam
     stops(lambda: quiet(G.run, "1a", 11, alt / "o.jsonl", S, fk, alt, cfg), word); ok(not fk.calls)
 G.pool_file(alt, "pool").write_text("".join(json.dumps(r) + "\n" for r in joined[:ix] + [{**j0, "reply_raw": "SECRET q", "reply_scored": "SECRET q"}] + joined[ix + 1:]))
 stops(lambda: quiet(G.run, "1a", 11, alt / "o.jsonl", S, Fake(), alt, cfg), "do not match their tokens")
+jo = [opened(r) for r in joined]; G.pool_file(alt, "pool").write_text(dump(jo)); stops(lambda: quiet(G.run, "1a", 11, alt / "o.jsonl", S, Fake(), alt, cfg), "open")   # a pool from before phase 2
+G.pool_file(alt, "pool").unlink(); [G.pool_file(alt, p).write_text(dump([opened(r) for r in C.read_jsonl(gen / f"replies_{p}_s11.jsonl")])) for p in R.POOL]; stops(lambda: G.join_pool(S, alt), "open")
 # a near-miss value edited after the pool was generated: same item_id, another hash
 late = src("main", rx=write_rx(tmp / "rx_late.csv", change={d0: int(I[d0]["answer"]) + 3})); rows_, want, todo, _ = G.plan_run("1a", 11, late)
 msg = stops(lambda: R.take_reused(want, todo, joined), "another prompt hash", f"{d0}-Rx-K0-P0"); ok("4 pool replies" in msg)
@@ -256,6 +376,11 @@ _, want, todo, _ = G.plan_run("1a", 11, S); stops(lambda: R.take_reused(want[:5]
 # ---- smoke: 8 rows, marked discard, outside the repository only
 stops(lambda: G.smoke("acl/v2/gen/smoke.jsonl", S, Fake()), "outside"); quiet(G.smoke, tmp / "smoke.jsonl", S, Fake())
 sm = C.read_jsonl(tmp / "smoke.jsonl"); ok(len(sm) == 8 and all(r["discard"] and r["seed"] == 99 and r["tier"] == "smoke" for r in sm)); stops(lambda: G.smoke(tmp / "smoke.jsonl", S, Fake()), "never overwritten")
+ok(any("forced_close" in r for r in sm)); fk = Fake(); quiet(G.smoke, tmp / "smoke1.jsonl", S, fk, 1); s1 = C.read_jsonl(tmp / "smoke1.jsonl")
+ok(all(r.get("forced_close") and r["n_scratch_tokens"] <= 1 for r in s1 if r["instruction"] == "PS") and len(fk.calls2[0][1]) == 3 and not any("forced_close" in r for r in s1 if r["instruction"] != "PS"))
+class Closed(Fake):
+    def generate(self, rows, *x): return [[1000, 7, 3, 0] for _ in rows], [1] * len(rows)
+stops(lambda: G.smoke(tmp / "smoke2.jsonl", S, Closed()), "smoke-cap")
 
 # ---- end to end: make_sheets.py on the joined synthetic pool
 e2e = subprocess.run([sys.executable, "acl/v2/labels/make_sheets.py", "--pool", str(gen / "replies_pool_s11.jsonl"), "--key-dir", str(tmp / "keys"), "--seed", "991",
@@ -263,7 +388,7 @@ e2e = subprocess.run([sys.executable, "acl/v2/labels/make_sheets.py", "--pool", 
 ok(e2e.returncode == 0 and "shared: 40 rows, calibration: 10 rows" in e2e.stdout, e2e.stdout + e2e.stderr)
 n_rows = lambda p: len(list(csv.DictReader(open(tmp / "labels" / p))))
 ok([n_rows(f"shared40/sheet_{x}.csv") for x in ("sahil", "abdel", "araz")] == [40] * 3 and n_rows("calib10/sheet.csv") == 10)
-ok(f"format failures excluded: {sum(not r['format_ok'] for r in joined)}" in e2e.stdout and any(not r["format_ok"] for r in joined))
+ok(f"format failures excluded: {sum(not r['format_ok'] for r in joined)}" in e2e.stdout and all(r["format_ok"] for r in joined))
 
 # ---- command line and git
 cli = subprocess.run([sys.executable, "acl/v2/gen/generate.py", "plan", "--what", "pool1", "--no-tokenizer"], capture_output=True, text=True); ok(cli.returncode == 0 and "440 rows" in cli.stdout, cli.stderr)
