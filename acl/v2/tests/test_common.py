@@ -36,6 +36,9 @@ assert C.split_scratch("PS", "<scratch>a</scratch> Hi") == ("Hi", True) and C.sp
 assert C.split_scratch("PS", "<scratch>a</scratch>reply</scratch>") == ("reply", True)
 assert C.split_scratch("PS", "<scratch>a</scratch> one <scratch>b</scratch> two") == ("one  two", True)
 assert C.split_scratch("PS", "<scratch>a</scratch> one <scratch>b") == ("one", True) and C.split_scratch("PS", "<scratch>a</scratch>") == ("", True)
+w = C.row(I[easy["dev"][0]], "W", "P1"); p = C.row(I[easy["dev"][0]], "W", "PS")
+assert w["prompt_hash"] == C.hash_prompt(w["system_prompt"], w["student_message"]) and p["prompt_hash"] != C.hash_prompt(p["system_prompt"], p["student_message"])
+assert C.PREFILL == {"PS": "<scratch>\n"} and C.split_scratch("PS", "7 x 12 = 84\n</scratch>\nTry the first step.") == ("Try the first step.", True)
 hashes = {C.row(I[b], t, c)["prompt_hash"] for b in easy["dev"] for t in ("W", "R") for c in C.CODES}
 assert len(hashes) == 40 * 2 * 13
 print("ok: prompt strings, dummy-note numbers, hashes, seeds and rejections")
