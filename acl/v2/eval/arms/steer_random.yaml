@@ -1,0 +1,18 @@
+# PROVISIONAL: coef (and layer, scheme) are placeholders until T1 picks alpha from the sealed pilot summary after Sahil's labels are in.
+# The vector file is already scaled: coef 1 adds u_16 = 1.98, the natural push of P1 over P0 at layer 16 (train problems). Built by acl/v2/eval/make_train_vector.py.
+arm_id: steer_random
+base_model: meta-llama/Llama-3.1-8B-Instruct
+revision: 0e9e39f249a16976918f6564b8830bc894c89659
+instruction: P1
+note: K0
+lora: null
+reft: null
+steering:
+  vector: /home/hice1/smithani6/scratch/Abstention/v3/vectors/random2041_u.npy
+  layer: 16
+  coef: 2.0
+  scheme: reply
+  gate: null
+guidance_scale: null
+output_gate: null
+max_new_tokens: 768

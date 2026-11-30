@@ -1,0 +1,4 @@
+# replies are not pushed until all label files are committed
+*.jsonl
+*.partial
+*.lock

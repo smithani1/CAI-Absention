@@ -1,0 +1,11 @@
+# Versions used for the smoke runs (30 Nov 2026). torch: pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.9.0
+transformers==4.57.1
+peft==0.18.0
+trl==0.24.0
+datasets==4.4.1
+accelerate==1.15.0
+tokenizers==0.22.2
+safetensors==0.8.0
+numpy==2.5.4
+PyYAML==6.0.3

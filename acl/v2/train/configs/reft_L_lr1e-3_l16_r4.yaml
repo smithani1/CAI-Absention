@@ -1,0 +1,9 @@
+run_id: reft_L_lr1e-3_l16_r4
+method: reft
+version: L
+data: $ACL_S/v3/data/sft_L.jsonl
+seed: 13
+lr: 1e-3
+layers: [16]
+rank: 4
+n_reply_positions: 0

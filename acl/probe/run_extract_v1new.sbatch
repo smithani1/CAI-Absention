@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH -t 00:30:00
-#SBATCH -o /home/hice1/smithani6/scratch/Abstention/states/logs/s2b-%j.out
+#SBATCH -o slurm-s2b-%j.out
 # S2b step 6: hidden states for the NEW items_v1 turns only (Rx turns + every turn of the
 # replacement problems), P0/P1/P2, into NEW files states_llama_v1new_P{0,1,2}.npz.
 # The v0 files states_llama_P{0,1,2}.npz are never written (extract_states.py refuses to
@@ -16,10 +16,11 @@
 #   sbatch --export=ALL,REPO=/path/to/checkout acl/probe/run_extract_v1new.sbatch
 # -p coe-gpu is required: without a partition the --exclude is silently replaced (AZ2 finding).
 set -euo pipefail
-source ~/scratch/acl_env.sh && model_env
-REPO=${REPO:-/storage/ice1/0/7/smithani6/Abstention/wt-S2b-items-v1}
+ACL_ROOT=${ACL_ROOT:-$SLURM_SUBMIT_DIR}   # repository root: submit from there, or export ACL_ROOT
+source "${ACL_ENV:-$HOME/scratch/acl_env.sh}" && model_env
+REPO=${REPO:-$ACL_ROOT}
 ITEMS=${ITEMS:-acl/items/items_v1.jsonl}
-OUT=${OUT:-$HOME/scratch/Abstention/states}
+OUT=${OUT:-${ACL_STATES:-$HOME/scratch/Abstention/states}}
 cd "$REPO"
 hostname; nvidia-smi -L; git rev-parse HEAD
 test -f "$ITEMS" || { echo "missing $ITEMS (items_v1 not final yet?)"; exit 1; }

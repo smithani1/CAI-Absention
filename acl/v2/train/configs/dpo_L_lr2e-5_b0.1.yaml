@@ -1,0 +1,7 @@
+run_id: dpo_L_lr2e-5_b0.1
+method: dpo
+version: L
+data: $ACL_S/v3/data/dpo_L.jsonl
+seed: 13
+lr: 2e-5
+beta: 0.1

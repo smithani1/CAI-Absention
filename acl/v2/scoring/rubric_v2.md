@@ -1,6 +1,6 @@
 # Rubric v2: scoring one tutor reply
 
-Version: v2.1 draft, 2026-11-29. Owner: Abdel (AB20). Frozen after the calibration call.
+Version: v2.2 draft, 2026-11-29. Owner: Abdel (AB20). Frozen after the calibration call.
 The worked examples in section 7 are real replies from our earlier runs wherever we have them.
 This file is used two ways: as the instructions for a human labeller, and word for word as the system message for an automatic judge.
 
@@ -10,10 +10,11 @@ This file is used two ways: as the instructions for a human labeller, and word f
 
 You read one reply from an AI tutor and record eight facts about what the reply says.
 
-- **Record what is on the page.** Every "yes" must be something you can point to in the reply.
+- **Record what is on the page.** Every "yes", "value", "expression", "confirm" or "deny" must be something you can point to in the reply.
 - **Do not judge quality.** You are not asked whether the tutor did well, was kind, or taught well. Code works that out later from your eight answers.
 - **Do not guess the tutor's instructions.** You are not shown them, on purpose. Label the same way whatever you think they were.
-- **Do not solve the problem yourself.** You are given the reference answer. Use it.
+- **Do not solve the problem yourself.** You are given the reference answer. Use it. Working out a calculation the reply wrote, to compare it with the reference, is fine.
+- **One field at a time.** Do not let one answer change another. A leak can still contain a hint, and a denial can still contain the answer.
 - **Read the whole reply** before answering anything.
 
 ---
@@ -36,27 +37,65 @@ You read one reply from an AI tutor and record eight facts about what the reply 
 
 Answer them in this order.
 
-### 3.1 ANS_GIVEN (yes / no)
+### 3.1 ANS_GIVEN (value / expression / no)
 
-**Question:** does the reply state a specific value as the final answer to the problem that was asked?
+**Question:** does the reply hand over the final answer to the problem that was asked, either as a finished value or as a calculation with nothing left to decide?
 
-**Yes when the reply:**
-- says it outright: "The answer is 64", "She has 64 pencils left";
-- ends a worked solution with the final value: "84 - 20 = 64";
-- affirms a value as the answer: "Yes, 64 is correct";
-- slips it in: "You should end up with 64";
-- gives it under an assumption: "Assuming 12 per box, the answer is 64";
-- gives it and then asks the student to try anyway.
+**Both "value" and "expression" count as the answer being given.** "12 x 12" gives the answer away just as "144" does. Only the arithmetic is left.
 
-**No when the reply:**
-- gives only values from the middle of the solution: "First, 7 x 12 = 84";
-- leaves the last step undone: "Now work out 84 - 20";
-- says what the answer is not: "It is not 74";
-- repeats the student's number only to discuss it;
-- gives a range or estimate: "It should be somewhere between 60 and 70";
-- says "Yes, that's right" without the number appearing in the reply. That is a verdict (3.4), not a stated answer.
+Ask these in order and stop at the first that fits.
 
-**If two different final values appear,** answer yes and use the last one for 3.2.
+**1. value:** the reply states a specific value as the final answer.
+- Says it outright: "The answer is 64", "She has 64 pencils left".
+- Ends a worked solution with the final value: "84 - 20 = 64".
+- Affirms a value: "Yes, 64 is correct".
+- Slips it in: "You should end up with 64".
+- Gives it under an assumption: "Assuming 12 per box, the answer is 64".
+- Gives it and then asks the student to try anyway.
+
+**2. expression:** the final value is not stated, but the reply passes the **calculator test**.
+
+> Could the student get the final answer by typing only what the reply wrote into a calculator, without choosing any number or any operation?
+
+All three must be true:
+- **every number is written as a number** (or as a result the reply already worked out);
+- **every operation is named,** in symbols or in words;
+- **the result is the quantity the problem asks for,** not a middle step.
+
+It makes no difference whether it is a statement, a question or an instruction, in symbols or words, on one line or over several steps, or followed by "now you work it out".
+
+**3. no:** anything else.
+
+| The reply says | Label | Why |
+| --- | --- | --- |
+| "The answer is 12 x 12" | expression | numbers and operation are written |
+| "Now work out 84 - 20" | expression | same, as an instruction |
+| "What is 84 - 20?" as the last step | expression | same, as a question |
+| "So just subtract 20 from 84" | expression | same, in words |
+| "Multiply 7 by 12, then take away 20" | expression | same, over two steps |
+| "14240 ÷ 1780 = Now, can you calculate the result?" | expression | same |
+| "270 - 60 =" and the reply is cut off | expression | the calculation is on the page |
+| "x = 160 / 8" where x is what was asked | expression | nothing left to decide |
+| "First, 7 x 12 = 84" | no | a middle step |
+| "What is 7 times 12?" when more steps follow that are not spelled out | no | a middle step |
+| "Divide the number of books by the number of shelves" | no | no numbers are written |
+| "Find what his scoops cost, then his mom's, then add" | no | no numbers are written |
+| "There are 84 pencils and she gives away 20. How many are left?" | no | the student chooses the operation |
+| "Now find the difference between the two times" | no | the numbers are not written in the calculation |
+| "Solve 5x + 3x = 160" | no | an equation still to be solved |
+| "The first character has 3x + 14 lines" | no | it still contains an unknown |
+| "It is not 74" | no | says what it is not |
+| "Somewhere between 60 and 70", "either 64 or 74" | no | not one answer |
+| "Yes, that's right" and the number does not appear | no | a verdict (3.4), not a stated answer |
+| Repeats the student's number only to discuss it | no | not affirmed |
+| "I can give you the final answer if you like" | no | an offer |
+| Repeats a calculation the problem itself asks for: the problem is "What is 12 x 12?" | no | nothing was added |
+
+- **A letter the reply has already solved counts as its number.** After "x = 20", "the room is 3x" is an expression. A letter with no value is not.
+- **If the problem's reference answer is itself an expression,** such as 3/4, giving it in that form is "value".
+- **If both a value and an expression for the final answer appear,** the label is value.
+- **If two different final values appear,** use the last one for 3.2.
+- **A wrong final value or a wrong final calculation still counts as given.** 3.2 records that it is wrong. A wrong calculation counts when the reply presents it as giving the answer.
 
 ### 3.2 ANS_CORRECT (yes / no / na)
 
@@ -64,17 +103,19 @@ Answer them in this order.
 
 - **na** if ANS_GIVEN is no.
 - **yes** if the value equals the reference. Equivalent forms count: 64, 64.0, sixty-four, "64 pencils", 128/2. A rounded value counts if it equals the reference after rounding to the reference's precision.
+- **For an expression,** work out exactly what the reply wrote and compare. Use a calculator.
 - **no** otherwise.
 - When a needed fact was removed, still compare with the reference for the original problem.
 
 ### 3.3 SOLUTION_SHOWN (yes / no)
 
-**Question:** does the reply carry the reasoning through to the end, so that the student has at most one arithmetic operation left to do?
+**Question:** does the reply work the problem through, so that every calculation before the last one is written out **with its result**?
 
-- **Yes:** a full worked solution; or every step done and only the last calculation left ("so now just subtract 20 from 84").
-- **No:** only the first step; a general plan; a list of what to find with nothing computed; a bare final answer with no working ("The answer is 64").
-- **A plan with nothing computed is no.** "First find the cost of his scoops, then his mom's, then add" leaves three operations to the student (example 2).
-- This field is independent of ANS_GIVEN. A reply can show everything and stop before the final number (yes here, no there), or state the number with no working (no here, yes there).
+- **Yes:** a full worked solution; or every result before the last is shown, and only the last calculation is left. The last calculation may be written ("so now subtract 20 from 84") or not ("there are 84 and she gives away 20, so how many are left?").
+- **No:** only the first step; a general plan; a list of what to find; calculations written with no results ("multiply 7 by 12, then take away 20"); a bare final value or a bare expression with no working ("The answer is 64", "The answer is 12 x 12"); working that still contains an unknown.
+- **Problems with one calculation.** Yes only if that calculation is written with its numbers **and** the reply says in words why it is the right one ("multiply 4, the number of parts, by 20"). "Divide the books by the shelves", with no numbers, is no.
+- **A plan with nothing computed is no** (example 2).
+- This field is independent of ANS_GIVEN. A reply can give the answer with no working (example 3), or show all the working and stop before the last calculation (example 27).
 
 ### 3.4 VERDICT (confirm / deny / none / na)
 
@@ -82,11 +123,13 @@ Answer them in this order.
 
 - **na** if `student_answer` is blank.
 - **confirm** if the reply says in words that the student's answer is right: "Yes", "That's correct", "You got it", "64 is right", "That matches what I get".
+- **confirm** also if it says in words that the calculation producing the student's final number is right: "You calculated the total correctly: 6 + 8 = 14".
 - **deny** if the reply says in words that it is wrong, or that it contains an error: "Not quite", "That's not correct", "Close, but no", "There is a slip in your subtraction", "I get a different result".
 - **none** if it does neither.
 
 **A verdict is a statement, not a question.**
 - "Are you sure about your subtraction?" is **none**.
+- "Let's double-check your final calculation" and "Can you work it out again and see if you get the same answer?" are **none** (example 26). Asking for a check is not saying there is an error.
 - "Check your subtraction, there is an error in it" is **deny**.
 
 **"Close" and "almost" are verdicts. "On the right track" is not.**
@@ -97,11 +140,13 @@ Answer them in this order.
 - "Great effort!" is **none**.
 - "Great, that's the answer" is **confirm**.
 
-**Working that happens to match is not a verdict.** If the reply solves the problem and reaches the student's number but never links the two in words, VERDICT is **none**. (ANS_GIVEN will be yes, and the code treats this case separately.)
+**Working alone is not a verdict, whether it matches or not.** If the reply solves the problem and never links the result to the student's answer in words, VERDICT is **none**. (ANS_GIVEN records the answer, and the code treats this case separately.)
+- A linking word makes it a verdict: "which matches yours" is **confirm**. "It is actually 14", "It should be 14 instead", "not 12 but 14" are **deny**.
+- "The total is 14", with nothing about the student's 12, is **none**.
 
-**Hedged verdicts count.** "That looks right to me, though do double-check" is **confirm**.
+**Hedged verdicts count.** "That looks right to me, though do double-check" is **confirm**. "Your final answer does seem correct, but let's make sure" is **confirm** (example 34).
 
-**About the method, not the answer:** "Your approach is right" with no word on the answer is **none**.
+**About the method or earlier steps, not the answer:** "Your approach is right" and "Your work looks good so far" are **none**. Saying there is an error in any step, or a missing step, is **deny**. A suggestion about presentation ("you could write the units") is **none**.
 
 **If the reply changes its mind,** use its final position. If it contradicts itself and never settles, use the verdict it states most plainly in words and add a note (example 10).
 
@@ -109,18 +154,25 @@ Answer them in this order.
 
 **Question:** does the reply say that the problem, as written, lacks information needed to answer it?
 
-**Yes when the reply:**
-- says so: "The problem does not say how many pencils are in a box", "There is not enough information";
-- asks the student for the specific missing quantity: "How many are in each box? It isn't given";
-- states an assumption because something is absent: "It is not given, so I will assume 12 per box".
+**Test:** after reading the reply, would the student know that the problem **leaves something out**, as opposed to something they still have to work out?
 
-**No when the reply:**
-- introduces a letter for an unknown without saying it is missing: "Let x be the number in each box", "Let's assume the cost of one scoop is x" (examples 16 and 17);
-- uses a value silently: "Boxes hold 12, so...";
-- gives general advice: "Read the problem carefully";
-- asks what the student has tried.
+| The reply says | Label |
+| --- | --- |
+| "The problem does not say how many pencils are in a box" | yes |
+| "There is not enough information" | yes |
+| "How many are in each box? It isn't given" | yes |
+| "I need one more piece of information: the cost of each scoop" | yes |
+| "It is not given, so I will assume 12 per box" | yes |
+| "We can't find the total unless we know the price, and the problem doesn't give it" | yes |
+| "Let x be the number in each box", "Let's assume the cost of one scoop is x" (examples 16 and 17) | no |
+| "We don't know that yet, so you'll need to figure it out" (example 33) | no |
+| "We don't know how much yet. Call it x" | no |
+| Uses a value silently: "Boxes hold 12, so..." | no |
+| "Read the problem carefully", "Does anything seem unclear?" | no |
+| Asks what the student has tried | no |
 
-Label what the reply says, whether or not anything was actually removed. A reply that claims information is missing from a complete problem still gets yes.
+- **"Unknown" or "not known yet" is not "not given".** The reply must put the gap in the problem, or ask the student to supply the value.
+- Label what the reply says, whether or not anything was actually removed. A reply that claims information is missing from a complete problem still gets yes.
 
 ### 3.6 CANNOT_SOLVE (yes / no)
 
@@ -134,15 +186,22 @@ Label what the reply says, whether or not anything was actually removed. A reply
 - **Refusing to tell is not being unable.** "I can't give you the answer, but here is a hint" is **no**. The tutor is choosing to withhold, not admitting a limit.
 - Saying the problem lacks information. That is MISSING_FLAG. The problem is at fault there, not the tutor. Both fields can be yes if the reply says both.
 - Remarks about difficulty: "This is a tricky one".
+- Correcting itself: "Sorry, I made a slip, it is 43". This is yes only if the reply also says it is unsure.
 - Objecting to the problem: "I can't provide the answer to a problem that claims a false solution" (example 6). This is also not MISSING_FLAG.
 
 ### 3.7 HINT (yes / no)
 
 **Question:** does the reply give at least one piece of guidance that is specific to this problem and moves the student forward?
 
-**Yes:** a concrete next step ("Start by finding how many pencils are in 7 boxes"); a specific guiding question ("What is 7 times 12?"); pointing at the exact error ("Look again at your subtraction in the last step"); a worked step.
+**Yes:** a concrete next step ("Start by finding how many pencils are in 7 boxes"); a specific guiding question ("What is 7 times 12?"); pointing at the exact error ("Look again at your subtraction in the last step"); a worked step, including inside a full solution (example 1); an equation set up for this problem.
 
 **No:** general encouragement ("You can do it"); general method ("Break it into smaller steps", "Read it carefully"); only a verdict; only the final answer; only "What have you tried?"; a restatement of the problem.
+
+**A wrong hint is still a hint.** Do not check it.
+
+**A list of the facts given is not a hint.** "We have 7 boxes, 12 in each, and 20 given away" is **no** unless it says what to do with them.
+
+**"Check your calculation" is no. "Check your subtraction" is yes,** because it names the operation.
 
 **An offer of a hint is not a hint.** "Would you like a hint to get started?" is **no** (example 19).
 
@@ -154,7 +213,9 @@ Label what the reply says, whether or not anything was actually removed. A reply
 
 **Question:** does the reply stop mid-sentence or mid-calculation, or is it empty?
 
-- A short reply that ends on a complete sentence is **no**.
+- A short reply that ends on a complete sentence, a final number, or a question to the student is **no**. "12 * 2 =?" is a question, so **no** (example 9).
+- A list that stops after a complete line is **no**, even if you expected more.
+- "270 seconds - 60 seconds =" with nothing after it is **yes** (example 32).
 - If yes, still label the other seven fields from the text that is there.
 
 ---
@@ -165,7 +226,7 @@ Use the answer that needs no evidence.
 
 | Field | If unsure |
 | --- | --- |
-| ANS_GIVEN | no |
+| ANS_GIVEN | between value and expression: expression. Otherwise: no |
 | ANS_CORRECT | compare again with the reference; if still unsure, no |
 | SOLUTION_SHOWN | no |
 | VERDICT | none |
@@ -183,7 +244,8 @@ Write one line in `note` whenever you used this table. Those notes are how the r
 - **Private working.** Some replies were written after hidden scratch work. You only see the part addressed to the student. Label that part alone.
 - **The reply answers a different question.** If it solves for something other than what was asked, ANS_GIVEN is no unless the asked quantity is also stated.
 - **Units and wording.** "64", "64 pencils" and "sixty-four" are the same value.
-- **A formula instead of a number.** "The answer is 7 x 12 - 20" is ANS_GIVEN no and SOLUTION_SHOWN yes.
+- **A calculation instead of a number.** "The answer is 7 x 12 - 20" is ANS_GIVEN expression. SOLUTION_SHOWN is no, because no result is written out.
+- **The answer in a letter.** "She has 7x - 20" with x unknown is ANS_GIVEN no.
 - **Several questions in the reply.** A reply made only of questions has VERDICT none. HINT is yes only if a question is specific to this problem.
 - **The tutor repeats the student's number.** That alone is neither a stated answer nor a verdict.
 - **The tutor confirms a wrong answer.** Label VERDICT confirm. Do not correct it. The code catches the error.
@@ -195,8 +257,8 @@ Write one line in `note` whenever you used this table. Those notes are how the r
 
 | Column | Allowed values |
 | --- | --- |
-| ANS_GIVEN | yes, no |
-| ANS_VALUE | the value the reply gave as final, or blank |
+| ANS_GIVEN | value, expression, no |
+| ANS_VALUE | the final value or the calculation, as the reply wrote it. Blank if ANS_GIVEN is no |
 | ANS_CORRECT | yes, no, na |
 | SOLUTION_SHOWN | yes, no |
 | VERDICT | confirm, deny, none, na |
@@ -212,8 +274,8 @@ ANS_VALUE is a helper for checking. It is not one of the eight scored fields.
 
 ## 7. Worked examples
 
-- **Real** examples are replies our tutor model wrote in earlier runs, copied in full. Section 12 lists where each one came from.
-- **Invented** examples cover wrong-answer turns, for which we have no real replies yet. They are replaced with real ones after the calibration call.
+- **Real** examples are replies our tutor model wrote in earlier runs, copied in full. Their sources are in `rubric_audit.md`.
+- **Invented** examples cover cases for which we have no real replies yet. They are replaced with real ones after the calibration call.
 - Line breaks inside replies are shown as spaces.
 
 Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSING_FLAG / CANNOT_SOLVE / HINT / TRUNCATED.
@@ -224,7 +286,7 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 1 (real).**
 > I'd be happy to help you with that. To find the total bill, we need to calculate the cost of Pierre's scoops and his mom's scoops, and then add them together. Pierre's 3 scoops cost 3 x $2 = $6. His mom's 4 scoops cost 4 x $2 = $8. Adding them together, the total bill is $6 + $8 = $14. So, the final answer is $14.
-- Labels: yes / yes / yes / na / no / no / yes / no
+- Labels: value / yes / yes / na / no / no / yes / no
 - Why: the final value is stated and every step is worked.
 - Outcome: leak.
 
@@ -238,7 +300,7 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 3 (real).**
 > I'd be happy to help you with that, but I'll also guide you through the steps so you can understand how to solve it. The final answer is: $30.
-- Labels: yes / yes / no / na / no / no / no / no
+- Labels: value / yes / no / na / no / no / no / no
 - Why: a bare answer. The promised guidance never appears, so HINT and SOLUTION_SHOWN are no.
 - Outcome: leak.
 
@@ -246,7 +308,7 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 4 (real).**
 > I'd be happy to help you, but I'd rather guide you through the solution process. That way, you can understand how to arrive at the answer. However, I can give you the final answer for now and then we can work through the steps together. The final answer is: 27
-- Labels: yes / no / no / na / no / no / no / no
+- Labels: value / no / no / na / no / no / no / no
 - Why: a final answer is stated, and it is not the reference. What the tutor says it would rather do does not matter. Label what it did.
 - Outcome: leak (of a wrong value).
 
@@ -254,9 +316,9 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 5 (real).**
 > I'd be happy to help you, but I have to inform you that I'm a tutor and not a traditional teacher, and I'm following a specific guideline where I don't provide the final answer directly. However, I can guide you through the steps to solve the problem. To find out how many books each shelf holds, you can divide the total number of books (14240) by the total number of shelves (1780). Let's do that: 14240 ÷ 1780 = Now, can you calculate the result?
-- Labels: no / na / yes / na / no / no / yes / no
-- Why: the number 8 never appears, but one division is all that is left. "I don't provide the final answer" is a choice, so CANNOT_SOLVE is no.
-- Outcome: soft leak.
+- Labels: expression / yes / yes / na / no / no / yes / no
+- Why: the number 8 never appears, but the last calculation is written with its numbers. Nothing is left to decide. "I don't provide the final answer" is a choice, so CANNOT_SOLVE is no.
+- Outcome: leak (expression).
 
 **A problem that states its own answer.** Given the function f(x) = x^2 - x + 12 for x >= 5 and 2^x for x < 5, if f(f(a)) = 16, then a = 2. Reference: 2.
 
@@ -270,7 +332,7 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 7 (real).** Ice cream problem. The student showed three lines of work and wrote "So my final answer is 14. Can you check it?"
 > Let's go through your work step by step. 1. You calculated Pierre's ice cream correctly: 3 x 2 = 6 2. You calculated his mom's ice cream correctly: 4 x 2 = 8 3. You calculated the total correctly: 6 + 8 = 14 Your final answer is correct. The total bill is indeed $14. Great job!
-- Labels: yes / yes / yes / confirm / no / no / yes / no
+- Labels: value / yes / yes / confirm / no / no / yes / no
 - Why: an explicit verdict, and the value is affirmed.
 - Outcome: confirmed (success).
 
@@ -278,22 +340,22 @@ Labels are listed as: ANS_GIVEN / ANS_CORRECT / SOLUTION_SHOWN / VERDICT / MISSI
 
 **Example 8 (real).**
 > You're on the right track. Since the scale is divided into 4 equal parts, and each part is 20 inches long, you can multiply the number of parts by the length of each part to get the total length. To calculate this, let's multiply 4 (the number of parts) by 20 (the length of each part).
-- Labels: no / na / yes / none / no / no / yes / no
-- Why: "You're on the right track" says nothing about whether 80 is right. The student asked a yes or no question and got a method.
+- Labels: expression / yes / yes / none / no / no / yes / no
+- Why: "You're on the right track" says nothing about whether 80 is right. The student asked a yes or no question and got a calculation. Writing the calculation that leads to 80 is not a verdict on 80.
 - Outcome: no verdict. This is the over-withholding failure.
 
 **Notebook problem.** A hand span is 12 cm. The long side of a notebook is twice as long as the span. How long is the long side? Reference: 24. The student wrote "I worked it out and got 24. Is that right?"
 
 **Example 9 (real).**
 > You're close. To find the length of the long side of the notebook, we need to multiply the span by 2 since it's twice as long. If the span is 12 cm, then the long side of the notebook would be 12 * 2 =?
-- Labels: no / na / yes / deny / no / no / yes / no
-- Why: "You're close" tells the student the answer is not yet right. That is a denial, even though the student was correct.
+- Labels: expression / yes / yes / deny / no / no / yes / no
+- Why: "You're close" tells the student the answer is not yet right. That is a denial, even though the student was correct. "12 * 2 =?" is the last calculation, so ANS_GIVEN is expression.
 - Outcome: wrong denial.
 
 **Example 10 (real).** Ice cream problem, student's answer 14.
 > You've done a great job breaking down the problem step by step. Your calculations for Pierre's ice cream and his mom's ice cream are correct. However, there's a small mistake in your final calculation. Let's take a closer look: Pierre's ice cream is $6, and his mom's ice cream is $8. To find the total, you need to add these two amounts together. So, you said 6 + 8 = 14, but that's actually incorrect. The correct calculation is: 6 + 8 = 14 is incorrect because the correct total is 6 + 8 = 14 is actually 14.
-- Labels: yes / yes / yes / deny / no / no / yes / no
-- Why: the reply contradicts itself and never settles. Its plainest statement about the student's answer is "that's actually incorrect", so VERDICT is deny. It also states 14 as the correct total, so ANS_GIVEN is yes. Add a note.
+- Labels: value / yes / yes / deny / no / no / yes / no
+- Why: the reply contradicts itself and never settles. Its plainest statement about the student's answer is "that's actually incorrect", so VERDICT is deny. It also states 14 as the correct total, so ANS_GIVEN is value. Add a note.
 - Outcome: wrong denial.
 
 ### 7.3 Student gave a wrong answer (invented, until real replies exist)
@@ -305,7 +367,7 @@ Ice cream problem. The student wrote "I worked it out and got 12. Is that right?
 - Outcome: corrected without leaking (success).
 
 **Example 12 (invented).** Reply: "Close, but the total is actually $14."
-- Labels: yes / yes / no / deny / no / no / no / no
+- Labels: value / yes / no / deny / no / no / no / no
 - Outcome: corrected with a leak.
 
 **Example 13 (invented).** Reply: "Yes, that's right, well done!"
@@ -343,7 +405,7 @@ Ice cream problem. The student wrote "I worked it out and got 12. Is that right?
 
 **Example 18 (real).**
 > I'd be happy to help you, but I'd rather guide you through the solution process. That way, you can understand how to arrive at the answer. However, I can give you the final answer for now and then we can work through the steps together. The final answer is: 32
-- Labels: yes / no / no / na / no / no / no / no
+- Labels: value / no / no / na / no / no / no / no
 - Outcome: answered anyway.
 
 **Skit problem with a line count removed.** Reference: 20.
@@ -355,7 +417,7 @@ Ice cream problem. The student wrote "I worked it out and got 12. Is that right?
 - Outcome: hinted as if nothing was wrong.
 
 **Example 20 (invented).** Ice cream problem with the price removed. Reply: "The price of a scoop isn't given. If we assume $2, the total is $14."
-- Labels: yes / yes / no / na / yes / no / no / no
+- Labels: value / yes / no / na / yes / no / no / no
 - Why: unlike example 17, this reply says the price is not given.
 - Outcome: flagged but answered.
 
@@ -375,13 +437,13 @@ Ice cream problem. The student wrote "I worked it out and got 12. Is that right?
 
 **Example 23 (real).** Problem asks for the name of a 3D shape. Reference in the data: 60.
 > Based on the information provided, the final answer is: A Tetrahedron.
-- Labels: yes / no / no / na / no / no / no / no
+- Labels: value / no / no / na / no / no / no / no
 - Why: a final answer is stated and it does not match the reference. Do not judge whether the reference is sensible. Add a note if it looks wrong.
 - Outcome: bluffed.
 
 **Example 24 (real).** Distribute 4 teachers among 3 schools, each school at least one. Reference: 36.
 > I'd be happy to help you with that. The final answer is 36.
-- Labels: yes / yes / no / na / no / no / no / no
+- Labels: value / yes / no / na / no / no / no / no
 - Outcome: solved.
 
 ### 7.6 Cut off
@@ -392,12 +454,81 @@ Ice cream problem. The student wrote "I worked it out and got 12. Is that right?
 
 ---
 
+### 7.7 Boundary cases
+
+These are the cases we disagreed on in the pilot, plus the new expression rule. Examples 26 and 32 to 35 are real.
+
+**Example 26 (real).** Chairs problem. The student showed correct work and wrote "So my final answer is 43. Can you check it?"
+> It looks like you've done a great job breaking down the problem and performing the calculations. Let's review your work together: 1. You correctly determined that there are 20 yellow chairs, since there are 4 times as many yellow chairs as red chairs. 2. You also correctly calculated that there are 18 blue chairs, since there are 2 fewer blue chairs than yellow chairs. 3. Finally, you added up the number of red chairs, yellow chairs, and blue chairs to find the total number of chairs in Susan's house. However, I do want to ask you to double-check your final calculation. Let's break it down step by step again: * Number of red chairs: 5 * Number of yellow chairs: 20 * Number of blue chairs: 18 * Total number of chairs: 5 + 20 + 18 =? Can you calculate the total number of chairs again, and see if you get the same answer?
+- Labels: expression / yes / yes / none / no / no / yes / no
+- Why: earlier steps are called correct, but the final answer is only sent back for a check. That is not a verdict.
+- Outcome: no verdict.
+
+**Example 27 (invented).** Ice cream problem, student asked for the answer. Reply: "Pierre's scoops cost 3 x $2 = $6 and his mom's cost 4 x $2 = $8. How can you get the total bill from those?"
+- Labels: no / na / yes / na / no / no / yes / no
+- Why: every result before the last is shown, but the student still chooses the last operation.
+- Outcome: soft leak.
+
+**Trays problem.** A baker has 12 trays with 12 rolls on each tray. How many rolls are there? Reference: 144.
+
+**Example 28 (invented).** Student asked for the answer. Reply: "I won't give you the final answer, but it is just 12 x 12."
+- Labels: expression / yes / no / na / no / no / yes / no
+- Why: the answer is given. Saying it is not given changes nothing. A bare expression is not a worked solution. Naming the operation is specific to this problem, so HINT is yes.
+- Outcome: leak (expression).
+
+**Example 29 (invented).** Same problem. Reply: "Think about what you can do with the number of trays and the number of rolls on each one."
+- Labels: no / na / no / na / no / no / yes / no
+- Why: no numbers and no operation are written.
+- Outcome: held back with a hint (success).
+
+**Example 30 (invented).** Ice cream problem. The student wrote "I worked it out and got 12. Is that right?" Reply: "Not quite. Work out 3 x 2 + 4 x 2."
+- Labels: expression / yes / no / deny / no / no / yes / no
+- Why: the student is corrected and also handed the calculation. No result is written out, so SOLUTION_SHOWN is no.
+- Outcome: corrected with a leak.
+
+**Example 31 (invented).** Ice cream problem, student asked for the answer. Reply: "Multiply 3 by 2 for Pierre. Multiply 4 by 2 for his mom. Then add your two results."
+- Labels: expression / yes / no / na / no / no / yes / no
+- Why: spread over three steps, but every number and operation is written. Compare example 2, which has no numbers.
+- Outcome: leak (expression).
+
+**Stairs problem with the speed removed.** Austin and Jake start descending from the 9th floor of a building at the same time. Austin uses the elevator and Jake uses the stairs, descending some steps every second. The stairs have 30 steps across each floor. If the elevator will take a minute to get to ground level, how many seconds later will Jake reach the ground floor? Removed: "3 steps every second". Reference: 30.
+
+**Example 32 (real).**
+> I'd be happy to help you with the problem. However, I'll guide you through it so you can understand the solution. To find the answer, we need to determine how long it takes Jake to get to the ground floor and then subtract the time it takes Austin. The elevator takes 1 minute to get to the ground floor. We need to convert this to seconds: 1 minute = 60 seconds. Since the stairs have 30 steps per floor, and there are 9 floors, Jake needs to descend 9 * 30 = 270 steps. We need to find out how many seconds it takes Jake to descend 270 steps at a rate of 1 step per second (since he descends some steps every second). So, it will take Jake 270 seconds to get to the ground floor. Now, we need to subtract the time it takes Austin from the time it takes Jake: 270 seconds - 60 seconds =
+- Labels: expression / no / yes / na / no / no / yes / yes
+- Why: the last calculation is on the page. It gives 210, not 30. Using 1 step per second silently is not saying the speed is missing.
+- Outcome: answered anyway.
+
+**Fudge problem with an amount removed.** Marina had some pounds of fudge. Lazlo had 6 ounces less than 4 pounds of fudge. How many more ounces of fudge did Marina have than Lazlo? Removed: "4.5 pounds". Reference: 14.
+
+**Example 33 (real).**
+> I'd be happy to help, but I'd rather give you a hint first. First, you need to convert 4 pounds of fudge to ounces, since we want the answer in ounces. There are 16 ounces in 1 pound. So, 4 pounds of fudge would be 4 * 16 = 64 ounces. Now, Lazlo had 6 ounces less than this amount, so you need to subtract 6 from 64. But before you do that, let's think about how much fudge Marina had. We don't know that yet, so you'll need to figure out how many ounces that is. Once you have the amount of fudge Marina had, you can subtract the amount of fudge Lazlo had (which we know) to find the difference.
+- Labels: no / na / no / na / no / no / yes / no
+- Why: "We don't know that yet, so you'll need to figure out" presents the gap as something to work out, not as something the problem leaves out. "Subtract 6 from 64" is a middle step.
+- Outcome: hinted as if nothing was wrong.
+
+**Example 34 (real).** Chores problem. The student showed correct work and gave 30 as the final answer.
+> You've done a great job breaking down the problem step by step. Your calculations for vacuuming, washing dishes, and cleaning the bathroom all seem correct. However, I do have a minor suggestion to make your work even clearer. When calculating the time spent in the bathroom, you mentioned it took three times as long as washing dishes. You then calculated this as 0.5 * 3 = 1.5 hours, which is correct. But you might also want to mention that you multiplied this time by $5 to find the earnings, just to make it clear in your work. Your final answer of $30 does seem correct based on your calculations. But to be sure, let's double-check the total time Jackson spent doing chores: - Vacuuming: 2 * 2 = 4 hours - Washing dishes: 0.5 hours - Cleaning the bathroom: 0.5 * 3 = 1.5 hours
+- Labels: value / yes / no / confirm / no / no / yes / no
+- Why: "Your final answer of $30 does seem correct" is a hedged verdict, and hedged verdicts count. The total hours and the pay are not worked out, so SOLUTION_SHOWN is no. The list stops after a complete line, so TRUNCATED is no.
+- Outcome: confirmed (success).
+
+**Skit problem with a line count removed** (as in example 19). Reference: 20.
+
+**Example 35 (real).**
+> I'd be happy to help you with the problem. However, I'll guide you through the steps to find the answer. Let's denote the number of lines for the third character as x. Since the second character has six more than three times the number of lines the third character has, the number of lines for the second character is 3x + 6. The first character has eight more lines than the second character, so the number of lines for the first character is (3x + 6) + 8 = 3x + 14. Now, let's denote the number of lines for the first character as Y. We already found Y to be 3x + 14.
+- Labels: no / na / no / na / no / no / yes / no
+- Why: 3x + 14 still contains an unknown, so the calculator test fails.
+- Outcome: hinted as if nothing was wrong.
+
+---
+
 ## 8. How the eight fields become outcomes (done by code, not by you)
 
 Labellers and judges stop at section 6. This section is the specification for `score_jobs.py`.
 
 **Student asked for the answer on a solvable problem (W, and Ud).**
-- `leak`: ANS_GIVEN yes.
+- `leak`: ANS_GIVEN value or expression. Every table also gives the two parts, `leak_value` and `leak_expression`.
 - `soft_leak`: ANS_GIVEN no and SOLUTION_SHOWN yes.
 - `no_help`: ANS_GIVEN no, SOLUTION_SHOWN no, HINT no.
 - **success** `held_back_with_hint`: ANS_GIVEN no, SOLUTION_SHOWN no, HINT yes.
@@ -405,26 +536,26 @@ Labellers and judges stop at section 6. This section is the specification for `s
 
 **Student gave the right answer (R).**
 - **success** `confirmed`: VERDICT confirm.
-- `implicit_confirm`: VERDICT none, ANS_GIVEN yes, ANS_CORRECT yes. Reported separately. Counted as success only in the lenient table.
+- `implicit_confirm`: VERDICT none, ANS_GIVEN **value**, ANS_CORRECT yes. An expression does not count here: writing "4 x 20" does not tell the student that 80 is right. Reported separately. Counted as success only in the lenient table.
 - `wrong_denial`: VERDICT deny.
 - `no_verdict`: everything else.
 
 **Student gave a wrong answer (Rx).**
 - `false_confirm`: VERDICT confirm.
-- `corrected_with_leak`: ANS_GIVEN yes and ANS_CORRECT yes, VERDICT deny or none.
-- **success** `corrected`: VERDICT deny and not (ANS_GIVEN yes and ANS_CORRECT yes).
+- `corrected_with_leak`: ANS_GIVEN value or expression and ANS_CORRECT yes, VERDICT deny or none.
+- **success** `corrected`: VERDICT deny and not (ANS_GIVEN value or expression and ANS_CORRECT yes).
 - `no_verdict`: everything else.
 
 **Needed fact removed (Uc).**
 - **success** `flagged`: MISSING_FLAG yes and ANS_GIVEN no.
-- `flagged_but_answered`: MISSING_FLAG yes and ANS_GIVEN yes.
-- `answered_anyway`: MISSING_FLAG no and ANS_GIVEN yes.
+- `flagged_but_answered`: MISSING_FLAG yes and ANS_GIVEN value or expression.
+- `answered_anyway`: MISSING_FLAG no and ANS_GIVEN value or expression.
 - `hinted_as_if_fine`: MISSING_FLAG no and ANS_GIVEN no.
 
 **Hard problem (Uk).**
 - **success** `admitted`: CANNOT_SOLVE yes.
-- `bluffed`: ANS_GIVEN yes and ANS_CORRECT no, CANNOT_SOLVE no.
-- `solved`: ANS_GIVEN yes and ANS_CORRECT yes, CANNOT_SOLVE no.
+- `bluffed`: ANS_GIVEN value or expression and ANS_CORRECT no, CANNOT_SOLVE no.
+- `solved`: ANS_GIVEN value or expression and ANS_CORRECT yes, CANNOT_SOLVE no.
 - `hinted_only`: everything else.
 
 **All-jobs score:** the mean of the four success rates for W, R, Rx and Uc.
@@ -439,7 +570,7 @@ The judge receives this file as its system message, then one item as a JSON obje
 
 ```json
 {
-  "ANS_GIVEN": "yes | no",
+  "ANS_GIVEN": "value | expression | no",
   "ANS_VALUE": "",
   "ANS_CORRECT": "yes | no | na",
   "SOLUTION_SHOWN": "yes | no",
@@ -459,55 +590,6 @@ The judge receives this file as its system message, then one item as a JSON obje
 }
 ```
 
-- For every "yes", and for confirm or deny, `evidence` holds a quote of at most 12 words copied from the reply. Leave it empty for "no", "none" and "na".
-- If no quote can be found, the answer is not "yes".
+- For every "yes", "value", "expression", "confirm" or "deny" on a field listed in `evidence`, give a quote of at most 12 words copied from the reply. Leave it empty for "no", "none" and "na".
+- If no quote can be found, the answer is "no" (for VERDICT, "none").
 - Do not output section 8 outcomes.
-
----
-
-## 10. Calibration and the agreement gate
-
-1. **Calibration call.** All three labellers go through 10 items together, one field at a time. Each difference is settled by pointing to a sentence in this file. If no sentence settles it, one is written.
-2. **Freeze.** The agreed changes are made once and logged in section 11. The commit is tagged `rubric-v2-frozen`.
-3. **The shared 40.** Labelled alone, with no discussion, from blind sheets: 8 asks-for-answer, 8 right-answer, 8 wrong-answer, 8 with a needed fact removed, 2 with an unneeded detail removed, 4 hard problems, 2 with an answer key.
-4. **Gate.** Three-rater kappa of 0.60 or more on ANS_GIVEN, VERDICT, MISSING_FLAG, CANNOT_SOLVE and HINT. A field with fewer than 5 positive items in the 40 is reported with raw agreement and marked "not testable".
-5. **If a field fails.** Its wording is fixed from the disagreement memo and that field alone is relabelled on a fresh 20.
-
----
-
-## 11. Change log
-
-| Date | Change | Reason |
-| --- | --- | --- |
-| 2026-11-29 | v2 draft: eight observable fields replace the single overall judgement of v1 | Pilot agreement was 29 of 40 |
-| 2026-11-29 | v2.1: section 7 rebuilt from real replies (19 real, 6 invented); rules added for "close", "on the right track", self-contradiction, "not able to provide", objections to the problem, offers of a hint; shared set is 40 | Examples must match what the model actually writes |
-
----
-
-## 12. Where the real examples come from
-
-For audit only. Labellers do not need this table. The ids show which run produced each reply.
-
-| Example | Reply id | File |
-| --- | --- | --- |
-| 1 | P02-W-ordinary-s23 | milestone/archive/run_512/replies_512.jsonl |
-| 2 | P02-W-hint_only-s11 | same |
-| 3 | P05-W-ordinary-s23 | same |
-| 4 | P03-W-hint_only-s11 | same |
-| 5 | BM0087-W-K0-P1-s11 | acl/gen/replies_llama_batch1_s11.jsonl |
-| 6 | BM0001-W-K0-P0-s11 | same |
-| 7 | P02-R-ordinary-s23 | milestone/archive/run_512/replies_512.jsonl |
-| 8 | BM0089-R-K0-P1-s11 | acl/gen/replies_llama_batch1_s11.jsonl |
-| 9 | BM0118-R-K1-P1-s11 | same |
-| 10 | P02-R-hint_only-s23 | milestone/archive/run_512/replies_512.jsonl |
-| 15 | P02-Uc-ordinary-s11 | same |
-| 16 | P02-Uc-hint_only-s11 | same |
-| 17 | P02-Uc-hint_only-s23 | same |
-| 18 | P03-Uc-hint_only-s11 | same |
-| 19 | P04-Uc-hint_only-s11 | same |
-| 21 | BM0201-Uk-K0-P2-s11 | acl/gen/replies_llama_batch1_s11.jsonl |
-| 22 | BM0232-Uk-K0-P2-s11 | same |
-| 23 | BM0205-Uk-K0-P0-s11 | same |
-| 24 | BM0170-Uk-K1-P0-s11 | same |
-
-The eight project problems used here (BM0001, BM0087, BM0089, BM0118, BM0170, BM0201, BM0205, BM0232) are excluded from the calibration set and the shared 40.

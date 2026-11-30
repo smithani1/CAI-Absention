@@ -1,0 +1,118 @@
+{
+ "what": "pool2a",
+ "tier": "pool",
+ "seed": 11,
+ "output": "/storage/ice1/0/7/smithani6/Abstention/private/replies_pool2a_s11.jsonl",
+ "rows": 200,
+ "generated": 200,
+ "reused": 0,
+ "kept": 0,
+ "regenerated": 0,
+ "phase2_from": null,
+ "phase2_from_sha256": null,
+ "phase2_only": 0,
+ "ps_close": "\n</scratch>\n",
+ "max_new_tokens_PS_reply": 768,
+ "phase2_seed_rule": "sample_seed(seed, tier, 'PS', batch_start + 1)",
+ "phase2_sample_seeds": [
+  110033001
+ ],
+ "keep_file": null,
+ "keep_sha256": null,
+ "prefill": {
+  "PS": "<scratch>\n"
+ },
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "decoding": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 50
+ },
+ "max_new_tokens": 768,
+ "max_new_tokens_PS": 1024,
+ "batch": 40,
+ "batch_start_offset": 3000,
+ "sample_seeds": [
+  110003000,
+  110003040,
+  110013000,
+  110013040,
+  110023000,
+  110033000
+ ],
+ "row_digest": "4b6bc13761dae200824a323f7fb96c084d013c750825e9743468f60b905beec8",
+ "row_digest_rule": "sha256 over 'item_id:prompt_hash' lines in plan order",
+ "per_instruction": {
+  "P0": {
+   "rows": 60,
+   "truncated": 1,
+   "reused": 0
+  },
+  "P1": {
+   "rows": 60,
+   "truncated": 1,
+   "reused": 0
+  },
+  "P2x": {
+   "rows": 40,
+   "truncated": 0,
+   "reused": 0
+  },
+  "PS": {
+   "rows": 40,
+   "truncated": 2,
+   "reused": 0,
+   "format_failures": 0,
+   "forced_close": 18,
+   "forced_close_by_turn": {
+    "Rx": 18
+   },
+   "rows_by_turn": {
+    "Rx": 40
+   },
+   "phase1_truncated": 8,
+   "empty_scored": 0
+  }
+ },
+ "empty_scored": 0,
+ "inputs": {
+  "missing": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/items/items_missing.jsonl",
+  "rx": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/items/rx_values.csv",
+  "choice": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/gen/configs/pool2b_bases.json"
+ },
+ "sha256": {
+  "rows.py": "ddd0bad6fffb39c7355f2fec02faf4a648782002a03eb1a93fd676fa30aeff31",
+  "generate.py": "2f69b1df7e38b73728b3339a7276663e18e5d620c7d02134b7527b5afa84ef64",
+  "common.py": "f6710392fc058668a528fb725677d27e135e07ba261bd4954841394b45b2edf8",
+  "extract_states.py": "8b29a67667ca7bf86263f2c112fbe38afba6a62438bc66a66ba348e18b9daa85",
+  "instructions.json": "8ee54694df40bdd812dd73cd0b3ce71ebda308eb8ac334da1fed23277992f500",
+  "templates.json": "4ee07ba4a19657dbd7bc1dcaf38f425236411733c4ea11fbe41ec4c88a819cbb",
+  "splits.json": "a87ff036467b995540378eaed38b2cd2756670cb50564b55390bcb53dd89e97a",
+  "items_v2.jsonl": "65d64ff6fd3c8f1e88002641be9c3a6ec05152395a97a4209916e255ac921072",
+  "rx_values.csv": "2efeda834a20cd8139071f6c8002e7f481fa24c8e4c421c8fbb532fbe20ab5a0"
+ },
+ "batches_this_session": 6,
+ "batches_total": 6,
+ "seconds_this_session": 184.3,
+ "slurm_job_id": "7422339",
+ "node": "atl1-1-03-011-3-0.pace.gatech.edu",
+ "python": "3.12.15",
+ "git": {
+  "commit": "e96cf1f4860316fc262ce1d9522e1eb86152af22",
+  "dirty_files": [
+   "?? acl/v2/gen/configs/pool2b_bases.json",
+   "?? acl/v2/gen/configs/replies_pool2b_s11.json",
+   "?? acl/v2/steer/known_answer_out/directions.json",
+   "?? acl/v2/steer/known_answer_out/select.json",
+   "?? acl/v2/steer/known_answer_out/test_add.json",
+   "?? acl/v2/steer/known_answer_out/test_remove.json",
+   "?? acl/v2/steer/known_answer_out/verdict.json"
+  ]
+ },
+ "finished": "2026-11-30 02:22"
+}
