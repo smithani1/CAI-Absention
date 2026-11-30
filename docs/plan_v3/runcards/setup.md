@@ -22,7 +22,9 @@ Sahil's scratch folder and environment cannot be read by other accounts (mode 70
    Copy the header line of `runs_v3.csv` into `ledgers/runs_v3.csv`; each job appends its row there. Send your rows to Sahil.
 4. Check: `source ~/scratch/acl_env.sh && model_env && ${ACL_TRAIN_PY:-$HOME/scratch/Abstention/v3/env_train/bin/python} acl/v2/tests/test_train.py` (CPU, 1 minute, all checks pass; the pyreft comparison is skipped where pyreft is absent).
 
-Paths below use `$ACL_S` (default `~/scratch/Abstention`). `-p coe-gpu` and the `--exclude` line are already in the sbatch file.
+Paths below use `$ACL_S` (default `~/scratch/Abstention`). `-p coe-gpu` and the `--exclude` line are already in the sbatch file. A job that ends with "BAD GPU on <node>" is resubmitted with that node added (`--exclude=atl1-1-03-011-28-0,<node>`; atl1-1-03-010-25-0 did this on 30 Nov).
+
+RL needs the frozen scorer (tag `scorer-v3-frozen`): `run.json` stores the sha256 of `auto_fields.py`, `reward.py` and `score_jobs.py`.
 
 ## What every training job leaves
 

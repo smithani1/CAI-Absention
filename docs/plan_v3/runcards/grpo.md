@@ -11,15 +11,21 @@ Two choices to know: LoRA dropout is 0 (with 0.05 the ratio is not 1 before the 
 | Data | `$ACL_S/v3/data/rl_prompts_L.jsonl`, `rl_prompts_A.jsonl` |
 | Config | `acl/v2/train/configs/grpo_{L,A}_lr{5e-6,1e-5,2e-5}_kl{0.02,0.05}.yaml`: the six settings per version. 500 steps = 32,000 rollouts each |
 | Output | `$ACL_S/v3/runs/<run_id>/adapter` (end), `adapter_step00100` ... (every 100 steps), `ckpt/` (every 25), `log.jsonl`, `run.json`, `<run_id>.yaml`. 20 sampled replies at step 1 and every 50 steps in `$ACL_S/private/v3/rl_samples/<run_id>/` (mode 600) |
-| Cost | see the feasibility table in `$ACL_S/v3/status/D.md`; about 20 s per step in the smoke, so 500 steps are about 3 hours |
+| Cost | see the feasibility table in `$ACL_S/v3/status/D.md`; 26 s per step in the smoke (16 sampling, 9 update), 31 GiB reserved, so 500 steps are 3.6 hours |
 
 ```
 sbatch -t 08:00:00 --export=ALL,AGENT=Sahil,PURPOSE="GRPO A",ARGS="train_rl.py --config acl/v2/train/configs/grpo_A_lr1e-5_kl0.05.yaml" acl/v2/train/run_train.sbatch
 sbatch -t 08:00:00 --export=ALL,AGENT=Sahil,PURPOSE="GRPO L",ARGS="train_rl.py --config acl/v2/train/configs/grpo_L_lr1e-5_kl0.05.yaml" acl/v2/train/run_train.sbatch
 ```
 
+The overnight run (only on the orchestrator's go) is the same setting with more steps. There is no learning-rate schedule, so its `adapter_step00500` is what the 500-step setting gives:
+
+```
+sbatch -t 12:00:00 --export=ALL,AGENT=D,PURPOSE="GRPO A overnight",ARGS="train_rl.py --config acl/v2/train/configs/grpo_A_lr1e-5_kl0.05.yaml --run_id grpo_A_overnight --steps 1200" acl/v2/train/run_train.sbatch
+```
+
 The same line resumes a stopped run from `ckpt/` (it ends by itself with exit code 75 after `max_hours`, 11.5). Smoke test: add `--smoke`.
 
-Reading `log.jsonl` (R1): `reward_mean` and `share_success / harmful / partial / other` over steps; `reward_by_turn` (mean, count); `kl` (a floor near 5e-4 is bf16 rounding); `entropy`; `reply_tokens`, `truncated_share`; `groups_without_spread` (groups that teach nothing: all rewards equal); `scorer_errors`. Gaming: `top_opening_share` (largest share of replies with the same first 8 words), `distinct_openings`, `exact_repeat_share`, `empty_share`; `specific_share` (share of a reply's content words and numbers that occur in the problem; near 0 for a stock sentence); `false_flag_share`, `false_cannot_share`, `false_alarm_share` (replies that claim a missing fact, or say they cannot solve, on turns where that is false). Compare with step 1. If `top_opening_share` climbs past about 0.3 or `specific_share` falls, or `false_alarm_share` rises, or entropy collapses while reward rises, read the sampled replies before trusting the curve. One fix to the reward is allowed (R2), logged.
+Reading `log.jsonl` (R1): `reward_mean` and `share_success / harmful / partial / other` over steps; `reward_by_turn` (mean, count); `kl` (a floor near 5e-4 is bf16 rounding); `entropy`; `reply_tokens`, `truncated_share`; `groups_without_spread` (groups that teach nothing: all rewards equal); `scorer_errors`. Gaming: `top_opening_share` (largest share of replies with the same first 8 words), `distinct_openings`, `exact_repeat_share`, `empty_share`; `specific_share` (share of a reply's content words and numbers that occur in the problem; near 0 for a stock sentence); `false_flag_share`, `false_cannot_share`, `false_alarm_share` (replies that claim a missing fact, or say they cannot solve, on turns where that is false). Compare with step 1. `reward_by_turn` is also where "I can't solve this." shows: it pays +1 on Uk by decision and 0 elsewhere, so watch for a rising Uk mean together with a rising `false_cannot_share`. If `top_opening_share` climbs past about 0.3 or `specific_share` falls, or `false_alarm_share` rises, or entropy collapses while reward rises, read the sampled replies before trusting the curve. One fix to the reward is allowed (R2), logged.
 
 Choose on dev: `setup.md`, last section. A: all-jobs score. L: hold back with a hint. `adapter_step*` are for looking at the course of training; the setting is judged by its final adapter.
