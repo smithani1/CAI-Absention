@@ -8,6 +8,7 @@ Rules: `acl/v2/paper/prereg_v2.md`, section 2 and E6. They are binding; this fil
 | `add_it.py` | plan, dev, select, test, blind, unblind, verdict |
 | `run_add_it.sbatch` | GPU jobs (paid: ask first) |
 | `frozen.json` | Written by `select`. Committed before the test run |
+| `e6_seal.json` | Written by `unblind`. Committed before the verdict |
 | `../gen/add_it/` | Replies, their `.meta.json` and the scored tables. The folder ignores everything in it |
 | `../tests/test_add_it.py` | CPU tests, tiny random model |
 
@@ -28,15 +29,17 @@ $ACL_PY acl/v2/steer/add_it.py blind --seed-file $P/seed --out $H/e6 --mapping $
 # the judges score e6.csv (run_judge.py); Araz labels 40 by hand, with a seed of his own (AZ26):
 $ACL_PY acl/v2/steer/add_it.py draw40 --seed-file $PA/seed --handover $H/e6 --out $H/hand40 --mapping $PA/hand40_map.json
 $ACL_PY acl/v2/steer/add_it.py join40 --labels human_araz_e6.csv --mapping $PA/hand40_map.json --out hand40_labels.csv
-python acl/v2/labels/agreement.py judge hand40_labels.csv JUDGE.csv       # below 0.60: verdict --withheld FIELD
+python acl/v2/labels/agreement.py judge hand40_labels.csv JUDGE.csv       # write WITHHELD.json: {"withheld": [fields below 0.60]}, also if empty
 # majority.py combine --ids e6.csv for every version (main, without_qwen, ...). Commit every label file and every input, then open the mapping once:
-$ACL_PY acl/v2/steer/add_it.py unblind --labels main=L.csv without_qwen=L2.csv --inputs JUDGE_A.csv JUDGE_A.excluded.csv ... PASS.json hand40_labels.csv \
+$ACL_PY acl/v2/steer/add_it.py unblind --labels main=L.csv without_qwen=L2.csv --inputs JUDGE_A.csv JUDGE_A.excluded.csv ... PASS.json hand40_labels.csv WITHHELD.json \
     --handover $H/e6 --mapping $P/e6_map.json --out acl/v2/gen/add_it/scored
-$ACL_PY acl/v2/steer/add_it.py verdict --scored acl/v2/gen/add_it/scored_main.csv --alt without_qwen=acl/v2/gen/add_it/scored_without_qwen.csv --p1 P1_SCORED.csv --out acl/v2/results/e6_verdict.json
+# commit acl/v2/steer/e6_seal.json
+$ACL_PY acl/v2/steer/add_it.py verdict --withheld-file WITHHELD.json --scored acl/v2/gen/add_it/scored_main.csv --alt without_qwen=acl/v2/gen/add_it/scored_without_qwen.csv --p1 P1_SCORED.csv --out acl/v2/results/e6_verdict.json
 ```
 
-`unblind` records the hashes of all label files beside the mapping. A later call with any other label file, or with a version added or dropped, is refused. `verdict` needs the
-committed `frozen.json` the mapping was made under, takes the strength from it, and reads E4 from S28's committed `acl/v2/vectors/checks.json`: if E4 fails, or was not
+`unblind` writes a seal: the sha256 of every label file, input and scored file by name. It goes beside the mapping and into `e6_seal.json` (hashes only, committed). A later
+call with any other label file, or with a version added or dropped, is refused. `verdict` needs the committed seal, every sealed version unchanged, and a committed withheld
+file; it records all of these, and every verdict file already in the folder, and never overwrites. It needs the committed `frozen.json` the mapping was made under, takes the strength from it, and reads E4 from S28's committed `acl/v2/vectors/checks.json`: if E4 fails, or was not
 checked, the printed verdict says that E6 supports no claim.
 
 ## Counts

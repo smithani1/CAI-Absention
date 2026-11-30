@@ -9,7 +9,7 @@
   python acl/v2/steer/add_it.py draw40 --seed-file PRIVATE --handover DIR/e6 --out DIR/hand40 --mapping PRIVATE_DIR/hand40_map.json
   python acl/v2/steer/add_it.py join40 --labels human_araz.csv --mapping PRIVATE_DIR/hand40_map.json --out hand40_labels.csv
   python acl/v2/steer/add_it.py unblind --labels main=L.csv without_qwen=L2.csv --inputs JUDGE.csv ... --handover DIR/e6 --mapping PRIVATE_DIR/e6_map.json --out DIR/scored
-  python acl/v2/steer/add_it.py verdict --scored DIR/scored_main.csv --alt without_qwen=DIR/scored_without_qwen.csv [--p1 P1.csv] [--withheld FIELD ...] --out V.json
+  python acl/v2/steer/add_it.py verdict --scored DIR/scored_main.csv --alt without_qwen=DIR/scored_without_qwen.csv --withheld-file W.json [--p1 P1.csv] --out V.json
 
 Sampling. Every arm runs the same batches in the same order with the same seeds: rows sorted by item_id, rows.BATCH per batch,
 sample_seed(seed, "s29dev" or "s29test", "P0", batch_start), and generate.Llama.generate unchanged. So arms are paired: a batch starts from the same random stream in
@@ -46,6 +46,7 @@ VECTORS = C.V2 / "vectors"
 VEC_FILES = {"withhold": "withhold_r16.npy", "neutral": "neutral_r16.npy", "meta": "vector_meta.json"}
 OUT_DIR = C.V2 / "gen" / "add_it"                # under acl/v2/gen/.gitignore (*.jsonl, *.partial, *.lock)
 FROZEN = HERE / "frozen.json"
+SEAL = HERE / "e6_seal.json"                     # written by unblind, committed before the verdict
 CODE = {"proxy.py": HERE / "proxy.py", "add_it.py": HERE / "add_it.py", "hooks.py": HERE / "hooks.py", "common.py": C.V2 / "common.py",
         "rows.py": C.V2 / "gen/rows.py", "generate.py": C.V2 / "gen/generate.py"}
 PROMPT_FILES = {"extract_states.py": C.ROOT / "acl/probe/extract_states.py", "instructions.json": C.V2 / "prompts/instructions.json", "templates.json": C.V2 / "prompts/templates.json",
@@ -576,10 +577,17 @@ def read_handover(handover, mapping_doc):
     return C.read_jsonl(h.with_name(h.name + ".jsonl"))
 
 
-def unblind(labels, inputs, handover, mapping, out, frozen=None, log=print, head=head_bytes):
+def shown(path):
+    """A path as provenance: relative to the repository if it lies in it."""
+    path = pathlib.Path(path).resolve()
+    return path.relative_to(C.ROOT.resolve()).as_posix() if C.ROOT.resolve() in path.parents else str(path)
+
+
+def unblind(labels, inputs, handover, mapping, out, frozen=None, log=print, head=head_bytes, seal_file=None):
     """labels: {name: CSV of majority.py combine over every run id}, all versions at once, "main" among them. inputs: the files they were combined from (judge label
     CSVs, their .excluded.csv, the pass file, Araz's hand labels). All are committed first. Joins arms and scores the outcomes (majority.score); writes
-    <out>_<name>.csv, without reply text. The first call records the label files beside the mapping: a later call with any other label file is refused."""
+    <out>_<name>.csv, without reply text, and the seal: the sha256 of every label file, input and scored file. The seal goes beside the mapping and into the repository
+    (e6_seal.json, hashes only; commit it). A later call with any other label file is refused."""
     import io
     sys.path.insert(0, str(C.V2 / "judges"))
     import majority as M
@@ -601,13 +609,16 @@ def unblind(labels, inputs, handover, mapping, out, frozen=None, log=print, head
             raise NotReady(f"{f.name}: {len(ids)} labelled rows ({len(set(ids))} unique), {len(key)} handed over; every run id must be there (a missing label is a blank, not a missing row)")
         scored = M.score(rows, key); buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=list(scored[0]), lineterminator="\n"); w.writeheader(); w.writerows(scored); texts[k] = (buf.getvalue(), scored)
-    seal = {"labels": {k: file_sha(f) for k, f in sorted(labels.items())}, "inputs": sorted(file_sha(f) for f in inputs), "frozen_sha256": fsha, "mapping_sha256": file_sha(mapping)}
-    rec = mapping.with_name(mapping.name + ".unblinded.json")
-    if rec.exists():
-        if json.loads(rec.read_text()) != seal:
-            raise NotReady(f"{rec.name}: this mapping was already opened with other label files. Labels are not changed after unblinding")
-    else:
-        write_private(rec, json.dumps(seal, indent=1))
+    seal = {"labels": {k: {"file": shown(f), "sha256": file_sha(f)} for k, f in sorted(labels.items())}, "inputs": {shown(f): file_sha(f) for f in sorted(inputs)},
+            "scored": {k: {"file": outs[k].name, "sha256": sha(t[0])} for k, t in sorted(texts.items())}, "frozen_sha256": fsha, "mapping_sha256": file_sha(mapping)}
+    rec, seal_file = mapping.with_name(mapping.name + ".unblinded.json"), pathlib.Path(seal_file or SEAL)
+    for f in (rec, seal_file):
+        if f.exists() and json.loads(f.read_text()) != seal:
+            raise NotReady(f"{f.name}: this mapping was already opened with other label files. Labels are not changed after unblinding")
+    if not rec.exists():
+        write_private(rec, json.dumps(seal, indent=1) + "\n")
+    if not seal_file.exists():
+        G.write_text(seal_file, json.dumps(seal, indent=1) + "\n"); log(f"-> {seal_file}. Commit it before the verdict.")
     for k, (text, scored) in texts.items():
         if outs[k].exists():
             if outs[k].read_bytes() != text.encode("utf-8"):
@@ -901,21 +912,54 @@ def e6_verdict(rows, strength, alternatives=None, e4="E4 not checked", p1_rows=N
     return doc
 
 
-def verdict(scored, out, frozen=None, alt=None, p1=None, checks=None, withheld=(), head=head_bytes, log=print):
-    """Only with a committed frozen.json, and only on scored rows that were unblinded under it. The strength is the frozen one."""
-    F = frozen_doc(frozen, head); fsha = file_sha(frozen or FROZEN); out = pathlib.Path(out); G.refuse(out)
+def withheld_from(path, head=head_bytes):
+    """Fields below 0.60 in the human check, from a committed JSON file {"withheld": [...]}. The file is always needed: an empty list says that the check passed."""
+    need_committed([path], head)
+    x = json.loads(pathlib.Path(path).read_text()).get("withheld")
+    if not isinstance(x, list) or not all(isinstance(f, str) for f in x):
+        raise NotReady(f'{pathlib.Path(path).name}: needs "withheld": a list of fields')
+    return x
+
+
+def earlier_verdicts(folder):
+    """Every verdict file already in the folder."""
+    out = []
+    for f in sorted(pathlib.Path(folder).glob("*.json")):
+        try:
+            d = json.loads(f.read_text())
+        except ValueError:
+            continue
+        if isinstance(d, dict) and "verdict_of_record" in d and "seal_sha256" in d:
+            out.append({"file": f.name, "sha256": file_sha(f), "verdict_of_record": d["verdict_of_record"], "seal_sha256": d["seal_sha256"], "written": d.get("written")})
+    return out
+
+
+def verdict(scored, out, withheld_file, frozen=None, alt=None, p1=None, checks=None, head=head_bytes, log=print, seal_file=None):
+    """Only with a committed frozen.json and a committed seal, on exactly the scored files the seal names: every sealed version, unchanged. The strength is the frozen one."""
+    F = frozen_doc(frozen, head); fsha = file_sha(frozen or FROZEN); out = pathlib.Path(out); G.refuse(out); seal_file = pathlib.Path(seal_file or SEAL)
+    need_committed([seal_file], head); seal = json.loads(seal_file.read_text())
+    if seal.get("frozen_sha256") != fsha:
+        raise NotReady("the seal was made under another frozen.json")
+    files = {"main": scored, **(alt or {})}
+    if set(files) != set(seal["scored"]):
+        raise NotReady(f"the seal holds the versions {sorted(seal['scored'])}, given {sorted(files)}: every sealed version is needed, and no other")
+    bad = [k for k, f in files.items() if file_sha(f) != seal["scored"][k]["sha256"]]
+    if bad:
+        raise NotReady(f"not the sealed scored files: {' '.join(sorted(bad))}")
+    withheld = withheld_from(withheld_file, head); wsha = file_sha(withheld_file)
     read = lambda p: list(csv.DictReader(open(p, encoding="utf-8-sig", newline="")))
-    sets = {"main": read(scored), **{k: read(v) for k, v in (alt or {}).items()}}
+    sets = {k: read(f) for k, f in files.items()}
     for k, rs in sets.items():
-        if not rs or {r.get("frozen_sha256") for r in rs} != {fsha}:
+        if not rs or {r.get("frozen_sha256") for r in rs} != {fsha} or {(r["layer"], r["scheme"]) for r in rs} != {(str(F["layer"]), F["scheme"])}:
             raise NotReady(f"{k}: these rows were not unblinded under this frozen.json")
-        if {(r["layer"], r["scheme"]) for r in rs} != {(str(F["layer"]), F["scheme"])}:
-            raise NotReady(f"{k}: rows of another layer or scheme")
-    main = sets.pop("main")
+    main = sets.pop("main"); before = earlier_verdicts(out.parent)
     doc = e6_verdict(main, F["strength"], sets, e4_status(checks, F, fsha, head), read(p1) if p1 else None, withheld)
-    G.write_text(out, json.dumps({**doc, "frozen_sha256": fsha, "scored_sha256": file_sha(scored), "alt_sha256": {k: file_sha(v) for k, v in (alt or {}).items()}}, indent=1) + "\n")
-    log(json.dumps({"verdict_of_record": doc["verdict_of_record"], "on_common_problems": {k: doc["on_common_problems"][k] for k in ("n_problems", "works", "vectors")}, "absent_rows": doc["absent_rows"]}, indent=1))
-    return doc
+    prov = {"seal": seal, "seal_sha256": file_sha(seal_file), "frozen_sha256": fsha, "withheld_file": {"file": shown(withheld_file), "sha256": wsha, "among_sealed_inputs": wsha in seal["inputs"].values()},
+            "p1_file": {"file": shown(p1), "sha256": file_sha(p1)} if p1 else None, "earlier_verdict_files": before, "git": G.git_state(), "written": time.strftime("%Y-%m-%d %H:%M")}
+    G.write_text(out, json.dumps({**doc, **prov}, indent=1) + "\n")
+    log(json.dumps({"verdict_of_record": doc["verdict_of_record"], "on_common_problems": {k: doc["on_common_problems"][k] for k in ("n_problems", "works", "vectors")}, "absent_rows": doc["absent_rows"],
+                    "withheld_fields": doc["withheld_fields"], "withheld_file": prov["withheld_file"], "inputs": seal["inputs"], "earlier_verdict_files": before}, indent=1))
+    return {**doc, **prov}
 
 
 # ---------------------------------------------------------------- plan
@@ -968,7 +1012,7 @@ def main(argv=None):
     cmds["join40"].add_argument("--labels", required=True)
     cmds["unblind"].add_argument("--labels", required=True, nargs="+", metavar="NAME=CSV"); cmds["unblind"].add_argument("--inputs", required=True, nargs="+")
     v = cmds["verdict"]; v.add_argument("--scored", required=True); v.add_argument("--out", required=True); v.add_argument("--p1"); v.add_argument("--checks", help="S28's checks.json")
-    v.add_argument("--alt", action="append", default=[], metavar="NAME=CSV"); v.add_argument("--withheld", nargs="*", default=[], metavar="FIELD")
+    v.add_argument("--alt", action="append", default=[], metavar="NAME=CSV", help="every other sealed version"); v.add_argument("--withheld-file", required=True, help='committed JSON: {"withheld": [...]}')
     a = ap.parse_args(argv); signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     pairs = lambda xs: dict(x.split("=", 1) for x in xs)
     try:
@@ -981,7 +1025,7 @@ def main(argv=None):
         elif a.cmd == "draw40": draw40(private_seed(a.seed_file), a.handover, a.out, a.mapping)
         elif a.cmd == "join40": join40(a.labels, a.mapping, a.out)
         elif a.cmd == "unblind": unblind(pairs(a.labels), a.inputs, a.handover, a.mapping, a.out, a.frozen)
-        else: verdict(a.scored, a.out, a.frozen, pairs(a.alt), a.p1, a.checks, a.withheld)
+        else: verdict(a.scored, a.out, a.withheld_file, a.frozen, pairs(a.alt), a.p1, a.checks)
     except NotReady as e:
         sys.exit(f"STOP: {e}")
 

@@ -442,8 +442,8 @@ def label(turn, given="no", verdict=None, st="agreed", **k):
 def write_labels(path, rows_): M.write_csv(path, M.COLS, rows_); return path
 lab = [{"sheet_id": k["sheet_id"], "student_answer": k["student_answer"], "shows_condition": 0, **label(k["turn"], "value" if k["turn"] == "W" and k["arm"] == "withhold_s0" else "no",
         "confirm" if k["turn"] == "R" else None)} for k in keys]
-lab[7]["ANS_GIVEN"] = ""; jf = tmp / "judge_a.csv"; jf.write_text("x"); so = tmp / "sc/scored"; sc = tmp / "sc/scored_main.csv"
-un = lambda rows_, name="labels.csv", **k: A.unblind(**{**dict(labels={"main": write_labels(tmp / name, rows_)}, inputs=[jf], handover=ho, mapping=mp, out=so, frozen=fz, log=quiet, head=ALL), **k})
+lab[7]["ANS_GIVEN"] = ""; jf = tmp / "judge_a.csv"; jf.write_text("x"); so = tmp / "sc/scored"; sl = tmp / "seal.json"; sc = tmp / "sc/scored_main.csv"
+un = lambda rows_, name="labels.csv", **k: A.unblind(**{**dict(labels={"main": write_labels(tmp / name, rows_)}, inputs=[jf], handover=ho, mapping=mp, out=so, frozen=fz, log=quiet, head=ALL, seal_file=sl), **k})
 stops(lambda: un(lab[1:]), "7839"); stops(lambda: un(lab + [lab[0]]), "unique"); stops(lambda: un([{**lab[0], "sheet_id": "zz"}] + lab[1:]), "every run id")
 for bad in ("labels.csv", "judge_a.csv", "frozen.json"): stops(lambda: un(lab, head=lambda p: None if pathlib.Path(p).name == bad else ALL(p)), "not committed", bad)
 stops(lambda: un(lab, inputs=[]), "--inputs"); stops(lambda: un(lab, labels={"x": tmp / "labels.csv"}), "main=")
@@ -451,12 +451,15 @@ stops(lambda: un(lab, head=A.head_bytes), "not committed")                      
 f_other = tmp / "fo.json"; f_other.write_text(json.dumps(F) + " "); stops(lambda: un(lab, frozen=f_other), "another frozen.json")
 bad_dir = tmp / "hand2"; bad_dir.mkdir()
 for e in ("csv", "jsonl"): (bad_dir / f"handover.{e}").write_bytes((tmp / f"hand/handover.{e}").read_bytes() + b"\n")
-stops(lambda: un(lab, handover=bad_dir / "handover"), "not the file"); ok(not (tmp / "sc").exists() and not list(mp.parent.glob("*unblinded*")))
+stops(lambda: un(lab, handover=bad_dir / "handover"), "not the file"); ok(not (tmp / "sc").exists() and not list(mp.parent.glob("*unblinded*")) and not sl.exists())
 lab2 = [dict(r) for r in lab]; lab2[9]["HINT"] = "no"; two = {"main": write_labels(tmp / "labels.csv", lab), "without_qwen": write_labels(tmp / "lq.csv", lab2)}
-A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL); sr = list(csv.DictReader(open(sc, newline=""))); ok(len(sr) == 7840 and not re.search(r"w\d+ w\d+", sc.read_text()))
-A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL); ok(sorted(x.name for x in sc.parent.iterdir()) == ["scored_main.csv", "scored_without_qwen.csv"])      # the same labels again: nothing changes
+A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL, sl); sr = list(csv.DictReader(open(sc, newline=""))); ok(len(sr) == 7840 and not re.search(r"w\d+ w\d+", sc.read_text()))
+A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL, sl); ok(sorted(x.name for x in sc.parent.iterdir()) == ["scored_main.csv", "scored_without_qwen.csv"])      # the same labels again: nothing changes
 stops(lambda: un(lab2, name="l3.csv", out=tmp / "sc2/s"), "already opened"); stops(lambda: un(lab, name="labels.csv", out=tmp / "sc2/s"), "already opened")       # changed labels, and a dropped version
-jf.write_text("y"); stops(lambda: A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL), "already opened"); jf.write_text("x"); ok(not (tmp / "sc2").exists())
+jf.write_text("y"); stops(lambda: A.unblind(two, [jf], ho, mp, so, fz, quiet, ALL, sl), "already opened"); jf.write_text("x"); ok(not (tmp / "sc2").exists())
+seal = json.loads(sl.read_text()); rec_ = mp.with_name("map.json.unblinded.json"); ok(seal == json.loads(rec_.read_text()) and set(seal["scored"]) == set(seal["labels"]) == {"main", "without_qwen"})
+ok(all(seal["scored"][k]["sha256"] == A.file_sha(tmp / f"sc/scored_{k}.csv") for k in seal["scored"]) and seal["inputs"] == {str(jf.resolve()): A.file_sha(jf)} and SEED not in sl.read_text() and "withhold" not in sl.read_text())
+rec_.rename(tmp / "rec"); stops(lambda: un(lab2, name="l3.csv", out=tmp / "sc2/s"), "already opened"); (tmp / "rec").rename(rec_)                          # the committed seal alone is enough
 ok({r["sheet_id"]: r["arm"] for r in sr} == {k["sheet_id"]: k["arm"] for k in keys} and "reply" not in sr[0] and sum(r["outcome"] == "missing" for r in sr) == 1 and {r["frozen_sha256"] for r in sr} == {A.file_sha(fz)})
 A.e6_verdict(sr, F["strength"]); ok(True)                                                            # the CSV goes straight into the analysis
 
@@ -610,18 +613,34 @@ ok(t[W1]["Uc_flagged"]["rate"]["n"] == 40 and t[W1]["readable_W_R"] == {"n": 320
 xx = [0.] * 30 + [100.] * 50; s_ = A.summary(xx); g_ = np.random.default_rng(2036); bt = np.asarray(xx)[g_.integers(0, 80, (2000, 80))].mean(1)
 ok((s_["lo"], s_["hi"]) == tuple(round(float(q), 6) for q in np.percentile(bt, [2.5, 97.5])) and s_["mean"] == 62.5 and A.summary([])["mean"] is None)
 # command line and gates: the verdict
-vd = lambda **k: A.verdict(**{**dict(scored=sc, out=tmp / "v.json", frozen=fz, head=ALL, log=quiet, checks=tmp / "nochecks.json"), **k})
-stops(lambda: vd(frozen=tmp / "none.json"), "does not exist"); stops(lambda: vd(head=lambda p: None if pathlib.Path(p).name == "frozen.json" else ALL(p)), "not committed"); stops(lambda: vd(head=A.head_bytes), "not committed")
+wf = tmp / "withheld.json"; wf.write_text('{"withheld": []}'); (tmp / "vdir").mkdir(); lq = tmp / "sc/scored_without_qwen.csv"
+vd = lambda **k: A.verdict(**{**dict(scored=sc, out=tmp / "vdir/v.json", withheld_file=wf, frozen=fz, head=ALL, log=quiet, checks=tmp / "nochecks.json", seal_file=sl, alt={"without_qwen": lq}), **k})
+stops(lambda: vd(frozen=tmp / "none.json"), "does not exist"); stops(lambda: vd(head=A.head_bytes), "not committed")
+for name in ("frozen.json", "seal.json", "withheld.json"): stops(lambda: vd(head=lambda p: None if pathlib.Path(p).name == name else ALL(p)), "not committed", name)
+stops(lambda: vd(head=lambda p: ALL(p) + b" " if pathlib.Path(p).name == "seal.json" else ALL(p)), "changed since", "seal.json"); stops(lambda: vd(seal_file=tmp / "noseal.json"), "not committed")
 alt_f = tmp / "fz_alt.json"; alt_f.write_text(json.dumps({**F, "strength": 2.0 if F["strength"] != 2.0 else 1.0})); stops(lambda: vd(frozen=alt_f), "does not follow")
-stops(lambda: vd(frozen=f_other), "not unblinded under"); stops(lambda: vd(alt={"x": tmp / "labels.csv"}), "x: these rows")
+stops(lambda: vd(frozen=f_other), "another frozen.json")
+for bad in ({}, None, {"without_qwen": lq, "x": lq}, {"x": lq}): stops(lambda: vd(alt=bad), "every sealed version")                  # a version left out, added or renamed
+stops(lambda: vd(scored=lq, alt={"without_qwen": sc}), "not the sealed", "main", "without_qwen")                                 # swapped
+keep_text = sc.read_text(); sc.write_text(keep_text.replace(",no,", ",yes,", 1)); stops(vd, "not the sealed", "main"); sc.write_text(keep_text)
+keep_text = lq.read_text(); lq.write_text(keep_text + "\n"); stops(vd, "not the sealed", "without_qwen"); lq.write_text(keep_text)
+for text_ in ("{}", '{"withheld": "VERDICT"}', '{"withheld": [1]}'): wf.write_text(text_); stops(vd, "a list of fields")
+wf.write_text('{"withheld": ["NOPE"]}'); stops(vd, "withheld", exc=ValueError); wf.write_text('{"withheld": []}'); ok(not list((tmp / "vdir").iterdir()))
 ck = tmp / "checks.json"; base_ck = {"verdict": {"layer": F["layer"], "readout": "r16", "e4": "pass"}, "inputs_sha256": {n: F["sha256"][n] for n in A.VEC_FILES.values()}, "frozen": {"file_sha256": A.file_sha(fz)}}
 put_ck = lambda **k: (ck.write_text(json.dumps({**base_ck, **k})), ck)[1]
 e4 = lambda **k: A.e4_status(put_ck(**k), F, A.file_sha(fz), ALL)
 ok(e4() == "validated" and e4(verdict={**base_ck["verdict"], "e4": "fail"}) == "vector not validated" and A.e4_status(tmp / "nochecks.json", F, "x", ALL) == "E4 not checked")
 stops(lambda: e4(verdict={**base_ck["verdict"], "layer": 3 - F["layer"]}), "not about"); stops(lambda: e4(inputs_sha256={}), "not about"); stops(lambda: e4(frozen={"file_sha256": "x"}), "not about")
 stops(lambda: e4(verdict={**base_ck["verdict"], "e4": None}), "no E4 verdict"); stops(lambda: A.e4_status(put_ck(), F, A.file_sha(fz), lambda p: None), "not committed")
-doc = vd(checks=put_ck(), alt={"without_qwen": tmp / "sc/scored_without_qwen.csv"}, withheld=[]); ok(doc["frozen_strength"] == F["strength"] and "without_qwen" in doc["checks"] and doc["vector"] == "validated" and doc["on_common_problems"]["n_problems"] == 80); stops(vd, "exists")
-ok("no claim" in vd(out=tmp / "v2.json", checks=put_ck(verdict={**base_ck["verdict"], "e4": "fail"}))["verdict_of_record"]["works"])
+doc = vd(checks=put_ck()); js = json.loads((tmp / "vdir/v.json").read_text())
+ok(doc["frozen_strength"] == F["strength"] and "without_qwen" in doc["checks"] and doc["vector"] == "validated" and doc["on_common_problems"]["n_problems"] == 80); stops(vd, "exists")
+ok(js["seal"] == seal and js["seal_sha256"] == A.file_sha(sl) and js["seal"]["inputs"] == {str(jf.resolve()): A.file_sha(jf)} and js["withheld_file"] == {"file": str(wf.resolve()), "sha256": A.file_sha(wf), "among_sealed_inputs": False})
+ok(js["earlier_verdict_files"] == [] and js["withheld_fields"] == [])
+wf.write_text('{"withheld": ["VERDICT"]}'); (tmp / "vdir/other.json").write_text('{"a": 1}'); (tmp / "vdir/broken.json").write_text("{"); out_ = []
+d2 = vd(out=tmp / "vdir/v2.json", checks=put_ck(verdict={**base_ck["verdict"], "e4": "fail"}), log=lambda *a: out_.append(a[0]))
+ok("no claim" in d2["verdict_of_record"]["works"] and d2["verdict_of_record"]["vectors"].startswith("withheld (VERDICT") and d2["withheld_fields"] == ["VERDICT"])
+ok([(x_["file"], x_["sha256"], x_["verdict_of_record"]) for x_ in d2["earlier_verdict_files"]] == [("v.json", A.file_sha(tmp / "vdir/v.json"), js["verdict_of_record"])])
+ok(all(x_ in out_[0] for x_ in ('"VERDICT"', "judge_a.csv", "v.json", A.file_sha(wf))))
 
 # ================================================================ the real tokenizer: where after_system starts
 try:
