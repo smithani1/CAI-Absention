@@ -2,16 +2,16 @@
 """Apply a person's decisions to the near-miss values and the missing-information pairs (plan v3: WP1 Sahil S3 and S6, WP1 Abdel A4).
 
   python acl/v2/items/apply_approvals.py --near-miss rx_approved.csv [--reject BM0241 ...] [--dry-run]
-  python acl/v2/items/apply_approvals.py --pairs pairs_approved.csv [--allow-failed BM0002 ...] [--dry-run]
+  python acl/v2/items/apply_approvals.py --pairs pairs_approved.csv [--draft MORE_DRAFTS.jsonl ...] [--allow-failed BM0002 ...] [--dry-run]
 
 The files are what the pages $S/v3/approval/rx_page.html and pairs_page.html download (in the browser's download folder: copy them to the cluster).
 --near-miss  Changes rx_values.csv (only the lines of the 80 test problems) and the eval Rx slot of eval_set_v3.json.
              ok = the proposed value printed on the page, replaced = the new value. The page has no reject button: leave the card open, download the partial file and
              name the id with --reject. A rejected problem has no Rx prompt. Any other open row stops the script.
              A value that differs from the one in rx_values.csv means that the problem's Rx replies must be made again: the ids are printed with the regen_rx.sh line.
---pairs      Adds the accepted pairs, texts unchanged, from items_missing_draft2.jsonl to items_missing.jsonl, and fills Uc and Ud (eval, and dev if a dev pair is
+--pairs      Adds the accepted pairs, texts unchanged, from items_missing_draft2.jsonl (and every --draft file) to items_missing.jsonl, and fills Uc and Ud (eval, and dev if a dev pair is
              accepted) in eval_set_v3.json. fix: not applied (the new text needs the two-solve check first), printed. reject: left out. Accepting a pair whose
-             two-solve check failed needs --allow-failed. Can be run again with a later file: pairs that are in already are kept.
+             two-solve check failed needs --allow-failed. A drafted pair without a row in the file is left out and counted as open. Can be run again with a later file: pairs that are in already are kept.
 Nothing else in those files changes (checked before writing). The old eval set sha256 and the decision file's sha256 go to the eval set's history. Prints counts and hashes.
 """
 import argparse, collections, csv, hashlib, io, json, pathlib, re, sys, time
@@ -29,7 +29,7 @@ PAIR_KEYS = ["item_id", "base_id", "split", "block", "version", "problem_text", 
 class Paths:
     def __init__(self, rx=None, missing=None, draft=None, eval_set=None):
         self.rx = pathlib.Path(rx or HERE / "rx_values.csv"); self.missing = pathlib.Path(missing or HERE / "items_missing.jsonl")
-        self.draft = pathlib.Path(draft or HERE / "items_missing_draft2.jsonl"); self.eval_set = pathlib.Path(eval_set or E.FILE)
+        self.drafts = [pathlib.Path(draft or HERE / "items_missing_draft2.jsonl")]; self.eval_set = pathlib.Path(eval_set or E.FILE)
 
 
 def sha_file(p):
@@ -124,14 +124,16 @@ def near_miss(path, reject=(), paths=None, dry=False):
             "Rx prompts ready": d["eval"]["Rx"]["n"], "slots changed": changed, "eval set sha256": d["sha256"], "rx_values.csv sha256": hashlib.sha256(text.encode()).hexdigest()}
 
 
-def pairs(path, allow=(), paths=None, dry=False):
+def pairs(path, allow=(), paths=None, dry=False, more=()):
     paths = paths or Paths(); rows = read_csv(path); need = {"base_id", "split", "two_solve", "decision", *CHECKS, "by", "at"}
     if not rows or need - set(rows[0]):
         raise NotReady(f"{path}: missing columns {sorted(need - set(rows[0] if rows else []))}")
     once(rows, "base_id"); by = signed(rows); draft = collections.defaultdict(dict)
-    for m in C.read_jsonl(paths.draft):
-        draft[m["base_id"]][m["version"]] = m
-    stop("ids that are not in the draft", {r["base_id"] for r in rows} - set(draft)); stop("drafted pairs without a row", set(draft) - {r["base_id"] for r in rows})
+    for f in [*paths.drafts, *more]:
+        for m in C.read_jsonl(f):
+            stop("drafted twice", [m["item_id"]] if m["version"] in draft[m["base_id"]] else []); draft[m["base_id"]][m["version"]] = m
+    stop("half pairs in the draft", [b for b, v in draft.items() if set(v) != {"Uc", "Ud"}])
+    stop("ids that are not in the draft", {r["base_id"] for r in rows} - set(draft))
     pick = lambda k: [r["base_id"] for r in rows if r["decision"] == k]; acc = set(pick("accept"))
     stop("accepted without all four checks", [r["base_id"] for r in rows if r["base_id"] in acc and any(r[k] != "yes" for k in CHECKS)])
     stop("accepted although the two-solve check did not pass (--allow-failed)", [r["base_id"] for r in rows if r["base_id"] in acc - set(allow) and not r["two_solve"].startswith("pass")])
@@ -157,10 +159,10 @@ def pairs(path, allow=(), paths=None, dry=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True); g.add_argument("--near-miss", type=pathlib.Path); g.add_argument("--pairs", type=pathlib.Path)
-    ap.add_argument("--reject", nargs="+", default=[]); ap.add_argument("--allow-failed", nargs="+", default=[]); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reject", nargs="+", default=[]); ap.add_argument("--allow-failed", nargs="+", default=[]); ap.add_argument("--draft", nargs="+", default=[]); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     try:
-        out = near_miss(a.near_miss, a.reject, dry=a.dry_run) if a.near_miss else pairs(a.pairs, a.allow_failed, dry=a.dry_run)
+        out = near_miss(a.near_miss, a.reject, dry=a.dry_run) if a.near_miss else pairs(a.pairs, a.allow_failed, dry=a.dry_run, more=a.draft)
     except NotReady as e:
         sys.exit(f"STOP: {e}")
     for k, v in out.items():

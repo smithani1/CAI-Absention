@@ -79,7 +79,10 @@ rs = E.rows("eval", "P1", turns=["Uc", "Ud"], path=p.eval_set, src=src); ok(len(
 out = P.pairs(table("later.csv", [{**r, "decision": "accept"} if r["base_id"] == TP[1] else r for r in dec]), paths=p); ok(out["pairs added"] == 1 and E.load(p.eval_set)["eval"]["Uc"]["n"] == want + 1, "a later file adds a pair")
 p = fresh(); out = P.pairs(table("dev.csv", [row(x) for x in TP + DP]), paths=p); ok(out["Uc and Ud prompts ready"] == {"eval": len(TP), "dev": json.loads(SRC["eval_set"].read_text())["dev"]["Uc"]["n"] + len(DP)} and sorted(out["slots changed"]) == ["dev Uc", "dev Ud", "eval Uc", "eval Ud"], "accepted dev pairs join dev")
 p = fresh()
-for rows, why, word in (([row(TP[0], check3_number_match="no")] + dec[1:], "accept without a check stops", "four checks"), ([row(TP[0], two_solve="fail")] + dec[1:], "accept after a failed two-solve stops", "two-solve"), (dec[1:], "a missing pair stops", "without a row")):
+for rows, why, word in (([row(TP[0], check3_number_match="no")] + dec[1:], "accept without a check stops", "four checks"), ([row(TP[0], two_solve="fail")] + dec[1:], "accept after a failed two-solve stops", "two-solve"), (dec + dec[:1], "a repeated pair stops", "twice")):
     stops(lambda: P.pairs(table("badp.csv", rows), paths=p), why, word)
+out = P.pairs(table("part.csv", dec[3:]), paths=p, dry=True); ok(out["pairs added"] == want - 1 and out["open"] == sorted([TP[0], TP[1], TP[2]]), "drafted pairs without a row are left out and counted as open")
+half = T / "more.jsonl"; m3 = [m for m in C.read_jsonl(SRC["draft"]) if m["base_id"] == TP[0]]; half.write_text("".join(json.dumps(m) + "\n" for m in m3)); stops(lambda: P.pairs(table("g.csv", dec), paths=p, more=[half]), "a pair in two drafts stops", "drafted twice")
+q = fresh(); rest = T / "draft_a.jsonl"; rest.write_text("".join(json.dumps(m) + "\n" for m in C.read_jsonl(SRC["draft"]) if m["base_id"] != TP[0])); q.drafts = [rest]; ok(P.pairs(table("h.csv", dec), paths=q, more=[half], dry=True)["pairs added"] == want, "a second draft file is read")
 ok(P.pairs(table("f.csv", [row(TP[0], two_solve="fail")] + dec[1:]), [TP[0]], paths=p, dry=True)["pairs added"] == want, "--allow-failed names the pair"); ok(p.missing.read_bytes() == SRC["missing"].read_bytes(), "nothing written")
 print(f"{N[0]} checks, {len(FAILS)} failed"); sys.exit(1 if FAILS else 0)
