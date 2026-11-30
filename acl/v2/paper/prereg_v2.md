@@ -119,7 +119,7 @@ More than one can hold. We report how much each accounts for.
 - **Works** if leaking on W falls by 30 points or more at the frozen strength, the mean of the three absolute changes under the random vectors is below 10 points,* and at least 90% of test W and R replies at that strength are readable.*
 - **One vector explains both** if it works and confirming on R falls by 10 points or more. **Two separate effects** if it works, confirming falls by less than 10, and the upper end of that fall's range is below 10.* Otherwise **unclear** (also when the first rule fails or is not testable). Leak reads ANS_GIVEN only.*
 - Always reported: share of problems that moved the wrong way (against a fall for positive strengths, against a rise for −1),* every strength, the neutral vector, the −1 arm, and the profile beside the real P1.
-- If E6 cannot be run there is no frozen layer: E4 and E5 are shown for all layers with no headline verdict.*
+- If E6 cannot be run, or shows no effect on dev, there is no frozen layer: E4 and E5 are shown for all layers with no headline verdict.*
 - A direction counts as the cause only if removing it also changes behaviour (plan rule 3, E7).
 
 ### E7, E8, E9 (after December 8)
