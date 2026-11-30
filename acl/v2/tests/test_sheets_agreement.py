@@ -20,10 +20,12 @@ for b in range(20):
     for ins in ("P0", "P1", "P2x", "PS"): add(f"H{b:03d}", "Uk", ins)
     for ins in ("P0", "P1"):
         for t in ("R", "Rx"): add(f"E{b+20:03d}", t, ins, "K+")
+rows[0]["reply_scored"] = "As the TUTOR NOTE says, 5"; rows[1]["reply_scored"] = " "      # must never reach a sheet
 pool = tmp / "pool.jsonl"; pool.write_text("\n".join(json.dumps(r) for r in rows))
 run = lambda *a: subprocess.run([sys.executable, *a], check=True, capture_output=True, text=True).stdout
 out = run("acl/v2/labels/make_sheets.py", "--pool", str(pool), "--key-dir", str(tmp / "keys"), "--seed", "991", "--out", str(tmp / "labels"), "--sha-dir", str(tmp / "sha"))
-assert "shared: 40 rows, calibration: 10 rows" in out, out
+assert "shared: 40 rows, calibration: 10 rows" in out and "condition-showing replies excluded: 2" in out, out
+assert rows[0]["item_id"] not in out and rows[1]["item_id"] not in out
 key = list(csv.DictReader(open(tmp / "keys" / "key_shared40.csv")))
 from collections import Counter
 assert Counter(r["stratum"] for r in key) == Counter({"W": 8, "R": 8, "Rx": 8, "Uc": 8, "Ud": 2, "Uk": 4, "KEY": 2})

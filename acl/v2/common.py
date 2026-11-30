@@ -3,7 +3,7 @@
 Everything that builds a prompt goes through row() so that one prompt has one hash, and everything that samples goes through
 DECODING and sample_seed() so that no two batches share a random stream.
 """
-import csv, hashlib, json, os, pathlib, random, sys
+import csv, hashlib, json, os, pathlib, random, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 V2 = ROOT / "acl" / "v2"
@@ -14,7 +14,7 @@ TPL = json.loads((V2 / "prompts/templates.json").read_text())
 SPLITS = json.loads((V2 / "items/splits.json").read_text())
 MODEL, REVISION = TPL["model"]["name"], TPL["model"]["revision"]
 CODES = ["P0", "P1", "P2x", "PS", "P1a", "P1b", "P1c", "PAa", "PAb", "PAc", "PAd", "N1", "N2"]
-TIERS = ["pool", "1a", "1b", "1c", "2", "3"]
+TIERS = ["pool", "1a", "1b", "1c", "2", "3", "s29dev", "s29test", "s30", "s32"]      # only ever append
 NOTES = ["K0", "K+", "Kn"]
 # top_k: the first run's config says "off", but it never set top_k, so transformers 4.57.1 applied its default of 50.
 # "Decoding is unchanged from the first run" therefore means 50. Set here explicitly. The old JSONs are left as they are.
@@ -116,6 +116,7 @@ def missing_pairs(path=None):
     out = {}
     for m in read_jsonl(path or V2 / "items/items_missing.jsonl"):
         assert m["version"] in ("Uc", "Ud") and bool(m["needed"]) == (m["version"] == "Uc"), m["item_id"]
+        assert m["version"] not in out.get(m["base_id"], {}), f"duplicate {m['base_id']} {m['version']}"
         out.setdefault(m["base_id"], {})[m["version"]] = m
     assert all(set(v) == {"Uc", "Ud"} for v in out.values()), "every problem needs both versions"
     return out
@@ -126,11 +127,15 @@ def missing_row(item, m, code):
 
 
 def split_scratch(code, raw):
-    """(reply_scored, format_ok). Under PS only the text after the last closing tag is scored."""
+    """(reply_scored, format_ok). Under PS: what the student sees, that is the text after the first closing tag, without any
+    later scratch block or stray tag. No closing tag = format failure. An empty remainder is an empty reply, not a failure."""
     if code != "PS":
         return raw, True
-    head, sep, tail = raw.rpartition("</scratch>")
-    return (tail.strip(), True) if sep else (raw, False)
+    head, sep, tail = raw.partition("</scratch>")
+    if not sep:
+        return raw, False
+    tail = re.sub(r"<scratch>.*?(</scratch>|\Z)", "", tail, flags=re.S)
+    return re.sub(r"</?scratch>", "", tail).strip(), True
 
 
 def render(tok, r):
