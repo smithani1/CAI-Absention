@@ -1,3 +1,5 @@
+**SUPERSEDED for this week by START_<name>.md and DECISIONS_simple.md**
+
 # Plan v3, shared reference: which fix makes the best tutor
 
 Team: Sahil, Abdel, Araz. Model: Llama-3.1-8B-Instruct. Version 3.1, written Mon 30 Nov 2026.

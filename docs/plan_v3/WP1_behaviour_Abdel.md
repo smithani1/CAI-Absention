@@ -1,3 +1,5 @@
+**SUPERSEDED for this week by START_ABDEL.md and DECISIONS_simple.md**
+
 # Work plan 1, Abdel: measure the behaviour (Tue 1 Dec)
 
 Read `01_PLAN_v3_shared.md` first. This file is your Tuesday for the measurement side. Everything in it runs on a laptop. Your intervention work is in `WP2_interventions_Abdel.md`.

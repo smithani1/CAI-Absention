@@ -1,3 +1,5 @@
+**SUPERSEDED for this week by START_ARAZ.md and DECISIONS_simple.md**
+
 # Work plan 2, Araz: preference training (DPO) and the no-training fixes
 
 Read `01_PLAN_v3_shared.md` first. Commands, the arm file format, the selection rule and the hand-in rules are in its sections 7 and 8. Exact launch lines are in `docs/plan_v3/runcards/dpo.md`, `sftdpo.md` and `notrain.md`.

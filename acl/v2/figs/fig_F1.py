@@ -37,5 +37,5 @@ ax.text(np.mean(xs[-len(S.GUARDS):]) + 0.5, -1.4, "guards (stop a trivial win)",
 ax.set_xlim(-2.2, xs[-1] + 1.05); ax.set_ylim(ys[-1] + 1.15, -1.8); ax.axis("off")
 cax = fig.add_axes([0.42, 0.065, 0.36, 0.013]); sm = S.plt.cm.ScalarMappable(S.plt.Normalize(-S.LIMIT, S.LIMIT), S.DIVERGING)
 cb = fig.colorbar(sm, cax=cax, orientation="horizontal"); cb.outline.set_visible(False); cb.set_ticks([-40, -20, 0, 20, 40], labels=["40 points worse", "20", "same", "20", "40 points better"]); cb.ax.tick_params(length=0, labelsize=8, colors=S.INK2)
-fig.text(0.6, 0.02, "Change from the hint-only tutor in parentheses. Bold: at least 10 points and a 95% interval without zero.", ha="center", fontsize=8, color=S.INK2)
+fig.text(0.6, 0.02, "Change from the hint-only tutor in parentheses (TutorRL: from its own base). Bold: at least 10 points and a 95% interval without zero.", ha="center", fontsize=8, color=S.INK2)
 S.finish(fig, a.out, not a.data)

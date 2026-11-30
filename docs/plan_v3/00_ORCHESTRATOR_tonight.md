@@ -1,3 +1,5 @@
+**SUPERSEDED for this week by START_<name>.md and DECISIONS_simple.md**
+
 # Orchestrator brief: tonight (Mon 30 Nov 2026)
 
 Version 3.1. This replaces the earlier brief. Paths and task letters are unchanged, so work already done under the earlier brief stands. New in this version: shared-access setup (A6), pinned environment (D1), `score_arm.py` and `select.py` (B5, B6), teacher notes for the uncertainty jobs (C4), the SFT term in DPO (D2), the state extractor (E4), and fuller specifications everywhere.

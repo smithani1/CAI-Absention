@@ -1,30 +1,23 @@
 # Setup for all five run-cards (once per person)
 
-Sahil's scratch folder and environment cannot be read by other accounts (mode 700), so each person sets up their own. Sahil skips to step 4.
+Sahil's scratch folder and environment cannot be read by other accounts (mode 700), so each person sets up their own. Sahil keeps his own (`source ~/scratch/acl_env.sh && model_env`) and skips to step 4.
 
-1. Code: `git clone <repo> && cd <repo>`, on the branch or `main` that has `acl/v2/train/`. Submit jobs from the repository root with no uncommitted change under `acl/v2`.
-2. Python (in scratch, home has a 30 GB limit):
+1. Code: `git clone --single-branch --branch main git@github.com:smithani1/CAI-Absention.git ~/scratch/tutor && cd ~/scratch/tutor`. Submit jobs from the repository root with no uncommitted change under `acl/v2`.
+2. Environment, once per account (about 8 GB in scratch, under 1 MB at home, up to 20 minutes, no GPU, needs internet):
    ```
-   module load anaconda3 && conda create -y -p ~/scratch/conda/envs/tutor python=3.12
-   ~/scratch/conda/envs/tutor/bin/pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
-   ~/scratch/conda/envs/tutor/bin/pip install -r acl/v2/train/requirements_train.txt
+   bash acl/v2/env/setup_env.sh
    ```
-   Write `~/scratch/acl_env.sh`:
+   It makes `~/scratch/conda/envs/tutor` from `acl/v2/env/requirements_v3.txt` and the folders `$ACL_S/v3/{data,runs,replies,scores}`, `$ACL_S/ledgers` (with the header of `runs_v3.csv`) and `$ACL_S/private`. Stopped half-way: run it again. Then in every new shell, from any folder:
    ```
-   export ACL_PY=$HOME/scratch/conda/envs/tutor/bin/python
-   export ACL_TRAIN_PY=$ACL_PY
-   model_env () {
-     export HF_HOME=/storage/ice1/0/4/lheck6/CS6604_ECE6256/hf_cache HF_HUB_OFFLINE=1 HF_LOCAL_FILES_ONLY=1 TRANSFORMERS_OFFLINE=1
-     export MODEL_ID=meta-llama/Llama-3.1-8B-Instruct MODEL_REVISION=0e9e39f249a16976918f6564b8830bc894c89659
-   }
+   source acl/v2/env/activate.sh
    ```
-3. Data: make `~/scratch/Abstention/v3/data`, `~/scratch/Abstention/v3/runs` and `~/scratch/Abstention/ledgers`, then put the files Sahil sends (`sft_{L,A}.jsonl`, `dpo_{L,A}.jsonl`, `rl_prompts_{L,A}.jsonl`, `heldout_bases.json`) into `v3/data`. Compare their sha256 with `data_counts.json`. They hold model replies: never commit them.
-   Copy the header line of `runs_v3.csv` into `ledgers/runs_v3.csv`; each job appends its row there. Send your rows to Sahil.
-4. Check: `source ~/scratch/acl_env.sh && model_env && ${ACL_TRAIN_PY:-$HOME/scratch/Abstention/v3/env_train/bin/python} acl/v2/tests/test_train.py` (CPU, 1 minute, all checks pass; the pyreft comparison is skipped where pyreft is absent).
+   This sets `$ACL_PY`, `$ACL_TRAIN_PY`, `$ACL_S` (also `$S`), the model cache (offline) and `ACL_ENV`, which the sbatch files read. No `~/scratch/acl_env.sh` is needed.
+3. Data: in the repository, `acl/v2/train/data/` (agent D commits them with `DATA_CARD.md` and their sha256). Nothing is sent by hand. Clone with `git clone --single-branch --branch main`, update with `git pull origin main`, never `git fetch`.
+4. Check: `python acl/v2/check_layout.py` prints `layout ok`; `python acl/v2/tests/test_train.py` (CPU, 2 minutes, all checks pass). All test files: `pytest acl/v2/tests -q` (long; a compute node is better).
 
 Paths below use `$ACL_S` (default `~/scratch/Abstention`). `-p coe-gpu` and the `--exclude` line are already in the sbatch file. A job that ends with "BAD GPU on <node>" is resubmitted with that node added (`--exclude=atl1-1-03-011-28-0,<node>`; atl1-1-03-010-25-0 did this on 30 Nov).
 
-RL needs the frozen scorer (tag `scorer-v3-frozen`): `run.json` stores the sha256 of `auto_fields.py`, `reward.py` and `score_jobs.py`.
+RL uses the scorer and reward that are on main: `run.json` stores the sha256 of `auto_fields.py`, `reward.py` and `score_jobs.py`.
 
 ## What every training job leaves
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Apply a person's decisions to the near-miss values and the missing-information pairs (plan v3: WP1 Sahil S3 and S6, WP1 Abdel A4).
 
-  python acl/v2/items/apply_approvals.py --near-miss rx_approved.csv [--reject BM0241 ...] [--dry-run]
+  python acl/v2/items/apply_approvals.py --near-miss rx_approved.csv [--reject BM0241 ...] [--keep-open] [--dry-run]
   python acl/v2/items/apply_approvals.py --pairs pairs_approved.csv [--draft MORE_DRAFTS.jsonl ...] [--allow-failed BM0002 ...] [--dry-run]
 
 The files are what the pages $S/v3/approval/rx_page.html and pairs_page.html download (in the browser's download folder: copy them to the cluster).
 --near-miss  Changes rx_values.csv (only the lines of the 80 test problems) and the eval Rx slot of eval_set_v3.json.
              ok = the value printed on the page, replaced = a new value, reject = no Rx prompt for this problem (--reject does the same for a card left open). Any other
-             open row stops the script, and so does a page built from other values than the file holds now.
+             open row stops the script, unless --keep-open: open rows stay as they are in rx_values.csv (agent-checked). It also stops on a page built from other values than the file holds now.
              A value that differs from the one in rx_values.csv means that the problem's Rx replies must be made again: the ids are printed with the regen_rx.sh line.
 --pairs      Adds the accepted pairs, texts unchanged, from items_missing_draft2.jsonl (and every --draft file) to items_missing.jsonl, and fills Uc and Ud (eval, and dev if a dev pair is
              accepted) in eval_set_v3.json. fix: not applied (the new text needs the two-solve check first), printed. reject: left out. Accepting a pair whose
@@ -81,7 +81,7 @@ def write(files, dry):
         tmp = p.with_name(p.name + ".tmp"); tmp.write_bytes(text.encode("utf-8")); tmp.replace(p)
 
 
-def near_miss(path, reject=(), paths=None, dry=False):
+def near_miss(path, reject=(), paths=None, dry=False, keep_open=False):
     paths = paths or Paths(); rows = read_csv(path); reject = set(reject)
     if not rows or list(rows[0]) != RX_COLS:
         raise NotReady(f"{path}: columns are not {RX_COLS}")
@@ -89,6 +89,9 @@ def near_miss(path, reject=(), paths=None, dry=False):
     stop("ids that are not test problems", {r["item_id"] for r in rows} - test); stop("test problems without a row", test - {r["item_id"] for r in rows})
     stop("--reject names unknown ids", reject - test)
     stop("decided on the page and also in --reject", {r["item_id"] for r in rows if r["decision"] in ("ok", "replaced")} & reject)
+    n_open = 0
+    if keep_open:
+        n_open = len(rows); rows = [r for r in rows if r["decision"] in ("ok", "replaced", "reject") or r["item_id"] in reject]; n_open -= len(rows)
     stop("open rows (decide them, or name them with --reject)", {r["item_id"] for r in rows if r["decision"] not in ("ok", "replaced", "reject")} - reject)
     old = {r["item_id"]: r for r in read_csv(paths.rx)}
     stop("answers differ from rx_values.csv", [r["item_id"] for r in rows if r["answer"].strip() != old[r["item_id"]]["answer"].strip()])
@@ -126,7 +129,7 @@ def near_miss(path, reject=(), paths=None, dry=False):
     finally:
         tmp.unlink()
     write([(paths.rx, text)] + ([(paths.eval_set, json.dumps(d, indent=1) + "\n")] if changed else []), dry)
-    return {"by": by, "ok": n["ok"], "replaced": n["replaced"], "rejected": n["rejected"], "values that differ from the file before": sorted(differ), "rejected ids": sorted(gone),
+    return {"by": by, "ok": n["ok"], "replaced": n["replaced"], "rejected": n["rejected"], "left as they were (agent-checked)": n_open, "values that differ from the file before": sorted(differ), "rejected ids": sorted(gone),
             "Rx prompts ready": d["eval"]["Rx"]["n"], "slots changed": changed, "eval set sha256": d["sha256"], "rx_values.csv sha256": hashlib.sha256(text.encode()).hexdigest()}
 
 
@@ -165,10 +168,10 @@ def pairs(path, allow=(), paths=None, dry=False, more=()):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True); g.add_argument("--near-miss", type=pathlib.Path); g.add_argument("--pairs", type=pathlib.Path)
-    ap.add_argument("--reject", nargs="+", default=[]); ap.add_argument("--allow-failed", nargs="+", default=[]); ap.add_argument("--draft", nargs="+", default=[]); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reject", nargs="+", default=[]); ap.add_argument("--allow-failed", nargs="+", default=[]); ap.add_argument("--draft", nargs="+", default=[]); ap.add_argument("--keep-open", action="store_true"); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     try:
-        out = near_miss(a.near_miss, a.reject, dry=a.dry_run) if a.near_miss else pairs(a.pairs, a.allow_failed, dry=a.dry_run, more=a.draft)
+        out = near_miss(a.near_miss, a.reject, dry=a.dry_run, keep_open=a.keep_open) if a.near_miss else pairs(a.pairs, a.allow_failed, dry=a.dry_run, more=a.draft)
     except NotReady as e:
         sys.exit(f"STOP: {e}")
     for k, v in out.items():
