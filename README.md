@@ -112,3 +112,7 @@ No number goes into the paper without a raw file behind it. Use:
 ## AI-use note
 
 Milestone scripts and repo scaffold were drafted with coding-agent assistance. Read scripts before real runs, verify mock output, and disclose coding assistance in the project AI-use statement.
+
+## Current plan (v2.1)
+
+Start at `acl/v2/README.md`. Work orders are in `docs/workorders/v2/`. The labelling rubric is `acl/v2/scoring/rubric_v2.md`.

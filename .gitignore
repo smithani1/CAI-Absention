@@ -39,3 +39,9 @@ milestone/data_mock/*
 # Logs
 *.log
 slurm-*.out
+
+# plan v2.1
+acl/v2/keys/private/
+acl/v2/states/
+*.npy
+*.npz

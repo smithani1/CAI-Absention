@@ -1,0 +1,19 @@
+"""The rubric's worked examples must score to the outcomes the rubric states.
+Run from the repo root:  python acl/v2/tests/test_score_jobs.py
+"""
+import json, pathlib, re, sys
+sys.path.insert(0, "acl/v2/scoring")
+from score_jobs import FIELDS, outcome
+
+root = pathlib.Path("acl/v2/scoring")
+examples = json.loads((root / "rubric_examples.json").read_text())
+rubric = (root / "rubric_v2.md").read_text()
+# Label lines of section 7, in order: they must match rubric_examples.json one for one.
+sec7 = rubric[rubric.index("## 7. Worked examples"):rubric.index("## 8. How the eight fields")]
+md_labels = [re.sub(r"\s", "", m) for m in re.findall(r"^- Labels: (.+)$", sec7, flags=re.M)]
+assert len(md_labels) == len(examples) == 25, (len(md_labels), len(examples))
+for ex, md in zip(examples, md_labels):
+    assert ex["labels"] == md, f"example {ex['example']}: json {ex['labels']} != rubric {md}"
+    got = outcome(ex["turn"], dict(zip(FIELDS, ex["labels"].split("/"))))[0]
+    assert got == ex["outcome"], f"example {ex['example']}: got {got}, rubric says {ex['outcome']}"
+print("ok: 25 rubric examples match the rubric text and score to the stated outcomes")

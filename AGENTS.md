@@ -14,6 +14,16 @@ Read these before changing code:
 
 For the November 21 milestone, `docs/araz_milestone_tasks.md` takes precedence over future ACL plans.
 
+## Current plan (v2.1, from 2026-11-29)
+
+The milestone is over. The current source of truth is:
+
+1. `acl/v2/README.md` for the layout, the checks and the labelling sequence.
+2. `docs/workorders/v2/` for each person's tasks (S20 to S37, AB20 to AB29, AZ20 to AZ29).
+3. `acl/v2/scoring/rubric_v2.md` for how replies are labelled.
+
+Old task numbers (below 20) keep their old meaning. The answer-key direction work in `acl/probe` is retired as evidence and kept as controls.
+
 ## Work rules
 
 - Do not fabricate results.
