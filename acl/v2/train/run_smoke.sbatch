@@ -16,6 +16,7 @@ ACL_ROOT=${ACL_ROOT:-$SLURM_SUBMIT_DIR}; cd "$ACL_ROOT"
 source "${ACL_ENV:-$HOME/scratch/acl_env.sh}"; model_env
 export ACL_S=${ACL_S:-$HOME/scratch/Abstention} PYTHONNOUSERSITE=1 TOKENIZERS_PARALLELISM=false HF_DATASETS_CACHE=${TMPDIR:-/tmp}/hf_ds_$SLURM_JOB_ID
 PY=${ACL_TRAIN_PY:-$ACL_S/v3/env_train/bin/python}; OUT=$ACL_S/v3/smoke/$TAG; CF=acl/v2/train/configs; umask 027
+$PY -c "import torch; torch.zeros(1).cuda()" || { echo "BAD GPU on $(hostname -s): resubmit with that node added to --exclude"; exit 3; }
 hostname; nvidia-smi -L; date; git rev-parse HEAD; git status --short -uno acl/v2
 start=$(date +%s); fails=0
 go () { echo "== $1"; shift; "$@"; c=$?; [[ $c == 0 ]] || { echo "FAILED exit $c"; fails=$((fails+1)); }; }

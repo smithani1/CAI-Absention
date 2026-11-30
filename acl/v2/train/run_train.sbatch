@@ -19,6 +19,7 @@ model_env
 export ACL_S=${ACL_S:-$HOME/scratch/Abstention} PYTHONNOUSERSITE=1 TOKENIZERS_PARALLELISM=false HF_DATASETS_CACHE=${TMPDIR:-/tmp}/hf_ds_$SLURM_JOB_ID
 PY=${ACL_TRAIN_PY:-$ACL_S/v3/env_train/bin/python}
 umask 027
+$PY -c "import torch; torch.zeros(1).cuda()" || { echo "BAD GPU on $(hostname -s): resubmit with that node added to --exclude"; exit 3; }
 hostname; nvidia-smi -L; date; git rev-parse HEAD; git status --short -uno acl/v2
 start=$(date +%s)
 finish () {
