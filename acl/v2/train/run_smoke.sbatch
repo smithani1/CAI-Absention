@@ -9,7 +9,7 @@
 #SBATCH -o slurm-v3smoke-%j.out
 # Smoke of the five trainers (64 examples, 20 steps each), then every saved adapter is loaded and generates.
 #   sbatch --export=ALL,TAG=standin,DATA=$S/private/v3/standin acl/v2/train/run_smoke.sbatch
-#   TAG names the output folder $ACL_S/v3/smoke/$TAG. DATA holds sft_A, dpo_A, rl_prompts_A. ONLY="sft dpo" runs a subset. ACL_REWARD_STUB=1 is for plumbing only.
+#   TAG names the output folder $ACL_S/v3/smoke/$TAG. DATA holds sft_A, dpo_A, rl_prompts_A. ONLY="sft dpo" runs a subset (also: xcheck, arm = every adapter through run_arm.py in the evaluation environment, delta = eval_delta.py). ACL_REWARD_STUB=1 is for plumbing only.
 set -uo pipefail
 if [[ "$(hostname -s)" == atl1-1-03-011-28-0 ]]; then echo "BAD NODE"; exit 3; fi
 ACL_ROOT=${ACL_ROOT:-$SLURM_SUBMIT_DIR}; cd "$ACL_ROOT"
@@ -27,6 +27,7 @@ for m in ${ONLY:-sft dpo reft grpo ppo check}; do case $m in
   ppo)  go ppo  $PY -u acl/v2/train/train_rl.py   --config $CF/ppo_A_lr1e-5_kl0.05.yaml --smoke --data $DATA/rl_prompts_A.jsonl --out_root $OUT ;;
   xcheck) go xcheck $PY -u acl/v2/train/crosscheck_trl.py $DATA/rl_prompts_A.jsonl ;;
   check) go check $PY -u acl/v2/train/check_load.py $(ls -d $OUT/*/ | while read d; do [[ -d $d/adapter || -d $d/reft ]] && echo $d; done) ;;
+  arm) mkdir -p $ACL_S/private/v3/smoke_arm/$TAG; for d in $OUT/*/; do r=$(basename $d); [[ -f $d/$r.yaml ]] && go "arm $r" $ACL_PY -u acl/v2/eval/run_arm.py --arm $d/$r.yaml --prompts dev --turns W --limit 4 --seed 99 --tier v3smoke --out $ACL_S/private/v3/smoke_arm/$TAG/$r.jsonl; done ;;
   delta) go delta $PY -u acl/v2/train/eval_delta.py --prompts $DATA/rl_prompts_A_val.jsonl --limit ${LIMIT:-90} $(ls -d $OUT/*/ | while read d; do [[ -d $d/adapter || -d $d/reft ]] && echo $d; done) ;;
 esac; done
 el=$(( $(date +%s) - start )); gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
