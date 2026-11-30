@@ -10,10 +10,12 @@ P = [{"item_id": f"TR{i:04d}", "problem": f"Ann has {i + 20} pens and {{x}} lose
 (TMP / "data/train_rx.csv").write_text("item_id,answer,rx_value,checked,comment\n" + "".join(f"TR{i:04d},{i + 17},{'' if i == 2 else i + 18},unchecked,\n" for i in range(6)))
 def pair(i, v, **k):
     return {"item_id": f"TR{i:04d}-{v}", "base_id": f"TR{i:04d}", "version": v, "problem_text": f"Ann {v} has pens {i}", "deleted_text": "x", "needed": v == "Uc", **k}
-(TMP / "data/train_pairs.jsonl").write_text("".join(json.dumps(x) + "\n" for x in [
-    pair(0, "Uc", two_solve_pass=True), pair(0, "Ud", two_solve_pass=True), pair(1, "Uc", two_solve_pass=True), pair(1, "Ud", two_solve_pass=False),
-    pair(2, "Uc"), pair(2, "Ud"), pair(3, "Uc", status="pass"), pair(3, "Ud", status="pass")]))
-assert set(T.train_pairs()) == {"TR0000", "TR0003"}                       # both versions passed; no status = not used
+(TMP / "data/train_pairs.jsonl").write_text("".join(json.dumps(pair(i, v)) + "\n" for i in (0, 3) for v in ("Uc", "Ud")))
+(TMP / "missing").mkdir(); st = TMP / "missing/two_solve_train.csv"
+st.write_text("base_id,two_solve\nTR0000,pass\nTR0003,fail\n")
+try: T.train_pairs(); raise SystemExit("a failed pair was used")
+except AssertionError as e: assert "TR0003" in str(e)
+st.write_text("base_id,two_solve\nTR0000,pass\nTR0003,pass\n"); assert set(T.train_pairs()) == {"TR0000", "TR0003"}
 main, pairs = T.build("main"), T.build("pairs")
 assert {k: len(v) for k, v in main.items()} == {("P1", "K0"): 6 * 3 - 1 + 3, ("P2x", "K0"): 20, ("P1", "K+"): 17}
 assert all(len(v) == 4 for v in pairs.values())

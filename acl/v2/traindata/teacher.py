@@ -19,8 +19,6 @@ DATA, TEACHER = S / "data", S / "teacher"
 SEED, SMOKE_SEED, TIER, BATCH, MAX_NEW, REPS = 11, 99, "v3train", 128, 512, 2
 CONDS = [("P1", "K0"), ("P2x", "K0"), ("P1", "K+")]
 PARTS = {"main": ("W", "R", "Rx", "Uk"), "pairs": ("Uc", "Ud")}
-OK_STATUS = {"pass", "passed", "ok", "true", "yes", "both_pass", "verified"}
-STATUS_KEYS = ("two_solve_pass", "two_solve", "two_solve_status", "pass_both", "status")
 
 
 def problems():
@@ -49,26 +47,17 @@ def row(prob, turn, code="P1", note="K0", rx="", pair=None):
     return r
 
 
-def pair_ok(m):
-    """Two-solve status of one pair row. A row without a status is not used."""
-    for k in STATUS_KEYS:
-        if k in m:
-            v = m[k]
-            return v is True or str(v).strip().lower() in OK_STATUS
-    return False
-
-
 def train_pairs(path=None):
-    """{base: {"Uc": row, "Ud": row}} for pairs whose both versions passed the two-solve check."""
+    """{base: {"Uc": row, "Ud": row}}. train_pairs.jsonl holds the pairs that verify_chunks.py status --keep let through; every one must
+    also read "pass" in its csv ($S/v3/missing/two_solve_train.csv), or nothing is used."""
     p = pathlib.Path(path or DATA / "train_pairs.jsonl")
     if not p.exists():
         return {}
-    by = collections.defaultdict(dict)
-    for m in C.read_jsonl(p):
-        if pair_ok(m) and not m.get("spare"):
-            assert m["version"] not in by[m["base_id"]], f"duplicate {m['base_id']} {m['version']}"
-            by[m["base_id"]][m["version"]] = m
-    return {b: v for b, v in sorted(by.items()) if set(v) == {"Uc", "Ud"}}
+    status = {r["base_id"]: r["two_solve"] for r in csv.DictReader(open(S / "missing/two_solve_train.csv", encoding="utf-8"))}
+    by = C.missing_pairs(p)
+    bad = sorted(b for b in by if status.get(b) != "pass")
+    assert not bad, f"pairs without a passed two-solve check: {bad[:8]}"
+    return dict(sorted(by.items()))
 
 
 def prompts(part, keep=None):
