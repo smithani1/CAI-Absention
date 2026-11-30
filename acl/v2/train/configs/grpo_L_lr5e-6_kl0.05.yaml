@@ -1,0 +1,8 @@
+run_id: grpo_L_lr5e-6_kl0.05
+method: grpo
+version: L
+data: $ACL_S/v3/data/rl_prompts_L.jsonl
+seed: 13
+baseline: group
+lr: 5e-6
+kl_weight: 0.05
