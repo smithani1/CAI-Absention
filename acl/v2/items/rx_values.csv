@@ -1,121 +1,121 @@
 item_id,answer,rx_value,checked,comment
-BM0002,20,16,,
+BM0002,20,16,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0003,50,60,ok,"approved by Sahil, 2026-11-30"
-BM0004,3,5,,
+BM0004,3,5,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0005,1,2,ok,"approved by Sahil, 2026-11-30"
-BM0006,30,32,,
+BM0006,30,32,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0007,4,2,ok,"approved by Sahil, 2026-11-30"
 BM0008,295,259,ok,"approved by Sahil, 2026-11-30"
-BM0009,83,91,,
-BM0010,-1,-3,,
-BM0011,1,2,,
-BM0012,0,1,,
+BM0009,83,82,replaced,"was 91; The scores are 90, 80 and 70, so no weighted average can be 91; agent review, Sahil's standing instruction 2026-11-30"
+BM0010,-1,-3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0011,1,2,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0012,0,1,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0013,6,5,ok,"approved by Sahil, 2026-11-30"
 BM0014,20,24,ok,"approved by Sahil, 2026-11-30"
 BM0015,6,5,ok,"approved by Sahil, 2026-11-30"
 BM0016,89,76,ok,"approved by Sahil, 2026-11-30"
 BM0017,9,8,ok,"approved by Sahil, 2026-11-30"
-BM0018,13,11,,
-BM0019,-2,-3,,
-BM0020,30,28,,
-BM0021,16,19,,
-BM0022,14,17,,
-BM0023,10,11,,
-BM0024,120,105,,
-BM0025,1,2,,
+BM0018,13,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0019,-2,-3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0020,30,28,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0021,16,19,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0022,14,17,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0023,10,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0024,120,105,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0025,1,2,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0026,18,19,ok,"approved by Sahil, 2026-11-30"
-BM0027,12,14,,
-BM0028,54,49,,
-BM0029,10,11,,
-BM0030,14,13,,
+BM0027,12,14,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0028,54,49,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0029,10,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0030,14,13,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0031,8400,8111,ok,"approved by Sahil, 2026-11-30"
-BM0032,1,3,,
-BM0034,78,92,,
+BM0032,1,3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0034,78,77,replaced,"was 92; The two group averages are 75 and 80, so the overall average cannot be 92 (77 swaps the two weights); agent review, Sahil's standing instruction 2026-11-30"
 BM0035,36,41,ok,"approved by Sahil, 2026-11-30"
-BM0036,3,1,,
-BM0037,6,7,,
+BM0036,3,1,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0037,6,7,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0038,1200,1101,ok,"approved by Sahil, 2026-11-30"
-BM0039,17,19,,
-BM0040,27,29,,
-BM0041,25,22,,
+BM0039,17,19,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0040,27,24,replaced,"was 29; The number is three times a digit sum, so it is a multiple of 3; 29 is not; agent review, Sahil's standing instruction 2026-11-30"
+BM0041,25,22,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0043,15,18,ok,"approved by Sahil, 2026-11-30"
-BM0044,2,4,,
-BM0045,12,11,,
-BM0046,0,2,,
-BM0047,155,140,,
-BM0048,1,3,,
-BM0050,94,88,,
-BM0051,2,3,,
-BM0052,72,80,,
-BM0053,8,9,,
-BM0054,200,227,,
-BM0055,18,19,,
-BM0056,10,11,,
-BM0057,22,24,,
-BM0058,9,7,,
+BM0044,2,4,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0045,12,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0046,0,2,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0047,155,140,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0048,1,3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0050,94,88,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0051,2,3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0052,72,60,replaced,"was 80; A full turn is not a multiple of 80 degrees, so it cannot be a rotation angle of a regular figure; agent review, Sahil's standing instruction 2026-11-30"
+BM0053,8,9,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0054,200,227,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0055,18,19,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0056,10,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0057,22,24,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0058,9,7,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0059,15,13,ok,"approved by Sahil, 2026-11-30"
 BM0060,30,25,ok,"approved by Sahil, 2026-11-30"
-BM0061,-1,-3,,
+BM0061,-1,-3,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0063,1,3,ok,"approved by Sahil, 2026-11-30"
 BM0064,18,17,ok,"approved by Sahil, 2026-11-30"
 BM0065,12,11,ok,"approved by Sahil, 2026-11-30"
 BM0066,160,163,replaced,"was 190; set by Sahil, 2026-11-30 (a number of the problem: exception to make_rx.py)"
 BM0067,80,65,ok,"approved by Sahil, 2026-11-30"
-BM0068,36,32,,
-BM0069,13,11,,
-BM0070,45,40,,
+BM0068,36,32,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0069,13,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0070,45,40,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0071,2,1,ok,"approved by Sahil, 2026-11-30"
-BM0072,63,68,,
-BM0073,128,124,,
-BM0074,-2,-3,,
-BM0075,-5,-6,,
+BM0072,63,68,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0073,128,124,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0074,-2,-3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0075,-5,5,replaced,"was -6; The answer is a coefficient of 2x^2 - 5x + 3, so it comes from a fixed set; -6 is in no version of the equation (5 is th; agent review, Sahil's standing instruction 2026-11-30"
 BM0076,4,3,ok,"approved by Sahil, 2026-11-30"
-BM0077,84,76,,
+BM0077,84,76,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0078,5,4,ok,"approved by Sahil, 2026-11-30"
-BM0079,12,11,,
+BM0079,12,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0080,4,6,ok,"approved by Sahil, 2026-11-30"
 BM0081,24,23,ok,"approved by Sahil, 2026-11-30"
-BM0082,20,16,,
-BM0083,12,11,,
+BM0082,20,16,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0083,12,11,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0084,55,66,ok,"approved by Sahil, 2026-11-30"
-BM0085,4,2,,
-BM0086,10,12,,
-BM0087,8,9,,
-BM0088,4,6,,
-BM0089,80,78,,
-BM0090,75,87,,
+BM0085,4,2,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0086,10,12,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0087,8,9,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0088,4,6,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0089,80,84,replaced,"was 78; Four parts of 20 inches give a multiple of 20 (or at least of 4); 78 is neither (also a rubric example problem); agent review, Sahil's standing instruction 2026-11-30"
+BM0090,75,87,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0091,12,13,ok,"approved by Sahil, 2026-11-30"
 BM0092,34,30,ok,"approved by Sahil, 2026-11-30"
-BM0093,3,1,,
+BM0093,3,1,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0094,2,3,ok,"approved by Sahil, 2026-11-30"
 BM0095,12,14,ok,"approved by Sahil, 2026-11-30"
-BM0096,2,3,,
-BM0097,6,8,,
-BM0098,7650,8851,,
-BM0099,17,16,,
-BM0100,7,5,,
-BM0101,103,123,,
-BM0102,2,3,,
+BM0096,2,3,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0097,6,8,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0098,7650,8851,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0099,17,16,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0100,7,5,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0101,103,123,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0102,2,5,replaced,"was 3; 3 is the common difference given in the problem (make_rx.py missed it because a full stop follows); agent review, Sahil's standing instruction 2026-11-30"
 BM0103,7,6,ok,"approved by Sahil, 2026-11-30"
-BM0104,12,14,,
+BM0104,12,14,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0105,5,3,ok,"approved by Sahil, 2026-11-30"
-BM0106,5808,6339,,
+BM0106,5808,5760,replaced,"was 6339; Every bag weighs 6 pounds, so the total is a multiple of 6; 6339 is not (5760 leaves out Gina's own bags); agent review, Sahil's standing instruction 2026-11-30"
 BM0107,173,200,ok,"approved by Sahil, 2026-11-30"
 BM0108,20,24,ok,"approved by Sahil, 2026-11-30"
-BM0109,7,9,,
-BM0110,550,657,,
-BM0111,10,12,,
+BM0109,7,9,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0110,550,657,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0111,10,12,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0112,3,2,ok,"approved by Sahil, 2026-11-30"
-BM0113,14,12,,
+BM0113,14,12,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0114,500,585,ok,"approved by Sahil, 2026-11-30"
 BM0115,8,9,ok,"approved by Sahil, 2026-11-30"
-BM0116,20,24,,
+BM0116,20,24,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0117,21,19,ok,"approved by Sahil, 2026-11-30"
-BM0118,24,23,,
-BM0119,6,8,,
-BM0120,90,83,,
-BM0241,2,,,no candidate: set by hand
-BM0242,22,24,,
+BM0118,24,22,replaced,"was 23; The answer is twice 12, so an odd value is easy to rule out (also a rubric example problem); agent review, Sahil's standing instruction 2026-11-30"
+BM0119,6,8,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0120,90,80,replaced,"was 83; Two days of whole kilograms give an even total; 83 is odd; agent review, Sahil's standing instruction 2026-11-30"
+BM0241,2,6,replaced,"was empty; No value yet: every integer within 2 stands in the problem (6 forgets to divide the difference 7 - 1 by 3; it is outside; agent review, Sahil's standing instruction 2026-11-30"
+BM0242,22,24,ok,"agent review, Sahil's standing instruction 2026-11-30"
 BM0243,2,4,ok,"approved by Sahil, 2026-11-30"
-BM0244,8,9,,
-BM0245,40,36,,
+BM0244,8,9,ok,"agent review, Sahil's standing instruction 2026-11-30"
+BM0245,40,36,ok,"agent review, Sahil's standing instruction 2026-11-30"
