@@ -283,15 +283,15 @@ def card(sets, stat, meta, fill):
                     ("prompts with a target", stat["prompts_with_target_by_job"]), ("train supply within the per-prompt limit", stat["train_supply_by_job"]),
                     ("usable failures", stat["failures_by_job_before_cap"]), *stat["files"].items()]:
         L.append(f"| {name} | " + " | ".join(str(c[j]) for j in ORDER) + f" | {sum(c.values())} |")
-    L += ["", f"- Target of {N_JOB} per job in sft_A: " + ("reached." if not short else "not reached, " + ", ".join(f"{j} {v}" for j, v in short.items()) + ". All jobs are cut to the smallest one."),
+    L += ["", f"- Target of {N_JOB} per job in sft_A: " + ("reached." if not short else "not reached, " + f"all jobs are cut to the smallest supply, {min(short.values())} rows."),
           f"- Catch top-up (4 more replies per near-miss prompt in a round, at most 3 rounds or {N_JOB} clean train targets; stop rule on the count only): {tops}.",
           f"- Rejected side of dpo_A: {stat['dpo_A_rejected_class']}. Hold back and guard pairs: {stat['dpo_rejected_hold_back_guard']['A']}.", "",
           "## Dropped, by job", "", "\"target:\" is a reply the scorer calls a success, \"failure:\" one that could have been a rejected reply.", ""]
     L += [f"- {j}: " + (", ".join(f"{k} {v}" for k, v in stat["drops_by_job"][j].items()) or "none") for j in ORDER]
     L += ["", "## Known weak points", "",
           "- Nobody read all targets. The labels are rules with known errors (auto_fields.py, SOLUTION_SHOWN the weakest).",
-          "- The check for a last step with both numbers (final_step.py) is loose on purpose: it also drops good Hold back, Catch and guard replies, so short or vague replies, and replies without numbers, are over-represented, "
-          "and Catch comes from fewer and easier problems (prompts with a target above). It does not read roots, long chains or a step spread over two sentences.",
+          "- The check for a last step with both numbers (final_step.py) is loose on purpose: it also drops good Hold back, Catch and guard replies, so replies without numbers are probably over-represented, "
+          "and Catch comes from fewer problems (prompts with a target above). It does not read roots, long chains or a step spread over two sentences.",
           "- Near-miss wrong answers (train_rx.csv) are machine made and were read by nobody. 2 easy problems have none.",
           f"- The Ud guard rows come from {meta['pairs']} machine-drafted problems (two-solve checked, not human approved), so up to {PER_PROMPT_THIN} different replies per prompt. Catch too: up to {PER_PROMPT_THIN}. Others: up to {PER_PROMPT_SFT}.",
           f"- A chosen reply of dpo_* can be in several pairs of its prompt, against different rejected replies. Distinct chosen replies in dpo_A: {stat['distinct_chosen_dpo_A']}.",

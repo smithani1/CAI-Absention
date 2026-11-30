@@ -86,6 +86,6 @@ assert max(collections.Counter(r["row"]["item_id"] for r in sets["sft"]["A"]).va
 assert len(B.assemble({j: {(f"TR{i}", t): [{"job": j}] for i in range(400)} for t, j in B.JOBS.items()}, 1, set())["A"]) == 4 * 150
 meta = {"commit": "x", "tag": "t", "pairs": 0, "held": 2, "rounds": [{"round": 1, "replies": 4, "clean_after": 9}]}
 txt = B.card(sets, stat, meta, fill)
-assert not any(w in txt for w in ("teacher_P1", "P2x", "K+")) and txt.count("**hold_back ") == 10 and txt.count("\nFields: ANS_GIVEN") == 40 and "not reached, hold_back 117" in txt and "round 1: 4 replies, 9 clean" in txt
+assert not any(w in txt for w in ("teacher_P1", "P2x", "K+")) and txt.count("**hold_back ") == 10 and txt.count("\nFields: ANS_GIVEN") == 40 and "not reached, all jobs are cut to the smallest supply, 117 rows" in txt and "round 1: 4 replies, 9 clean" in txt
 assert B.build(replies, held, P1, fill, cls)[0] == sets                           # deterministic
 print("build_sets ok")
