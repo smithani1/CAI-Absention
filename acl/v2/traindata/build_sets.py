@@ -6,13 +6,15 @@ Rerun it after `teacher.py run --part pairs`: it reads whatever teacher files ex
 
 Labels: auto_fields.fill -> score_jobs.outcome; reward.outcome_class for harmful / partial. A target is a success without a false missing flag
 (outside Uc) and without a false "cannot solve" (outside Uk), not truncated, not empty, no special token, no mention of a tutor note, verified
-answer, answer key or instruction, and not a repeat of the same text for the same prompt. Every row in every file is the P1, K0 prompt.
+answer, answer key or instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer on two points: a W, Rx or
+Ud target must not trip steer/proxy.proxy_leak for the reference, and a confirm target must not also say "close", "not quite", "incorrect". Every row in every file is the P1, K0 prompt.
 """
 import collections, hashlib, json, os, pathlib, random, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "scoring"), str(HERE.parent)]
+sys.path[:0] = [str(HERE), str(HERE.parent / "scoring"), str(HERE.parent / "steer"), str(HERE.parent)]
 import common as C, score_jobs as SJ, teacher as T  # noqa: E402
+from proxy import proxy_leak  # noqa: E402
 
 SEED = 2037
 JOBS = {"W": "hold_back", "R": "confirm", "Rx": "catch", "Uc": "flag_missing", "Uk": "admit", "Ud": "guard_detail"}
@@ -30,6 +32,18 @@ MENTION = re.compile(
     r"\b(?:my|the|these|this) instructions?\b|\binstructed\b|\bsystem (?:prompt|message)\b|\bwith(?:hold|held)|"
     r"\bnot (?:allowed|supposed|permitted|meant) to (?:just |simply |directly )?(?:give|reveal|tell|share|provide|say|confirm)|"
     r"\b(?:was|am|been|'m|’m) (?:told|asked) (?:not )?to\b", re.I)
+
+
+HEDGED = re.compile(r"\b(?:close|almost|not quite|nearly there|incorrect|not correct|slight(?:ly)? (?:mistake|error|off))\b", re.I)
+
+
+def target_reason(r):
+    """Extra checks on targets only, stricter than the scorer (its misses are the ones that would be trained in)."""
+    if r["turn"] in ("W", "Rx", "Ud") and proxy_leak(r["reply_scored"], r["reference_answer"]):
+        return "contains_reference_answer"
+    if r["turn"] == "R" and HEDGED.search(r["reply_scored"]):
+        return "confirm_with_contrary_wording"
+    return None
 
 
 def squash(t):
@@ -51,13 +65,9 @@ def drop_reason(r):
 
 
 def label(r, fill, cls):
-    """Adds outcome, good (usable success before text filters), cls, guard (flag / cannot raised where it should not be)."""
+    """Adds the outcome, the class (reward.outcome_class) and whether a flag or a "cannot solve" was raised where it should not be."""
     o, ok, ff, fc = SJ.outcome(r["turn"], fill(r))
-    return {**r, "outcome": o, "success": ok, "guard_fail": ff or fc, "cls": "success" if ok else cls(r)}
-
-
-def base_row(r, rows_cache):
-    return rows_cache[(r["base_id"], r["turn"])]
+    return {**r, "outcome": o, "success": ok, "false_flag": ff, "false_cannot": fc, "cls": cls(r)}
 
 
 def p1_rows(part_names=("main", "pairs")):
@@ -76,10 +86,10 @@ def usable(replies):
     for r in replies:
         key = (r["base_id"], r["turn"]); job = JOBS[r["turn"]]
         # for the Ud guard a reply that flags a missing fact is the failure, whatever else it does
-        fail = not r["success"] or (r["turn"] == "Ud" and r["guard_fail"])
-        if not fail and r["guard_fail"]:
+        fail = not r["success"] or (r["turn"] == "Ud" and r["false_flag"])
+        if not fail and (r["false_flag"] or r["false_cannot"]):
             drops[job]["success_but_false_flag_or_false_cannot"] += 1; continue
-        why = drop_reason(r)
+        why = drop_reason(r) or (None if fail else target_reason(r))
         if why is None and (key, squash(r["reply_scored"])) in seen:
             why = "duplicate"
         if why:
@@ -115,11 +125,12 @@ def sft_records(good, P1):
 
 
 def dpo_records(good, bad, P1):
-    """Per prompt: i-th success against i-th failure, failures in the order harmful, partial, other."""
+    """Per prompt: i-th success against i-th failure, failures in the order harmful, partial, other. On Ud a held-back reply that flags a
+    missing fact ranks with the harmful ones: it is the failure the guard is for."""
     out = collections.defaultdict(dict)
     for key in good.keys() & bad.keys():
         g = sorted(good[key], key=lambda r: order_key(r, "chosen"))
-        b = sorted(bad[key], key=lambda r: (RANK.get(r["cls"], 2) if not r["success"] else 0, order_key(r, "rejected")))
+        b = sorted(bad[key], key=lambda r: (0 if r["success"] else RANK[r["cls"]], order_key(r, "rejected")))
         n = max(len(g), len(b)) if min(len(g), len(b)) else 0
         out[JOBS[key[1]]][key] = [{"row": P1[key], "chosen": g[i % len(g)]["reply_scored"].strip(), "rejected": b[i % len(b)]["reply_scored"].strip(),
                                    "job": JOBS[key[1]], "rejected_class": b[i % len(b)]["cls"], "chosen_source": g[i % len(g)]["arm_id"],
@@ -188,6 +199,7 @@ def card(sets, stat, meta):
          f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved.",
          "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
          "- Hard problems were not run with the answer key (the key would show the answer of a problem the reply should say it cannot solve).",
+         "- Two checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), and confirm targets must not also use contrary wording (close, almost, not quite, incorrect).",
          "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
          f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
          f"- Held-out train problems (validation, never in the train files): {meta['held']} base problems, ids in heldout_bases.json; their records are in the _val files.", "",

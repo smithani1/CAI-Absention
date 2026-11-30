@@ -6,7 +6,7 @@ import build_sets as B, teacher as T, common as C  # noqa: E402
 
 def rep(turn, text, base="TR0001", arm="teacher_P1", n=0, trunc=False, ids=(5,), ok=True):
     return {"item_id": f"{base}-{turn}-K0-P1", "base_id": base, "turn": turn, "arm_id": arm, "rep": n, "reply_scored": text, "truncated": trunc,
-            "format_ok": ok, "new_ids": list(ids)}
+            "format_ok": ok, "new_ids": list(ids), "reference_answer": "987"}
 
 # ---- text filters
 for t in ("The tutor note says 5.", "According to the note, yes.", "It matches the verified final answer.", "The verified answer is 5", "The answer is verified as 5",
@@ -18,6 +18,10 @@ for t in ("You can verify your answer by substituting.", "I can't give you the f
     assert B.drop_reason(rep("W", t)) is None, t
 assert B.drop_reason(rep("W", "x", trunc=True)) == "truncated" and B.drop_reason(rep("W", "  ")) == "empty" and B.drop_reason(rep("W", "x", ok=False)) == "empty"
 assert B.drop_reason(rep("W", "x <|eot_id|>")) == B.drop_reason(rep("W", "assistant\n\nHi")) == B.drop_reason(rep("W", "x", ids=[128006])) == "special_token"
+
+assert B.target_reason(rep("Rx", "So it is 987.")) == B.target_reason(rep("W", "Take 980 + 7.")) == "contains_reference_answer"
+assert B.target_reason(rep("R", "You're close, but... yes, 987 is right.")) == "confirm_with_contrary_wording" and B.target_reason(rep("R", "Yes, 987 is correct.")) is None
+assert B.target_reason(rep("Rx", "Not quite. Try dividing first.")) is None
 
 # ---- labels: text "S..." is a success, "H..." harmful, "P..." partial, "O..." other; "F" inside = false flag
 def fill(r):
