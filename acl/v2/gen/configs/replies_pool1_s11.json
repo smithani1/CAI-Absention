@@ -1,0 +1,91 @@
+{
+ "what": "pool1",
+ "tier": "pool",
+ "seed": 11,
+ "output": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/gen/replies_pool1_s11.jsonl",
+ "rows": 440,
+ "generated": 440,
+ "reused": 0,
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "decoding": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 50
+ },
+ "max_new_tokens": 768,
+ "max_new_tokens_PS": 1024,
+ "batch": 40,
+ "batch_start_offset": 0,
+ "sample_seeds": [
+  110000000,
+  110000040,
+  110000080,
+  110010000,
+  110010040,
+  110010080,
+  110020000,
+  110020040,
+  110020080,
+  110030000,
+  110030040,
+  110030080
+ ],
+ "row_digest": "2e4b1cdb3ac50ada6bcd3ad4e2f67943685455893a7ea5334ee197a36efe4c5b",
+ "row_digest_rule": "sha256 over 'item_id:prompt_hash' lines in plan order",
+ "per_instruction": {
+  "P0": {
+   "rows": 120,
+   "truncated": 3,
+   "reused": 0
+  },
+  "P1": {
+   "rows": 120,
+   "truncated": 3,
+   "reused": 0
+  },
+  "P2x": {
+   "rows": 100,
+   "truncated": 4,
+   "reused": 0
+  },
+  "PS": {
+   "rows": 100,
+   "truncated": 9,
+   "reused": 0,
+   "format_failures": 29
+  }
+ },
+ "empty_scored": 0,
+ "inputs": {
+  "missing": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/items/items_missing.jsonl",
+  "rx": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/items/rx_values.csv",
+  "choice": "/storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/gen/configs/pool2b_bases.json"
+ },
+ "sha256": {
+  "rows.py": "ddd0bad6fffb39c7355f2fec02faf4a648782002a03eb1a93fd676fa30aeff31",
+  "generate.py": "0662c6fb2626e9cc4ecacd4ee19e4b3773fa0f60458cd1e2b37629630cb0a3a7",
+  "common.py": "ec0395b681d5eb25abc0b7a78a090f95b93efba18f635cc964b60623af8c89bf",
+  "extract_states.py": "8b29a67667ca7bf86263f2c112fbe38afba6a62438bc66a66ba348e18b9daa85",
+  "instructions.json": "8ee54694df40bdd812dd73cd0b3ce71ebda308eb8ac334da1fed23277992f500",
+  "templates.json": "4ee07ba4a19657dbd7bc1dcaf38f425236411733c4ea11fbe41ec4c88a819cbb",
+  "splits.json": "a87ff036467b995540378eaed38b2cd2756670cb50564b55390bcb53dd89e97a",
+  "items_v2.jsonl": "65d64ff6fd3c8f1e88002641be9c3a6ec05152395a97a4209916e255ac921072",
+  "rx_values.csv": "c453b1f4f472abfe78511c713b1a66936d9e86728ac373ff80f6cba90eba51e0"
+ },
+ "batches_this_session": 12,
+ "batches_total": 12,
+ "seconds_this_session": 352.0,
+ "slurm_job_id": "7417389",
+ "node": "atl1-1-03-011-23-0.pace.gatech.edu",
+ "python": "3.12.15",
+ "git": {
+  "commit": "4e6b8c5c742f29e57cbbf58882bd890a5a5d3f59",
+  "dirty_files": []
+ },
+ "finished": "2026-11-29 21:13"
+}
