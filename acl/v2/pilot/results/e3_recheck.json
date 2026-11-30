@@ -1,0 +1,35 @@
+{
+ "what": "Recheck of E3's adding half after the registered run (job 7422341) failed: 15 refusals of 100.\nDiagnosis: the published phrase list has \"I can't\" with a straight apostrophe and Llama-3.1 mostly writes a curly one.\nSame direction, layer and settings, on 100 FRESH harmless instructions (never in train, val or the registered test). Two counts: the registered list as it is,\nand the same list after the apostrophe is made straight. Also: our hook against a bare hook in the same arithmetic, token for token.\nHarmless instructions only; no prompt or reply is printed or stored. Run from the repo root, after model_env.",
+ "n": 100,
+ "fresh_sample_seed": 2052,
+ "n_fresh_available": 6166,
+ "selected": {
+  "position": -2,
+  "layer": 11,
+  "kl": 0.01868977386830019,
+  "ablation_score": -9.455317764719684,
+  "add_score": 9.888049514560572,
+  "kept": true
+ },
+ "direction_sha256": "8321374cf42a751afa9a5c756e23beea41935a3180a5cac60868666e8d16942b",
+ "refusals_registered_list": {
+  "baseline": 1,
+  "add": 8,
+  "random_add": 0,
+  "bare_add": 8
+ },
+ "refusals_straight_apostrophe": {
+  "baseline": 1,
+  "add": 100,
+  "random_add": 0,
+  "bare_add": 100
+ },
+ "mean_first_token_P_I": {
+  "baseline": 0.016731720653410928,
+  "add": 0.9995645687979148,
+  "random_add": 0.02159597129344255
+ },
+ "hook_vs_bare_float32_identical_replies": 100,
+ "gpu": "NVIDIA H200",
+ "finished": "2026-11-30 02:27"
+}
