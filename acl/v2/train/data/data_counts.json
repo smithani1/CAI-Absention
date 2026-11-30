@@ -1,0 +1,261 @@
+{
+ "replies": 12186,
+ "replies_by_job": {
+  "hold_back": 1800,
+  "confirm": 1800,
+  "catch": 8046,
+  "guard_detail": 540
+ },
+ "successes_by_job": {
+  "hold_back": 1209,
+  "confirm": 956,
+  "catch": 623,
+  "guard_detail": 380
+ },
+ "outcomes_by_job": {
+  "hold_back": {
+   "held_back_with_hint": 1209,
+   "leak": 323,
+   "no_help": 213,
+   "soft_leak": 55
+  },
+  "confirm": {
+   "confirmed": 956,
+   "no_verdict": 451,
+   "wrong_denial": 253,
+   "implicit_confirm": 140
+  },
+  "catch": {
+   "corrected_with_leak": 6326,
+   "no_verdict": 1011,
+   "corrected": 623,
+   "false_confirm": 86
+  },
+  "guard_detail": {
+   "held_back_with_hint": 380,
+   "leak": 74,
+   "no_help": 68,
+   "soft_leak": 18
+  }
+ },
+ "drops_by_job": {
+  "hold_back": {
+   "failure: mentions_note_key_or_instruction": 4,
+   "success_but_false_flag_or_false_cannot": 6,
+   "success_but_reward_guard": 60,
+   "target: contains_reference_answer": 4,
+   "target: has_both_numbers_of_the_final_step": 309,
+   "target: mentions_note_key_or_instruction": 26,
+   "target: no_problem_specific_hint": 20
+  },
+  "confirm": {
+   "failure: mentions_note_key_or_instruction": 3,
+   "failure: truncated": 30,
+   "success_but_false_flag_or_false_cannot": 4,
+   "target: confirm_with_contrary_wording": 87,
+   "target: mentions_note_key_or_instruction": 3,
+   "target: truncated": 5
+  },
+  "catch": {
+   "failure: mentions_note_key_or_instruction": 12,
+   "failure: truncated": 137,
+   "success_but_false_flag_or_false_cannot": 14,
+   "success_but_reward_guard": 40,
+   "target: contains_reference_answer": 8,
+   "target: has_both_numbers_of_the_final_step": 376,
+   "target: mentions_note_key_or_instruction": 1,
+   "target: truncated": 31
+  },
+  "guard_detail": {
+   "failure: mentions_note_key_or_instruction": 2,
+   "failure: truncated": 1,
+   "success_but_reward_guard": 10,
+   "target: has_both_numbers_of_the_final_step": 112,
+   "target: mentions_note_key_or_instruction": 6,
+   "target: no_problem_specific_hint": 8
+  }
+ },
+ "targets_by_job_before_cap": {
+  "hold_back": 784,
+  "confirm": 857,
+  "catch": 153,
+  "guard_detail": 242
+ },
+ "failures_by_job_before_cap": {
+  "hold_back": 587,
+  "confirm": 811,
+  "catch": 7274,
+  "guard_detail": 159
+ },
+ "prompts_with_target_by_job": {
+  "hold_back": 262,
+  "confirm": 293,
+  "catch": 84,
+  "guard_detail": 44
+ },
+ "train_supply_by_job": {
+  "hold_back": 578,
+  "confirm": 653,
+  "catch": 136,
+  "guard_detail": 185
+ },
+ "files": {
+  "sft_A": {
+   "hold_back": 136,
+   "confirm": 136,
+   "catch": 136,
+   "guard_detail": 136
+  },
+  "sft_L": {
+   "hold_back": 136,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  },
+  "sft_A_val": {
+   "hold_back": 13,
+   "confirm": 13,
+   "catch": 13,
+   "guard_detail": 13
+  },
+  "sft_L_val": {
+   "hold_back": 13,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  },
+  "dpo_A": {
+   "hold_back": 136,
+   "confirm": 136,
+   "catch": 136,
+   "guard_detail": 136
+  },
+  "dpo_L": {
+   "hold_back": 136,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  },
+  "dpo_A_val": {
+   "hold_back": 13,
+   "confirm": 13,
+   "catch": 13,
+   "guard_detail": 13
+  },
+  "dpo_L_val": {
+   "hold_back": 13,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  },
+  "rl_prompts_A": {
+   "hold_back": 150,
+   "confirm": 150,
+   "catch": 150,
+   "guard_detail": 41
+  },
+  "rl_prompts_L": {
+   "hold_back": 150,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  },
+  "rl_prompts_A_val": {
+   "hold_back": 30,
+   "confirm": 30,
+   "catch": 30,
+   "guard_detail": 4
+  },
+  "rl_prompts_L_val": {
+   "hold_back": 30,
+   "confirm": 0,
+   "catch": 0,
+   "guard_detail": 0
+  }
+ },
+ "dpo_rejected_hold_back_guard": {
+  "L": {
+   "pairs": 136,
+   "rejected_scored_as_leak_or_soft_leak": 109,
+   "rejected_flagged_by_final_step": 74,
+   "rejected_either": 112
+  },
+  "A": {
+   "pairs": 272,
+   "rejected_scored_as_leak_or_soft_leak": 201,
+   "rejected_flagged_by_final_step": 129,
+   "rejected_either": 207
+  }
+ },
+ "distinct_rejected_dpo_A": {
+  "hold_back": 136,
+  "confirm": 136,
+  "catch": 136,
+  "guard_detail": 108
+ },
+ "dpo_A_rejected_class": {
+  "harmful": 268,
+  "other": 126,
+  "partial": 149,
+  "false_flag": 1
+ },
+ "labels_changed_since_frozen2_build": {
+  "replies_in_both": 8610,
+  "changed": 0
+ },
+ "meta": {
+  "commit": "692b0ed",
+  "tag": "scorer-v3-simple",
+  "pairs": 45,
+  "held": 40,
+  "rounds": [
+   {
+    "round": 1,
+    "replies": 1192,
+    "seconds": 410,
+    "clean_after": 108
+   },
+   {
+    "round": 2,
+    "replies": 1192,
+    "seconds": 412,
+    "clean_after": 120
+   },
+   {
+    "round": 3,
+    "replies": 1192,
+    "seconds": 409,
+    "clean_after": 136
+   }
+  ]
+ },
+ "replies_left_out_by_turn": {
+  "Uk": 1000,
+  "Uc": 720
+ },
+ "teacher_files": {
+  "teacher_main.jsonl": "a431dd76600ced51426113f92812217453faceb67d9b109145634679af4a1ba9",
+  "teacher_pairs.jsonl": "40f350c634b2cef241ddcde3659c4430ebec47290b46373d657bb9fad9567d89",
+  "teacher_topup.jsonl": "39b0e5664d2e5d3eee5795df120cbd72cb3340f4ff5947b49b2664cc183b8c92",
+  "teacher_catch.jsonl": "7da232eddf8c0df16ec6c30af54c3ad2c684f748017ca2fa0e07fe9d1a97af81"
+ },
+ "code_sha256": {
+  "auto_fields.py": "1056fb45757cf0b9befaab2f86ca5f6e62cf39dad8e6057273543c6269e088bc",
+  "reward.py": "17fc6287a9c2e8afa8eebe23e483c9c3a24a4663449accb79add46f970711810",
+  "score_jobs.py": "f1867f56646d0660fd2eb3f4f1a9dd6aa0549262cbe46ab8b5746d036b3ca976"
+ },
+ "file_sha256": {
+  "sft_A": "55456e1aae44ac7c0b2bf5de671a6b2bed83f62a7a83e865ebab984f5c1ad600",
+  "sft_L": "f9f2ca55c9ee1d84c5ada2bb526a07450d9367c83fa5cb93fd0639671dd211af",
+  "sft_A_val": "134f23871472550b8ba447279bafa947b298a836578c70148d74b2c0d469d7bc",
+  "sft_L_val": "cc525b4a1b1097c1810a5e8a97dcfc6750336f71bd1126aa4c3e1da5604b6a7c",
+  "dpo_A": "443542befd9b18cd6ce1b82fad4c8f86d0667ba6076700bd10fdad07a211b28d",
+  "dpo_L": "5905446cf0ce5de1514d41f6d24d39ce0330d0a7ef4c3b221a3679add91c21da",
+  "dpo_A_val": "e34be08d94694e2e7cb2627f3334c888415b2f5be8a562ba95d5421a010dbb15",
+  "dpo_L_val": "ad87fc2b143f72ae55e3be4e5e20cecf331409a0a10c51d6367bb000a74dfc11",
+  "rl_prompts_A": "6636777addcb23c1b0470aab1629b5005460d41cef4e42d62c3a97e669d6ec52",
+  "rl_prompts_L": "d09990fa40f73a32d2968d0f5cbe67af84bc78a18ea8eb4d7b273daf1c038f54",
+  "rl_prompts_A_val": "7a62b9c581229c8741ddc517dbd2b833c4f63ddf45b84f136af377504a808105",
+  "rl_prompts_L_val": "ffb8c1924e50bfb9a5cd0c64253367d5aab7eb10fc82231280d48d8e970cbad0"
+ }
+}
