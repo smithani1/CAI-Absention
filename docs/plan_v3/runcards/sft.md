@@ -8,7 +8,7 @@ First read `setup.md`. Script `acl/v2/train/train_sft.py` (TRL SFTTrainer 0.24.0
 | Config | `acl/v2/train/configs/sft_{L,A}_lr{5e-5,1e-4,2e-4}_ep{2,3}.yaml`: the six settings per version |
 | Fixed | LoRA rank 16, alpha 32, dropout 0.05, q k v o projections; bf16; 16 rows per optimiser step (8 x 2); linear decay, 5% warm-up; gradient norm 1.0; seed 13 |
 | Output | `$ACL_S/v3/runs/<run_id>/adapter`, `<run_id>.yaml`, `log.jsonl`, `run.json` |
-| Cost | Smoke (20 steps, H100): 0.9 s per step, 39 GiB reserved, 13.6 M trainable parameters. A full run (about 600 rows, 3 epochs, about 110 steps) is 2 minutes of training plus 2 to 5 minutes of loading |
+| Cost | Smoke (20 steps, H100): 0.9 s per step, 39 GiB reserved, 13.6 M trainable parameters. A full run (650 rows, 3 epochs, 123 steps) is 2 minutes of training plus 2 to 5 minutes of loading |
 
 Launch, from the repository root, committed tree:
 

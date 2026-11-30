@@ -10,7 +10,7 @@ Layer L means hidden_states[L], the output of block L - 1 (as in `steer/hooks.py
 | Config | `acl/v2/train/configs/reft_{L,A}_lr{1e-3,4e-3}_l{8-16-24_r4,8-16-24_r8,16_r4}.yaml`. Eight combinations are possible and six allowed: layer 16 with rank 8 is the one left out |
 | Fixed | weights of the model frozen; 16 rows per optimiser step; 3 epochs; AdamW, no weight decay; linear decay, 5% warm-up; seed 13; edit in float32 |
 | Output | `$ACL_S/v3/runs/<run_id>/reft/` (`reft.safetensors`, `reft.json`), `<run_id>.yaml`, `log.jsonl`, `run.json` |
-| Cost | Smoke (20 steps, H100): 0.6 s per step, 34 GiB reserved, 98,316 trainable parameters (SFT: 13.6 M). A full run (about 110 steps) is about 2 minutes of training plus loading |
+| Cost | Smoke (20 steps, H100): 0.6 s per step, 34 GiB reserved, 98,316 trainable parameters (SFT: 13.6 M). A full run (123 steps) is about 2 minutes of training plus loading |
 
 ```
 for v in L A; do for lr in 1e-3 4e-3; do for c in l8-16-24_r4 l8-16-24_r8 l16_r4; do
