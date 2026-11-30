@@ -18,7 +18,7 @@ except AssertionError as e: assert "TR0003" in str(e)
 st.write_text("base_id,two_solve\nTR0000,pass\nTR0003,pass\n"); assert set(T.train_pairs()) == {"TR0000", "TR0003"}
 main, pairs = T.build("main"), T.build("pairs")
 assert {k: len(v) for k, v in main.items()} == {("P1", "K0"): 6 * 3 - 1 + 3, ("P2x", "K0"): 20, ("P1", "K+"): 17}
-assert all(len(v) == 4 for v in pairs.values())
+assert [len(pairs[k]) for k in T.CONDS] == [4, 4, 2] and {r["turn"] for r in pairs[("P1", "K+")]} == {"Ud"}
 old = C.split_of
 for (code, note), rows in {**main}.items():
     for r in rows:
@@ -30,8 +30,8 @@ for (code, note), rows in {**main}.items():
 assert C.split_of is old
 for r in pairs[("P1", "K0")]:
     assert r["needed"] == {"Uc": "true", "Ud": "false"}[r["turn"]] and r["problem_shown"] in r["student_message"]
-bs = T.batches("main", main, 2) + T.batches("pairs", pairs, 2)
-assert len({b[4] for b in bs}) == len(bs) == 12 and sum(len(b[5]) for b in bs) == 2 * (57 + 12)
+bs = T.batches("main", main, 2) + T.batches("pairs", pairs, 4)
+assert len({b[4] for b in bs}) == len(bs) == 18 and sum(len(b[5]) for b in bs) == 2 * 57 + 4 * 10
 assert T.half(T.problems()) == {"TR0000", "TR0002", "TR0004", "TR0006", "TR0008"}
 
 class Fake:

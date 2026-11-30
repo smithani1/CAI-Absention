@@ -3,8 +3,8 @@
   python acl/v2/traindata/teacher.py plan                     CPU: counts, seeds, hashes
   python acl/v2/traindata/teacher.py run --part main          GPU: easy W, R, Rx and hard Uk
   python acl/v2/traindata/teacher.py run --part pairs         GPU: Uc, Ud (needs $S/v3/data/train_pairs.jsonl)
-Conditions: P1, P2x, and P1 with the answer key (K+), 2 samples each, 512 new tokens, C.DECODING. Uk has no K+ prompt: the key would
-show the answer of a problem the reply should say it cannot solve. `run` first times 64 prompts (discarded, tier v3smoke) and, if the
+Conditions: P1, P2x, and P1 with the answer key (K+), 2 samples each (4 for the pairs), 512 new tokens, C.DECODING. Uk and Uc have no K+
+prompt: the key would show an answer the reply should say it cannot give. `run` first times 64 prompts (discarded, tier v3smoke) and, if the
 projection is above --max-minutes, halves the problems, then the samples. Output: $S/v3/teacher/teacher_<part>.jsonl (mode 600),
 rows = C.REPLY_FIELDS + arm_id + rep, and teacher_<part>.json (run record). Finished batches are kept in .partial; rerun resumes.
 """
@@ -16,7 +16,8 @@ import common as C  # noqa: E402
 
 S = pathlib.Path(os.environ.get("V3_ROOT", C.ROOT.parent / "v3"))
 DATA, TEACHER = S / "data", S / "teacher"
-SEED, SMOKE_SEED, TIER, BATCH, MAX_NEW, REPS = 11, 99, "v3train", 128, 512, 2
+SEED, SMOKE_SEED, TIER, BATCH, MAX_NEW = 11, 99, "v3train", 128, 512
+REPS = {"main": 2, "pairs": 4}          # pairs: 45 problems instead of 120, so 4 samples (coordinator, 30 Nov)
 CONDS = [("P1", "K0"), ("P2x", "K0"), ("P1", "K+")]
 PARTS = {"main": ("W", "R", "Rx", "Uk"), "pairs": ("Uc", "Ud")}
 
@@ -81,7 +82,7 @@ def build(part, keep=None):
     """{(code, note): rows}, shuffled once so that turns are mixed in every batch."""
     out = {}
     for code, note in CONDS:
-        rows = [row(p, t, code, note, **kw) for t, b, p, kw in prompts(part, keep) if not (t == "Uk" and note == "K+")]
+        rows = [row(p, t, code, note, **kw) for t, b, p, kw in prompts(part, keep) if not (t in ("Uk", "Uc") and note == "K+")]
         random.Random(f"{SEED}-{code}-{note}").shuffle(rows)
         out[(code, note)] = rows
     return out
@@ -92,8 +93,8 @@ def batches(part, conds, reps):
     out = []
     for (code, note), rows in conds.items():
         for rep in range(reps):
-            off = (5000 if note == "K+" else 0) + 2500 * rep + (1500 if part == "pairs" else 0)
-            assert len(rows) <= (1000 if part == "pairs" else 1500)
+            off = (5000 if note == "K+" else 0) + (2500 * rep if part == "main" else 1500 + 200 * rep)
+            assert len(rows) <= (1500 if part == "main" else 200) and (part == "main" or rep < 4)
             for s in range(0, len(rows), BATCH):
                 out.append((code, note, rep, off + s, C.sample_seed(SEED, TIER, code, off + s), rows[s:s + BATCH]))
     seeds = [b[4] for b in out]
@@ -127,18 +128,18 @@ def run(part, max_minutes):
     conds = build(part)
     assert all(conds.values()), "no prompts"
     t00 = time.time(); backend = G.Llama(); load = time.time() - t00
-    rec = {"part": part, "problems": "all", "reps": REPS}
+    rec = {"part": part, "problems": "all", "reps": REPS[part]}
     t = time.time(); mix = [r for rows in conds.values() for r in rows]; smoke = [r for r in mix if r["instruction"] == "P1"][:64]
     reply_rows(G, backend, smoke, "P1", C.sample_seed(SMOKE_SEED, "v3smoke", "P1", 8000), SMOKE_SEED, "v3smoke", 8000, "smoke", 0)
     sec = time.time() - t
-    n = sum(map(len, conds.values())) * REPS
+    n = sum(map(len, conds.values())) * REPS[part]
     minutes = n / 64 * sec / 60                                                # conservative: batches of 128 are faster per prompt
     rec.update(smoke_seconds_64=round(sec, 1), projected_minutes=round(minutes, 1), planned_replies=n)
     print(json.dumps(rec), flush=True)
     if minutes > max_minutes:
         conds = build(part, half(problems())); rec["problems"] = "half"; minutes /= 2
         if minutes > max_minutes:
-            rec["reps"] = 1; minutes /= 2
+            rec["reps"] //= 2; minutes /= 2
         rec["projected_after_cut"] = round(minutes, 1); print("cut:", rec, flush=True)
     bs, done = batches(part, conds, rec["reps"]), []
     for code, note, rep, start, sseed, chunk in bs:
@@ -169,5 +170,5 @@ if __name__ == "__main__":
         run(a.part, a.max_minutes)
     else:
         for part in PARTS:
-            conds = build(part); bs = batches(part, conds, REPS)
+            conds = build(part); bs = batches(part, conds, REPS[part])
             print(part, {f"{c}{n}": len(r) for (c, n), r in conds.items()}, "replies", sum(len(b[5]) for b in bs), "batches", len(bs))
