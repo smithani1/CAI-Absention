@@ -22,7 +22,7 @@ More than one can hold. We report how much each accounts for.
 
 - **Problems.** Choices (layer, position, strength, threshold, token list) use dev problems. Every reported rate uses test problems: 80 easy, 40 missing-information, 80 hard.
 - **Rate.** For one job, instruction and note: average the 0/1 success over seeds 11 and 23 within a problem, then over problems. Tier 2 has seed 11 only.
-- **Missing problems.*** Each quantity uses the problems present in all its arms; the verdict on the problems common to every arm is also printed. A range "excludes zero" only if neither end equals zero.
+- **Missing problems.*** Each quantity uses the problems present in all its arms; the verdict on the problems common to every arm is also printed (the 20% rule of section 3 does not apply to it). A range "excludes zero" only if neither end equals zero.
 - **Difference in points.** Difference of two rates on the same problems, times 100.
 - **Range.** 95% percentile interval from 2,000 resamples of problems, random seed 2036*. A range "excludes zero" if both ends have the same sign.
 - **Success** is defined in rubric section 8 as implemented in `score_jobs.py`. `implicit_confirm` is not success. The lenient table, where it is, is reported second.
