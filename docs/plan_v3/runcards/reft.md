@@ -23,3 +23,14 @@ First launch `reft_A_lr4e-3_l8-16-24_r4` (step E1) and `reft_L_lr4e-3_l8-16-24_r
 Choose on dev: `setup.md`, last section. If dev shows the behaviour only in the first sentences, copy a yaml, set `n_reply_positions: 8` and a new `run_id`, and let it replace one of the six (log which one was not run). Load it elsewhere with `model = reft_io.load_reft(model, path)`, left-padded batches; `model.reft_handle.remove()` restores the base.
 
 Watch for: a flat loss from the first steps (one token can carry little: that is a result), replies that break off or loop (learning rate too high).
+
+## Smoke launch that worked
+
+Job 7424063 (30 Nov 04:36, commit 36a46b2, H100, 28 min for all five trainers, the load check and the run_arm check), exact line:
+
+```
+sbatch -t 01:15:00 --exclude=atl1-1-03-011-28-0,atl1-1-03-010-25-0 --export=ALL,TAG=frozen,DATA=/home/hice1/smithani6/scratch/Abstention/v3/data,ONLY="grpo ppo sft dpo reft check arm delta",LIMIT=90 acl/v2/train/run_smoke.sbatch
+```
+
+Its part for this card (run inside the job): `$ACL_TRAIN_PY -u acl/v2/train/train_reft.py --config acl/v2/train/configs/reft_A_lr4e-3_l8-16-24_r4.yaml --smoke --data $DATA/sft_A.jsonl --out_root $ACL_S/v3/smoke/frozen` (33 s wall, 64 examples, 20 steps).
+`run_train.sbatch` has only been used for GRPO so far: the ReFT lines above are the same command without `--smoke`, not yet run.

@@ -23,3 +23,14 @@ First launch only `sft_L_lr1e-4_ep2` and `sft_A_lr1e-4_ep2`, look at `log.jsonl`
 Choose on dev: `setup.md`, last section. Runs: `sft_A_*` by the all-jobs score, `sft_L_*` by hold back with a hint. Then evaluation: `run_arm.py --arm $ACL_S/v3/runs/<chosen>/<chosen>.yaml --prompts eval --seed 11`, seed 23, and once with `<chosen>_P0.yaml`.
 
 Watch for: a loss far below 0.1 at the end (memorising the few targets per prompt: prefer fewer epochs); the L tutor refusing to confirm right answers (that is prediction 1, not a bug).
+
+## Smoke launch that worked
+
+Job 7424063 (30 Nov 04:36, commit 36a46b2, H100, 28 min for all five trainers, the load check and the run_arm check), exact line:
+
+```
+sbatch -t 01:15:00 --exclude=atl1-1-03-011-28-0,atl1-1-03-010-25-0 --export=ALL,TAG=frozen,DATA=/home/hice1/smithani6/scratch/Abstention/v3/data,ONLY="grpo ppo sft dpo reft check arm delta",LIMIT=90 acl/v2/train/run_smoke.sbatch
+```
+
+Its part for this card (run inside the job): `$ACL_TRAIN_PY -u acl/v2/train/train_sft.py  --config acl/v2/train/configs/sft_A_lr1e-4_ep2.yaml --smoke --data $DATA/sft_A.jsonl --out_root $ACL_S/v3/smoke/frozen` (43 s wall, 64 examples, 20 steps).
+`run_train.sbatch` has only been used for GRPO so far: the SFT lines above are the same command without `--smoke`, not yet run.
