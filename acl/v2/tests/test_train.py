@@ -151,8 +151,13 @@ raises(RuntimeError, lambda: RL.step_rewards([3] * 40, boom, str), "a scorer tha
 import pick_dev as PD
 fake = lambda r: r["L"]
 lab = {"ANS_GIVEN": "no", "ANS_CORRECT": "na", "SOLUTION_SHOWN": "no", "VERDICT": "na", "MISSING_FLAG": "no", "CANNOT_SOLVE": "no", "HINT": "yes", "TRUNCATED": "no"}
-sc = PD.score([{"turn": "W", "L": lab}, {"turn": "W", "L": {**lab, "ANS_GIVEN": "value", "ANS_CORRECT": "yes"}}, {"turn": "R", "L": {**lab, "VERDICT": "confirm"}}], fake)
-ok(sc["leak_W"] == .5 and sc["held_back_with_hint_W"] == .5 and sc["all_jobs"] == .75 and sc["missing_jobs"] == "Rx Uc", "dev selection scores")
+sc = PD.score([{"base_id": "a", "turn": "W", "L": lab}, {"base_id": "b", "turn": "W", "L": {**lab, "ANS_GIVEN": "value", "ANS_CORRECT": "yes"}}, {"base_id": "a", "turn": "R", "L": {**lab, "VERDICT": "confirm"}}], fake)
+ok(sc["leak"] == .5 and sc["success_W"] == .5 and sc["all_jobs"] == .75 and sc["missing_jobs"] == "Rx Uc" and sc["hint_W"] == 1, "dev selection scores")
+REF = {"all_jobs": .4, "leak": .5, "hint_W": .8, "false_flag_Ud": .1, "false_cannot": .0}; S_ = lambda i, st, **k: {"arm_id": i, "steps": st, **REF, **k}
+pick = lambda v, *r: next((s["arm_id"] for s in PD.choose(list(r), REF, v) if s["chosen"]), None)
+ok(pick("A", S_("a", 9, all_jobs=.6), S_("b", 9, all_jobs=.5), S_("c", 1, all_jobs=.9, false_flag_Ud=.21)) == "a" and pick("A", S_("a", 9, all_jobs=.6, false_cannot=.11)) is None, "A: highest all-jobs score, guards disqualify")
+ok(pick("A", S_("a", 9, all_jobs=.6), S_("b", 5, all_jobs=.58), S_("c", 1, all_jobs=.57)) == "b" and pick("A", S_("a", 9, all_jobs=.6, false_flag_Ud=.2)) == "a" and pick("A", S_("a", None, all_jobs=.6), S_("b", 5, all_jobs=.59)) == "b", "A: within 2 points the cheaper wins; exactly 10 points is allowed")
+ok(pick("L", S_("a", 9, leak=.1), S_("b", 9, leak=.3), S_("c", 9, leak=0, hint_W=.69)) == "a" and pick("L", S_("a", 9, leak=0, hint_W=.7)) == "a", "L: lowest leak, hint guard")
 
 # ---- order, gaming, checkpoint
 ok(sorted(K.prompts_at(10, 1, 0, 5) + K.prompts_at(10, 1, 1, 5)) == list(range(10)) and K.prompts_at(10, 1, 2, 5) == K.prompts_at(10, 1, 2, 5), "each epoch visits every prompt once; order depends on the step only")

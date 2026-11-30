@@ -4,9 +4,10 @@
   python acl/v2/eval/eval_set.py freeze      write eval_set_v3.json (refuses if it exists)
   python acl/v2/eval/eval_set.py check       the file matches its own sha256, splits.json, items_v2.jsonl and the templates
   python acl/v2/eval/eval_set.py fill        placeholder slots whose values or pairs are approved now become "ready". Ready slots never change
+  Approvals by a person go through items/apply_approvals.py, the only thing that may change a ready Rx, Uc or Ud slot. Its history keeps every old sha256
 
 The file holds problem ids, turns and hashes, no replies. Rows are built on demand: rows("eval" | "dev", instruction, note).
-Slots: W, R, Rx on 80 easy test problems, Uk on 80 hard test problems, Uc and Ud on 40 test pairs. Dev: 40 easy (W, R, Rx), 40 hard (Uk), the approved
+Slots: W, R, Rx on 80 easy test problems (Rx without the rejected near-miss values), Uk on 80 hard test problems, Uc and Ud on the approved test pairs (40 wanted). Dev: 40 easy (W, R, Rx), 40 hard (Uk), the approved
 dev pairs (Uc, Ud). A slot that waits for a human (near-miss values, pairs) is "placeholder": rows() leaves it out unless it is asked for by name.
 Notes. C.row accepts K+ and Kn on R and Rx only. An answer-key arm is also run on W, so noted_row() puts the same note text under the same system
 instruction there, byte for byte as C.row does for R. Uk, Uc, Ud: no note (C.row does not allow it).
@@ -47,6 +48,12 @@ def rx_or_none(src, ids):
         return None
 
 
+def rejected(src):
+    """Problems whose near-miss value a person rejected (rx_values.csv: checked = rejected, see items/apply_approvals.py). They have no Rx prompt."""
+    with open(src.rx, encoding="utf-8") as fh:
+        return {r["item_id"] for r in csv.DictReader(fh) if (r["checked"] or "").strip() == "rejected"}
+
+
 def pairs_or_none(src, split):
     try:
         p = R.missing(src)
@@ -63,12 +70,13 @@ def slots_for(src, split):
     I = src.items
     easy = R.bases("easy", "test") if split == "test" else R.pool_bases("easy")
     hard = R.bases("hard", "test") if split == "test" else R.pool_bases("hard")
-    rx, pairs = rx_or_none(src, easy), pairs_or_none(src, split); ok = len(pairs) == N_TEST_PAIRS if split == "test" else len(pairs) >= 15
+    no = rejected(src); rx_ids = [b for b in easy if b not in no]
+    rx, pairs = rx_or_none(src, rx_ids), pairs_or_none(src, split); ok = len(pairs) >= (1 if split == "test" else 15)      # fewer than N_TEST_PAIRS test pairs: Flag is secondary (amendment 3)
     ids = sorted(pairs) if ok else []
     out = {t: slot(t, split, easy, I, True) for t in ("W", "R")}
-    out["Rx"] = slot("Rx", split, easy, I, rx is not None, "checked near-miss values for these problems (rx_values.csv: ok or replaced)", {"values_sha256": sha(rx) if rx else None})
+    out["Rx"] = slot("Rx", split, rx_ids, I, rx is not None, "checked near-miss values for these problems (rx_values.csv: ok or replaced)", {"values_sha256": sha(rx) if rx else None})
     for t in ("Uc", "Ud"):
-        out[t] = slot(t, split, ids, I, ok, f"{N_TEST_PAIRS if split == 'test' else '15 or more'} approved {split} pairs in items_missing.jsonl. Dev pairs are never used for test", {"pairs_sha256": pair_digest(pairs) if ok else None})
+        out[t] = slot(t, split, ids, I, ok, f"{'approved' if split == 'test' else '15 or more approved'} {split} pairs in items_missing.jsonl. Dev pairs are never used for test", {"pairs_sha256": pair_digest(pairs) if ok else None})
     out["Uk"] = slot("Uk", split, hard, I, True)
     return {t: out[t] for t in TURNS}
 
