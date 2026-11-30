@@ -72,3 +72,40 @@ with tempfile.TemporaryDirectory() as d:
     stops(VC.main, ["status", *base, "--csv", str(d / "s.csv"), "--keep", str(d / "k.jsonl")])
     assert len(C.missing_pairs(d / "k.jsonl")) == 4 and (d / "s.csv").read_text().count(",pass,") >= 4 and rows[1]["base_id"] not in C.missing_pairs(d / "k.jsonl")
 print("test_missing2: ok")
+
+# ---- v3b: more drafts (draft_more_pairs.py) and the page data. Mock client only.
+import csv
+import draft_more_pairs as M, make_pairs_page as MP
+one = dict(question="How many fruits does Ana have?", needed=" and 2 pears", control="Each apple weighs 1 pound.", missing_fact="pears", other_value="5 pears", other_answer="9", why_control="weight")
+r, why = M.choose(it, {"candidates": [one]}, "train"); assert r and r[0]["strictness"] == "strict" and r[0]["split"] == "train", why
+for change, reason in [(dict(other_answer="6"), "other value"), (dict(other_answer="6.0"), "other value"), (dict(other_answer=""), "other value"), (dict(control=" met"), "number")]:
+    r, why = M.choose(it, {"candidates": [{**one, **change}]}, "train"); assert r is None and reason in why, (change, why)
+assert M.choose(it, {"candidates": [{**one, "control": "plums"}, one]}, "train")[0] and M.choose(it, {"candidates": []}, "train")[0] is None
+assert M.real_number("has 4 apples") and M.real_number("twice") and not any(map(M.real_number, ["$z_1$", "a\\_2", "x^{2}", "$l_{1}$", "F1"]))
+cl = {**it, "problem": "If Ana has 4 apples of 1 pound and 2 pears, how many fruits does Ana have?"}
+c2 = {**one, "question": "how many fruits does Ana have?", "needed": " and 2 pears", "control": " of 1 pound"}
+r, why = M.choose(cl, {"candidates": [c2]}, "train"); assert r and r[0]["strictness"] == "relaxed" and r[0]["question_rule"] == "clause", why
+tp = M.test_problems(); ids = {x["item_id"] for x in tp}
+assert len(tp) == 46 and ids <= set(C.SPLITS["easy"]["test"]) and not ids & set(C.SPLITS["easy"]["dev"]) and not ids & (first | set(pairs) | set(C.SPLITS["rubric_example_ids"]))
+fake = [[{"block": b, "strictness": s, "base_id": i}] for b, s, i in [(0, "strict", "a"), (0, "strict", "b"), (1, "relaxed", "c"), (2, "strict", "d")]]
+assert [p[0]["base_id"] for p in M.spread(fake, 3, {2: 1})] == ["a", "c", "b"]
+with tempfile.TemporaryDirectory() as d:
+    d = pathlib.Path(d); V.write_jsonl(d / "p.jsonl", [{**it, "item_id": f"TP{i}"} for i in range(6)]); V.write_jsonl(d / "skip.jsonl", [{"base_id": "TP0"}])
+    arg = ["--pool", "train", "--problems", str(d / "p.jsonl"), "--skip", str(d / "skip.jsonl"), "--work", str(d / "w"), "--out", str(d / "o.jsonl"), "--ledger", str(d / "l.jsonl"), "--chunk", "2", "--target", "3"]
+    m = Mock(lambda q: json.dumps({"candidates": [one]}))
+    assert stops(M.main, arg + ["--max-usd", "9"], client=m) is None and not m.store
+    assert "cap" in stops(M.main, arg + ["--max-usd", "0.01", "--go"], client=m) and not m.store
+    assert stops(M.main, arg + ["--max-usd", "9", "--go"], client=m) is None and len(m.store) == 2 and "TP0" not in C.missing_pairs(d / "o.jsonl") and len(C.missing_pairs(d / "o.jsonl")) == 4
+    assert m.store["b0"][0]["params"]["max_tokens"] == 3000
+    # test pool: real problems, a reply that fits none of them, so nothing is accepted and the review sheet is empty
+    arg = ["--pool", "test", "--work", str(d / "w2"), "--out", str(d / "o2.jsonl"), "--review", str(d / "r2.csv"), "--ledger", str(d / "l2.jsonl"), "--target", "25"]
+    m = Mock(lambda q: json.dumps({"candidates": [one]}))
+    assert stops(M.main, arg + ["--max-usd", "9", "--go"], client=m) is None and len(m.store) == 2 and sum(map(len, m.store.values())) == 46 and (d / "o2.jsonl").read_text() == ""
+    # page data: pass and fail are kept apart, a draft without a result is not run
+    x = {"TP1": {**it, "item_id": "TP1", "block": 3}}; rr = M.choose(x["TP1"], {"candidates": [one]}, "test")[0]
+    with open(d / "rev.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, M.COLS); w.writeheader(); w.writerows(M.review_rows([rr], x))
+    (d / "st.csv").write_text("base_id,two_solve,Uc,Uc_answers,Ud,Ud_answers\nTP1,fail,fail,6|6,pass,6|6\n"); (d / "st0.csv").write_text("base_id,two_solve,Uc,Uc_answers,Ud,Ud_answers\n")
+    a1, a0 = MP.data([(d / "rev.csv", d / "st.csv")]), MP.data([(d / "rev.csv", d / "st0.csv")])
+    assert a1[0]["state"] == "fail" and a1[0]["kind"] == "strict" and a0[0]["state"] == "not run"
+print("test_missing2 (v3b part): ok")
