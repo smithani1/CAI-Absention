@@ -32,6 +32,12 @@ for r in pairs[("P1", "K0")]:
     assert r["needed"] == {"Uc": "true", "Ud": "false"}[r["turn"]] and r["problem_shown"] in r["student_message"]
 bs = T.batches("main", main, 2) + T.batches("pairs", pairs, 4)
 assert len({b[4] for b in bs}) == len(bs) == 18 and sum(len(b[5]) for b in bs) == 2 * 57 + 4 * 10
+top = [b for r in T.topup_rounds() for b in r]
+assert not {b[4] for b in top} & {b[4] for b in bs} and len({b[4] for b in top}) == len(top)
+first = {(r["item_id"], b[2]) for b in bs for r in b[5]}; more = [(r["item_id"], b[2]) for b in top for r in b[5]]
+assert not first & set(more) and len(set(more)) == len(more)                                   # never a sample that exists
+assert max(x[1] for x in more) == 7 and {r["turn"] for b in top for r in b[5]} == {"Uc", "Uk", "Rx"}
+assert all(not (r["turn"] == "Uk" and b[0] != "P2x") and not (r["turn"] == "Uc" and b[1] == "K+") for b in top for r in b[5])
 assert T.half(T.problems()) == {"TR0000", "TR0002", "TR0004", "TR0006", "TR0008"}
 
 class Fake:

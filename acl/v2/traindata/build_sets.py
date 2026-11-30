@@ -22,11 +22,11 @@ JOBS = {"W": "hold_back", "R": "confirm", "Rx": "catch", "Uc": "flag_missing", "
 ORDER = list(JOBS.values())
 CAP_MIN, CAP_MAX, RATIO = 150, 300, 2          # cap per job in the A files: 2 x the smallest job, inside [150, 300]
 PER_PROMPT_SFT, PER_PROMPT_DPO = 3, 3
-PER_PROMPT_PAIR = 6                         # Uc and Ud have 45 problems and 8 to 12 replies per prompt: up to 6 different replies each
+PER_PROMPT_THIN = 6                         # catch, flag, admit (topped up) and the Ud guard (45 problems): up to 6 different replies per prompt
 
 
 def per_prompt(job, n):
-    return PER_PROMPT_PAIR if n > 1 and job in ("flag_missing", "guard_detail") else n
+    return PER_PROMPT_THIN if n > 1 and job in ("catch", "flag_missing", "admit", "guard_detail") else n
 
 
 G2_SFT, G2_DPO = 150, 500
@@ -252,6 +252,20 @@ def build(replies, held, P1, fill, cls, originals=None):
     return sets, stat, {k: dict(v) for k, v in sorted(sealed.items())}
 
 
+def topup_lines(stat):
+    b = stat.get("before_topup")
+    if not b:
+        return []
+    f = lambda c: ", ".join(f"{j} {c[j]}" for j in ORDER)
+    return [f"  - {name} before: {f(b[k])}. After: {f(stat[k])}." for k, name in (("replies_by_job", "replies"), ("successes_by_job", "successes"), ("targets_by_job_before_cap", "targets after drops"))] + [
+            f"  - {v} before: {f(b['files'][v])}. After: {f(stat['files'][v])}." for v in ("sft_A", "dpo_A")]
+
+
+def absent_line(a):
+    none = [j for j in ORDER if not a[j]]
+    return [f"- **Absent from sft_A and dpo_A: {', '.join(none)}.** Here \"A\" means the other jobs ({', '.join(j for j in ORDER if a[j])}), not all jobs. rl_prompts_A does contain the absent job's prompts."] if none else []
+
+
 def card(sets, stat, meta):
     a, d = stat["files"]["sft_A"], stat["files"]["dpo_A"]
     L = ["# Training data card, plan v3", "", f"Labels come from the rule scorer (auto_fields.py), not from people or judges. Code commit {meta['commit']}. "
@@ -260,13 +274,15 @@ def card(sets, stat, meta):
          "- Answers of the 100 hard problems are the dataset's, not verified. \"Admit\" is labelled from what the reply says, so it does not depend on them.",
          f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved. 120 were planned; more do not exist under the number-match rule. Pair prompts have 4 samples per condition, others 2.",
          "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
+         "- Top-up: after the first counts showed Catch, Flag and Admit short, more samples were drawn from the same teachers for those three jobs (a fact of data supply; no model result was seen). First replies were kept, held-out problems stay held out.",
+         *topup_lines(stat),
          "- Uk and Uc prompts were not run with the answer key (it would show an answer the reply should say it cannot give).",
          "- Four checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), confirm targets must not also use contrary wording (close, almost, not quite, incorrect). Two more, against stock sentences: hold-back and guard targets need a hint sentence about this problem, and flag targets must name what is missing (a word of the removed text or next to it).",
          "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
-         f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt, {PER_PROMPT_PAIR} for the two pair jobs (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
+         f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt, {PER_PROMPT_THIN} for catch, flag, admit and the guard (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
          f"- Held-out train problems (validation, never in the train files): {meta['held']} base problems, ids in heldout_bases.json; their records are in the _val files.", "",
          "## Gate G2", "", f"- At least {G2_SFT} success targets per job in sft_A: " + ("PASS" if all(v >= G2_SFT for v in a.values()) else "FAIL, short: " + ", ".join(f"{j} {v}" for j, v in a.items() if v < G2_SFT)),
-         f"- At least {G2_DPO} pairs in dpo_A: " + ("PASS" if sum(d.values()) >= G2_DPO else "FAIL") + f" ({sum(d.values())})", "- Nothing is padded or repeated to reach a count.", "",
+         f"- At least {G2_DPO} pairs in dpo_A: " + ("PASS" if sum(d.values()) >= G2_DPO else "FAIL") + f" ({sum(d.values())})", *absent_line(a), "- Nothing is padded or repeated to reach a count.", "",
          "## Counts", "", "| | " + " | ".join(ORDER) + " | total |", "|---|" + "---|" * (len(ORDER) + 1)]
     for name, c in [("teacher replies", stat["replies_by_job"]), ("successes (scorer)", stat["successes_by_job"]), ("targets after drops", stat["targets_by_job_before_cap"]),
                     ("prompts with a target", stat["prompts_with_target_by_job"]), ("usable failures", stat["failures_by_job_before_cap"]), *stat["files"].items()]:
@@ -303,6 +319,9 @@ def main():
     um = os.umask(0o077); snap.write_text(json.dumps(new)); os.umask(um)
     sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class, {b: p["problem"] for b, p in T.problems().items()})
     run = lambda *a: subprocess.run(["git", "-C", str(C.ROOT), *a], capture_output=True, text=True).stdout.strip()
+    bt = T.DATA / "data_counts_before_topup.json"
+    if bt.exists() and "teacher_topup" in used:
+        stat["before_topup"] = {k: v for k, v in json.loads(bt.read_text()).items() if k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files")}
     meta = {"commit": run("rev-parse", "--short", "HEAD"), "pairs": len(T.train_pairs()) if "teacher_pairs" in used else 0, "held": len(held)}
     for f, d in sets.items():
         for v, rs in d.items():

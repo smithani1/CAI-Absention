@@ -15,5 +15,5 @@ model_env
 cd "${ACL_ROOT:-$SLURM_SUBMIT_DIR}"
 hostname; nvidia-smi -L
 start=$(date +%s)
-$ACL_PY -u acl/v2/traindata/teacher.py run --part ${PART:?}
+$ACL_PY -u acl/v2/traindata/teacher.py run --part ${PART:?} ${EXTRA:-}
 echo "job wall seconds: $(( $(date +%s) - start ))"

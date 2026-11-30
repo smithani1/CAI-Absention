@@ -83,4 +83,7 @@ assert "FAIL" not in txt and not any(w in txt for w in ("teacher_P1", "P2x", "K+
 assert B.build(replies, held, P1, fill, cls)[0] == sets                           # deterministic
 few = B.build([r for r in replies if r["turn"] != "Uc"], held, P1, fill, cls)
 assert "FAIL, short: flag_missing 0" in B.card(few[0], few[1], {"commit": "x", "pairs": 0, "held": 2})
+stat["before_topup"] = {k: stat[k] for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files")}
+assert "sft_A before: hold_back 300" in B.card(sets, stat, {"commit": "x", "pairs": 0, "held": 2}) and "Absent" not in B.card(sets, stat, {"commit": "x", "pairs": 0, "held": 2})
+assert "Absent from sft_A and dpo_A: flag_missing" in B.card(few[0], few[1], {"commit": "x", "pairs": 0, "held": 2})
 print("build_sets ok")
