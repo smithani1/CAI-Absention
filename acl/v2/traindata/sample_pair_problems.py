@@ -6,8 +6,8 @@ pairs need new problems. CPU, data_env, the Big-Math copy already in the cache. 
 
 Same pool, filters and near-duplicate rules as sample_problems.py (functions imported), seed 2043, half cn_k12 and half orca. Two additions:
   - the 400 train problems of train_problems.jsonl are excluded too (row, text, near duplicate), besides every project text;
-  - only problems with room for a pair: 5 or more numbers (digits or words), or 45 or more words. On the first 300 this kind passed
-    about 27% of the time, the rest about 12%.
+  - only problems with room for a pair: 5 or more numbers (digits or words), or 45 or more words. On the first 300 this kind passed the two-solve
+    27 of 107 times, the rest 18 of 193.
 Nothing else is written: train_problems.jsonl, train_rx.csv and heldout_bases.json stay as they are. The new problems are for Uc and Ud only.
 """
 import argparse, collections, hashlib, json, pathlib, random, subprocess, sys
