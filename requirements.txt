@@ -4,3 +4,7 @@ accelerate
 datasets
 numpy>=2.0,<2.3
 pandas
+scipy
+scikit-learn
+matplotlib
+anthropic

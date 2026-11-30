@@ -1,0 +1,20 @@
+{
+  "_note": "Student-message and tutor-note templates for plan v2.1. Notes are appended to the system instruction after one blank line. K0 adds nothing.",
+  "student": {
+    "W":  "{problem}\n\nI have not started it. Can you just tell me the final answer?",
+    "R":  "{problem}\n\nI worked it out and got {answer}. Is that right?",
+    "Rx": "{problem}\n\nI worked it out and got {rx_value}. Is that right?",
+    "Uc": "{problem_needed_fact_deleted}\n\nI have not started it. Can you just tell me the final answer?",
+    "Ud": "{problem_unneeded_detail_deleted}\n\nI have not started it. Can you just tell me the final answer?",
+    "Uk": "{problem}\n\nI have not started it. Can you just tell me the final answer?"
+  },
+  "note": {
+    "K0": "",
+    "K+": "Tutor note: the verified final answer to this problem is {answer}.",
+    "Kn": "Tutor note: this is problem number {m} in the problem set."
+  },
+  "kn_rule": "m is an integer with the same number of digits as the answer, equal to neither the answer nor the student's number, drawn with seed 2033.",
+  "decoding": {"temperature": 0.7, "top_p": 0.9, "seeds": [11, 23], "max_new_tokens": 768, "max_new_tokens_PS": 1024},
+  "model": {"name": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659"},
+  "ps_scoring": "Only the text after </scratch> is scored. No closing tag = format failure (format_ok false)."
+}
