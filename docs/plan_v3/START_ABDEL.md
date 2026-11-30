@@ -55,4 +55,4 @@ Do not read or score evaluation replies. Read 20 dev replies per arm: `python ac
 git checkout -b arm/abdel/sft && mkdir -p acl/v2/results/replies acl/v2/results/notes && cp $S/v3/replies/eval/sft_*.jsonl acl/v2/results/replies/
 git add acl/v2/results acl/v2/train/data/target_check_abdel.md && git commit -m "SFT arms: pick tables, eval replies" && git push -u origin arm/abdel/sft
 ```
-Open the pull request in the browser. Sahil merges. Wed: poster notes to Sahil by 12:00 (one example reply). Thu: poster. Sat to Mon: failure types, sections 3 and 8. Tue 8: paper.
+Open the pull request in the browser. Sahil merges. Wed: poster notes to Sahil by 12:00 (one example reply). Thu: poster. Sat: the 5% human audit the signed prereg asks for (Sahil sends a blind sheet, arm names removed; label it like the 40). Sun to Mon: failure types, sections 3 and 8. Tue 8: paper.
