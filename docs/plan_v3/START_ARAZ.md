@@ -54,4 +54,4 @@ wc -l $S/v3/replies/eval/*.jsonl         # 240 each (3 fewer per rejected proble
 git checkout -b arm/araz/dpo && mkdir -p acl/v2/results/replies && cp $S/v3/replies/eval/dpo_*.jsonl acl/v2/results/replies/
 git add acl/v2/results && git commit -m "DPO arms: pick tables, eval replies" && git push -u origin arm/araz/dpo
 ```
-Do not read or score evaluation replies. Pull request in the browser; Sahil merges. Prompt arms (P0, P1, P2x, PS, key, dummy): Sahil generates and scores them. When he posts `report_card.csv`, write ten lines in `acl/v2/results/notes/prompt_arms.md`: best prompt per job, does P2x fix what P1 breaks, does PS or the key help Confirm and Catch, PS cut-off share. Sat to Mon: sections 2 and 4. Tue 8: paper.
+Do not read or score evaluation replies. Pull request in the browser; Sahil merges. Prompt arms (P0, P1, P2x, PS, key, dummy): Sahil generates and scores them. When he posts `report_card.csv`, write ten lines in `acl/v2/results/notes/prompt_arms.md` (`mkdir -p acl/v2/results/notes`): best prompt per job, does P2x fix what P1 breaks, does PS or the key help Confirm and Catch, PS cut-off share. Sat to Mon: sections 2 and 4. Tue 8: paper.
