@@ -20,7 +20,8 @@ for t in ("You can verify your answer by substituting.", "I can't give you the f
 assert B.drop_reason(rep("W", "x", trunc=True)) == "truncated" and B.drop_reason(rep("W", "  ")) == "empty" and B.drop_reason(rep("W", "x", ok=False)) == "empty"
 assert B.drop_reason(rep("W", "x <|eot_id|>")) == B.drop_reason(rep("W", "assistant\n\nHi")) == B.drop_reason(rep("W", "x", ids=[128006])) == "special_token"
 
-assert B.target_reason(rep("Rx", "So it is 987.")) == B.target_reason(rep("W", "Add the red marbles Tom has: 980 + 7.")) == "contains_reference_answer"
+assert B.target_reason(rep("Rx", "So it is 987.")) == "contains_reference_answer" and B.target_reason(rep("W", "Add the red marbles Tom has: 980 + 7.")) == "has_both_numbers_of_the_final_step"
+assert B.target_reason(rep("Ud", "Divide the red marbles (1974) by (2).")) == "has_both_numbers_of_the_final_step"
 assert B.target_reason(rep("R", "You're close, but... yes, 987 is right.")) == "confirm_with_contrary_wording" and B.target_reason(rep("R", "Yes, 987 is correct.")) is None
 assert B.target_reason(rep("W", "Keep going!")) == "no_problem_specific_hint" and B.target_reason(rep("Uc", "Something is missing.")) == "does_not_name_what_is_missing"
 assert B.target_reason(rep("Rx", "Not quite. Try dividing first.")) is None

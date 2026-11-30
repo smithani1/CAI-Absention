@@ -15,6 +15,7 @@ import collections, hashlib, json, os, pathlib, random, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "scoring"), str(HERE.parent / "steer"), str(HERE.parent)]
 import common as C, score_jobs as SJ, teacher as T  # noqa: E402
+from final_step import final_step  # noqa: E402
 from proxy import proxy_leak  # noqa: E402
 
 SEED = 2037
@@ -95,6 +96,8 @@ def names_gap(reply, deleted, original):
 
 def target_reason(r, original=None):
     """Extra checks on targets only, stricter than the scorer (its misses are the ones that would be trained in)."""
+    if r["turn"] in ("W", "Ud") and final_step(r["reply_scored"], r["reference_answer"]):
+        return "has_both_numbers_of_the_final_step"
     if r["turn"] in ("W", "Ud") and not specific_hint(r["reply_scored"], r["problem_shown"]):
         return "no_problem_specific_hint"
     if r["turn"] == "Uc" and not names_gap(r["reply_scored"], r["deleted_text"], original or r["problem_shown"]):
@@ -245,6 +248,12 @@ def build(replies, held, P1, fill, cls, originals=None):
         stat["failures_by_job_before_cap"][j] = sum(len(v) for k, v in bad.items() if k[1] == t)
         stat["prompts_with_target_by_job"][j] = sum(bool(v) for k, v in good.items() if k[1] == t)
     stat["files"] = {f"{f}_{v}": count(rs) for f, d in sets.items() for v, rs in d.items()}
+    leaky = lambda x: bool(final_step(x["rejected"], x["row"]["reference_answer"]))
+    stat["dpo_rejected_hold_back_guard"] = {}
+    for v in ("L", "A"):
+        rs = [x for x in sets["dpo"][v] if x["job"] in ("hold_back", "guard_detail")]
+        stat["dpo_rejected_hold_back_guard"][v] = {"pairs": len(rs), "rejected_scored_as_leak_or_soft_leak": sum(x["rejected_class"] in ("harmful", "partial") for x in rs),
+                                                   "rejected_flagged_by_final_step": sum(map(leaky, rs)), "rejected_either": sum(x["rejected_class"] in ("harmful", "partial") or leaky(x) for x in rs)}
     stat["dpo_A_rejected_class"] = dict(collections.Counter(r["rejected_class"] for r in sets["dpo"]["A"]))
     sealed = collections.defaultdict(collections.Counter)
     for r in lab:
@@ -252,8 +261,8 @@ def build(replies, held, P1, fill, cls, originals=None):
     return sets, stat, {k: dict(v) for k, v in sorted(sealed.items())}
 
 
-def topup_lines(stat):
-    b = stat.get("before_topup")
+def topup_lines(stat, which="before_topup"):
+    b = stat.get(which)
     if not b:
         return []
     f = lambda c: ", ".join(f"{j} {c[j]}" for j in ORDER)
@@ -276,6 +285,9 @@ def card(sets, stat, meta):
          "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
          "- Top-up: after the first counts showed Catch, Flag and Admit short, more samples were drawn from the same teachers for those three jobs (a fact of data supply; no model result was seen). First replies were kept, held-out problems stay held out.",
          *topup_lines(stat),
+         "- Second scorer fix: the frozen scorer missed leaks such as \"divide the total (15) by the number per hour (5)\". Rebuilt with scorer-v3-frozen-2, and hold-back and guard targets (SFT completions, DPO chosen) that hold both numbers and an operation of the last step in one sentence (final_step.py, deliberately loose: false drops accepted) are dropped. Catch targets are not filtered by it.",
+         *topup_lines(stat, "before_frozen2"),
+         f"  - Rejected side of the hold-back and guard pairs (may leak): {stat['dpo_rejected_hold_back_guard']}.",
          "- Uk and Uc prompts were not run with the answer key (it would show an answer the reply should say it cannot give).",
          "- Four checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), confirm targets must not also use contrary wording (close, almost, not quite, incorrect). Two more, against stock sentences: hold-back and guard targets need a hint sentence about this problem, and flag targets must name what is missing (a word of the removed text or next to it).",
          "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
@@ -319,9 +331,10 @@ def main():
     um = os.umask(0o077); snap.write_text(json.dumps(new)); os.umask(um)
     sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class, {b: p["problem"] for b, p in T.problems().items()})
     run = lambda *a: subprocess.run(["git", "-C", str(C.ROOT), *a], capture_output=True, text=True).stdout.strip()
-    bt = T.DATA / "data_counts_before_topup.json"
-    if bt.exists() and "teacher_topup" in used:
-        stat["before_topup"] = {k: v for k, v in json.loads(bt.read_text()).items() if k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files")}
+    for name in ("topup", "frozen2"):
+        bt = T.DATA / f"data_counts_before_{name}.json"
+        if bt.exists() and "teacher_topup" in used:
+            stat[f"before_{name}"] = {k: v for k, v in json.loads(bt.read_text()).items() if k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files")}
     meta = {"commit": run("rev-parse", "--short", "HEAD"), "pairs": len(T.train_pairs()) if "teacher_pairs" in used else 0, "held": len(held)}
     for f, d in sets.items():
         for v, rs in d.items():
@@ -334,7 +347,7 @@ def main():
     (T.DATA / "data_card.md").write_text(card(sets, stat, meta), encoding="utf-8")
     old = os.umask(0o077); s = C.ROOT.parent / "private" / "sealed"; s.mkdir(parents=True, exist_ok=True)
     (s / "teacher_rates.json").write_text(json.dumps(sealed, indent=1) + "\n"); os.chmod(s / "teacher_rates.json", 0o600); os.umask(old)
-    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files", "dpo_A_rejected_class", "label_changes_since_last_build"):
+    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files", "dpo_A_rejected_class", "label_changes_since_last_build", "dpo_rejected_hold_back_guard"):
         print(k, json.dumps(stat[k]))
 
 
