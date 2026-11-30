@@ -20,6 +20,7 @@ Run from the repository root:
 pip install -r requirements.txt
 python acl/v2/check_layout.py                    # prints: layout ok
 python acl/v2/tests/test_score_jobs.py           # 35 rubric examples score to the stated outcomes
+python acl/v2/tests/test_common.py               # prompt strings, hashes, seeds
 python acl/v2/tests/test_sheets_agreement.py     # sheets, keys, agreement and gold on synthetic data
 ```
 
@@ -42,6 +43,7 @@ The tests need only the Python standard library. No GPU, no model, no API key.
 | `labels/make_label_html.py`, `label_template.html` | Labelling pages. `make_sheets.py` builds `shared40/label_<name>.html` and `calib10/label.html`; `label_practice.html` is the 35 rubric examples with a check button | Ready, tested on synthetic data |
 | `labels/agreement.py` | Kappa, raw agreement, AC1, ranges, gate, gold labels | Ready, tested on synthetic data |
 | `judges/run_judge.py` | One runner for Claude, Qwen and Astra | To do (S24) |
+| `common.py` | Prompt rows and hashes, decoding, seeds, dummy-note numbers, reply schema. Frozen once generation starts | Tested (`tests/test_common.py`) |
 | `paper/prereg_v2.md` | Predictions and decision rules | To do (S21), before any scoring |
 | `gen/`, `vectors/`, `steer/`, `results/` | Outputs | Empty |
 

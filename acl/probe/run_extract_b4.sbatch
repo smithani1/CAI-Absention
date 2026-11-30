@@ -6,10 +6,11 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=96G
 #SBATCH -t 00:30:00
-#SBATCH -o /home/hice1/smithani6/scratch/Abstention/states/logs/b4-%j.out
+#SBATCH -o slurm-b4-%j.out
 # PAID GPU RUN: needs Sahil's approval with the exact pass count.
 set -euo pipefail
-source ~/scratch/acl_env.sh && model_env
-cd /storage/ice1/0/7/smithani6/Abstention/wt-b4
+ACL_ROOT=${ACL_ROOT:-$SLURM_SUBMIT_DIR}   # repository root: submit from there, or export ACL_ROOT
+source "${ACL_ENV:-$HOME/scratch/acl_env.sh}" && model_env
+cd "$ACL_ROOT"
 hostname; nvidia-smi -L; git rev-parse HEAD
 $ACL_PY -u acl/probe/extract_states_b4.py ${ARGS:-}

@@ -6,7 +6,7 @@
 #SBATCH --mem=64G
 #SBATCH -t 03:00:00
 #SBATCH --exclude=atl1-1-03-011-28-0
-#SBATCH -o /home/hice1/smithani6/scratch/Abstention/states/logs/az2-%j.out
+#SBATCH -o slurm-az2-%j.out
 # AZ2 reply generation (acl/gen/generate_batch.py). Submit from anywhere; ARGS go to the script.
 #   sbatch --export=ALL,ARGS="--seed 11" acl/gen/run_gen.sbatch                       # full seed-11 run
 #   sbatch --export=ALL,ARGS="--check" acl/gen/run_gen.sbatch                         # batched-vs-unbatched check
@@ -17,8 +17,9 @@
 # it exits at once on the broken node; resubmit if that happens.
 set -euo pipefail
 if [[ "$(hostname -s)" == atl1-1-03-011-28-0 ]]; then echo "BAD NODE $(hostname -s): resubmit"; exit 3; fi
-source ~/scratch/acl_env.sh && model_env
-cd /storage/ice1/0/7/smithani6/Abstention/wt-AZ2-gen
+ACL_ROOT=${ACL_ROOT:-$SLURM_SUBMIT_DIR}   # repository root: submit from there, or export ACL_ROOT
+source "${ACL_ENV:-$HOME/scratch/acl_env.sh}" && model_env
+cd "$ACL_ROOT"
 hostname; nvidia-smi -L; date
 start=$(date +%s)
 $ACL_PY -u acl/gen/generate_batch.py ${ARGS:-}
