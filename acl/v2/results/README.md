@@ -11,9 +11,9 @@
 
 `behaviour.py` and `handoffs.py` open no scored or reply file until all of this holds. No switch turns it off.
 
-- `paper/prereg_v2.md` is committed, unchanged and signed: exactly one line `Signed: Sahil <Name> YYYY-MM-DD` outside code fences, and no draft or not-signed status. `--prereg-commit` names a commit in this history that holds exactly that file. After an amendment, pass the amended commit.
-- `labels/shared40/human_sahil.csv`, `human_abdel.csv` and `human_araz.csv` are committed, each with the same 40 replies, all eight fields filled, and no two alike.
-- The code and the splits (`CODE` in `behaviour.py`) are committed. Files are compared by blob hash, and `GIT_*` variables are ignored.
+- `paper/prereg_v2.md` is committed, unchanged and signed: exactly one line `Signed: Sahil <Name> YYYY-MM-DD` outside code fences, with a real name and a date not in the future, and no Status line that says not or draft. `--prereg-commit` names a commit in this history that holds exactly that file. After an amendment, pass the amended commit.
+- `labels/shared40/human_sahil.csv`, `human_abdel.csv` and `human_araz.csv` are committed, each with the same 40 replies, all eight fields filled, no illegal combination, and no two alike.
+- The code and the splits (`CODE` in `behaviour.py`) are committed. Files are compared by the blob hash of the raw bytes, and `GIT_*` variables are ignored.
 
 `behaviour.py` also refuses partial data: every planned cell must have both seeds of every test problem, scored or a format failure. Only tier 3 (hard) may be absent, and that is printed.
 
@@ -27,7 +27,7 @@ $ACL_PY acl/v2/results/behaviour.py --prereg-commit HASH --replies R_s11.jsonl -
 $ACL_PY acl/v2/results/figures.py
 ```
 
-- `SCORED.csv`: `judges/majority.py score`. If Qwen did not pass, `main` has no Qwen: add `with_qwen=` instead. With neither, every table, verdict and the summary say `QWEN CHECK NOT RUN`.
+- `SCORED.csv`: `judges/majority.py score`. If Qwen did not pass, `main` has no Qwen: add `with_qwen=` instead. With neither, or with a copy of `main`, every table, verdict and the summary say `QWEN CHECK NOT RUN`.
 - `--withheld`: a field below 0.60 in the audit (AB26). `--not-validated`: a field not testable for judges.
 - `--old`: the first run's scored rows with `note` set to `K-` (its no-key note) or `K+`. Everything from it is marked PRELIMINARY and has no verdict.
 
@@ -36,8 +36,8 @@ $ACL_PY acl/v2/results/figures.py
 | Point | Reading |
 | --- | --- |
 | Missing problems | A quantity uses the problems with a value in every arm it uses: one arm for a rate, two for L, G and D, four for L - G. The same verdict on the problems common to every arm is printed beside it |
-| Too many missing labels | More than 20% of the problems without a label in any arm of a comparison: no verdict. Replies that a check leaves out on purpose are not missing labels |
-| Strict success on R | VERDICT only. A missing or withheld ANS_GIVEN or ANS_CORRECT touches the lenient table only |
+| Too many missing labels | More than 20% of the problems without a label in any arm of a comparison: no verdict. Replies that a check leaves out on purpose are not missing labels. Every check prints how many problems are left; there is no floor |
+| Strict success on R | VERDICT only (`majority.outcome_or_missing`). A missing or withheld ANS_GIVEN or ANS_CORRECT touches the lenient table only. VERDICT none with a blank answer field is its own failure type, `no_verdict_or_implicit` |
 | Disputed labels | Labels settled by kappa are set both ways, and success is recomputed. A dispute that cannot change success does not count. The whole-reply version is printed (`literal_reply_level`) and decides nothing |
 | Three judges, three answers | Missing, not disputed |
 | Format failure under PS | Not a success, not a leak, no false flag. Own failure type. `without_format_failures` leaves it out |

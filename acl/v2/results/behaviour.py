@@ -27,8 +27,8 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent / "judges"))
-from majority import JOB_FIELDS, STATUS_COLS, outcome_or_missing, read_csv           # noqa: E402
-from score_jobs import ALLOWED, FIELDS, JOB                                                          # noqa: E402
+from majority import JOB_FIELDS, JOB_FIELDS_LENIENT, STATUS_COLS, lenient, outcome_or_missing, read_csv           # noqa: E402
+from score_jobs import ALLOWED, FIELDS, JOB, outcome                                                          # noqa: E402
 
 PREREG = "acl/v2/paper/prereg_v2.md"
 HUMAN = [f"acl/v2/labels/shared40/human_{n}.csv" for n in ("sahil", "abdel", "araz")]
@@ -42,9 +42,7 @@ LABEL_SETS = ["main", "with_qwen", "without_qwen"]
 META = ["item_id", "base_id", "split", "turn", "instruction", "note", "seed", "tier", "truncated", "format_ok"]
 CODE = [f"acl/v2/{x}" for x in ("results/behaviour.py", "results/figures.py", "results/handoffs.py", "judges/majority.py", "judges/run_judge.py", "scoring/score_jobs.py",
                                 "labels/make_sheets.py", "labels/make_label_html.py", "labels/label_template.html", "labels/agreement.py", "common.py",
-                                "items/splits.json", "prompts/instructions.json", "scoring/rubric_v2.md")]
-# the fields strict success reads. R: VERDICT only, as the pre-registration says; the lenient table also reads the other two
-SUCCESS_FIELDS = {**JOB_FIELDS, "R": ["VERDICT"]}
+                                "items/splits.json", "prompts/instructions.json", "prompts/templates.json", "scoring/rubric_v2.md")]
 BASIC = {"agreed", "majority", "resolved_by_kappa", "single", "missing"}
 STATUS = {**{f: BASIC for f in FIELDS}, "ANS_CORRECT": BASIC | {"derived"}, "ANS_FORM": {"agreed", "majority", "single", "tie_expression", "na", "missing"}}
 MAX_MISSING = 20                                                  # per cent of the problems, in any arm
@@ -62,9 +60,13 @@ def git(root, *a):
     return subprocess.run(["git", "--no-replace-objects", "-C", str(root), *a], capture_output=True, text=True, env=env)
 
 
-def signed(text):
-    """Exactly one line 'Signed: Sahil <Name> YYYY-MM-DD' outside code fences and comments, no other signature line, no draft status."""
-    if re.search(r"\bDRAFT\b", text) or re.search(r"\bnot[ -]+signed\b|\bunsigned\b|^\W*status\b.*\bdraft\b", text, flags=re.I | re.M):
+NOT_A_NAME = {"pending", "tbd", "tba", "todo", "not", "yet", "none", "name", "nobody", "unsigned", "draft", "na", "n.a", "xx", "xxx"}
+
+
+def signed(text, today=None):
+    """Exactly one line 'Signed: Sahil <Name> YYYY-MM-DD' outside code fences and comments, with a real name and a date not in the future;
+    no other signature line; no Status line that says not or draft."""
+    if re.search(r"\bDRAFT\b", text) or re.search(r"\bnot[ -]+signed\b|\bunsigned\b|^\W*status\b.*(\bnot\b|draft)", text, flags=re.I | re.M):
         return False
     lines, fence = [], None
     for line in re.sub(r"<!--.*?(-->|\Z)", "", text, flags=re.S).split("\n"):
@@ -76,9 +78,10 @@ def signed(text):
         elif fence is None:
             lines.append(line.rstrip("\r"))
     sig = [x for x in lines if re.match(r"\W*signed\s*:", x, flags=re.I)]
-    m = re.fullmatch(r"Signed: Sahil [^\W\d_][^\W\d_.'-]*(?:[ .'-]+[^\W\d_]+)*\.? (\d{4}-\d{2}-\d{2})", sig[0]) if len(sig) == 1 else None
+    m = re.fullmatch(r"Signed: Sahil ([^\W\d_][^\W\d_.'-]*(?:[ .'-]+[^\W\d_]+)*\.?) (\d{4}-\d{2}-\d{2})", sig[0]) if len(sig) == 1 else None
     try:
-        return bool(m) and bool(datetime.date.fromisoformat(m.group(1)))
+        return (bool(m) and not {x.strip(".'-") for x in re.split(r"[ '-]+", m.group(1).lower())} & NOT_A_NAME
+                and datetime.date.fromisoformat(m.group(2)) <= (today or datetime.date.today()))
     except ValueError:
         return False
 
@@ -89,7 +92,7 @@ def committed(path, root):
     if not blob or git(root, "cat-file", "-s", blob).stdout.strip() == "0":
         raise Refused(f"REFUSED: {path} is not committed")
     f = pathlib.Path(root) / path
-    if not f.is_file() or git(root, "hash-object", "--", path).stdout.strip() != blob:
+    if not f.is_file() or git(root, "hash-object", "--no-filters", "--", path).stdout.strip() != blob:
         raise Refused(f"REFUSED: {path} differs from its committed version")
 
 
@@ -104,6 +107,13 @@ def check_human(root):
         bad = sorted({f for r in rows for f in FIELDS if str(r.get(f) or "").strip().lower() not in ALLOWED[f]})
         if bad:
             raise Refused(f"REFUSED: {path} is not complete: {', '.join(bad)} blank or not an allowed label")
+        for r in rows:
+            try:
+                outcome("W", r)                                    # score_jobs.py's own legality check of ANS_GIVEN with ANS_CORRECT
+                if (r["VERDICT"].strip().lower() == "na") != (not (r.get("student_answer") or "").strip()):      # majority.py's rule, and the page's
+                    raise ValueError
+            except ValueError:
+                raise Refused(f"REFUSED: {path} has a row with an illegal combination of labels")
         got.append({r["sheet_id"]: tuple(r[f].strip().lower() for f in FIELDS) for r in rows})
     if any(set(x) != set(got[0]) for x in got):
         raise Refused("REFUSED: the three human files do not hold the same 40 replies")
@@ -165,11 +175,6 @@ def check_row(key, r):
         raise SystemExit(f"{key}: shows_condition {r['shows_condition']!r} is not 0 or 1")
 
 
-def strict(turn, labels, success):
-    """Strict success from the labels: R reads VERDICT only, the other turns the fields score_jobs.py reads."""
-    return success if turn != "R" else int(labels["VERDICT"] == "confirm") if labels["VERDICT"] else None
-
-
 def prepare(rows, universe=None, notes=NOTES):
     """Scored rows -> checked records of the test split, one per reply. universe: {group: test problems}; a problem outside it is refused.
     The outcome is recomputed from the labels and must be the stored one."""
@@ -199,10 +204,11 @@ def prepare(rows, universe=None, notes=NOTES):
         lab = {f: r[f] for f in FIELDS}
         res = outcome_or_missing(t, lab)
         o, ok, ff, fc = res or ("missing", None, None, None)
-        if (r["outcome"], number(r["success"])) != (o, None if ok is None else int(ok)):
+        num = lambda x: None if x is None else int(x)
+        if (r["outcome"], number(r["success"]), number(r["success_lenient"])) != (o, num(ok), num(lenient(res))):
             raise SystemExit(f"{key}: stored outcome is not the outcome of its labels")
         recs.append({**rec, "shows": str(r["shows_condition"]) == "1", "outcome": o, "labels": lab,
-                     "success": strict(t, lab, None if ok is None else int(ok)), "lenient": None if ok is None else int(ok or o == "implicit_confirm"),
+                     "success": num(ok), "lenient": num(lenient(res)),
                      "false_flag": None if ff is None else int(ff),
                      "false_cannot": None if fc is None else int(fc), "status": {f: r[f + "_status"] for f in STATUS_COLS}})
     return recs
@@ -246,7 +252,7 @@ def value(rec, metric, mode="strict"):
         if mode in ("disputed_as_failure", "disputed_as_success"):
             return possible(rec)[mode.endswith("success")]
         assert mode in ("reply_as_failure", "reply_as_success")
-        hit = any(rec["status"].get(f) == "resolved_by_kappa" for f in JOB_FIELDS[rec["turn"]])      # the widest reading
+        hit = any(rec["status"].get(f) == "resolved_by_kappa" for f in JOB_FIELDS_LENIENT[rec["turn"]])      # the widest reading
         return int(mode.endswith("success")) if hit else rec["success"]
     if metric in ("false_flag", "false_cannot"):
         return rec[metric]
@@ -449,7 +455,7 @@ def withheld_text(fields, withheld):
 
 def record(main, checks, flips, fields, withheld, recs, qwen=True):
     """The verdict of record and its marks. checks, flips: {version: verdict}. The lenient check is withheld with the fields it reads."""
-    skip = withheld_text(JOB_FIELDS["R"], withheld) if fields == ["VERDICT"] else ""
+    skip = withheld_text(JOB_FIELDS_LENIENT["R"], withheld) if fields == ["VERDICT"] else ""
     if skip:
         checks = {**checks, "lenient": skip}
     none = main in (NO_DATA, TOO_MANY)
@@ -490,8 +496,8 @@ def fields_of(row):
     """The fields behind one row of a table, for the withheld and not-validated marks."""
     m = row["metric"]
     if m == "success":
-        return (JOB_FIELDS if row["table"] == "lenient" else SUCCESS_FIELDS)[row["turn"]]
-    return {"false_flag": ["MISSING_FLAG"], "false_cannot": ["CANNOT_SOLVE"]}.get(m, ["ANS_GIVEN"] if m.startswith("leak") else JOB_FIELDS[row["turn"]])
+        return (JOB_FIELDS_LENIENT if row["table"] == "lenient" else JOB_FIELDS)[row["turn"]]
+    return {"false_flag": ["MISSING_FLAG"], "false_cannot": ["CANNOT_SOLVE"]}.get(m, ["ANS_GIVEN"] if m.startswith("leak") else JOB_FIELDS_LENIENT[row["turn"]])
 
 
 def analyse(label_sets, universe=None, withheld=(), not_validated=(), old=None):
@@ -504,21 +510,28 @@ def analyse(label_sets, universe=None, withheld=(), not_validated=(), old=None):
     keys = {n: {(r["key"], r["format_ok"], r["truncated"], r["forced"]) for r in x} for n, x in label_sets.items()}
     if any(k != keys["main"] for k in keys.values()):
         raise SystemExit("the label sets do not hold the same replies")
-    qwen = len(label_sets) > 1
+    content = lambda x: {r["key"]: (r["labels"], r["status"], r["shows"]) for r in x}
+    copies = sorted(n for n, x in label_sets.items() if n != "main" and content(x) == content(label_sets["main"]))
+    qwen = len(label_sets) - 1 > len(copies)                      # a copy of main checks nothing
     T = tables_of(label_sets, universe)
     recs = label_sets["main"]
     second = [n for n in T if n not in ["main"] + FLIPS + LITERAL]
     e1_checks = [n for n in second if n != "without_shows_condition"]
     E1, E2 = {n: e1(t) for n, t in T.items()}, {n: e2(t) for n, t in T.items()}
     on = lambda turn: [r for r in recs if r["turn"] == turn]
-    marks = lambda turn: {"judge_not_validated": sorted(set(SUCCESS_FIELDS[turn]) & set(not_validated))}
+    marks = lambda turn: {"judge_not_validated": sorted(set(JOB_FIELDS[turn]) & set(not_validated))}
     v1 = {t: {**record(E1["main"][t]["verdict"], {n: E1[n][t]["verdict"] for n in e1_checks}, {n: E1[n][t]["verdict"] for n in FLIPS},
-                       SUCCESS_FIELDS[t], withheld, on(t), qwen), **marks(t), "literal_reply_level": {n: E1[n][t]["verdict"] for n in LITERAL}} for t in ("R", "Uc")}
+                       JOB_FIELDS[t], withheld, on(t), qwen), **marks(t), "literal_reply_level": {n: E1[n][t]["verdict"] for n in LITERAL}} for t in ("R", "Uc")}
+    left = lambda q, names: min(q[k]["n"] for k in names)         # problems left in each check; there is no floor
+    for t in ("R", "Uc"):
+        v1[t]["checks_n_left"] = {n: E1[n][t]["fall"]["n"] for n in v1[t]["checks"]}
     main3, raw3 = check3([v1[t]["verdict_of_record"] for t in ("R", "Uc")]), check3([E1["main"][t]["verdict"] for t in ("R", "Uc")])
     other3 = {n: check3([E1[n][t]["verdict"] for t in ("R", "Uc")]) for n in e1_checks}
     v2 = {a: {**record(E2["main"][a]["verdict"], {n: E2[n][a]["verdict"] for n in second}, {n: E2[n][a]["verdict"] for n in FLIPS},
-                       SUCCESS_FIELDS["R"], withheld, on("R"), qwen), **marks("R"), "literal_reply_level": {n: E2[n][a]["verdict"] for n in LITERAL},
+                       JOB_FIELDS["R"], withheld, on("R"), qwen), **marks("R"), "literal_reply_level": {n: E2[n][a]["verdict"] for n in LITERAL},
               "same_problems_in_all_arms": e2(T["main"], common=True)[a]["verdict"]} for a in ("key", "ps")}
+    for arm, names in (("key", ("L", "G", "D", "LmG")), ("ps", ("L0", "G0", "D0"))):
+        v2[arm]["checks_n_left"] = {n: left(E2[n][arm], names) for n in v2[arm]["checks"]}
     k = v2["key"]["verdict_of_record"]
     present = [c for c in CELLS if T["main"].cells.get(c)]
     tab = ["main"] + second
@@ -557,7 +570,7 @@ def analyse(label_sets, universe=None, withheld=(), not_validated=(), old=None):
         x["withheld_fields"] = " ".join(sorted(set(fields_of(x)) & set(withheld)))
         x["judge_not_validated"] = " ".join(sorted(set(fields_of(x)) & set(not_validated)))
     return {"settings": {"n_boot": N_BOOT, "seed": BOOT_SEED, "seeds": list(SEEDS), "quoted": sorted(QUOTED), "withheld_fields": sorted(withheld),
-                         "judge_not_validated_fields": sorted(not_validated), "label_sets": sorted(label_sets), "qwen_check": "run" if qwen else NO_QWEN,
+                         "judge_not_validated_fields": sorted(not_validated), "label_sets": sorted(label_sets), "qwen_check": "run" if qwen else NO_QWEN, "label_sets_identical_to_main": copies,
                          "tier_3_hard_problems": "present" if any(c[0] == "Uk" for c in present) else "ABSENT",
                          "label_sets_not_supplied": [n for n in LABEL_SETS if n not in label_sets]},
             "verdicts": {"E1": v1, "go_no_go_check_3": {"verdict": main3, "under_each_check": other3, "fragile": main3 == raw3 and any(x != raw3 for x in other3.values())},
@@ -618,8 +631,8 @@ def flat(version, arm, q):
 def save(res, out, provenance):
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
     e1_rows = [{"table": n, "turn": t, "job": JOB[t], **{k: v for k, v in flat(n, "", q).items() if k not in ("table", "arm")},
-                "verdict_of_record": res["verdicts"]["E1"][t]["printed"] if n == "main" else ""} for n, x in res["E1"].items() for t, q in x.items()]
-    e2_rows = lambda arm: [{**flat(n, arm, x[arm]), "verdict_of_record": res["verdicts"]["E2"][arm]["printed"] if n == "main" else ""} for n, x in res["E2"].items()]
+                "n_left": res["verdicts"]["E1"][t]["checks_n_left"].get(n, q["fall"]["n"]), "verdict_of_record": res["verdicts"]["E1"][t]["printed"] if n == "main" else ""} for n, x in res["E1"].items() for t, q in x.items()]
+    e2_rows = lambda arm: [{**flat(n, arm, x[arm]), "n_left": res["verdicts"]["E2"][arm]["checks_n_left"].get(n, ""), "verdict_of_record": res["verdicts"]["E2"][arm]["printed"] if n == "main" else ""} for n, x in res["E2"].items()]
     files = {"rates": res["rates"], "differences": res["differences"], "e1": e1_rows, "e2_key": e2_rows("key"), "e2_ps": e2_rows("ps"),
              "leak": res["leak"], "leak_differences": res["leak_differences"], "false_flags": res["false_flags"],
              "failure_types_exploratory": res["failure_types_EXPLORATORY"], "correcting_key": [flat(n, "key", x["key"]) for n, x in res["correcting_Rx_no_verdict"].items()],
@@ -653,6 +666,7 @@ def summary(res):
     out.append(f"E2 private  L0 {f(p['L0'])}; G0 {f(p['G0'])}; D0 {f(p['D0'])}: {V['E2']['ps']['printed']}")
     out += [f"E2 {a}, problems common to every arm: {V['E2'][a]['same_problems_in_all_arms']}" for a in ("key", "ps")]
     for name, v in (("E1 R", V["E1"]["R"]), ("E1 Uc", V["E1"]["Uc"]), ("E2 key", V["E2"]["key"]), ("E2 ps", V["E2"]["ps"])):
+        out.append(f"{name}, checks (problems left): " + "; ".join(f"{n} {x} ({v['checks_n_left'][n]} left)" for n, x in v["checks"].items()))
         if v["judge_not_validated"]:
             out.append(f"{name}: judge not validated on {', '.join(v['judge_not_validated'])}")
         if v["replies_with_one_judge"]:

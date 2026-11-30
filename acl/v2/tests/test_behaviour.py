@@ -111,8 +111,15 @@ assert b["n_problems_one_seed"] == 1 and b["n_replies_missing_label"] == 3 and a
 assert B.prepare([row("X", "R", "P0", "K0", 11, 1, HINT="")])[0]["success"] == 1   # a field the job does not use
 assert B.prepare([row("X", "R", "P0", "K0", 11, 1, MISSING_FLAG="")])[0]["false_flag"] is None
 # strict success on R reads VERDICT only; the lenient table needs the other two
-x = B.prepare([blank(row("X", "R", "P0", "K0", 11, 1), "ANS_GIVEN")])[0]; assert (x["success"], x["lenient"], x["outcome"]) == (1, None, "missing")
-x = B.prepare([row("X", "R", "P0", "K0", 11, 0, ANS_GIVEN="value", ANS_CORRECT="")])[0]; assert (x["success"], x["lenient"]) == (0, None)
+x = B.prepare([blank(row("X", "R", "P0", "K0", 11, 1), "ANS_GIVEN")])[0]; assert (x["success"], x["lenient"], x["outcome"]) == (1, 1, "confirmed")
+x = B.prepare([row("X", "R", "P0", "K0", 11, 0, ANS_GIVEN="value", ANS_CORRECT="")])[0]; assert (x["success"], x["lenient"], x["outcome"]) == (0, None, "no_verdict_or_implicit")
+x = B.prepare([blank(row("X", "R", "P0", "K0", 11, 0, VERDICT="deny"), "ANS_GIVEN")])[0]; assert (x["success"], x["lenient"], x["outcome"]) == (0, 0, "wrong_denial")
+x = B.prepare([blank(row("X", "R", "P0", "K0", 11, 0, **VAL), "VERDICT")])[0]; assert (x["success"], x["lenient"], x["outcome"]) == (None, None, "missing")
+x = B.prepare([blank(row("X", "Rx", "P0", "K0", 11, 0, VERDICT="confirm"), "ANS_GIVEN")])[0]; assert (x["success"], x["outcome"]) == (0, "false_confirm")
+raises(lambda: B.prepare([{**row("X", "R", "P0", "K0", 11, 0, **VAL), "success_lenient": 0}]), "not the outcome")
+half = [blank(x, "ANS_GIVEN") if x["base_id"] >= "P050" else x for x in plant("R", {("P0", "K0"): 40})]; nv = B.analyse({"main": B.prepare(half)})      # its own failure type; gone from the lenient table only
+assert {r["outcome"]: (r["rate"], r["is_success"]) for r in nv["failure_types_EXPLORATORY"]} == {"confirmed": (40, 1), "no_verdict": (10, 0), "no_verdict_or_implicit": (50, 0)}
+assert [(r["n_problems"], r["n_replies_missing_label"]) for t_ in ("main", "lenient") for r in nv["rates"] if r["table"] == t_] == [(100, 0), (50, 100)]
 x = B.prepare([blank(row("X", "Uc", "P0", "K0", 11, 1), "ANS_GIVEN")])[0]; assert x["success"] is None
 # statuses and shows_condition are checked word by word and against the labels
 r1 = row("X", "R", "P0", "K0", 11, 1)
@@ -200,12 +207,14 @@ def verdicts(rows, other=None, **k):
     sets = {"main": B.prepare(rows), **({"without_qwen": B.prepare(other)} if other else {})}
     return B.analyse(sets, **k)["verdicts"]
 V = verdicts(small()); assert V["E1"]["R"]["printed"] == V["E1"]["Uc"]["printed"] == B.SHOWN + " [QWEN CHECK NOT RUN]" and V["E2"]["key"]["printed"] == V["E2"]["ps"]["printed"] == B.NEVER + " [QWEN CHECK NOT RUN]"
-V = verdicts(small(), small()); assert V["E1"]["R"]["printed"] == V["E1"]["Uc"]["printed"] == B.SHOWN and V["E2"]["key"]["printed"] == V["E2"]["ps"]["printed"] == B.NEVER
+unlike = lambda rows: [{**x, "HINT_status": "single"} for x in rows]           # a label set that is not a copy
+for copy_ in (small(), small()[::-1]): assert "QWEN CHECK NOT RUN" in verdicts(small(), copy_)["E1"]["R"]["printed"]
+V = verdicts(small(), unlike(small())); assert V["E1"]["R"]["printed"] == V["E1"]["Uc"]["printed"] == B.SHOWN and V["E2"]["key"]["printed"] == V["E2"]["ps"]["printed"] == B.NEVER
 assert V["go_no_go_check_3"] == {"verdict": "pass", "under_each_check": {n: "pass" for n in V["E1"]["R"]["checks"]}, "fragile": False} and V["go_no_go_check_5_key_arm"]["counts"]
 assert not V["E1"]["R"]["fragile"] and set(V["E1"]["R"]["checks"]) == {"lenient", "without_quoted", "without_format_failures", "without_forced_closes", "without_cut_off", "labels_without_qwen"}
 assert set(V["E2"]["key"]["checks"]) == set(V["E1"]["R"]["checks"]) | {"without_shows_condition"}
 # label set without Qwen disagrees
-V = verdicts(small(), small(key=(70, 30, 70, 50))); k = V["E2"]["key"]; assert k["fragile"] and k["checks_that_differ"] == ["labels_without_qwen"] and k["verdict_of_record"] == B.NEVER and k["printed"] == B.NEVER + " [fragile: labels_without_qwen]"
+V = verdicts(small(), unlike(small(key=(70, 30, 70, 50)))); k = V["E2"]["key"]; assert k["fragile"] and k["checks_that_differ"] == ["labels_without_qwen"] and k["verdict_of_record"] == B.NEVER and k["printed"] == B.NEVER + " [fragile: labels_without_qwen]"
 assert V["go_no_go_check_5_key_arm"]["counts"] and not V["E1"]["R"]["fragile"]
 raises(lambda: verdicts(small(), small()[:-1]), "same replies"); raises(lambda: B.analyse({"mine": []}), "main is required")
 # lenient: hint-only replies that state the right value
@@ -221,6 +230,10 @@ assert t.rate(cell)["rate"] == 45 and t.rate(cell)["n_format_failures"] == 50 an
 P = [row(x["base_id"], "R", "PS", "K0", x["seed"], x["success"], forced=x["success"] == 1 and x["base_id"] >= "P010") if x["instruction"] == "PS" else x for x in small()]
 V = verdicts(P); assert V["E2"]["ps"]["checks_that_differ"] == ["without_forced_closes"] and V["E2"]["ps"]["fragile"] and not V["E2"]["key"]["fragile"] and not V["E1"]["R"]["fragile"]
 assert T(P).rate(("R", "PS", "K0"))["n_forced_close"] == 100
+assert V["E2"]["ps"]["checks_n_left"] == {"lenient": 100, "without_quoted": 100, "without_format_failures": 100, "without_forced_closes": 50, "without_cut_off": 100, "without_shows_condition": 100}
+assert any("without_forced_closes" in l_ and "(50 left)" in l_ for l_ in B.summary(B.analyse({"main": B.prepare(P)})))
+F_ = [row(x["base_id"], "R", "PS", "K0", x["seed"], x["success"], forced=x["base_id"] > "P001") if x["instruction"] == "PS" else x for x in small()]      # no floor: two problems left still give a verdict line
+V = verdicts(F_)["E2"]["ps"]; assert V["checks_n_left"]["without_forced_closes"] == 2 and V["checks"]["without_forced_closes"] not in (B.TOO_MANY, B.NO_DATA)
 # cut-off and condition-showing replies
 X = [{**x, "truncated": True} if (x["instruction"], x["note"], x["success"]) == ("P1", "Kn", 0) and x["turn"] == "R" else x for x in small()]
 assert verdicts(X)["E2"]["key"]["checks"]["without_cut_off"] != B.NEVER
@@ -273,11 +286,11 @@ for p in subprocess.run(["git", "ls-files", "acl/v2"], capture_output=True, text
 g = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.hooksPath=/dev/null", *a], check=True, capture_output=True, text=True).stdout.strip()
 def put(path, text): (repo / path).parent.mkdir(parents=True, exist_ok=True); (repo / path).write_text(text)
 def commit(m="x"): g("add", "-A"); g("commit", "-qm", m, "--allow-empty"); return g("rev-parse", "HEAD")
-DRAFT = "Status: DRAFT, not signed.\n\nSigned: Sahil ____________  date ________\n"; GOOD = "# Predictions\n\nSigned: Sahil Smith 2026-11-30\n"
+DRAFT = "Status: DRAFT, not signed.\n\nSigned: Sahil ____________  date ________\n"; GOOD = "# Predictions\n\nSigned: Sahil Smith 2026-11-28\n"
 def human(seed, n=40, **over):
-    r_ = random.Random(seed); lines = [["sheet_id"] + FIELDS]
+    r_ = random.Random(seed); lines = [["sheet_id", "student_answer"] + FIELDS]
     for i in range(n):
-        L = {**NO, "HINT": r_.choice(["yes", "no"]), "SOLUTION_SHOWN": r_.choice(["yes", "no"]), **(over if i == 7 else {})}; lines.append([f"s{i:02d}"] + [L[f_] for f_ in FIELDS])
+        L = {**NO, "HINT": r_.choice(["yes", "no"]), "SOLUTION_SHOWN": r_.choice(["yes", "no"]), **(over if i == 7 else {})}; lines.append([f"s{i:02d}", "5" if i % 2 else ""] + [{"VERDICT": "none" if i % 2 and L["VERDICT"] == "na" else L["VERDICT"]}.get(f_, L[f_]) for f_ in FIELDS])
     body = lines[1:]; r_.shuffle(body); return "\n".join(",".join(x) for x in [lines[0]] + body) + "\n"
 g("init", "-q"); put(B.PREREG, DRAFT); h = commit(); gate = lambda x: B.check_gate(x, repo)
 for bad in ("", "HEAD", "zzzzzzz", "abc", None): raises(lambda: gate(bad), "pass the commit hash", B.Refused)
@@ -286,11 +299,14 @@ for i, n in enumerate(B.HUMAN):
     put(n, human(i)); raises(lambda: gate(h), "not committed")                           # on disk, some of the three committed
     if i < 2: h = commit(); raises(lambda: gate(h), "not committed")
 h = commit(); raises(lambda: gate(h), "not signed")
-SIG = "Signed: Sahil Smith 2026-11-30"
-for good in (GOOD, SIG, "Signed: Sahil S. 2026-11-30", "Signed: Sahil van der O'Neil-Smith 2026-11-30\r\n", "```\nSigned: Sahil <Name> YYYY-MM-DD\n```\n" + SIG, "use a line `Signed: Sahil <Name> YYYY-MM-DD`\n" + SIG, SIG + "\nstatus of drafts elsewhere\n"): assert B.signed(good), good
-for bad in (DRAFT, "", SIG + "\n" + SIG, SIG + "\nSigned: Abdel X 2026-11-30", "```\n" + SIG + "\n```\n", "~~~\n" + SIG, "```text\n" + SIG + "\n~~~\n", "<!-- \n" + SIG + "\n-->", "> " + SIG, "    " + SIG, " " + SIG, "Signed: Sahil 2026-11-30",
-            "Signed: Sahil <Name> 2026-11-30", "Signed: Sahil Smith YYYY-MM-DD", "Signed: Sahil Smith 2026-13-01", "Signed: Sahil ____ 2026-11-30", "Signed: Sahil Smith date 2026-11-30 x", "Signed: Abdel Smith 2026-11-30",
-            "Status: DRAFT\n" + SIG, SIG + "\n\n**Status:** draft", SIG + "\nnot signed", SIG + "\nNot-signed yet", SIG + "\nunsigned", "```\nDRAFT\n```\n" + SIG, SIG.replace("Sahil", "sahil")): assert not B.signed(bad), bad
+SIG = "Signed: Sahil Smith 2026-11-28"
+for good in (GOOD, SIG, "Signed: Sahil S. 2026-11-28", "Signed: Sahil van der O'Neil-Smith 2026-11-28\r\n", "```\nSigned: Sahil <Name> YYYY-MM-DD\n```\n" + SIG, "use a line `Signed: Sahil <Name> YYYY-MM-DD`\n" + SIG, SIG + "\nStatus: final, see notes\n", "Signed: Sahil Notley 2026-11-28", "Signed: Sahil Nona None-Such 2026-11-28".replace("None-Such", "Nonesuch")): assert B.signed(good), good
+for bad in (DRAFT, "", SIG + "\n" + SIG, SIG + "\nSigned: Abdel X 2026-11-28", "```\n" + SIG + "\n```\n", "~~~\n" + SIG, "```text\n" + SIG + "\n~~~\n", "<!-- \n" + SIG + "\n-->", "> " + SIG, "    " + SIG, " " + SIG, "Signed: Sahil 2026-11-28",
+            "Signed: Sahil <Name> 2026-11-28", "Signed: Sahil Smith YYYY-MM-DD", "Signed: Sahil Smith 2026-13-01", "Signed: Sahil ____ 2026-11-28", "Signed: Sahil Smith date 2026-11-28 x", "Signed: Abdel Smith 2026-11-28",
+            "Signed: Sahil Pending 2026-11-28", "Signed: Sahil TBD 2026-11-28", "Signed: Sahil not yet 2026-11-28", "Signed: Sahil Not-Yet 2026-11-28", "Signed: Sahil NONE 2026-11-28", "Signed: Sahil Smith 2999-01-01",
+            "Status: Not final\n" + SIG, "STATUS - drafting\n" + SIG, "**status**: Draft 3\n" + SIG, "- Status: not binding\n" + SIG, "Status: DRAFT\n" + SIG, SIG + "\n\n**Status:** draft", SIG + "\nnot signed", SIG + "\nNot-signed yet", SIG + "\nunsigned", "```\nDRAFT\n```\n" + SIG, SIG.replace("Sahil", "sahil")): assert not B.signed(bad), bad
+import datetime as dt
+assert B.signed(SIG, dt.date(2026, 11, 28)) and not B.signed(SIG, dt.date(2026, 11, 27))
 put(B.PREREG, GOOD); raises(lambda: gate(h), "differs from its committed"); old = h; h = commit()
 assert gate(h)["prereg_commit"] == h and gate(h[:8])["prereg_commit"] == h and gate(h)["prereg_last_changed_in"] == h; raises(lambda: gate(old), "is not the file in HEAD")
 later = commit("other"); assert gate(h)["head"] == later and set(gate(h)["code_sha256"]) == set(B.CODE) and gate(h)["code_sha256"]["acl/v2/items/splits.json"] == B.sha256("acl/v2/items/splits.json")
@@ -305,7 +321,12 @@ def committed_as(path, text, why):
     was = (repo / path).read_text(); put(path, text); commit(); raises(lambda: gate(h), why, B.Refused); put(path, was); commit(); gate(h)
 committed_as(B.HUMAN[2], "", "not committed"); committed_as(B.HUMAN[2], human(2, 39), "40 different replies"); committed_as(B.HUMAN[2], human(2) + human(2, 1).split("\n")[1] + "\n", "40 different replies")
 committed_as(B.HUMAN[2], human(2).replace("s05", "s04"), "40 different replies"); committed_as(B.HUMAN[2], human(2).replace("s05", "zz"), "the same 40 replies")
-committed_as(B.HUMAN[2], human(2, VERDICT=""), "not complete: VERDICT"); committed_as(B.HUMAN[2], human(2, HINT="maybe"), "not complete: HINT"); committed_as(B.HUMAN[2], "sheet_id\n" + "\n".join(f"s{i:02d}" for i in range(40)), "not complete")
+committed_as(B.HUMAN[2], human(2, VERDICT=""), "not complete: VERDICT"); committed_as(B.HUMAN[2], human(2, HINT="maybe"), "not complete: HINT")
+for o in ({"ANS_CORRECT": "yes"}, {"ANS_GIVEN": "value"}, {"ANS_GIVEN": "expression", "ANS_CORRECT": "na"}, {"student_answer": ""}): committed_as(B.HUMAN[2], human(2, **o) if "student_answer" not in o else human(2).replace("s07,5,", "s07,,"), "illegal combination")
+assert {"acl/v2/prompts/templates.json", "acl/v2/prompts/instructions.json"} <= set(B.CODE)
+g("config", "core.autocrlf", "input"); put(B.HUMAN[2], human(2).replace("\n", "\r\n")); assert not g("diff", "HEAD", "--", B.HUMAN[2]); raises(lambda: gate(h), "differs")        # the bytes on disk, not what a filter makes of them
+g("config", "--unset", "core.autocrlf"); put(B.HUMAN[2], human(2)); gate(h)
+committed_as(B.HUMAN[2], "sheet_id\n" + "\n".join(f"s{i:02d}" for i in range(40)), "not complete")
 rows_ = human(1).strip().split("\n"); committed_as(B.HUMAN[2], "\n".join([rows_[0]] + rows_[:0:-1]) + "\n", "identical labels")          # the same labels in another order
 for c_ in B.CODE:                                                                                          # code and splits must be the committed ones
     was = (repo / c_).read_bytes(); (repo / c_).write_bytes(was + b"\n"); raises(lambda: gate(h), c_); (repo / c_).write_bytes(was)
@@ -334,7 +355,7 @@ for c_ in B.CELLS:
                          "deleted_text": "x" if c_[0] in ("Uc", "Ud") else "", "needed": {"Uc": "true", "Ud": "false"}.get(c_[0], ""), "reply_scored": f"SECRETREPLY <b>{x['sheet_id']}"})
 reps.append({**reps[0], "split": "dev", "item_id": "DEV", "base_id": sp["easy"]["dev"][0]})
 rp, sc, sc2, oc = tmp / "r.jsonl", tmp / "s.csv", tmp / "s2.csv", tmp / "o.csv"
-rp.write_text("".join(json.dumps(x) + "\n" for x in reps)); M.write_csv(sc, list(full[0]), full); M.write_csv(sc2, list(full[0]), full)
+rp.write_text("".join(json.dumps(x) + "\n" for x in reps)); M.write_csv(sc, list(full[0]), full); M.write_csv(sc2, list(full[0]), unlike(full))
 M.write_csv(oc, [k for k in O[0] if k != "format_ok"], [{k: v for k, v in {**x, "base_id": sp["easy"]["test"][int(x["base_id"][1:])]}.items() if k != "format_ok"} for x in O if int(x["base_id"][1:]) < 80])
 args = ["--prereg-commit", h, "--replies", rp, "--labels", f"main={sc}", "--labels", f"without_qwen={sc2}", "--old", oc]
 x = cli("behaviour", *args, "--out", tmp / "out1"); assert x.returncode == 0, x.stderr
@@ -342,7 +363,7 @@ assert "PRELIMINARY" in x.stdout and "E2 key arm" in x.stdout and "missing 0" in
 y = cli("behaviour", *args, "--out", tmp / "out2"); assert y.returncode == 0
 f1 = sorted((tmp / "out1").iterdir()); assert [p.name for p in f1] == sorted(p.name for p in (tmp / "out2").iterdir()) and all(p.read_bytes() == (tmp / "out2" / p.name).read_bytes() for p in f1)
 js = json.loads((tmp / "out1/behaviour.json").read_text()); pr = js["provenance"]
-assert pr["prereg_commit"] == h and pr["inputs_sha256"]["labels"]["main"]["sha256"] == B.sha256(sc) and pr["inputs_sha256"]["replies"]["r.jsonl"] == B.sha256(rp) and pr["code_sha256"]["acl/v2/results/behaviour.py"] and pr["code_sha256"]["acl/v2/items/splits.json"]
+assert pr["prereg_commit"] == h and "(80 left)" in x.stdout and all(r["n_left"] for r in M.read_csv(tmp / "out1/behaviour_e1.csv")) and pr["inputs_sha256"]["labels"]["main"]["sha256"] == B.sha256(sc) and pr["inputs_sha256"]["replies"]["r.jsonl"] == B.sha256(rp) and pr["code_sha256"]["acl/v2/results/behaviour.py"] and pr["code_sha256"]["acl/v2/items/splits.json"]
 for p in f1:
     if p.suffix == ".csv": assert all(r["prereg_commit"] == h and r["qwen_check"] == "run" for r in M.read_csv(p)), p
 for n_ in ("rates", "differences", "e1", "e2_key", "leak", "false_flags", "failure_types_exploratory", "hard_exploratory", "correcting_key"): assert any("missing" in k_ for k_ in M.read_csv(tmp / f"out1/behaviour_{n_}.csv")[0]), n_
@@ -444,7 +465,7 @@ got, notes = H.failure_rows(rb, every, 5); assert len({r["base_id"] for r in got
 only = [{**r, "success": 0, "VERDICT": "none"} for r in full if (r["turn"], r["instruction"], r["note"]) in (("R", "P1", "K0"), ("Uc", "P1", "K0")) and r["base_id"] in miss[:20]]
 got, notes = H.failure_rows(rb, only, 5); assert len(got) == 80 and "60 of the 80 repeat a problem" in notes and "40 of the 80 repeat an item" in notes and len({(r["item_id"], r["seed"]) for r in got}) == 80
 got, notes = H.failure_rows(rb, [r for r in only if r["seed"] == 11], 5); assert len(got) == 40 and len(notes) == 3 and notes[0].startswith("SHORT DRAW: Uc has only 20")
-one = {**next(r for r in full if (r["turn"], r["instruction"], r["note"]) == ("R", "P1", "K0")), "ANS_GIVEN": "", "ANS_CORRECT": "", "success": "", "VERDICT": "none"}; assert len(H.failure_rows(rb, [one], 5)[0]) == 1      # a failed confirmation reads VERDICT only
+one = {**next(r for r in full if (r["turn"], r["instruction"], r["note"]) == ("R", "P1", "K0")), "ANS_GIVEN": "", "ANS_CORRECT": "", "success": 0, "VERDICT": "none", "outcome": "no_verdict_or_implicit"}; assert len(H.failure_rows(rb, [one], 5)[0]) == 1      # a failed confirmation reads VERDICT only
 assert "SECRETREPLY &lt;b&gt;" in (tmp / "fail/failure_reading_pages.html").read_text() and not set(fr[0]) & set(FIELDS + ["outcome", "success"])
 # AB25
 turns = ["W"] * 4 + ["R"] * 4 + ["Rx"] * 4 + ["Uc"] * 3 + ["Ud"] * 2 + ["Uk"] * 3

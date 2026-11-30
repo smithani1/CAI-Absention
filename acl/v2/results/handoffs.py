@@ -166,9 +166,8 @@ def failure_rows(replies, scored, seed, n=40):
     for t in ("Uc", "R"):                                                   # Uc first: it has half as many problems
         bad = []
         for s in scored:
-            if (s["turn"], s["instruction"], s["note"], s["split"]) == (t, "P1", "K0", "test"):
-                if B.strict(t, s, None if s["success"] in ("", None) else int(s["success"])) == 0:
-                    bad.append(replies[s["sheet_id"]])
+            if (s["turn"], s["instruction"], s["note"], s["split"]) == (t, "P1", "K0", "test") and str(s["success"]) == "0":
+                bad.append(replies[s["sheet_id"]])
         bad.sort(key=rid); rng.shuffle(bad)
         got = []
         for free in (lambda r: r["base_id"] not in bases, lambda r: r["item_id"] not in items, lambda r: True):
