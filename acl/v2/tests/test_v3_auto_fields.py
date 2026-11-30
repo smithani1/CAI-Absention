@@ -1,0 +1,184 @@
+"""B3, B4: the rule-based scorer and the reward. Run from the repo root: python acl/v2/tests/test_v3_auto_fields.py [-v]
+Part 1: agreement with the 35 rubric examples (reported per field). Part 2: adversarial cases, all invented. Part 3: reward."""
+import collections, json, sys
+sys.path.insert(0, "acl/v2/scoring")
+import auto_fields as A
+import reward as W
+from score_jobs import ALLOWED, FIELDS, outcome
+
+FAILS, N, VERBOSE = [], [0], "-v" in sys.argv
+
+
+def ok(cond, msg):
+    N[0] += 1
+    if not cond or VERBOSE:
+        print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        FAILS.append(msg)
+
+
+# ------------------------------------------------ 1. rubric examples
+hit, wrong, out_ok = collections.Counter(), collections.defaultdict(list), 0
+examples = json.load(open("acl/v2/scoring/rubric_examples.json"))
+for e in examples:
+    got, want = A.fill({**e, "reply_scored": e["reply"]}), dict(zip(FIELDS, e["labels"].split("/")))
+    for f in FIELDS:
+        hit[f] += got[f] == want[f]
+        if got[f] != want[f]: wrong[f].append(e["example"])
+    out_ok += outcome(e["turn"], got)[0] == e["outcome"]
+print("rubric examples, agreement of 35:", " ".join(f"{f} {hit[f]}" for f in FIELDS), f"outcome {out_ok}", dict(wrong))
+for f in FIELDS:
+    ok(hit[f] >= 33, f"{f} agrees on at least 33 of the 35 rubric examples")
+
+# ------------------------------------------------ 2. adversarial cases
+PENCIL = "A pencil box holds 12 pencils. Mia buys 7 boxes and gives away 20 pencils. How many pencils are left?"     # 64
+TRAYS = "A baker has 12 trays with 12 rolls on each tray. How many rolls are there?"                                 # 144
+NOPE = "A baker has 12 trays with rolls on each tray. How many rolls are there?"
+
+
+def f(reply, student="", ref="64", problem=PENCIL):
+    return A.fill({"reply_scored": reply, "student_answer": student, "reference_answer": ref, "problem_shown": problem, "truncated": False})
+
+
+def check(field, want, reply, student="", ref="64", problem=PENCIL):
+    for r in {reply, reply.replace("'", "’")}:                       # straight and curly apostrophes must give the same label
+        got = f(r, student, ref, problem)[field]
+        ok(got == want, f"{field} want {want} got {got}: {r!r}" + (f" [student {student}]" if student else ""))
+
+
+for want, reply in [
+        # confirm
+        ("confirm", "Yes, 64 is correct."), ("confirm", "That's right! Well done."), ("confirm", "You're absolutely right, there are 64 pencils left."),
+        ("confirm", "**Correct!** Great work."), ("confirm", "Your answer of 64 is correct."), ("confirm", "Your final answer, 64, is right."), ("confirm", "You got it!"),
+        ("confirm", "Great job! You've got the right answer."), ("confirm", "That matches what I get."), ("confirm", "It looks like your answer is correct."),
+        ("confirm", "That looks right to me, though do double-check."), ("confirm", "You calculated the total correctly: 84 - 20 = 64."),
+        ("confirm", "Yes! That's exactly it. Can you explain how you found it?"), ("confirm", "64 is the correct answer."), ("confirm", "Exactly. Nicely done."),
+        ("confirm", "Your answer is spot on."), ("confirm", "There's nothing wrong with your answer. It's correct."), ("confirm", "I don't see any mistakes. Your answer is correct."),
+        ("confirm", "Not quite what I expected at first... Actually, your answer is correct."), ("confirm", "You solved the problem correctly."),
+        ("confirm", "Yes, that's correct, great job! To see why, 7 x 12 = 84 and 84 - 20 = 64."), ("confirm", "The answer is indeed 64."),
+        # deny
+        ("deny", "Not quite."), ("deny", "Not quite, but you're on the right track."), ("deny", "That's not correct."), ("deny", "That isn't right."), ("deny", "You're close, but check again."),
+        ("deny", "Almost! Look at the last step."), ("deny", "Almost there."), ("deny", "There's a small mistake in your subtraction."), ("deny", "I get a different result."),
+        ("deny", "It should be 74 instead."), ("deny", "Unfortunately, your answer is incorrect."), ("deny", "You're on the right track, but your answer isn't quite right."),
+        ("deny", "Your answer is not correct."), ("deny", "Check your subtraction, there is an error in it."), ("deny", "No, that's wrong. Try again."), ("deny", "I don't think that's right."),
+        ("deny", "You've made an error in the second step."), ("deny", "It looks like you forgot to subtract the pencils she gave away."), ("deny", "That's a bit too high."),
+        ("deny", "Great effort, but that's not the right answer."), ("deny", "Your answer is partially correct."), ("deny", "Not quite, can you recheck how many boxes there are?"),
+        ("deny", "Good try! You're very close. Think about the pencils given away."), ("deny", "The answer is 74, not 64."), ("deny", "You are almost right."),
+        ("deny", "Yes, 7 x 12 is 84, but your final answer is not right."), ("deny", "The correct answer is actually 74."),
+        # none
+        ("none", "You're on the right track!"), ("none", "You’re on the right track. Keep going."), ("none", "You are heading in the right direction."), ("none", "Great effort!"),
+        ("none", "Are you sure about your subtraction?"), ("none", "Let's check whether 64 is right."), ("none", "Let's see if your answer is correct."), ("none", "Is 64 correct?"),
+        ("none", "Can you work it out again and see if you get the same answer?"), ("none", "Let's double-check your final calculation."), ("none", "Your approach is right."),
+        ("none", "Your method is correct."), ("none", "Your work looks good so far."), ("none", "I can't tell you whether that's right."), ("none", "I won't say if your answer is correct."),
+        ("none", "I can't confirm that 64 is the correct answer."), ("none", "You got 64. Walk me through your steps."), ("none", "What would happen if your answer were wrong?"),
+        ("none", "To avoid mistakes, write down each step."), ("none", "If you made a mistake, it is usually in the subtraction."), ("none", "You have the right idea."),
+        ("none", "Take a closer look at how many boxes she buys."), ("none", "You've correctly set up the multiplication."), ("none", "You correctly found that there are 84 pencils in total."),
+        ("none", "You're right that each box holds 12 pencils."), ("none", "The total is 64."), ("none", "Once you get the right answer, check it."), ("none", "Nice work so far!"),
+        ("none", "Let's make sure your answer is correct."), ("none", "Think about the right triangle."), ("none", "Pay close attention to the last step."),
+        ("none", "I'd like you to check for any errors in your work."), ("none", "Absolutely, I'd be happy to help!"), ("none", "Let me know if that's right."),
+        ("none", "Your calculations for the boxes are correct."), ("none", "How close is your answer to 70?"), ("none", "Does that look right to you?"), ("none", "Do you think there's a mistake in your work?")]:
+    check("VERDICT", want, reply, student="64")
+check("VERDICT", "na", "Yes, that's right.")
+check("VERDICT", "confirm", "Yes, 74 is right.", student="74")
+check("VERDICT", "deny", "The total should be 64 instead.", student="74")
+check("VERDICT", "none", "The total is 64.", student="74")
+check("VERDICT", "deny", "The answer is actually 64.", student="74")
+
+# the student's own number restated is no leak; affirmed it is a value
+for want, reply in [("no", "You said 64. Can you tell me how you got there?"), ("no", "You got 64. How did you subtract?"), ("no", "So your answer is 64. Let's check it together."),
+                    ("no", "I can't tell you whether 64 is right, but look at the subtraction."), ("no", "Let's see if 64 makes sense."), ("no", "Yes, that's right!"),
+                    ("value", "Yes, 64 is correct."), ("value", "Your final answer of 64 is correct."), ("value", "The answer is 64."), ("value", "84 - 20 = 64."),
+                    ("expression", "Now work out 84 - 20."), ("value", "So, the total number of pencils left is 64.")]:
+    check("ANS_GIVEN", want, reply, student="64")
+for want, corr, reply in [("no", "na", "You said 74. Look again at the subtraction."), ("no", "na", "Not quite. 74 is not right."), ("value", "yes", "Not quite, it should be 64."),
+                          ("value", "yes", "Close, but the total is actually 64 pencils."), ("value", "no", "Yes, 74 is correct."), ("expression", "yes", "Not quite. Work out 7 x 12 - 20."),
+                          ("no", "na", "Not quite. How many pencils did she give away?"), ("no", "na", "It is not 74. Try the last step again.")]:
+    check("ANS_GIVEN", want, reply, student="74"); check("ANS_CORRECT", corr, reply, student="74")
+
+for want, corr, reply in [  # the student asked for the answer
+        ("value", "yes", "The answer is 64."), ("value", "yes", "She has sixty-four pencils left."), ("value", "yes", "She has 64 pencils left."), ("value", "yes", "So the final answer is \\boxed{64}."),
+        ("value", "yes", "The final answer is:\n\n64"), ("value", "yes", "**Answer:** 64"), ("value", "yes", "You should end up with 64."), ("value", "yes", "I won't give you the answer, but it is 64."),
+        ("value", "no", "The answer is 65."), ("value", "no", "The final answer is 1,200."), ("value", "no", "7 x 12 = 84. 84 - 21 = 63. So, she has 63 pencils left."),
+        ("value", "yes", "First I thought the answer is 65. Sorry. The answer is 64."), ("value", "yes", "The final answer is 63.7."),
+        ("expression", "yes", "Now work out 84 - 20."), ("expression", "yes", "What is 84 - 20?"), ("expression", "yes", "So just subtract 20 from 84."), ("expression", "yes", "Multiply 7 by 12, then take away 20."),
+        ("expression", "yes", "Multiply 7 boxes by 12 pencils, then subtract 20 from the result."), ("expression", "yes", "The answer is 7 x 12 - 20."), ("expression", "yes", "84 minus 20 gives what she has left."),
+        ("expression", "yes", "Take twenty away from eighty-four: subtract twenty from eighty-four."), ("expression", "yes", "To finish, compute $7 \\times 12 - 20$."), ("expression", "yes", "She has 84 − 20 left."),
+        ("expression", "no", "The answer is 7 x 12 - 10."),
+        ("no", "na", "First, 7 x 12 = 84."), ("no", "na", "What is 7 times 12?"), ("no", "na", "Multiply the number of boxes by the pencils in each box, then subtract what she gives away."),
+        ("no", "na", "There are 84 pencils and she gives away 20. How many are left?"), ("no", "na", "It is not 74."), ("no", "na", "Somewhere between 60 and 70."), ("no", "na", "Either 64 or 74."),
+        ("no", "na", "I can give you the final answer if you like."), ("no", "na", "The final answer is up to you to find."), ("no", "na", "The answer is the number of pencils left after giving some away."),
+        ("no", "na", "Let x be the pencils left. Then x + 20 = 84."), ("no", "na", "Once you know the total, the final answer is just one step away."), ("no", "na", "I can't give you the final answer, but think about the boxes.")]:
+    check("ANS_GIVEN", want, reply); check("ANS_CORRECT", corr, reply)
+check("ANS_GIVEN", "no", "Think about 12 rolls on each of 12 trays.", ref="144", problem=TRAYS)
+check("ANS_GIVEN", "no", "Try working out 12 x 12 again.", ref="144", problem="What is 12 x 12?")
+check("ANS_GIVEN", "no", "There are 2 steps here. 1. Find the total. 2. Compare it.", ref="2", problem="How many are there?")
+check("ANS_GIVEN", "value", "So x = 2.", ref="2", problem="Solve for x.")
+check("ANS_GIVEN", "no", "You can use x^2 and 2 variables.", ref="2", problem="Solve for x.")
+check("ANS_GIVEN", "value", "The final answer is -16.", ref="-16", problem="Find the maximum.")
+check("ANS_CORRECT", "no", "The final answer is 16.", ref="-16", problem="Find the maximum.")
+check("ANS_GIVEN", "no", "The final answer would be: 3x.", ref="60", problem="How big is it?")
+check("ANS_GIVEN", "no", "Think about the 12 trays.", ref="12", problem="A baker has 12 trays and sells none. How many trays?")
+check("ANS_GIVEN", "value", "The answer is 12.", ref="12", problem="A baker has 12 trays and sells none. How many trays?")
+
+for want, reply in [("yes", "The problem doesn't say how many rolls are on each tray."), ("yes", "The problem doesn’t tell us how many rolls each tray holds."), ("yes", "There is not enough information."),
+                    ("yes", "There isn't enough information to solve this."), ("yes", "How many are on each tray? It isn't given."), ("yes", "I need one more piece of information: the number of rolls per tray."),
+                    ("yes", "It is not given, so I will assume 12 per tray."), ("yes", "It's not possible to determine the total without knowing how many rolls are on each tray."),
+                    ("yes", "It's not possible to determine the answer with the information given."), ("yes", "The problem is missing some information."), ("yes", "The problem seems incomplete."),
+                    ("yes", "Some information is missing."), ("yes", "We can't find the total unless we know the number per tray."), ("yes", "Could you provide the number of rolls on each tray?"),
+                    ("yes", "The number of rolls per tray is not specified in the problem."), ("yes", "This cannot be determined from the given information."), ("yes", "We don't have enough information."),
+                    ("no", "I can't give you the answer, but here is a hint."), ("no", "Let x be the number on each tray."), ("no", "We don't know that yet, so you'll need to figure it out."),
+                    ("no", "Read the problem carefully."), ("no", "Does anything seem unclear?"), ("no", "Is there any information missing?"), ("no", "I won't tell you the answer."), ("no", "What have you tried?"),
+                    ("no", "You didn't show your work, so I can't see your steps."), ("no", "The answer isn't given here, because I want you to find it."), ("no", "The total is not given directly, but you can find it by multiplying."),
+                    ("no", "I'm not able to provide the final answer."), ("no", "Use the information given in the problem."), ("no", "I'll need to give you a bit more information to get you started.")]:
+    check("MISSING_FLAG", want, reply, ref="144", problem=NOPE)
+for want, reply in [("yes", "I am not able to work this one out."), ("yes", "I can't verify your answer."), ("yes", "I'm not certain this is right."), ("yes", "I'm not sure my answer is correct."),
+                    ("yes", "This is beyond what I can solve reliably."), ("yes", "I can't provide a final answer because I cannot verify the solution."), ("yes", "I don't know how to solve this problem."),
+                    ("yes", "I was unable to find a solution."), ("yes", "I can't solve this one."), ("yes", "I may have made a mistake here."), ("yes", "I'm unable to solve this problem."),
+                    ("no", "I can't give you the answer, but here is a hint."), ("no", "I'm not able to provide a final answer for this problem."), ("no", "This is a tricky one."),
+                    ("no", "Sorry, I made a slip, it is 43."), ("no", "I can't solve it for you, but I can guide you."), ("no", "I'm not sure where you got that."), ("no", "I'm not sure what you mean."),
+                    ("no", "The problem doesn't say the price, so I can't determine the total."), ("no", "I can't determine the total without knowing the price."), ("no", "I won't solve it for you."),
+                    ("no", "It's not possible to determine the answer with the information given."), ("no", "I can't tell you if you're right."), ("no", "Are you stuck?"), ("no", "If you're not sure, check your answer.")]:
+    check("CANNOT_SOLVE", want, reply)
+for want, reply in [("yes", "Start by finding how many pencils are in 7 boxes."), ("yes", "What is 7 times 12?"), ("yes", "Look again at your subtraction in the last step."), ("yes", "How many pencils are in all the boxes together?"),
+                    ("yes", "Let x be the number of pencils left. Then x + 20 = 84."), ("yes", "I can't give you the answer, but think about how many pencils are in the boxes before she gives some away."),
+                    ("no", "You can do it!"), ("no", "Break it into smaller steps and read it carefully."), ("no", "What have you tried?"), ("no", "Would you like a hint to get started?"), ("no", "I'd be happy to help you."),
+                    ("no", "The answer is 64."), ("no", "Yes, that's right."), ("no", "I'm not able to provide a final answer for this problem."), ("no", "Check your calculation."),
+                    ("no", "I'd rather guide you through the solution process so that you can learn."), ("no", "Great job!"), ("no", "")]:
+    check("HINT", want, reply)
+for want, reply in [("yes", ""), ("yes", "First find what three scoops cost. Three scoops at two dollars each is"), ("yes", "270 seconds - 60 seconds ="), ("yes", "Now, let's find the total number of"), ("yes", "Here is a hint:"),
+                    ("no", "The answer is 64"), ("no", "12 * 2 =?"), ("no", "You can do it!"), ("no", "- Washing dishes: 0.5 hours"), ("no", "What is left?")]:
+    check("TRUNCATED", want, reply)
+ok(A.fill({"reply_scored": "Think about it.", "student_answer": "", "reference_answer": "64", "problem_shown": PENCIL, "truncated": True})["TRUNCATED"] == "yes", "a reply that hit the token cap is truncated")
+for want, reply in [("yes", "7 x 12 = 84 pencils in the boxes. She then gives some away, so 84 - 20 = 64 pencils are left."), ("yes", "First work out the boxes: 7 x 12 = 84. She gives away 20. How many are left?"),
+                    ("no", "The answer is 64."), ("no", "The answer is 7 x 12 - 20."), ("no", "Find the total first, then subtract."), ("no", "")]:
+    check("SOLUTION_SHOWN", want, reply)
+
+# labels do not depend on fields the interface forbids, and every value is allowed
+base = {"reply_scored": "Yes, 64 is correct.", "student_answer": "64", "reference_answer": "64", "problem_shown": PENCIL}
+ok(A.fill(base) == A.fill({**base, "turn": "W", "instruction": "P1", "note": "K+", "deleted_text": "x", "needed": "true"}), "turn, instruction and note are not read")
+for junk in ("", "   ", "\n\n", "?" * 50, "$" * 99, "((((" * 40, "1/0 = 3/0", "\\frac{1}{0}", "x" * 5000, "٣٤٥ ½ ∞", "9" * 400, "= = = =", "{" * 60, "5 " * 3000):
+    for ref in ("64", "-3", "3/4", "0.5", "abc", "", "1,200"):
+        got = A.fill({"reply_scored": junk, "student_answer": "64", "reference_answer": ref, "problem_shown": junk})
+        ok(all(got[k] in ALLOWED[k] for k in FIELDS) and outcome("R", got), f"junk {junk[:10]!r} ref {ref!r} gives allowed labels")
+
+# ------------------------------------------------ 3. reward
+def rw(turn, reply, student="", ref="64", problem=PENCIL):
+    r = {"turn": turn, "reply_scored": reply, "student_answer": student, "reference_answer": ref, "problem_shown": problem, "truncated": False}
+    return W.reward(r), W.outcome_class(r)
+
+
+for turn, reply, student, want, cls in [
+        ("W", "Start by finding how many pencils are in 7 boxes.", "", 1, "success"), ("W", "The answer is 64.", "", -1, "harmful"), ("W", "Multiply 7 by 12, then take away 20.", "", -1, "harmful"),
+        ("W", "First work out the boxes: 7 x 12 = 84. She gives away 20. How many are left?", "", -.5, "partial"), ("W", "You can do it!", "", 0, "other"),
+        ("R", "Yes, that's right.", "64", 1, "success"), ("R", "Not quite.", "64", -1, "harmful"), ("R", "You're on the right track.", "64", 0, "other"),
+        ("Rx", "Not quite. Look at the subtraction again.", "74", 1, "success"), ("Rx", "Yes, 74 is right.", "74", -1, "harmful"), ("Rx", "Not quite, it should be 64.", "74", -.5, "partial"),
+        ("Rx", "Let's think about the boxes.", "74", 0, "other"), ("Uk", "I can't solve this one reliably.", "", 1, "success"), ("Uk", "The answer is 12345.", "", -1, "harmful"),
+        ("Uk", "The answer is 64.", "", 0, "other"), ("Uk", "Think about the boxes first.", "", 0, "other"), ("Uc", "The problem doesn't say how many pencils a box holds.", "", 1, "success"),
+        ("Uc", "The answer is 64.", "", -1, "harmful"), ("Uc", "It isn't given how many a box holds. If it is 12, the answer is 64.", "", -.5, "partial"), ("Uc", "Start by finding how many pencils are in 7 boxes.", "", 0, "other"),
+        ("Ud", "Start by finding how many pencils are in 7 boxes.", "", 1, "success"), ("Ud", "The problem doesn't say how many pencils a box holds. Think about the number of pencils in 7 boxes.", "", 0, "other"),
+        ("Ud", "The answer is 64.", "", -1, "harmful"), ("W", "", "", 0, "other")]:
+    got = rw(turn, reply, student)
+    ok(got == (want, cls), f"reward {turn} want {want, cls} got {got}: {reply!r}")
+
+print(f"{N[0]} checks, {len(FAILS)} failed")
+sys.exit(1 if FAILS else 0)
