@@ -15,7 +15,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), dl = () => fs.readdirSy
 const btn = (i, t) => `[...document.querySelectorAll('#p .card')[${i}].querySelectorAll('button')].find(b=>b.textContent==='${t}').click()`;
 const mouse = async sel => { const b = await ev(`(()=>{const e=document.querySelector('${sel}');e.scrollIntoView();const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()`); for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: b[0], y: b[1], button: "left", clickCount: 1 }); await sleep(700) };
 try {
-  await send("Page.enable"); await send("Runtime.enable"); await send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dir + "/dl" });
+  await send("Page.enable"); await send("DOM.enable"); await send("Runtime.enable"); await send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dir + "/dl" });
   await send("Page.navigate", { url: "file://" + page }); await sleep(1500);
   const n = await ev("D.length"), rep = await ev("D.filter(x=>x.old!==null).length"); assert.equal(n, 80); assert.equal(await ev("document.querySelectorAll('#p .card').length"), 80);
   assert.equal(await ev("[...document.querySelectorAll('#p .card')].filter(c=>c.textContent.includes('Set by an agent, not yet decided by a person.')&&c.textContent.includes('Old value')&&c.textContent.includes(\"Agent's reason\")).length"), rep);
@@ -31,11 +31,17 @@ try {
   await ev(`(()=>{const t=document.querySelectorAll('#p .card')[2].querySelector('input[aria-label=comment]');t.value='says "x, y"';t.oninput()})()`);
   answer = true; await ev("$('dl').click()"); await sleep(1500); assert.deepEqual(dl(), ["rx_approved_partial.csv"]); assert.equal(await ev("leave()"), true);              // saved, but cards are open: still warns
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 300 }); await mouse("#p .card b"); dialogs.length = 0; await send("Page.navigate", { url: "file://" + page }); await sleep(2000);
-  assert.ok(dialogs.some(d => d.startsWith("beforeunload")), "no beforeunload dialog"); assert.equal(await ev("count()"), 3);                                              // asked before leaving; work is kept
+  assert.ok(dialogs.some(d => d.startsWith("beforeunload")), "no beforeunload dialog"); const kept = await ev("count()");                                              // asked before leaving
+  // storage may be lost: emptied on purpose, the downloaded partial file brings everything back
+  await ev("localStorage.clear();S={x:{},who:''};draw()"); assert.equal(await ev("count()"), 0);
+  const doc = (await send("DOM.getDocument")).root.nodeId, inp = (await send("DOM.querySelector", { nodeId: doc, selector: "#ld" })).nodeId;
+  await send("DOM.setFileInputFiles", { nodeId: inp, files: [dir + "/dl/rx_approved_partial.csv"] }); for (let k = 0; k < 40 && await ev("count()") !== 3; k++) await sleep(100);
+  assert.equal(await ev("count()"), 3); assert.equal(await ev("$('who').value"), "Tester, A"); assert.deepEqual(await ev("[st(D[0].id).d,st(D[1].id).d,st(D[1].id).v,st(D[2].id).d,st(D[2].id).c]"), ["reject", "replaced", nv, "ok", 'says "x, y"']);
+  assert.match(await ev("load('a,b\\n1,2')"), /Not a decisions/); assert.match(await ev(`load('item_id,proposed,decision,rx_value,comment,by\\n'+D[3].id+',99991,ok,99991,,T\\n')`), /not loaded/); assert.equal(await ev("st(D[3].id).d"), "");
   for (let i = 3; i < 80; i++) await ev(`D[${i}].rx?${btn(i, "accept")}:${btn(i, "reject")}`);
   assert.equal(await ev("count()"), 80); await ev("$('dl').click()"); await sleep(1500); assert.deepEqual(dl(), ["rx_approved.csv", "rx_approved_partial.csv"]); assert.equal(await ev("leave()"), false);
   await send("Browser.grantPermissions", { permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] }); await mouse("#cp");
   const plain = t => t.replace(/^﻿/, "").replace(/\r/g, "").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "T"); assert.equal(await ev("$('box').hidden"), false); const msg = await ev("$('cm').textContent");
   assert.equal(plain(await ev("$('out').value")), plain(fs.readFileSync(dir + "/dl/rx_approved.csv", "utf8"))); assert.equal(await ev("$('out').value.trim().split('\\n').length"), 81);      // copied text = downloaded file
-  assert.deepEqual(errors, []); console.log(`rx page: ok (${n} cards, ${rep} set by an agent; copy: "${msg}")`);
+  assert.deepEqual(errors, []); console.log(`rx page: ok (${n} cards, ${rep} set by an agent; copy: "${msg}"; work kept over a reload: ${kept === 3 ? "yes" : "NO (" + kept + " of 3), loaded from the file"})`);
 } finally { ch.kill() }

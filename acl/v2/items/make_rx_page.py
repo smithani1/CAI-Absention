@@ -61,6 +61,13 @@ const cp=el("button","","Copy as text");cp.id="cp";$("dl").after(cp);
 const box=el("div","card"),bn=el("b",""),cm=el("div","msg"),out=el("textarea");box.id="box";box.hidden=true;bn.id="bn";cm.id="cm";out.id="out";out.rows=10;out.readOnly=true;out.setAttribute("aria-label","decisions as text");box.append("Save this text as ",bn,cm,out);$("p").before(box);
 cp.onclick=async()=>{const r=ready();if(!r)return;out.value=r.rows.map(x=>x.map(v=>q(String(v))).join(",")).join("\\n")+"\\n";box.hidden=false;bn.textContent=r.name;box.scrollIntoView();out.focus();out.select();
  let ok=false;try{await navigator.clipboard.writeText(out.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(e2){}}mark();cm.textContent=ok?"Copied.":"Copying was blocked: the text is selected, press Ctrl+C or Cmd+C."};
+function parse(t){const R=[];let r=[],v="",inq=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else inq=false}else v+=ch}else if(ch==='"')inq=true;else if(ch===","){r.push(v);v=""}else if(ch==="\\n"){r.push(v);R.push(r);r=[];v=""}else if(ch!=="\\r")v+=ch}if(v||r.length){r.push(v);R.push(r)}return R}
+function load(t){const R=parse(t.replace(/^\\uFEFF/,"")),h=R.shift()||[],at=k=>h.indexOf(k),need=["item_id","proposed","decision","rx_value","comment","by"];
+ if(!need.every(k=>h.includes(k)))return "Not a decisions file from this page.";let n=0;const skip=[];for(const r of R){const id=r[at("item_id")],x=D.find(x=>x.id===id),d=r[at("decision")];if(!x||x.rx!==r[at("proposed")]){skip.push(id);continue}
+  S.x[id]={d:["ok","replaced","reject"].includes(d)?d:"",v:d==="replaced"?r[at("rx_value")]:"",c:r[at("comment")]||""};n++;if(r[at("by")])S.who=r[at("by")]}
+ $("who").value=S.who;save();draw();mark();return "Loaded "+n+" rows"+(skip.length?"; not loaded, another value then: "+skip.join(" "):"")+"."}
+const ld=el("input"),lm=el("span","msg"),lb=el("label","msg","Load a saved file ");ld.type="file";ld.accept=".csv";ld.id="ld";ld.style.width="200px";lm.id="lm";lb.append(ld);cp.after(lb,lm);
+ld.onchange=async e=>{const f=e.target.files[0];if(!f)return;if(D.some(x=>st(x.id).d)&&!confirm("This replaces the decisions on the page with those in the file. Go on?")){e.target.value="";return}lm.textContent=load(await f.text());e.target.value=""};
 $("who").value=S.who;$("who").oninput=e=>{S.who=e.target.value;save()};draw();"""
 
 
@@ -99,7 +106,7 @@ def main():
     intro = (f"<p>{len(d)} wrong answers of test problems, as they stand in rx_values.csv (sha256 {sha}). <b>No value on this page has been decided by a person unless its card says so.</b> "
              f"An agent replaced {rep} of them, listed first. Accept only if the value is wrong, a slip a student could make, in the same format as the right answer, and does not give the answer away. "
              "Reject takes the problem out of Catch. Click a choice again to take it back.</p>"
-             "<p>Your work is kept in this browser only. Press Download decisions (or Copy as text and save it yourself) and put the file on the cluster, then run "
+             "<p>Your work is kept in this browser only, and a browser can lose it: download a partial file before you close the page, and load it again if the page comes back empty. Press Download decisions (or Copy as text and save it yourself) and put the file on the cluster, then run "
              "<code>python acl/v2/items/apply_approvals.py --near-miss rx_approved.csv --dry-run</code>. A partial file is a backup: apply_approvals.py stops on open cards.</p>")
     a.out.parent.mkdir(parents=True, exist_ok=True); a.out.write_text(page("Approve near-miss answers (test)", intro, JS, d), encoding="utf-8")
     if a.flags:
