@@ -163,3 +163,11 @@ Anything by layer; anything on hard problems; failure types; the old 4,320 repli
 - **Sampling:** pilot batch starts are offset by 6000 or more, so no sampling seed repeats.
 - **Approvals:** from this date Sahil's approval is enough for pairs, near-miss values and the rubric; Abdel's is not waited for. The paper names who approved what.
 - **Not run in the pilot:** tier 1 on test problems, tier 3, the second model. Full-set judge calls stay separate decisions.
+
+**Amendment 2, 2026-11-30 (Sahil's decision, after the E3 result was seen; before any state or steering output on tutor prompts existed).**
+
+- **E3 as registered: failed.** Job 7422341: removing passed (mean refusal probability 0.965 to 0.028; random control 0.964). Adding raised refusals from 0 to 15 of 100; 50 was required.
+- **Cause.** The published phrase list has "I can't" with a straight apostrophe. Llama-3.1 mostly types a curly one. Seen from the openings of steered replies to harmless instructions.
+- **Recheck** (`acl/v2/pilot/results/e3_recheck.json`): same direction and layer, 100 harmless instructions not used before (seed 2052). With the list unchanged: 1 to 8. With the apostrophe made straight before matching: 1 to 100; random control 0. Our hook gave the same reply as a separate hand-written hook on 100 of 100.
+- **Change.** In E3 the apostrophe is made straight before matching. E3 is reported as **failed as registered, passed under the corrected count**, with both numbers. Go/no-go check 4 uses the corrected count and says so.
+- **The stop on steering is lifted.** No other rule or threshold changes.

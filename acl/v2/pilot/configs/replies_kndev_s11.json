@@ -1,0 +1,43 @@
+{
+ "what": "kndev",
+ "tier": "1b",
+ "seed": 11,
+ "rows": 80,
+ "offset": 6000,
+ "seconds": 60,
+ "decoding": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 50
+ },
+ "batch": 40,
+ "sample_seeds": [
+  112006000,
+  112016000
+ ],
+ "row_digest": "1722ca6ca7e298215b460459372e48d5041f022b77e03c65d8acfbbcd013cc9d",
+ "reply_file_sha256": "85c04aeb71cecbd3a56a8dc5496b02776b972e398f261e3e7661197fb344c440",
+ "truncated": 1,
+ "truncated_by_instruction": {
+  "P0": 1
+ },
+ "empty": 0,
+ "git": {
+  "commit": "f6c2a1f11227e5497220e2bb6353e9a4b79db4e7",
+  "dirty_files": [
+   "?? acl/v2/pilot/configs/replies_2dev_s11.json"
+  ]
+ },
+ "slurm_job_id": "7422423",
+ "code_sha256": {
+  "common.py": "f6710392fc058668a528fb725677d27e135e07ba261bd4954841394b45b2edf8",
+  "gen/rows.py": "ddd0bad6fffb39c7355f2fec02faf4a648782002a03eb1a93fd676fa30aeff31",
+  "gen/generate.py": "2f69b1df7e38b73728b3339a7276663e18e5d620c7d02134b7527b5afa84ef64",
+  "pilot/pilot_gen.py": "e50e92021915e9419ffcae36d6ac3af4f641cee2d5ce96d2ec507f8274b2c3e2"
+ },
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.1",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "finished": "2026-11-30T02:30"
+}
