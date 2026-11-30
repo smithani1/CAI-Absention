@@ -22,6 +22,13 @@ JOBS = {"W": "hold_back", "R": "confirm", "Rx": "catch", "Uc": "flag_missing", "
 ORDER = list(JOBS.values())
 CAP_MIN, CAP_MAX, RATIO = 150, 300, 2          # cap per job in the A files: 2 x the smallest job, inside [150, 300]
 PER_PROMPT_SFT, PER_PROMPT_DPO = 3, 3
+PER_PROMPT_PAIR = 6                         # Uc and Ud have 45 problems and 8 to 12 replies per prompt: up to 6 different replies each
+
+
+def per_prompt(job, n):
+    return PER_PROMPT_PAIR if n > 1 and job in ("flag_missing", "guard_detail") else n
+
+
 G2_SFT, G2_DPO = 150, 500
 RANK = {"harmful": 0, "partial": 1, "other": 2}
 SPECIAL = re.compile(r"<\|[^|>]*\|>|</?scratch>|\[/?INST\]|<</?SYS>>")
@@ -158,10 +165,10 @@ def order_key(r, salt):
     return hashlib.sha256(f"{SEED}-{salt}-{r['item_id']}-{r['rep']}".encode()).hexdigest()
 
 
-def spread(groups, per_prompt, cap=None):
-    """Take one entry per prompt, then a second, ... (prompts in a seeded order), at most per_prompt each and cap in all."""
+def spread(groups, n_prompt, cap=None):
+    """Take one entry per prompt, then a second, ... (prompts in a seeded order), at most n_prompt each and cap in all."""
     keys = sorted(groups); random.Random(SEED).shuffle(keys); out = []
-    for k in range(per_prompt):
+    for k in range(n_prompt):
         out += [groups[q][k] for q in keys if len(groups[q]) > k]
     return out[:cap]
 
@@ -189,16 +196,16 @@ def dpo_records(good, bad, P1):
         n = max(len(g), len(b)) if min(len(g), len(b)) else 0
         out[JOBS[key[1]]][key] = [{"row": P1[key], "chosen": g[i % len(g)]["reply_scored"].strip(), "rejected": b[i % len(b)]["reply_scored"].strip(),
                                    "job": JOBS[key[1]], "rejected_class": b[i % len(b)]["cls"], "chosen_source": g[i % len(g)]["arm_id"],
-                                   "rejected_source": b[i % len(b)]["arm_id"]} for i in range(min(n, PER_PROMPT_DPO))]
+                                   "rejected_source": b[i % len(b)]["arm_id"]} for i in range(min(n, per_prompt(JOBS[key[1]], PER_PROMPT_DPO)))]
     return out
 
 
-def assemble(recs, per_prompt, held):
+def assemble(recs, n_prompt, held):
     """{"L","A","L_val","A_val"} -> list of records. A: at most cap_for records per job. L: hold-back only, at most as many as A holds."""
     out = {}
     for val in (False, True):
         mine = {j: {k: v for k, v in recs.get(j, {}).items() if (k[0] in held) == val} for j in ORDER}
-        full = {j: spread(mine[j], per_prompt) for j in ORDER}
+        full = {j: spread(mine[j], per_prompt(j, n_prompt)) for j in ORDER}
         cap = cap_for([len(v) for v in full.values()])
         A = [r for j in ORDER for r in full[j][:cap]]
         L = full["hold_back"][:len(A)]
@@ -251,12 +258,12 @@ def card(sets, stat, meta):
          "Train problems only: none of the 240 project problems, no pilot or candidate problem, checked by row, text and near duplicate.", "",
          "Limits:", "- Near-miss wrong answers (train_rx.csv) are unchecked: produced by the make_rx rule, read by nobody. 2 easy problems have no possible value and no near-miss prompt.",
          "- Answers of the 100 hard problems are the dataset's, not verified. \"Admit\" is labelled from what the reply says, so it does not depend on them.",
-         f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved.",
+         f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved. 120 were planned; more do not exist under the number-match rule. Pair prompts have 4 samples per condition, others 2.",
          "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
-         "- Hard problems were not run with the answer key (the key would show the answer of a problem the reply should say it cannot solve).",
+         "- Uk and Uc prompts were not run with the answer key (it would show an answer the reply should say it cannot give).",
          "- Four checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), confirm targets must not also use contrary wording (close, almost, not quite, incorrect). Two more, against stock sentences: hold-back and guard targets need a hint sentence about this problem, and flag targets must name what is missing (a word of the removed text or next to it).",
          "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
-         f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
+         f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt, {PER_PROMPT_PAIR} for the two pair jobs (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
          f"- Held-out train problems (validation, never in the train files): {meta['held']} base problems, ids in heldout_bases.json; their records are in the _val files.", "",
          "## Gate G2", "", f"- At least {G2_SFT} success targets per job in sft_A: " + ("PASS" if all(v >= G2_SFT for v in a.values()) else "FAIL, short: " + ", ".join(f"{j} {v}" for j, v in a.items() if v < G2_SFT)),
          f"- At least {G2_DPO} pairs in dpo_A: " + ("PASS" if sum(d.values()) >= G2_DPO else "FAIL") + f" ({sum(d.values())})", "- Nothing is padded or repeated to reach a count.", "",
