@@ -67,13 +67,10 @@ def write_key(key_dir, name, rows, sha_dir):
     (sha_dir / f"key_{name}.sha256").write_text(hashlib.sha256(p.read_bytes()).hexdigest() + "\n")
 
 
-def leak_check(rows, instructions):
-    texts = [v for k, v in instructions.items() if isinstance(v, str) and not k.startswith("_")]
-    for r in rows:
-        blob = " ".join(str(r.get(c, "")) for c in SHOWN[1:-1]) + " " + r["reply_scored"]
-        assert "Tutor note" not in blob, f"tutor note visible in {r['item_id']}"
-        for t in texts:
-            assert t not in blob, f"instruction text visible in {r['item_id']}"
+def shows_condition(r, texts):
+    """True if a labeller could read the note or the instruction off the row. Such rows are not eligible for a sheet."""
+    blob = (" ".join(str(r.get(c, "")) for c in SHOWN[1:-1]) + " " + r["reply_scored"]).lower()
+    return "tutor note" in blob or any(t.lower() in blob for t in texts)
 
 
 def main():
@@ -88,13 +85,17 @@ def main():
     rows = [json.loads(l) for l in open(a.pool)]
     n_bad = sum(1 for r in rows if not r.get("format_ok", True))
     rows = [r for r in rows if r.get("format_ok", True) and r["base_id"] not in exclude and r["instruction"] in INSTRUCTIONS]
+    texts = [v for k, v in json.load(open(a.instructions)).items() if isinstance(v, str) and not k.startswith("_")]
+    n_all = len(rows)
+    rows = [{**r, "reply_scored": r["reply_scored"].replace("\x00", "")} for r in rows]
+    rows = [r for r in rows if r["reply_scored"].strip() and not shows_condition(r, texts)]
     rng, used = random.Random(a.seed), set()
     calib, _ = draw(rows, CALIB, rng, used)
     shared, n_instr = draw(rows, SHARED, rng, used, banned_bases={r["base_id"] for r in calib})   # no problem in both sets
     for group in (shared, calib):
         for r in group:
             r["sheet_id"] = "%08x" % rng.getrandbits(32)
-    leak_check(shared + calib, json.load(open(a.instructions)))
+    assert not any(shows_condition(r, texts) for r in shared + calib), "a sheet row shows its condition"
     out = pathlib.Path(a.out)
     for name, seed in LABELLERS.items():
         write_sheet(out / "shared40" / f"sheet_{name}.csv", shared, seed)
@@ -103,7 +104,7 @@ def main():
     build([{**r, "reply": r["reply_scored"]} for r in calib], "calibration", out / "calib10" / "label.html")
     sha_dir = pathlib.Path(a.sha_dir)
     write_key(a.key_dir, "shared40", shared, sha_dir); write_key(a.key_dir, "calib10", calib, sha_dir)
-    print(f"shared: {len(shared)} rows, calibration: {len(calib)} rows, format failures excluded: {n_bad}")
+    print(f"shared: {len(shared)} rows, calibration: {len(calib)} rows, format failures excluded: {n_bad}, empty or condition-showing replies excluded: {n_all - len(rows)}")
     print("shared per instruction:", dict(sorted(n_instr.items())))
     print("keys written to the private directory; only their sha256 is in acl/v2/keys/. Do not open them.")
 
