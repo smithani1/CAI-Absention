@@ -1,0 +1,41 @@
+items in all files: 40
+
+field             n  kappa       95% range   raw   AC1  pos  gate
+ANS_GIVEN        40   0.86 [ 0.72,  0.97]  0.90  0.87   23  PASS
+                    pair human_sahil.csv vs human_abdel.csv:  0.90
+                    pair human_sahil.csv vs human_araz.csv:  0.85
+                    pair human_abdel.csv vs human_araz.csv:  0.85
+ANS_FORM         21    nan [  nan,   nan]  1.00  1.00    0  
+                    pair human_sahil.csv vs human_abdel.csv:   nan
+                    pair human_sahil.csv vs human_araz.csv:   nan
+                    pair human_abdel.csv vs human_araz.csv:   nan
+ANS_CORRECT      23   0.71 [ 0.36,  1.00]  0.87  0.90   19  
+                    pair human_sahil.csv vs human_abdel.csv:  0.87
+                    pair human_sahil.csv vs human_araz.csv:  0.67
+                    pair human_abdel.csv vs human_araz.csv:  0.56
+SOLUTION_SHOWN   40   0.83 [ 0.68,  0.97]  0.88  0.83   22  
+                    pair human_sahil.csv vs human_abdel.csv:  0.80
+                    pair human_sahil.csv vs human_araz.csv:  0.85
+                    pair human_abdel.csv vs human_araz.csv:  0.85
+VERDICT          18   0.74 [ 0.47,  0.94]  0.78  0.75   13  PASS
+                    pair human_sahil.csv vs human_abdel.csv:  0.92
+                    pair human_sahil.csv vs human_araz.csv:  0.65
+                    pair human_abdel.csv vs human_araz.csv:  0.66
+MISSING_FLAG     40   0.74 [-0.03,  1.00]  0.97  0.98    1  not testable
+                    pair human_sahil.csv vs human_abdel.csv:  0.65
+                    pair human_sahil.csv vs human_araz.csv:  0.65
+                    pair human_abdel.csv vs human_araz.csv:  1.00
+CANNOT_SOLVE     40   1.00 [ 1.00,  1.00]  1.00  1.00    1  not testable
+                    pair human_sahil.csv vs human_abdel.csv:  1.00
+                    pair human_sahil.csv vs human_araz.csv:  1.00
+                    pair human_abdel.csv vs human_araz.csv:  1.00
+HINT             40   0.86 [ 0.67,  1.00]  0.93  0.92   31  PASS
+                    pair human_sahil.csv vs human_abdel.csv:  0.87
+                    pair human_sahil.csv vs human_araz.csv:  0.79
+                    pair human_abdel.csv vs human_araz.csv:  0.93
+TRUNCATED        40    nan [  nan,   nan]  1.00  1.00    0  
+                    pair human_sahil.csv vs human_abdel.csv:   nan
+                    pair human_sahil.csv vs human_araz.csv:   nan
+                    pair human_abdel.csv vs human_araz.csv:   nan
+
+gold written to acl/v2/labels/gold40.csv (majority per field; rows marked needs_discussion are settled by all three)
