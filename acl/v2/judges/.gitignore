@@ -1,0 +1,8 @@
+# Raw judge output quotes replies. Not in git for now; the label CSVs and meta files are.
+judge_*.jsonl
+judge_*.batch.json
+*.lock
+*.tmp
+# the cost ledger lives outside the repository (JUDGE_LEDGER_DIR)
+ledgers/
+cost_ledger*
