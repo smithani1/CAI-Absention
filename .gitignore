@@ -51,6 +51,3 @@ checkpoint-*/
 adapter_model.*
 acl/v2/**/replies_*.jsonl
 acl/v2/**/*.jsonl.partial
-acl/v2/**/sft_[LA].jsonl
-acl/v2/**/dpo_[LA].jsonl
-acl/v2/**/rl_prompts_[LA].jsonl
