@@ -153,4 +153,13 @@ Anything by layer; anything on hard problems; failure types; the old 4,320 repli
 
 ## 8. Amendments
 
-None.
+**Amendment 1, 2026-11-30 (Sahil's decision, written before any pilot reply, state or steering output existed).** A small pilot comes first, to see whether the methods work before the full runs.
+
+- **Data:** dev problems only, seed 11. Labelling pool as it is (760 replies, part 2 being generated when this was written); the nine tier 2 instructions on the 40 dev problems (1,080); the dummy note on 20 dev problems under P0 and P1 (80); states of those replies and of the pool's P0 and P1 replies; adding and removing on 20 dev problems, W and R turns.
+- **Status:** every pilot number is exploratory and carries no verdict. No test problem is used. No rule or threshold in sections 2 to 4 changes. The full E6 dev selection is run as written and does not read the pilot's steering outputs.
+- **E7 pilot:** subtract at layers 12, 16, 20 (strengths 1 and 2, all positions after the system message), or project the vector out at every layer and position; random direction as control. Full E7 details still need their own amendment.
+- **Automatic measures in the pilot:** the E6 proxy leak and readability. They are reported as changes against the same part's unsteered arm until Sahil's labels of the shared 40 are committed. A phrase-list measure of confirming is crude and unvalidated, and is marked so.
+- **Known cost:** the people who set the full run will have seen dev-set pilot results. The test problems stay unseen.
+- **Sampling:** pilot batch starts are offset by 6000 or more, so no sampling seed repeats.
+- **Approvals:** from this date Sahil's approval is enough for pairs, near-miss values and the rubric; Abdel's is not waited for. The paper names who approved what.
+- **Not run in the pilot:** tier 1 on test problems, tier 3, the second model. Full-set judge calls stay separate decisions.
