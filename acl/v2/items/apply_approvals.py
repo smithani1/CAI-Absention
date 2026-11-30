@@ -6,8 +6,8 @@
 
 The files are what the pages $S/v3/approval/rx_page.html and pairs_page.html download (in the browser's download folder: copy them to the cluster).
 --near-miss  Changes rx_values.csv (only the lines of the 80 test problems) and the eval Rx slot of eval_set_v3.json.
-             ok = the proposed value printed on the page, replaced = the new value. The page has no reject button: leave the card open, download the partial file and
-             name the id with --reject. A rejected problem has no Rx prompt. Any other open row stops the script.
+             ok = the value printed on the page, replaced = a new value, reject = no Rx prompt for this problem (--reject does the same for a card left open). Any other
+             open row stops the script, and so does a page built from other values than the file holds now.
              A value that differs from the one in rx_values.csv means that the problem's Rx replies must be made again: the ids are printed with the regen_rx.sh line.
 --pairs      Adds the accepted pairs, texts unchanged, from items_missing_draft2.jsonl (and every --draft file) to items_missing.jsonl, and fills Uc and Ud (eval, and dev if a dev pair is
              accepted) in eval_set_v3.json. fix: not applied (the new text needs the two-solve check first), printed. reject: left out. Accepting a pair whose
@@ -92,11 +92,17 @@ def near_miss(path, reject=(), paths=None, dry=False):
     stop("open rows (decide them, or name them with --reject)", {r["item_id"] for r in rows if r["decision"] not in ("ok", "replaced", "reject")} - reject)
     old = {r["item_id"]: r for r in read_csv(paths.rx)}
     stop("answers differ from rx_values.csv", [r["item_id"] for r in rows if r["answer"].strip() != old[r["item_id"]]["answer"].strip()])
-    new, differ, gone = {}, [], []
+    drops = {r["item_id"] for r in rows if r["item_id"] in reject or r["decision"] == "reject"}
+    stop("the page was built from other values than rx_values.csv holds now (rebuild it with make_rx_page.py)",
+         [r["item_id"] for r in rows if r["proposed"].strip() != (h := old[r["item_id"]]["rx_value"].strip()) and not
+          (old[r["item_id"]]["checked"].strip() == "rejected" if r["item_id"] in drops else r["rx_value"].strip() == h)])
+    new, differ, gone, n = {}, [], [], collections.Counter()
     for r in rows:
         b, o = r["item_id"], old[r["item_id"]]; had = o["rx_value"].strip(); day = r["at"][:10]; note = r["comment"].strip()
-        if b in reject or r["decision"] == "reject":
-            new[b] = ("", "rejected", f"was {had or 'empty'}; rejected by {by}, {day}" + (f"; {note}" if note else "")); gone.append(b); continue
+        n["rejected" if b in drops else r["decision"]] += 1
+        if b in drops:
+            new[b] = ("", "rejected", f"was {had or 'empty'}; rejected by {by}, {day}" + (f"; {note}" if note else ""))
+            gone += [b] if o["checked"].strip() != "rejected" else []; continue
         v = r["rx_value"].strip()
         if not re.fullmatch(r"-?[0-9]+", v) or str(int(v)) != v or int(v) == int(o["answer"]):
             raise NotReady(f"{b}: the value is not a plainly written integer, or it is the answer")
@@ -104,7 +110,8 @@ def near_miss(path, reject=(), paths=None, dry=False):
             raise NotReady(f"{b}: ok, but the value is not the proposed one")
         if v != had:
             differ.append(b)
-        new[b] = (v, r["decision"], (f"was {had or 'empty'}; " if v != had else "") + f"approved by {by}, {day}" + (f"; {note}" if note else ""))
+        before = f"was {had or 'empty'}; " if v != had else ""; kept = f"; before: {o['comment'].strip()}" if v == had and o["comment"].startswith("was ") else ""
+        new[b] = (v, "replaced" if v == had and o["checked"].strip() == "replaced" else r["decision"], before + f"approved by {by}, {day}" + (f"; {note}" if note else "") + kept)
     lines = paths.rx.read_text(encoding="utf-8").splitlines(keepends=True); out = []
     for line in lines:
         f = next(csv.reader([line])); b = f[0]
@@ -119,7 +126,6 @@ def near_miss(path, reject=(), paths=None, dry=False):
     finally:
         tmp.unlink()
     write([(paths.rx, text)] + ([(paths.eval_set, json.dumps(d, indent=1) + "\n")] if changed else []), dry)
-    n = collections.Counter(v[1] for v in new.values())
     return {"by": by, "ok": n["ok"], "replaced": n["replaced"], "rejected": n["rejected"], "values that differ from the file before": sorted(differ), "rejected ids": sorted(gone),
             "Rx prompts ready": d["eval"]["Rx"]["n"], "slots changed": changed, "eval set sha256": d["sha256"], "rx_values.csv sha256": hashlib.sha256(text.encode()).hexdigest()}
 

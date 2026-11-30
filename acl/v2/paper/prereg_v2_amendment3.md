@@ -109,7 +109,8 @@ How they will be read:*
 - **Not seen:** any score, table or text of a reply to a test problem. No judge has run and no human label existed when this was drafted.
 - **Test problem texts** (not replies) were read by the people and by Claude who drafted the pairs, the near-miss values and their review.
 - Base replies to the test prompts were generated and sealed before signing and are not opened or scored until the signature: six base arms, seeds 11 and 23, on W, R and Uk (240 rows each; key and dummy note 160) and on Rx (80 each); forced read-outs of the same arms; TutorRL-7B and Qwen2.5-7B-Instruct, 320 rows each, seed 11.
-- Differences between smoke adapters (SFT, ReFT, DPO, GRPO, PPO, 20 steps) and their base on 90 held-out train prompts, rule scorer, were printed in `STATUS_v3.md` (gate G4). Training reward of the two GRPO runs, split by turn, is sealed (`private/sealed/r1`).
+- Differences between smoke adapters (SFT, ReFT, DPO, GRPO, PPO, 20 steps) and their base on 90 held-out train prompts, rule scorer, were printed in `STATUS_v3.md` (gate G4).
+- On 30 Nov, before labelling, Sahil was shown in chat the training reward of both GRPO runs by student turn (first and last 100 steps) and outcome counts of sampled training replies: rule scorer, train problems, instruction P1 only. These were then sealed (`private/sealed/r1`).
 - The predictions were written knowing the E4 to E7 pilot, in particular that the withhold vector partly carries warm tone.
 
 ## 7. Open before signing
