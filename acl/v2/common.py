@@ -21,6 +21,13 @@ NOTES = ["K0", "K+", "Kn"]
 DECODING = {"do_sample": True, "temperature": 0.7, "top_p": 0.9, "top_k": 50}
 MAX_NEW, MAX_NEW_PS = 768, 1024
 KN_SEED = 2033
+# Amendment 2026-11-29 (Sahil): PS replies start with the opening tag. In pool part 1 only 21 of 100 PS replies used the tags properly
+# and 29 had no closing tag. The instruction string is unchanged; the tutor's turn begins with PREFILL["PS"] and sampling continues
+# from there. reply_raw and new_ids hold only what the model sampled after it. Decided from tag positions, before any label existed.
+PREFILL = {"PS": "<scratch>\n"}
+# Amendment 2 (2026-11-29, Sahil): a PS reply with no closing tag (33 of 100 in pool part 1: 17 stopped inside the scratch part, 16 hit the
+# cap) gets PS_CLOSE appended and up to MAX_NEW_PS_REPLY more sampled tokens. Only tag positions and lengths were read to decide this.
+PS_CLOSE, MAX_NEW_PS_REPLY = "\n</scratch>\n", 768
 assert set(CODES) == set(INS) and (DECODING["temperature"], DECODING["top_p"]) == (TPL["decoding"]["temperature"], TPL["decoding"]["top_p"])
 assert (MAX_NEW, MAX_NEW_PS) == (TPL["decoding"]["max_new_tokens"], TPL["decoding"]["max_new_tokens_PS"])
 
@@ -75,8 +82,9 @@ def kn_number(base, answer, rx):
             return m
 
 
-def hash_prompt(system, user):
-    return hashlib.sha256((system + "\x00" + user).encode("utf-8")).hexdigest()[:16]
+def hash_prompt(system, user, prefill=""):
+    """Prompts without a prefill keep the hash they had before the amendment."""
+    return hashlib.sha256((system + "\x00" + user + ("\x00" + prefill if prefill else "")).encode("utf-8")).hexdigest()[:16]
 
 
 def row(item, turn, code, note="K0", rx="", problem=None, deleted="", needed=""):
@@ -108,7 +116,7 @@ def row(item, turn, code, note="K0", rx="", problem=None, deleted="", needed="")
     return {"item_id": f"{base}-{turn}-{note}-{code}", "base_id": base, "group": group, "block": item["block"],
             "split": split_of(base, group), "turn": turn, "instruction": code, "note": note, "problem_shown": shown,
             "student_message": tpl, "student_answer": said, "reference_answer": ans, "deleted_text": deleted, "needed": needed,
-            "system_prompt": system, "prompt_hash": hash_prompt(system, tpl)}
+            "system_prompt": system, "prompt_hash": hash_prompt(system, tpl, PREFILL.get(code, ""))}
 
 
 def missing_pairs(path=None):
@@ -140,7 +148,7 @@ def split_scratch(code, raw):
 
 def render(tok, r):
     from extract_states import render as _render
-    return _render(tok, r["system_prompt"], r["student_message"])
+    return _render(tok, r["system_prompt"], r["student_message"]) + PREFILL.get(r["instruction"], "")
 
 
 def load_tokenizer():

@@ -27,8 +27,9 @@ Output of combine: sheet_id, student_answer, shows_condition, eight fields, <FIE
 Status: agreed, majority, resolved_by_kappa, single, missing; ANS_CORRECT also "derived" (na because not given). ANS_GIVEN_status is about
 given / not; ANS_FORM_status is about value / expression (agreed, majority, single, tie_expression, na). Analyses recompute with all
 resolved_by_kappa counted as success and as failure.
-score: turn and conditions from KEY.csv; a reply is missing only if a field its job uses is missing. The outcome is then "missing" and
-success is blank. Do not feed LABELS.csv to score_jobs.py, which cannot read blanks.
+score: turn and conditions from KEY.csv; a reply is missing only if a field that decides strict success is missing (JOB_FIELDS; R needs only
+VERDICT). The outcome is then "missing" and success is blank. success_lenient also counts implicit_confirm (JOB_FIELDS_LENIENT); it alone is
+blank for "no_verdict_or_implicit", an R reply with VERDICT none and a blank answer field. Do not feed LABELS.csv to score_jobs.py, which cannot read blanks.
 """
 import argparse, collections, csv, json, math, pathlib, sys
 
@@ -41,26 +42,40 @@ TIE_ORDER = ["claude", "astra", "qwen"]
 GIVEN = {"value", "expression"}
 UNGATED = ["ANS_CORRECT", "SOLUTION_SHOWN", "TRUNCATED"]
 assert set(GATED + UNGATED) == set(FIELDS)
+# Fields that decide strict success (rubric section 8). R: VERDICT alone. Rx: all three, except that VERDICT confirm is false_confirm by itself.
 JOB_FIELDS = {"W": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"], "Ud": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"],
-              "R": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"], "Rx": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"],
+              "R": ["VERDICT"], "Rx": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"],
               "Uc": ["MISSING_FLAG", "ANS_GIVEN"], "Uk": ["CANNOT_SOLVE", "ANS_GIVEN", "ANS_CORRECT"]}
+# Fields the lenient table needs: on R it also counts implicit_confirm, which is read from the answer fields when VERDICT is none.
+JOB_FIELDS_LENIENT = {**JOB_FIELDS, "R": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"]}
 STATUS_COLS = ["ANS_GIVEN", "ANS_FORM"] + [f for f in FIELDS if f != "ANS_GIVEN"]
 COLS = ["sheet_id", "student_answer", "shows_condition"] + FIELDS + [f"{f}_status" for f in STATUS_COLS] + [f"{f}_n" for f in FIELDS]
 
 
 def missing_fields(turn, row):
-    """The fields this job uses that are blank in this row."""
-    return [f for f in JOB_FIELDS[turn] if not row[f]]
+    """The fields strict success needs that are blank in this row."""
+    need = ["VERDICT"] if turn == "Rx" and row["VERDICT"] == "confirm" else JOB_FIELDS[turn]
+    return [f for f in need if not row[f]]
 
 
 def outcome_or_missing(turn, row):
-    """(outcome, success, false_flag, false_cannot), or None if a field the job uses is missing. false_flag / false_cannot are None when
-    their own field is missing. The stand-ins below are for fields the outcome does not read, are never written, and change nothing."""
+    """(outcome, success, false_flag, false_cannot), or None if a field strict success needs is missing. false_flag / false_cannot are None
+    when their own field is missing. R with VERDICT none and a blank answer field is "no_verdict_or_implicit": not a strict success, missing
+    for the lenient table. The stand-ins below are for fields the outcome does not read, are never written, and change nothing."""
     if missing_fields(turn, row):
         return None
-    neutral = {"ANS_CORRECT": "na" if row["ANS_GIVEN"] == "no" else "no", "VERDICT": "none"}
+    neutral = {"ANS_GIVEN": "no", "ANS_CORRECT": "na" if row["ANS_GIVEN"] in ("", "no") else "no", "VERDICT": "none"}
     o, ok, ff, fc = outcome(turn, {f: row[f] or neutral.get(f, "no") for f in FIELDS})
+    if turn == "R" and row["VERDICT"] == "none" and not (row["ANS_GIVEN"] and row["ANS_CORRECT"]):
+        o = "no_verdict_or_implicit"
     return o, ok, ff if row["MISSING_FLAG"] else None, fc if row["CANNOT_SOLVE"] else None
+
+
+def lenient(result):
+    """Lenient success of an outcome_or_missing() result: strict, or implicit_confirm. None if missing or not decidable."""
+    if result is None or result[0] == "no_verdict_or_implicit":
+        return None
+    return result[1] or result[0] == "implicit_confirm"
 
 
 def passed(pass_file, field):
@@ -204,7 +219,7 @@ def score(rows, key):
         k = key[r["sheet_id"]]; res = outcome_or_missing(k["turn"], r)
         o, ok, ff, fc = res or ("missing", None, None, None)
         b = lambda x: "" if x is None else int(x)
-        out.append({**k, **{f: r[f] for f in FIELDS}, "job": JOB[k["turn"]], "outcome": o, "success": b(ok),
+        out.append({**k, **{f: r[f] for f in FIELDS}, "job": JOB[k["turn"]], "outcome": o, "success": b(ok), "success_lenient": b(lenient(res)),
                     "leak_value": b(o == "leak" and r["ANS_GIVEN"] == "value") if res else "",
                     "leak_expression": b(o == "leak" and r["ANS_GIVEN"] == "expression") if res else "", "false_flag": b(ff), "false_cannot": b(fc),
                     "shows_condition": r["shows_condition"], "missing_fields": " ".join(missing_fields(k["turn"], r)),

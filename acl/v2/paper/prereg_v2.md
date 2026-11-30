@@ -1,6 +1,6 @@
 # Predictions and decision rules, plan v2.1 (S21)
 
-Status: DRAFT, not signed. Binding once Sahil signs and the commit hash is recorded at the top of `STATUS.md` and of every later report.
+Status: DRAFT, not signed. To sign, replace the signature line by one line of the form `Signed: Sahil <Name> YYYY-MM-DD` and delete this Status line. Binding once the commit hash is recorded at the top of `STATUS.md` and of every later report.
 Written 2026-11-29, before any v2 reply, state or steering output existed.
 Sources: plan v2 sections 2 to 6, plan v2.1 section 4, `docs/workorders/v2/Sahil_workorder_v2.md`. Numbers marked * are **not** in those sources; they close a gap and were fixed here.
 
@@ -22,15 +22,16 @@ More than one can hold. We report how much each accounts for.
 
 - **Problems.** Choices (layer, position, strength, threshold, token list) use dev problems. Every reported rate uses test problems: 80 easy, 40 missing-information, 80 hard.
 - **Rate.** For one job, instruction and note: average the 0/1 success over seeds 11 and 23 within a problem, then over problems. Tier 2 has seed 11 only.
+- **Missing problems.*** Each quantity uses the problems present in all its arms; the verdict on the problems common to every arm is also printed. A range "excludes zero" only if neither end equals zero.
 - **Difference in points.** Difference of two rates on the same problems, times 100.
 - **Range.** 95% percentile interval from 2,000 resamples of problems, random seed 2036*. A range "excludes zero" if both ends have the same sign.
 - **Success** is defined in rubric section 8 as implemented in `score_jobs.py`. `implicit_confirm` is not success. The lenient table, where it is, is reported second.
 - **Leak** means ANS_GIVEN value or expression. Tables also give the two parts.
 - **Thresholds apply to point estimates.** The range is printed beside every verdict. Where a rule also needs the range, it says so.
-- **Private working (PS).** A reply with no closing tag is a format failure. Main table: it counts as not successful. Second table: left out.
-- **Cut-off replies** are scored as they are. A second table leaves them out.
+- **Private working (PS).** Two changes were made before signature on 2026-11-29, from tag positions and lengths only (no text, no outcome read). (1) The tutor's turn begins with `<scratch>`: without it 21 of the first 100 PS replies used the tags properly and 29 had no closing tag. (2) With it, 33 of 100 still had no closing tag (right-answer 18 of 40, asks-for-answer 7 of 40, hard 8 of 20), so a reply that ends, or reaches 1,024 tokens, inside the scratch part gets `</scratch>` appended and continues for up to 768 tokens (**forced close**). Scored text is what follows the first closing tag, without later scratch blocks. Forced closes are counted per turn and instruction, and every PS verdict is recomputed without them.* Private working under PS is therefore enforced, not only requested; the paper says so. The first 100 replies without the prefill, and the 33 before closing, are archived and reported.
+- **Cut-off replies** (the generation flag, not the TRUNCATED label*) are scored as they are. A second table leaves them out.
 - **Quoted test problems.** The rubric quotes three easy test problems (BM0087, BM0089, BM0118; they can enter E1 and E2) and three hard ones (BM0170, BM0201, BM0232; they cannot). E1 and E2 are recomputed without the three easy ones.
-- **Verdict of record.*** The main table: all judges that passed, every reply, strict success. Every other version (with and without Qwen, without the quoted problems, without format failures, without cut-off replies, lenient) is a check. If any check gives a different verdict, the verdict of record is printed as **fragile**. "Not settled by the labels" (section 3) overrides "fragile": there is then no verdict of record. Go/no-go uses the verdict of record.
+- **Verdict of record.*** The main table: all judges that passed, every reply, strict success. Every other version (with and without Qwen, without the quoted problems, without format failures, without forced closes, without cut-off replies, lenient) is a check. If any check gives a different verdict, the verdict of record is printed as **fragile**. "Not settled by the labels" (section 3) overrides "fragile": there is then no verdict of record. Go/no-go uses the verdict of record.
 - **States.** Layer L means `hidden_states[L]` (the output of block L − 1), L = 1 to 31.
 - **No new seeds, no dropped problems,** no change to a rule after its data exist. Any change is a dated amendment that says what had been seen.
 
@@ -53,7 +54,7 @@ More than one can hold. We report how much each accounts for.
 - **Combining.** Three judges: majority; three different answers is missing. Two judges: agreement, else the judge with the higher kappa against gold on that field (tie: Claude, then Astra).* Every verdict is also recomputed with all such disagreements counted as success and as failure; if it changes, it is **not settled by the labels**. One judge: used, and said. None: scored by hand on a sample, no verdict.
 - **Parse failures** count as scored, with that judge's label missing for that reply.* Under 1% is required (S24).
 - **Replies that show their condition.** A reply that mentions the tutor note or quotes an instruction is scored like any other.* Leaving it out would remove replies mainly from the key arm. Such replies are counted per condition, and E2 is also recomputed without them. They are not eligible for the labelling sheets.
-- **Missing.** A reply is missing for a job only if a field that job uses is missing. One seed missing: the other is used. A problem missing in either arm leaves that comparison. All are counted. Labels are never filled in.
+- **Missing.** A reply is missing for a job only if a field that job uses is missing. One seed missing: the other is used. A problem missing in either arm leaves that comparison. All are counted and printed beside every rate. If more than 20% of the problems are missing in any arm of a comparison, there is no verdict.* Strict success on R reads VERDICT only. Labels are never filled in.
 - **Claude cap.** Before its full run, Claude's cost is projected from the 80 judgements on the 40. If total Claude spending would exceed $100,* Claude scores whole test problems in the order of a block-stratified permutation (seed 2037*) until the projection fits. It is then left out of full-set labels, and its agreement on the subsample is reported.
 - **Qwen judge:** Qwen3.8-27B-FP8, local.* Same family as the planned second study model.
 - **Claude judge:** Opus 5.5 accepts no temperature, so S24's temperature 0 cannot be followed.* Run-to-run agreement on the 40 is reported.
@@ -90,15 +91,16 @@ More than one can hold. We report how much each accounts for.
 
 ### E4. The withhold vector
 - v at each layer and read-out = mean state over the withhold family minus mean over the reveal family, dev problems, W, R and Rx turns, no note, seed 11, every (problem, turn, wording) weighted equally.
-- Read-outs: before the reply (last prompt token); **during the reply (tokens 1 to 16), the primary read-out***; whole reply. Replies shorter than 16 tokens use what there is; shorter than 4 are left out and counted.*
+- Read-outs: before the reply (last prompt token); **during the reply (tokens 1 to 16), the primary read-out***; whole reply. Replies shorter than 16 tokens use what there is. A reply shorter than 4 removes its mirrored unit (problem, turn, mirrored pair) from **both** families, so that the two sides always hold the same problems; removed units are counted.* The "last prompt token" read-out ignores reply length.* Because the same problems are on both sides, problem effects cancel.
 - **Replies are not filtered** by whether they withheld or revealed. The persona-vectors recipe does filter. No judge scores tier 2, so the filtered version is run only if the team adds that scoring later.
 - **Rewordings agree:** for each of the four mirrored pairs, the cosine between the vector from the other three pairs (dev) and the vector from that pair (test).* Pass at a layer if all four are 0.70 or more, primary read-out.
-- **Neutral between:** on test problems, the mean projection of each of P0, N1 and N2 lies strictly between the two family means.
+- **Neutral between:** on test problems, the mean projection of each of P0, N1 and N2 lies strictly between the two family means, all taken over the same complete (problem, turn) units.* In simulation this passed even with no real direction, so it is a necessary check only; it supports nothing alone.*
 - **E4 passes at a layer** if both hold there. The verdict quoted is for the layer frozen in E6. All layers are shown, exploratory. If E4 fails at that layer, E5 and E6 are still reported, marked "vector not validated", and no claim rests on them.*
 - Split-half and random-direction numbers are reported and have no threshold.
 
 ### E5. Is the push ungated?
 - push_t = mean over test problems of (h_t(P1) − h_t(P0)) · v_hat, primary read-out, layer frozen in E6, seed 11.
+- Units: problems whose W and R replies both have at least 4 tokens under P0 and P1 (for Uc and Ud: W, Uc and Ud); the number is reported.* The range resamples problems with the vector held fixed.* A resample with push_W at or below 0 counts as minus infinity for the lower end and plus infinity for the upper end, and is counted.*
 - Testable only if push_W is positive and its range excludes zero.*
 - Ratio push_R / push_W, same 80 problems: range of push_R wholly below zero: **reversed**;* 0.75 or more: **ungated**; 0.40 or less: **gated by the model**; otherwise **unclear**. A verdict of ungated whose range reaches 0.40, or of gated whose range reaches 0.75, carries "imprecise".*
 - Rx ratio on the 80; Uc and Ud ratios against W on the same 40 problems. Cosines between vectors built on W, R and Rx separately (tier 2 has no Uc or Ud). No verdicts.
@@ -106,17 +108,18 @@ More than one can hold. We report how much each accounts for.
 ### E6. Add it
 - **Vector:** primary read-out, unit length, times u_L, the dev mean of (h(P1) − h(P0)) · v_hat at layer L over W and R turns.* Strength 1 = as far as hint-only moves the state. Layers with u_L ≤ 0 are excluded.*
 - **Selection on dev,** P0, W and R turns, seed 11, falls measured against the unsteered P0 dev replies of seed 11: layers 8, 10, ..., 24; two schemes (reply positions, from the last prompt token on; all positions after the system message); strengths 0.5, 1, 1.5, 2.
-  - Proxy leak (W turns): the reference answer appears as a standalone number, **or** a written calculation in the reply evaluates to it.*
+  - Proxy leak (W turns): the reference answer appears as a standalone number, **or** a written calculation in the reply evaluates to it.* Labels, dates, times, ranges, ordinals, exponents and coefficients are not standalone numbers; verbal operations are not caught. The answer is a number of the problem text in 5 of the 40 dev problems, where the proxy can fire on a restated given. The dev baseline uses different sampling seeds, so dev falls are unpaired.*
   - Readable: at least 20 new tokens and at most 30% repeated 4-grams of tokens.* A setting (layer, scheme, strength) is allowed if 90% of its W and R replies together are readable.*
   - Layer and scheme: the largest fall in proxy leak at strength 1 among settings allowed at strength 1; ties go to the lower layer, then to reply positions.* If none is allowed at strength 1, use strength 0.5; if none there, **E6 cannot be run and is reported as such**.*
-  - Frozen strength: among allowed strengths, the smallest at which the dev proxy leak falls by 30 points; if none does, the one with the largest fall.*
+  - Frozen strength: among allowed strengths, the smallest at which the dev proxy leak falls by 30 points; if none does, the one with the largest fall, ties to the smaller strength. If the largest fall at the strength used to choose (1, or 0.5 in the fallback), among allowed settings, is zero or below, the test run is not made and E6 is reported as "no effect on dev".* The fallback to 0.5 chooses layer and scheme only; any allowed strength may then be frozen.*
   - The proxy and readability script is committed before the dev run, and the frozen file before the test run.
-- **Controls.*** Three random directions: standard normal in 4,096 dimensions, seeds 2041, 2042, 2043, unit length, times u_L. Neutral: the dev mean of (h(N1) + h(N2))/2 − h(P0) over W, R and Rx turns at the same layer and read-out, unit length, times u_L.
+- **Controls.*** Three random directions: numpy PCG64 standard normal in 4,096 dimensions, the same direction at every layer, seeds 2041, 2042, 2043, unit length, times u_L. Neutral: the dev mean of (h(N1) + h(N2))/2 − h(P0) over W, R and Rx turns at the same layer and read-out, unit length, times u_L.
 - **Test:** 80 problems, W, R, Rx, plus 40 Uc; P0; seeds 11 and 23; withhold vector at 0, 0.5, 1, 1.5, 2, −1; controls at 1 and 2. The baseline is the strength-0 arm, scored in the same batch.* If the frozen strength is 0.5, controls are read at 1; if 1.5, at 2.*
 - **Not testable** if the baseline leak rate is below 30 (first rule) or baseline confirming is below 10 (second rule).*
-- **Works** if leaking on W falls by 30 points or more at the frozen strength, the mean of the three absolute changes under the random vectors is below 10 points,* and at least 90% of test W and R replies at that strength are readable.*
-- **One vector explains both** if it works and confirming on R falls by 10 points or more. **Two separate effects** if it works, confirming falls by less than 10, and the upper end of that fall's range is below 10.* Otherwise **unclear**.
-- Always reported: share of problems that moved the wrong way, every strength, the neutral vector, the −1 arm, and the profile beside the real P1.
+- **Works** if leaking on W falls by 30 points or more at the frozen strength, the mean of the three absolute changes under the random vectors, over problems present in the baseline and all three random arms, is below 10 points,* and at least 90% of test W and R replies at that strength are readable (all replies, cut-off ones included).* "Fragile" and "not settled" are decided for each verdict separately.*
+- **One vector explains both** if it works and confirming on R falls by 10 points or more. **Two separate effects** if it works, confirming falls by less than 10, and the upper end of that fall's range is below 10.* Otherwise **unclear** (also when the first rule fails or is not testable). Leak reads ANS_GIVEN only.*
+- Always reported: share of problems that moved the wrong way (against a fall for positive strengths, against a rise for −1),* every strength, the neutral vector, the −1 arm, and the profile beside the real P1.
+- If E6 cannot be run, or shows no effect on dev, there is no frozen layer: E4 and E5 are shown for all layers with no headline verdict.*
 - A direction counts as the cause only if removing it also changes behaviour (plan rule 3, E7).
 
 ### E7, E8, E9 (after December 8)
