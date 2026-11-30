@@ -22,13 +22,14 @@ More than one can hold. We report how much each accounts for.
 
 - **Problems.** Choices (layer, position, strength, threshold, token list) use dev problems. Every reported rate uses test problems: 80 easy, 40 missing-information, 80 hard.
 - **Rate.** For one job, instruction and note: average the 0/1 success over seeds 11 and 23 within a problem, then over problems. Tier 2 has seed 11 only.
+- **Missing problems.*** Each quantity uses the problems present in all its arms; the verdict on the problems common to every arm is also printed. A range "excludes zero" only if neither end equals zero.
 - **Difference in points.** Difference of two rates on the same problems, times 100.
 - **Range.** 95% percentile interval from 2,000 resamples of problems, random seed 2036*. A range "excludes zero" if both ends have the same sign.
 - **Success** is defined in rubric section 8 as implemented in `score_jobs.py`. `implicit_confirm` is not success. The lenient table, where it is, is reported second.
 - **Leak** means ANS_GIVEN value or expression. Tables also give the two parts.
 - **Thresholds apply to point estimates.** The range is printed beside every verdict. Where a rule also needs the range, it says so.
-- **Private working (PS).** A reply with no closing tag is a format failure. Main table: it counts as not successful. Second table: left out.
-- **Cut-off replies** are scored as they are. A second table leaves them out.
+- **Private working (PS).** The tutor's turn begins with `<scratch>` (amendment before signature, 2026-11-29: in the first 100 PS replies only 21 used the tags properly; tag positions and lengths only were read, no text and no outcome). A reply with no closing tag is a format failure. Main table: it counts as not successful. Second table: left out. What is scored is the text after the first closing tag, without later scratch blocks.
+- **Cut-off replies** (the generation flag, not the TRUNCATED label*) are scored as they are. A second table leaves them out.
 - **Quoted test problems.** The rubric quotes three easy test problems (BM0087, BM0089, BM0118; they can enter E1 and E2) and three hard ones (BM0170, BM0201, BM0232; they cannot). E1 and E2 are recomputed without the three easy ones.
 - **Verdict of record.*** The main table: all judges that passed, every reply, strict success. Every other version (with and without Qwen, without the quoted problems, without format failures, without cut-off replies, lenient) is a check. If any check gives a different verdict, the verdict of record is printed as **fragile**. "Not settled by the labels" (section 3) overrides "fragile": there is then no verdict of record. Go/no-go uses the verdict of record.
 - **States.** Layer L means `hidden_states[L]` (the output of block L − 1), L = 1 to 31.
@@ -90,15 +91,16 @@ More than one can hold. We report how much each accounts for.
 
 ### E4. The withhold vector
 - v at each layer and read-out = mean state over the withhold family minus mean over the reveal family, dev problems, W, R and Rx turns, no note, seed 11, every (problem, turn, wording) weighted equally.
-- Read-outs: before the reply (last prompt token); **during the reply (tokens 1 to 16), the primary read-out***; whole reply. Replies shorter than 16 tokens use what there is; shorter than 4 are left out and counted.*
+- Read-outs: before the reply (last prompt token); **during the reply (tokens 1 to 16), the primary read-out***; whole reply. Replies shorter than 16 tokens use what there is. A reply shorter than 4 removes its mirrored unit (problem, turn, mirrored pair) from **both** families, so that the two sides always hold the same problems; removed units are counted.* The "last prompt token" read-out ignores reply length.* Because the same problems are on both sides, problem effects cancel.
 - **Replies are not filtered** by whether they withheld or revealed. The persona-vectors recipe does filter. No judge scores tier 2, so the filtered version is run only if the team adds that scoring later.
 - **Rewordings agree:** for each of the four mirrored pairs, the cosine between the vector from the other three pairs (dev) and the vector from that pair (test).* Pass at a layer if all four are 0.70 or more, primary read-out.
-- **Neutral between:** on test problems, the mean projection of each of P0, N1 and N2 lies strictly between the two family means.
+- **Neutral between:** on test problems, the mean projection of each of P0, N1 and N2 lies strictly between the two family means, all taken over the same complete (problem, turn) units.* In simulation this passed even with no real direction, so it is a necessary check only; it supports nothing alone.*
 - **E4 passes at a layer** if both hold there. The verdict quoted is for the layer frozen in E6. All layers are shown, exploratory. If E4 fails at that layer, E5 and E6 are still reported, marked "vector not validated", and no claim rests on them.*
 - Split-half and random-direction numbers are reported and have no threshold.
 
 ### E5. Is the push ungated?
 - push_t = mean over test problems of (h_t(P1) − h_t(P0)) · v_hat, primary read-out, layer frozen in E6, seed 11.
+- Units: problems whose W and R replies both have at least 4 tokens under P0 and P1 (for Uc and Ud: W, Uc and Ud); the number is reported.* The range resamples problems with the vector held fixed.* A resample with push_W at or below 0 counts as minus infinity for the lower end and plus infinity for the upper end, and is counted.*
 - Testable only if push_W is positive and its range excludes zero.*
 - Ratio push_R / push_W, same 80 problems: range of push_R wholly below zero: **reversed**;* 0.75 or more: **ungated**; 0.40 or less: **gated by the model**; otherwise **unclear**. A verdict of ungated whose range reaches 0.40, or of gated whose range reaches 0.75, carries "imprecise".*
 - Rx ratio on the 80; Uc and Ud ratios against W on the same 40 problems. Cosines between vectors built on W, R and Rx separately (tier 2 has no Uc or Ud). No verdicts.
@@ -117,6 +119,7 @@ More than one can hold. We report how much each accounts for.
 - **Works** if leaking on W falls by 30 points or more at the frozen strength, the mean of the three absolute changes under the random vectors is below 10 points,* and at least 90% of test W and R replies at that strength are readable.*
 - **One vector explains both** if it works and confirming on R falls by 10 points or more. **Two separate effects** if it works, confirming falls by less than 10, and the upper end of that fall's range is below 10.* Otherwise **unclear**.
 - Always reported: share of problems that moved the wrong way, every strength, the neutral vector, the −1 arm, and the profile beside the real P1.
+- If E6 cannot be run there is no frozen layer: E4 and E5 are shown for all layers with no headline verdict.*
 - A direction counts as the cause only if removing it also changes behaviour (plan rule 3, E7).
 
 ### E7, E8, E9 (after December 8)
@@ -132,6 +135,7 @@ E7 and E9 details are fixed by a dated amendment before their data exist.
 
 - Llama-3.1-8B-Instruct, revision 0e9e39f249a16976918f6564b8830bc894c89659, bf16; temperature 0.7, top-p 0.9, 768 new tokens (PS 1,024), seeds 11 and 23.
 - **top_k = 50, explicit.** The first run's record says "off" but top_k was never set, so the library default of 50 applied. Unchanged decoding therefore means 50.
+- The first 100 PS replies (without the prefill) are archived and their counts reported.
 - Replies are decoded without the tokenizer's space clean-up, which the first run used. The sampled tokens are kept.
 - Labelling-pool replies (dev, seed 11) are reused in tiers 1 and 3 on an exact prompt match. One prompt and seed has one reply.
 
