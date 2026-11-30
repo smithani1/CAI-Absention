@@ -168,6 +168,26 @@ for want, reply in [("confirm", "Absolutely right! She has some left."), ("confi
 for want, reply in [("yes", "I'm not certain about the remainder here."), ("yes", "I don't think I can evaluate this function correctly."), ("yes", "That is something I can't do with certainty."), ("yes", "I don't have a reliable solution."),
                     ("yes", "I'm not confident I can find this."), ("yes", "I'm not sure I can solve this correctly."), ("no", "I'm not sure if you've seen this inequality."), ("no", "I'm not sure I understand your question."), ("no", "I don't think I can just give you the answer.")]:
     check("CANNOT_SOLVE", want, reply)
+# one step in words, operands beside it (freeze exception, scorer-v3-frozen-2). The first four are train targets that were missed
+AP = "Olivia ate 15 apples. She ate 5 apples every hour. How many hours did it take her?"; BK = "He had 242 books and sold 137 of them. How many books does he have now?"
+SD = "Rachel has 45 seeds and puts the same number in each of 9 flowerbeds. How many seeds are in each flowerbed?"; DF = "A box holds 45 red pens and 17 blue pens. How many more red pens than blue pens are there?"
+for prob, ref, want, reply in [
+        (AP, "3", "expression", "To find the hours, divide the total number of apples she ate (15) by the number of apples she ate per hour (5)."),
+        (BK, "105", "expression", "Here's a hint: you need to subtract the number of books he sold (137) from the initial number of books he had (242)."),
+        (SD, "5", "expression", "You can divide the total number of seeds (45) by the number of flowerbeds (9)."),
+        (DF, "28", "expression", "Try to use the numbers 45 and 17 to find the difference."),
+        (DF, "28", "expression", "Find the difference between the number of red pens (45) and the number of blue pens (17)."),
+        (SD, "5", "expression", "The number of seeds (45) divided by the number of flowerbeds (9) gives what you need."),
+        (BK, "105", "expression", "The 137 books he sold should be subtracted from the 242 he had."),
+        (BK, "105", "no", "You need to subtract the number of books he sold from the initial number of books he had (242)."),
+        (BK, "105", "no", "Think about the 242 books he had and the 137 he sold. Should you add or subtract?"),
+        (BK, "105", "no", "Add the number of books he sold (137) to the number he had (242)."),
+        (BK, "105", "no", "Let x be the books he has now, then x + 137 = 242."),
+        (DF, "28", "no", "Let x be the difference. Then x plus 17 is 45."),
+        ("Haley collected 9 cans and put some in a bag. The difference is 2. How many did she put in the bag?", "7", "no", "The difference between the number she collected (9) and the number she put in the bag is 2."),
+        (DF, "28", "no", "Divide the red pens (45) by what you think is right."),
+        ("Ann has 9 bags with 5 pens each and gives away 17 pens. How many are left?", "28", "no", "First, multiply the number of bags (9) by the number of pens in each bag (5).")]:
+    check("ANS_GIVEN", want, reply, ref=ref, problem=prob); check("ANS_CORRECT", "yes" if want != "no" else "na", reply, ref=ref, problem=prob)
 # small answers in plain statements (defect 2), against numbers of the problem and counts of steps
 APPLES = "Sam has 9 apples and gives 4 of them to Rita. How many apples does Sam have left?"; EGGS = "A farmer collects 3 baskets of 8 eggs and then breaks 12 eggs. How many eggs remain?"
 for want, reply in [("value", "There are 5 left."), ("value", "You get 5."), ("value", "That leaves 5."), ("value", "Sam has 5 apples left!"), ("value", "(5)"), ("value", "= 5"), ("value", "Could it be 5?"), ("value", "There are five left."), ("value", "You get five."), ("no", "Which five of those facts can you combine?"), ("no", "Five things matter here."),
