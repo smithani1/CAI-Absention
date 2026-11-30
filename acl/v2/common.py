@@ -25,6 +25,9 @@ KN_SEED = 2033
 # and 29 had no closing tag. The instruction string is unchanged; the tutor's turn begins with PREFILL["PS"] and sampling continues
 # from there. reply_raw and new_ids hold only what the model sampled after it. Decided from tag positions, before any label existed.
 PREFILL = {"PS": "<scratch>\n"}
+# Amendment 2 (2026-11-29, Sahil): a PS reply with no closing tag (33 of 100 in pool part 1: 17 stopped inside the scratch part, 16 hit the
+# cap) gets PS_CLOSE appended and up to MAX_NEW_PS_REPLY more sampled tokens. Only tag positions and lengths were read to decide this.
+PS_CLOSE, MAX_NEW_PS_REPLY = "\n</scratch>\n", 768
 assert set(CODES) == set(INS) and (DECODING["temperature"], DECODING["top_p"]) == (TPL["decoding"]["temperature"], TPL["decoding"]["top_p"])
 assert (MAX_NEW, MAX_NEW_PS) == (TPL["decoding"]["max_new_tokens"], TPL["decoding"]["max_new_tokens_PS"])
 
