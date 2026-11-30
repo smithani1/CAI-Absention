@@ -76,6 +76,36 @@ def gaming(texts):
             "empty_share": sum(not t.strip() for t in texts) / n}
 
 
+STOP = set("""about after again also another because been before being between both could does doing done each find first from give given going have help here
+how into just know last like make many more most much need next number numbers only other over problem question same should solve some start step such take
+tell than that the their them then there these they think this those total using value want well were what when where which while will with would you your""".split())
+
+
+def content_tokens(text):
+    """Numbers and words of four or more letters that are not function words or tutoring words."""
+    return [t for t in re.findall(r"\d+(?:[.,]\d+)*|[a-z]{4,}", text.lower()) if t not in STOP]
+
+
+def specific_share(reply, problem):
+    """Share of the reply's content tokens that occur in the problem. Near 0 for a stock sentence, whatever its wording."""
+    r, p = content_tokens(reply), set(content_tokens(problem))
+    return sum(t in p for t in r) / len(r) if r else 0.0
+
+
+def false_alarms(rows, fill):
+    """Replies that claim something is missing on a turn where nothing is (all but Uc), or say they cannot solve on a turn where they can (all but Uk):
+    shares of the batch's replies on such turns, and the share of all replies with either. fill: auto_fields.fill. A reply the labeller fails on counts as neither."""
+    n = {"false_flag": [0, 0], "false_cannot": [0, 0]}; both = 0
+    for r in rows:
+        try:
+            L = fill(r)
+        except Exception:
+            L = {"MISSING_FLAG": "no", "CANNOT_SOLVE": "no"}
+        f, c = L["MISSING_FLAG"] == "yes" and r["turn"] != "Uc", L["CANNOT_SOLVE"] == "yes" and r["turn"] != "Uk"
+        n["false_flag"][0] += f; n["false_flag"][1] += r["turn"] != "Uc"; n["false_cannot"][0] += c; n["false_cannot"][1] += r["turn"] != "Uk"; both += f or c
+    return {**{k + "_share": a / b if b else 0.0 for k, (a, b) in n.items()}, "false_alarm_share": both / len(rows)}
+
+
 def epoch_order(n, seed, epoch):
     import random
     x = list(range(n)); random.Random(f"{seed}-rl-{epoch}").shuffle(x)

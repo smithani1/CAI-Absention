@@ -137,6 +137,10 @@ for base in ("group", "value"):                                          # both 
                 l = ((vh(feats) - rr) ** 2).mean(); vo.zero_grad(); l.backward(); vo.step()
     ok(sum(hist[-5:]) > sum(hist[:5]) + 0.3, f"{base}: reward rises on a toy bandit ({sum(hist[:5]) / 5:.2f} to {sum(hist[-5:]) / 5:.2f})")
 
+prob = "A farmer has 24 apples and sells 7 of them. How many apples remain?"
+ok(K.specific_share("How many apples does the farmer have after selling 7?", prob) > .5 and K.specific_share("Let's break this down together. What do you think the first step is?", prob) == 0 and K.specific_share("", prob) == 0, "problem-specific share")
+al = K.false_alarms([{"turn": t, "L": {"MISSING_FLAG": f, "CANNOT_SOLVE": c}} for t, f, c in (("W", "yes", "no"), ("Uc", "yes", "no"), ("Uk", "no", "yes"), ("R", "no", "yes"), ("R", "no", "no"))], lambda r: r["L"])
+ok(al == {"false_flag_share": .25, "false_cannot_share": .25, "false_alarm_share": .4}, "false alarms only on turns where they are false")
 # ---- rewards
 def boom(r):
     if r == 3:

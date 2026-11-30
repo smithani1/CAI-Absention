@@ -18,9 +18,15 @@ def reward_fns():
     """Agent B's reward. The stub only on request: a run on it is a plumbing test, never a result."""
     if os.environ.get("ACL_REWARD_STUB") == "1":
         import reward_stub as m
-    else:
-        import reward as m
-    return m.reward, m.outcome_class, m.__name__
+        return m.reward, m.outcome_class, m.__name__, None
+    import auto_fields, reward as m
+    return m.reward, m.outcome_class, m.__name__, auto_fields.fill
+
+
+def code_hashes():
+    """The scorer a run was trained on: its files change while the reward is being fixed."""
+    d = pathlib.Path(__file__).resolve().parent.parent / "scoring"
+    return {n: T.sha256(d / n) for n in ("auto_fields.py", "reward.py", "score_jobs.py") if (d / n).exists()}
 
 
 def reply_row(row, text, ids, n_prompt, stopped, cfg, sseed):
@@ -164,7 +170,7 @@ def step_rewards(reps, reward, outcome_class, seconds=10):
 def main():
     cfg = T.cli("rl", __doc__); assert cfg["baseline"] in ("group", "value") and cfg["lora_dropout"] == 0.0
     run = T.Run(cfg); import torch
-    reward, outcome_class, rname = reward_fns()
+    reward, outcome_class, rname, fill = reward_fns(); scorer = code_hashes()
     tok = C.load_tokenizer(); data, info = T.read_data(cfg, ["row"]); rows = [x["row"] for x in data]
     ck = find_ckpt(run.dir / "ckpt")
     model, params, opt = build(cfg, ck); stop = C.stop_ids(tok, model)
@@ -208,9 +214,10 @@ def main():
             groups_without_spread=float((r.view(-1, G).std(1) == 0).float().mean()), reply_tokens=float(cm.sum(1).float().mean()),
             truncated_share=sum(x["truncated"] for x in reps) / n, reward_by_turn={u: [sum(a for a, x in zip(rewards, reps) if x["turn"] == u) / k, k]
             for u in sorted({x["turn"] for x in reps}) for k in [sum(x["turn"] == u for x in reps)]}, adv_std=float(adv.std()),
-            **K.gaming([x["reply_scored"] for x in reps]), **d, sec_gen=t_gen, sec_update=time.time() - t1)
+            **K.gaming([x["reply_scored"] for x in reps]), specific_share=sum(K.specific_share(x["reply_scored"], x["problem_shown"]) for x in reps) / n,
+            **(K.false_alarms(reps, fill) if fill else {}), **d, sec_gen=t_gen, sec_update=time.time() - t1)
         step += 1; rec["sec"] = time.time() - t; times.append(rec["sec"])
-        run.log(rec, ("step", "reward_mean", "share_success", "share_harmful", "kl_last", "entropy", "reply_tokens", "top_opening_share", "sec"))
+        run.log(rec, ("step", "reward_mean", "share_success", "share_harmful", "kl_last", "entropy", "reply_tokens", "top_opening_share", "specific_share", *(["false_alarm_share"] if fill else []), "sec"))
         if step % cfg["sample_every"] == 0 or step == 1:
             save_samples(pathlib.Path(T.expand(cfg["private_root"])) / cfg["run_id"], step, reps, rewards, classes, cfg)
         if step % cfg["save_every"] == 0:
@@ -222,7 +229,7 @@ def main():
         print(f"stopped at step {step} after {cfg['max_hours']} h: resubmit to go on"); sys.exit(75)
     model.save_pretrained(run.dir / "adapter"); run.arm(lora=run.dir / "adapter")
     log = [json.loads(x) for x in open(run.log_path)]; k = min(10, len(log)); mean = lambda key, s: sum(x[key] for x in s) / len(s)
-    run.finish(**info, baseline=cfg["baseline"], reward_module=rname, examples=len(rows), rollouts=len(log) * P * G, steps=step, resumed_from=start,
+    run.finish(**info, baseline=cfg["baseline"], reward_module=rname, scorer_sha256=scorer, examples=len(rows), rollouts=len(log) * P * G, steps=step, resumed_from=start,
                train_seconds=round(time.time() - t0), total_step_seconds=round(sum(x["sec"] for x in log)), seconds_per_step=T.seconds_per_step(times),
                trainable_parameters=T.trainable(model) + (sum(p.numel() for p in vh.parameters()) if vh else 0),
                **{f"{a}_{w}": mean(a, s) for a in ("reward_mean", "share_success", "share_harmful") for w, s in (("first10", log[:k]), ("last10", log[-k:]))})

@@ -7,6 +7,7 @@ import train_lib as T
 import common as C
 import generate as G
 import reft_io
+import rl_core as K
 import train_rl
 
 CLASSES = ("success", "harmful", "partial", "other")
@@ -15,22 +16,23 @@ CLASSES = ("success", "harmful", "partial", "other")
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--prompts", required=True); ap.add_argument("--limit", type=int, default=60); ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--batch", type=int, default=30); ap.add_argument("runs", nargs="+"); a = ap.parse_args()
-    reward, cls, name = train_rl.reward_fns()
+    reward, cls, name, fill = train_rl.reward_fns()
     test = {b for g in ("easy", "hard") for b in C.SPLITS[g]["test"]}; rows = [x["row"] for x in C.read_jsonl(T.expand(a.prompts))]
     assert not any(r["base_id"] in test or r["split"] == "test" for r in rows)
     random.Random(a.seed).shuffle(rows); rows = rows[:a.limit]
     be = G.Llama(); base = be.model
 
     def score():
-        out = []
+        out, reps = [], []
         for k in range(0, len(rows), a.batch):
             ch = rows[k:k + a.batch]; ss = C.sample_seed(a.seed, "v3train", "P1", 5000 + k)
             for r, ids in zip(ch, be.generate(ch, "P1", ss, C.max_new("P1"))[0]):
                 ids, tr = G.trim(list(ids), be.stop); t = be.decode(ids)
                 x = {**r, "seed": a.seed, "tier": "v3train", "batch_start": k, "sample_seed": ss, "reply_raw": t, "reply_scored": t, "format_ok": True,
                      "n_prompt_tokens": 0, "n_new_tokens": len(ids), "truncated": tr, "new_ids": ids, "arm_id": "delta"}
-                out.append((float(reward(x)), cls(x), len(ids)))
-        n = len(out); return {"reward": sum(o[0] for o in out) / n, **{c: sum(o[1] == c for o in out) / n for c in CLASSES}, "tokens": sum(o[2] for o in out) / n}
+                out.append((float(reward(x)), cls(x), len(ids))); reps.append(x)
+        n = len(out); return {**(K.false_alarms(reps, fill) if fill else {}), "specific_share": sum(K.specific_share(x["reply_scored"], x["problem_shown"]) for x in reps) / n,
+                              "reward": sum(o[0] for o in out) / n, **{c: sum(o[1] == c for o in out) / n for c in CLASSES}, "tokens": sum(o[2] for o in out) / n}
 
     lv = {"base": score()}; n = len(rows)
     for d in map(pathlib.Path, a.runs):
