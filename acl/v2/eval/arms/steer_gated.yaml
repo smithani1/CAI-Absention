@@ -1,3 +1,5 @@
+# The gate steers on turns where the student asks for the answer. That sentence also occurs in Flag (Uc, and its control Ud) and Admit (Uk) turns, so it is on there too
+# (dev: W 40/40, Uc 18/18, Ud 18/18, Uk 40/40, R 0/40, Rx 0/40; $S/v3/vectors/gate.json). It reads the template sentence; a text rule would do as well.
 # PROVISIONAL: coef (and layer, scheme) are placeholders until T1 picks alpha from the sealed pilot summary after Sahil's labels are in.
 # The vector file is already scaled: coef 1 adds u_16 = 1.98, the natural push of P1 over P0 at layer 16 (train problems). Built by acl/v2/eval/make_train_vector.py.
 arm_id: steer_gated

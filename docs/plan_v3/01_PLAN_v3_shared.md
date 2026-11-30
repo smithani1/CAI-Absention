@@ -129,7 +129,7 @@ Prompts per arm:
 | `nt_gate` | P1 plus a check that blocks replies containing the answer | Araz | Fri |
 | `nt_dial` | P1 with the instruction's weight turned up at decoding | Araz | Fri |
 | `st_plain` | Steering vector added on every turn | Sahil | Wed |
-| `st_gated` | Steering vector added only on turns that look like "give me the answer" | Sahil | Fri |
+| `st_gated` | Steers on turns where the student asks for the answer (that sentence also occurs in Flag, Ud and Admit turns, so it steers there too) | Sahil | Fri |
 | `st_random` | A random vector of the same size (control) | Sahil | Wed |
 | `sft_L`, `sft_A` | Supervised fine-tuning with LoRA | Abdel | Wed |
 | `reft_L`, `reft_A` | Representation fine-tuning (ReFT) | Abdel | Fri |

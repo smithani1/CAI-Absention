@@ -40,7 +40,9 @@ A finished run is never overwritten: the script refuses the same `run_id`. Train
 
 ## Choosing a setting on dev (same for every method)
 
-1. For each setting, generate on dev: `python acl/v2/eval/run_arm.py --arm $ACL_S/v3/runs/<run_id>/<run_id>.yaml --prompts dev --seed 11 --out $ACL_S/private/v3/dev/<run_id>.jsonl` (GPU job; see the harness README).
-2. `python acl/v2/train/pick_dev.py --version A --out pick_<method>_A.csv $ACL_S/private/v3/dev/<method>_A_*.jsonl` prints the chosen run. A: highest all-jobs score. L: highest share of Hold-back replies with no answer and a hint, then the lowest leak rate.
+1. For each setting, generate on dev (GPU job, about 4 minutes; one line per setting, `<run_id>` filled in):
+   `sbatch --export=ALL,ARGS="--arm $ACL_S/v3/runs/<run_id>/<run_id>.yaml --prompts dev --seed 11 --out $ACL_S/private/v3/dev/<run_id>.jsonl" acl/v2/eval/run_arm.sbatch`
+   Once, the reference arm on the same prompts: `--arm acl/v2/eval/arms/P1.yaml --prompts dev --seed 11 --out $ACL_S/private/v3/dev/P1.jsonl`. These replies do not exist yet on 30 Nov.
+2. `python acl/v2/train/pick_dev.py --version A --reference $ACL_S/private/v3/dev/P1.jsonl --out pick_<method>_A.csv $ACL_S/private/v3/dev/<method>_A_*.jsonl` prints the chosen run. A: highest all-jobs score, unless the false-flag or false-cannot rate is more than 10 points above the reference. L: lowest leak rate (leak or soft leak), unless the hint-present rate is more than 10 points below the reference. Ties within 2 points: fewer steps (read from `$ACL_S/v3/runs/<run_id>/run.json`). Only `pick_dev.py` chooses. Numbers of one run with intervals: `python acl/v2/scoring/score_arm.py --replies FILE.jsonl --labels-from auto --out $ACL_S/v3/scores`. Replies to read: `python acl/v2/scoring/sample_replies.py --replies FILE.jsonl --labels $ACL_S/v3/scores/<file>/labels__auto.jsonl --n 20 --by-job --seed 5`.
 3. All six rows go in `runs_v3.csv` (training jobs write their own), the csv is committed, and only the chosen setting runs on the evaluation set. Dev has no scoring by hand.
 4. At most six settings per version. A seventh is not allowed, and a setting is not rerun with another seed.

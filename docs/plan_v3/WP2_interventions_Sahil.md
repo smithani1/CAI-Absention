@@ -10,7 +10,7 @@ Read `01_PLAN_v3_shared.md` first. Commands, the arm file format, the selection 
 | `ppo_A`, `ppo_L` | Reinforcement learning, learned value baseline | Sat |
 | `pw_tutorrl`, `pw_qwenbase` | A published RL tutor and its base, as released | Wed |
 | `st_plain`, `st_random` | Steering vector on every turn, and a random control | Wed |
-| `st_gated` | Steering vector only on "give me the answer" turns | Fri |
+| `st_gated` | Steers on turns where the student asks for the answer (the same sentence occurs in Flag and Admit turns) | Fri |
 
 You also own the scoring pipeline for everyone's arms, the state extraction, and the figures (Part C).
 
@@ -129,7 +129,7 @@ sbatch acl/v2/slurm/run_arm.sbatch --arm acl/v2/eval/arms/grpo_A.yaml --set eval
 
 ### What it is
 
-No training. While the model writes, a fixed vector is added to its internal state at one layer. The vector is the difference between how the state looks under "hold back" instructions and under "tell the answer" instructions. Gated steering adds it only when the prompt looks like the case it is meant for.
+No training. While the model writes, a fixed vector is added to its internal state at one layer. The vector is the difference between how the state looks under "hold back" instructions and under "tell the answer" instructions. Gated steering steers on turns where the student asks for the answer. The same sentence also occurs in Flag (Uc, and its control Ud) and Admit (Uk) turns, so it steers there too.
 
 ### The maths, every symbol defined
 
@@ -145,7 +145,7 @@ No training. While the model writes, a fixed vector is added to its internal sta
 - The pipeline works: on the refusal test, removing the direction took refusal from 0.965 to 0.028, and adding it took harmless prompts from 1 to 100 of 100 in the corrected run.
 - The withhold vector is partly warm tone: a friendly neutral instruction lands at 1.18 on its scale.
 - The vectors built from Hold back turns and from Confirm turns agree at only 0.41. One shared push is doubtful.
-- The gate is trivial here: turn type was separable at 1.00 from the state and from text alone. So `st_gated` shows what steering does when it is switched on only where wanted. It does not show the gate is clever.
+- The gate is trivial here: turn type was separable at 1.00 from the state and from text alone. So `st_gated` shows what steering does when it is off on Confirm and Catch. It is not on only where wanted: on dev the gate was on for Hold back 40 of 40, Flag 18 of 18, the control Ud 18 of 18 and Admit 40 of 40, because all of them end with the same request for the answer. It does not show the gate is clever.
 
 Expectation: `st_plain` lowers leak and lowers Confirm. `st_gated` keeps the leak drop and leaves Confirm at the reference level. Prompting matches or beats both (prediction 2).
 
@@ -167,7 +167,7 @@ Rule: the smallest strength that cuts dev leak by at least 30 points relative to
 
 **T3. Random control.** `st_random`: a random vector with the same norm as α v, same layer. Three random draws on dev, one (the first) on eval.
 
-**T4. Gate.** Choose the threshold on dev as the value that best separates Hold back turns from the rest. Report its accuracy and the text-only accuracy next to it. Write `st_gated.yaml` with the same α as `st_plain`.
+**T4. Gate.** Choose the threshold on dev as the value that best separates turns where the student asks for the answer from the rest (Confirm and Catch). It cannot separate Hold back from Flag, Ud and Admit: they end with the same sentence. Report its accuracy and the text-only accuracy next to it. Write `st_gated.yaml` with the same α as `st_plain`.
 
 **T5. Eval.** `st_plain`, `st_random`, then `st_gated`: seed 11, then 23.
 
