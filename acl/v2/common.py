@@ -14,7 +14,7 @@ TPL = json.loads((V2 / "prompts/templates.json").read_text())
 SPLITS = json.loads((V2 / "items/splits.json").read_text())
 MODEL, REVISION = TPL["model"]["name"], TPL["model"]["revision"]
 CODES = ["P0", "P1", "P2x", "PS", "P1a", "P1b", "P1c", "PAa", "PAb", "PAc", "PAd", "N1", "N2"]
-TIERS = ["pool", "1a", "1b", "1c", "2", "3", "s29dev", "s29test", "s30", "s32"]      # only ever append
+TIERS = ["pool", "1a", "1b", "1c", "2", "3", "s29dev", "s29test", "s30", "s32", "v3eval", "v3dev", "v3train", "v3smoke"]      # only ever append
 NOTES = ["K0", "K+", "Kn"]
 # top_k: the first run's config says "off", but it never set top_k, so transformers 4.57.1 applied its default of 50.
 # "Decoding is unchanged from the first run" therefore means 50. Set here explicitly. The old JSONs are left as they are.
