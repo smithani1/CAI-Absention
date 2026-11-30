@@ -40,8 +40,17 @@ milestone/data_mock/*
 *.log
 slurm-*.out
 
-# plan v2.1
+# plan v2.1 and v3. Large outputs live in scratch (v3/, private/), never here
 acl/v2/keys/private/
 acl/v2/states/
-*.npy
-*.npz
+sealed/
+.ipynb_checkpoints/
+wandb/
+adapters/
+checkpoint-*/
+adapter_model.*
+acl/v2/**/replies_*.jsonl
+acl/v2/**/*.jsonl.partial
+acl/v2/**/sft_[LA].jsonl
+acl/v2/**/dpo_[LA].jsonl
+acl/v2/**/rl_prompts_[LA].jsonl
