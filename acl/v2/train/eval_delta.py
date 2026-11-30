@@ -39,7 +39,7 @@ def main():
             from peft import PeftModel
             be.model = PeftModel.from_pretrained(base, d / "adapter").eval()
         else:
-            h = reft_io.load_reft(base, d / "reft")
+            h = reft_io.attach_reft(base, d / "reft")
         lv[d.name] = score()
         if h:
             h.remove()

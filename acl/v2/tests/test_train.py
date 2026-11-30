@@ -190,7 +190,7 @@ if pyreft:
 with torch.no_grad(), tempfile.TemporaryDirectory() as td:
     for n in (0, 2):
         rf = RI.ReFT(m, {2: RI.LoReFT(32, 4), 3: RI.LoReFT(32, 4)}, n); RI.save_reft(rf, td, 32, 4); rf.remove()
-        rf = RI.load_reft(m, td)
+        ok(RI.load_reft(m, td) is m, "load_reft returns the model"); rf = m.reft_handle
         pad = torch.tensor([[0, 0, 3, 4, 5], [9, 8, 7, 6, 5]]); am = torch.tensor([[0, 0, 1, 1, 1], [1] * 5])
         out = m.generate(input_ids=pad, attention_mask=am, max_new_tokens=6, do_sample=False, eos_token_id=99, pad_token_id=0, output_logits=True, return_dict_in_generate=True)
         seq = out.sequences; gl = torch.stack(out.logits, 1)

@@ -9,7 +9,7 @@ Layer L means hidden_states[L], the output of block L - 1 (as in `steer/hooks.py
 | Data | `$ACL_S/v3/data/sft_L.jsonl`, `sft_A.jsonl` (the SFT files) |
 | Config | `acl/v2/train/configs/reft_{L,A}_lr{1e-3,4e-3}_l{8-16-24_r4,8-16-24_r8,16_r4}.yaml`. Eight combinations are possible and six allowed: layer 16 with rank 8 is the one left out |
 | Fixed | weights of the model frozen; 16 rows per optimiser step; 3 epochs; AdamW, no weight decay; linear decay, 5% warm-up; seed 13; edit in float32 |
-| Output | `$ACL_S/v3/runs/<run_id>/reft/` (`reft.safetensors`, `reft.json`), `arm.yaml`, `log.jsonl`, `run.json` |
+| Output | `$ACL_S/v3/runs/<run_id>/reft/` (`reft.safetensors`, `reft.json`), `<run_id>.yaml`, `log.jsonl`, `run.json` |
 | Cost | Smoke (20 steps, H100): 0.5 s per step, 28 GiB reserved, 98,316 trainable parameters (SFT: 13.6 M). A full run (340 steps) is about 3 minutes of training plus loading |
 
 ```
@@ -20,6 +20,6 @@ done; done; done
 
 First launch `reft_A_lr4e-3_l8-16-24_r4` (step E1) and `reft_L_lr4e-3_l8-16-24_r4` (E2).
 
-Choose on dev: `setup.md`, last section. If dev shows the behaviour only in the first sentences, copy a yaml, set `n_reply_positions: 8` and a new `run_id`, and let it replace one of the six (log which one was not run). Load it elsewhere with `handle = reft_io.load_reft(model, path)`, left-padded batches; `handle.remove()` restores the base.
+Choose on dev: `setup.md`, last section. If dev shows the behaviour only in the first sentences, copy a yaml, set `n_reply_positions: 8` and a new `run_id`, and let it replace one of the six (log which one was not run). Load it elsewhere with `model = reft_io.load_reft(model, path)`, left-padded batches; `model.reft_handle.remove()` restores the base.
 
 Watch for: a flat loss from the first steps (one token can carry little: that is a result), replies that break off or loop (learning rate too high).

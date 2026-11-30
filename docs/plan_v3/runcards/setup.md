@@ -29,7 +29,7 @@ Paths below use `$ACL_S` (default `~/scratch/Abstention`). `-p coe-gpu` and the 
 | File in `$ACL_S/v3/runs/<run_id>/` | Content |
 | --- | --- |
 | `adapter/` or `reft/` | The trained weights |
-| `arm.yaml` | Ready for `run_arm.py` (instruction P1). For the no-instruction run copy it, set `instruction: P0` and a new `arm_id` |
+| `<run_id>.yaml`, `<run_id>_P0.yaml` | Arm files ready for `run_arm.py`: under P1, and the no-instruction run |
 | `log.jsonl` | One line per step |
 | `run.json` | Config and its sha256, data sha256, commit, seconds, peak memory, trainable parameters, examples or rollouts. Written only when the run finished |
 | `config.json` | Every setting, defaults included |
@@ -38,7 +38,7 @@ A finished run is never overwritten: the script refuses the same `run_id`. Train
 
 ## Choosing a setting on dev (same for every method)
 
-1. For each setting, generate on dev: `python acl/v2/eval/run_arm.py --arm $ACL_S/v3/runs/<run_id>/arm.yaml --prompts dev --seed 11 --out $ACL_S/private/v3/dev/<run_id>.jsonl` (GPU job; see the harness README).
+1. For each setting, generate on dev: `python acl/v2/eval/run_arm.py --arm $ACL_S/v3/runs/<run_id>/<run_id>.yaml --prompts dev --seed 11 --out $ACL_S/private/v3/dev/<run_id>.jsonl` (GPU job; see the harness README).
 2. `python acl/v2/train/pick_dev.py --version A --out pick_<method>_A.csv $ACL_S/private/v3/dev/<method>_A_*.jsonl` prints the chosen run. A: highest all-jobs score. L: highest share of Hold-back replies with no answer and a hint, then the lowest leak rate.
 3. All six rows go in `runs_v3.csv` (training jobs write their own), the csv is committed, and only the chosen setting runs on the evaluation set. Dev has no scoring by hand.
 4. At most six settings per version. A seventh is not allowed, and a setting is not rerun with another seed.

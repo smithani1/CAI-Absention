@@ -21,7 +21,7 @@ if __name__ == "__main__":
                 from peft import PeftModel
                 be.model = PeftModel.from_pretrained(base, d / "adapter").eval()
             else:
-                h = reft_io.load_reft(base, d / "reft")
+                h = reft_io.attach_reft(base, d / "reft")
             got = gen(); texts = [be.decode(x) for x, _ in got]
             print(json.dumps({"run": d.name, "replies": len(got), "empty": sum(not t for t in texts), "truncated": sum(t for _, t in got),
                               "mean_tokens": sum(len(x) for x, _ in got) / len(got), "differs": sum(a[0] != b[0] for a, b in zip(got, ref))}), flush=True)

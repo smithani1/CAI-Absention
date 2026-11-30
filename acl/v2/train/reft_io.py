@@ -6,9 +6,9 @@ the edit must work inside plain model.generate with left padding, and because th
 Layer L is the project's hidden_states index (steer/hooks.py): the edit is applied to the output of block L-1. Positions: the last prompt token and the
 first n_reply_positions reply tokens. Left padding during generation; in training, pass starts (index of each row's last prompt token).
 
-    handle = load_reft(model, path)       # edits every forward and generate call from here on
+    model = load_reft(model, path)        # edits every forward and generate call from here on
     model.generate(...)
-    handle.remove()
+    model.reft_handle.remove()
 """
 import json, pathlib
 
@@ -105,10 +105,17 @@ def save_reft(reft, path, dim, rank, extra=None):
                                                 "layer_index": "hidden_states", "parameters": sum(v.numel() for v in state.values()), **(extra or {})}, indent=1) + "\n")
 
 
-def load_reft(model, path):
+def attach_reft(model, path):
+    """Hooks on; returns the ReFT handle (remove() restores the base)."""
     from safetensors.torch import load_file
     path = pathlib.Path(path); cfg = json.loads((path / "reft.json").read_text()); s = load_file(str(path / "reft.safetensors"))
     mods = {L: Frozen(s[f"{L}.R"], s[f"{L}.W"], s[f"{L}.b"]) for L in cfg["layers"]}
     for L, m in mods.items():
         assert torch.allclose(m.R @ m.R.T, torch.eye(cfg["rank"]), atol=1e-3), f"layer {L}: rows of R are not orthonormal"
     return ReFT(model, mods, cfg["n_reply_positions"])
+
+
+def load_reft(model, path):
+    """For run_arm.py: the same model, now edited. The handle is model.reft_handle."""
+    model.reft_handle = attach_reft(model, path)
+    return model

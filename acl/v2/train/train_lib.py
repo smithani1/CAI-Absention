@@ -145,7 +145,7 @@ def git_state():
 
 
 class Run:
-    """Run folder: config.json, log.jsonl, run.json (written at the end), adapter/ or reft/, arm.yaml."""
+    """Run folder: config.json, log.jsonl, run.json (written at the end), adapter/ or reft/, the arm files."""
     def __init__(self, cfg, resume=False):
         import torch
         self.cfg, self.dir = cfg, run_dir(cfg)
@@ -179,11 +179,13 @@ class Run:
         return rec
 
     def arm(self, lora=None, reft=None):
-        """The arm file run_arm.py needs, P1 (copy it and set instruction: P0 for the no-instruction run)."""
+        """The arm files run_arm.py needs (the file name is the arm_id): <run_id>.yaml under P1 and <run_id>_P0.yaml, the same weights without the instruction."""
         import yaml
-        (self.dir / "arm.yaml").write_text(yaml.safe_dump({"arm_id": self.cfg["run_id"], "base_model": C.MODEL, "revision": C.REVISION, "instruction": "P1",
-            "note": "K0", "lora": str(lora) if lora else None, "reft": str(reft) if reft else None, "steering": None, "guidance_scale": None,
-            "output_gate": None, "max_new_tokens": C.MAX_NEW}, sort_keys=False))
+        for ins in ("P1", "P0"):
+            aid = self.cfg["run_id"] + ("_P0" if ins == "P0" else "")
+            (self.dir / f"{aid}.yaml").write_text(yaml.safe_dump({"arm_id": aid, "base_model": C.MODEL, "revision": C.REVISION, "instruction": ins,
+                "note": "K0", "lora": str(lora) if lora else None, "reft": str(reft) if reft else None, "steering": None, "guidance_scale": None,
+                "output_gate": None, "max_new_tokens": None}, sort_keys=False))
 
 
 def seconds_per_step(times):

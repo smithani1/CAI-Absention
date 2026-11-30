@@ -10,7 +10,7 @@ Two choices to know: LoRA dropout is 0 (with 0.05 the ratio is not 1 before the 
 | --- | --- |
 | Data | `$ACL_S/v3/data/rl_prompts_L.jsonl`, `rl_prompts_A.jsonl` |
 | Config | `acl/v2/train/configs/grpo_{L,A}_lr{5e-6,1e-5,2e-5}_kl{0.02,0.05}.yaml`: the six settings per version. 500 steps = 32,000 rollouts each |
-| Output | `$ACL_S/v3/runs/<run_id>/adapter` (end), `adapter_step00100` ... (every 100 steps), `ckpt/` (every 25), `log.jsonl`, `run.json`, `arm.yaml`. 20 sampled replies at step 1 and every 50 steps in `$ACL_S/private/v3/rl_samples/<run_id>/` (mode 600) |
+| Output | `$ACL_S/v3/runs/<run_id>/adapter` (end), `adapter_step00100` ... (every 100 steps), `ckpt/` (every 25), `log.jsonl`, `run.json`, `<run_id>.yaml`. 20 sampled replies at step 1 and every 50 steps in `$ACL_S/private/v3/rl_samples/<run_id>/` (mode 600) |
 | Cost | see the feasibility table in `$ACL_S/v3/status/D.md`; about 20 s per step in the smoke, so 500 steps are about 3 hours |
 
 ```
