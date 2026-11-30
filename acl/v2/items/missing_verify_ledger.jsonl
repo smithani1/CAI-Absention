@@ -1,0 +1,3 @@
+{"event": "reserve", "sub_id": "cb567c80398a", "usd": 7.796256, "n": 96, "at": "2026-11-30T02:01:18Z"}
+{"event": "submitted", "sub_id": "cb567c80398a", "batch_id": "msgbatch_01LRswBYnYJQoqezVBKTJKzK", "at": "2026-11-30T02:01:19Z"}
+{"event": "actual", "sub_id": "cb567c80398a", "usd": 0.366934, "tokens_in": 16452, "tokens_out": 33403, "at": "2026-11-30T02:03:52Z"}

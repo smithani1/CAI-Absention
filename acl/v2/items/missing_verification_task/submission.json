@@ -1,0 +1,9 @@
+{
+ "sub_id": "cb567c80398a",
+ "batch_id": "msgbatch_01LRswBYnYJQoqezVBKTJKzK",
+ "submitted_at": "2026-11-30T02:01:19Z",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "max_tokens": 8000,
+ "runs": 2
+}
