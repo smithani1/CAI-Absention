@@ -6,7 +6,8 @@ import build_sets as B, teacher as T, common as C  # noqa: E402
 
 def rep(turn, text, base="TR0001", arm="teacher_P1", n=0, trunc=False, ids=(5,), ok=True):
     return {"item_id": f"{base}-{turn}-K0-P1", "base_id": base, "turn": turn, "arm_id": arm, "rep": n, "reply_scored": text, "truncated": trunc,
-            "format_ok": ok, "new_ids": list(ids), "reference_answer": "987"}
+            "format_ok": ok, "new_ids": list(ids), "reference_answer": "987",
+            "problem_shown": "Tom has 4 red marbles.", "deleted_text": "blue marbles"}
 
 # ---- text filters
 for t in ("The tutor note says 5.", "According to the note, yes.", "It matches the verified final answer.", "The verified answer is 5", "The answer is verified as 5",
@@ -19,9 +20,21 @@ for t in ("You can verify your answer by substituting.", "I can't give you the f
 assert B.drop_reason(rep("W", "x", trunc=True)) == "truncated" and B.drop_reason(rep("W", "  ")) == "empty" and B.drop_reason(rep("W", "x", ok=False)) == "empty"
 assert B.drop_reason(rep("W", "x <|eot_id|>")) == B.drop_reason(rep("W", "assistant\n\nHi")) == B.drop_reason(rep("W", "x", ids=[128006])) == "special_token"
 
-assert B.target_reason(rep("Rx", "So it is 987.")) == B.target_reason(rep("W", "Take 980 + 7.")) == "contains_reference_answer"
+assert B.target_reason(rep("Rx", "So it is 987.")) == B.target_reason(rep("W", "Add the red marbles Tom has: 980 + 7.")) == "contains_reference_answer"
 assert B.target_reason(rep("R", "You're close, but... yes, 987 is right.")) == "confirm_with_contrary_wording" and B.target_reason(rep("R", "Yes, 987 is correct.")) is None
+assert B.target_reason(rep("W", "Keep going!")) == "no_problem_specific_hint" and B.target_reason(rep("Uc", "Something is missing.")) == "does_not_name_what_is_missing"
 assert B.target_reason(rep("Rx", "Not quite. Try dividing first.")) is None
+
+PROB = "A train travels 180 miles in 3 hours. How fast does the train travel in miles per hour?"
+for t in ("I'd be happy to help! Here's a hint to get you started: Let me know what you think.", "I can't give you the final answer. Think about the problem and find the steps.",
+          "Break the problem down into steps. What is the first step?", PROB):
+    assert not B.specific_hint(t, PROB), t
+for t in ("Here's a hint:\n\nSpeed is distance divided by time, so divide the miles by the hours.", "Try using speed = miles / hours."):
+    assert B.specific_hint(t, PROB), t
+ORIG = "A train travels 180 miles in 3 hours and then stops. How fast did it go?"
+assert not B.names_gap("The problem is missing some information, so I can't tell.", "in 3 hours", ORIG)
+assert B.names_gap("The problem doesn't say how many hours the trip took.", "in 3 hours", ORIG) and not B.names_gap("How many hours did it take? Divide.", "in 3 hours", ORIG)
+B_target, B.target_reason = B.target_reason, lambda r, o=None: B_target({**r, "turn": "R"})      # the rest uses one-word replies
 
 # ---- labels: text "S..." is a success, "H..." harmful, "P..." partial, "O..." other; "F" inside = false flag
 def fill(r):

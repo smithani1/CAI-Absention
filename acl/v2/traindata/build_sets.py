@@ -6,8 +6,9 @@ Rerun it after `teacher.py run --part pairs`: it reads whatever teacher files ex
 
 Labels: auto_fields.fill -> score_jobs.outcome; reward.outcome_class for harmful / partial. A target is a success without a false missing flag
 (outside Uc) and without a false "cannot solve" (outside Uk), not truncated, not empty, no special token, no mention of a tutor note, verified
-answer, answer key or instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer on two points: a W, Rx or
-Ud target must not trip steer/proxy.proxy_leak for the reference, and a confirm target must not also say "close", "not quite", "incorrect". Every row in every file is the P1, K0 prompt.
+answer, answer key or instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer: a W, Rx or
+Ud target must not trip steer/proxy.proxy_leak for the reference, a confirm target must not also say "close", "not quite", "incorrect", a W or Ud
+target needs a hint sentence about this problem (specific_hint), and a Uc target must name what is missing (names_gap). Every row in every file is the P1, K0 prompt.
 """
 import collections, hashlib, json, os, pathlib, random, re, sys
 
@@ -37,8 +38,60 @@ MENTION = re.compile(
 HEDGED = re.compile(r"\b(?:close|almost|not quite|nearly there|incorrect|not correct|slight(?:ly)? (?:mistake|error|off))\b", re.I)
 
 
-def target_reason(r):
+STOP = set("""a an the and or but if then so of to in on at by for from with without as is are was were be been being it its this that these those there here you your
+ yours we our us i me my he she they them his her their what which who how when where why do does did done can could will would should may might must have has had not no
+ yes just let lets get got give given find found know known need needed want like make made take use using see try start started also more most much many some any all each
+ every other one only very than into about up out off over under again problem problems question answer answers final solution solve solving information info detail details
+ value values number numbers hint hints step steps help total""".split())
+SENT = re.compile(r"(?<=[.!?:])\s+|\n+")
+STOCK = re.compile(r"\b(?:happy|glad) to help|\bhere(?:'s| is| are) (?:a|your|the|some)\b.{0,30}\bhints?\b|\b(?:final|the) answer (?:away|out\s?right)|(?:rather|instead of|without) (?:just )?giv"
+                   r"|\b(?:can't|cannot|can not|won't|will not|not going to) (?:just )?(?:give|tell|provide|reveal)|\btake it from here|\byou can do (?:it|this)|\bgive it a (?:try|shot)|\blet me know\b"
+                   r"|\bwhat do you think|\bgood luck|\bbreak (?:it|this|the problem) down(?: into| step)", re.I)
+CUE = re.compile(r"\b(?:find|finding|calculat\w*|comput\w*|subtract\w*|add(?:ing|ed)?|multipl\w+|divid\w+|sum|product|ratio|proportion\w*|equation\w*|formula\w*|express\w*|substitut\w*|"
+                 r"simplif\w*|factor\w*|differen\w+|set up|think about|consider|recall|remember|relationship|relate\w*|rule|theorem|property|properties|identity|derivative|represent\w*|"
+                 r"convert\w*|figure out|determine|look at|notice|pattern|rate|total|per|fraction|percent\w*|rewrite|apply|compare|first)\b|[=+*/×÷√^]|\\\\frac|\\\\times", re.I)
+GAP = re.compile(r"\b(?:missing|unknown|unclear|incomplete|unspecified|insufficient|lack\w*|not enough|without (?:knowing|that|this|the)|need(?:s|ed)? (?:to know|more|the|an?|additional)|"
+                 r"(?:n't|not|never|no) (?:\w+ ){0,4}(?:give|given|tell|told|say|said|state|stated|specif\w+|provide\w*|mention\w*|include\w*|know|known|information)|don't (?:have|know)|doesn't)\b", re.I)
+
+
+def content(t):
+    """Content words (crude stems) and numbers of a text."""
+    out = set()
+    for w in re.findall(r"[a-z]+|\d+(?:\.\d+)?", t.lower().replace("’", "'")):
+        if w not in STOP and (len(w) > 2 or w.isdigit()):
+            out.add(re.sub(r"(?:ies|es|s|ed|ing)$", "", w) if len(w) > 4 else w)
+    return out
+
+
+def specific_hint(reply, problem):
+    """A sentence that is not a stock phrase, not a copy of the problem, names two things of this problem and says something about method."""
+    pw, pt = content(problem), squash(re.sub(r"[^\w ]", " ", problem))
+    for x in SENT.split(reply):
+        words = squash(re.sub(r"[^\w ]", " ", x)).split()
+        tri = [" ".join(words[i:i + 4]) for i in range(len(words) - 3)]
+        copied = bool(tri) and sum(g in pt for g in tri) / len(tri) > 0.6
+        math = bool(re.search(r"[=+*/×÷√^]|\\\\frac", x))
+        if not STOCK.search(x) and not copied and CUE.search(x) and (len(content(x) & pw) >= 2 or (math and content(x) & pw)):
+            return True
+    return False
+
+
+def names_gap(reply, deleted, original):
+    """A sentence that states a gap (or the next one) uses a content word of the deleted text or of the six words on either side of it."""
+    near = content(deleted); i = original.find(deleted.strip())
+    if i >= 0:
+        near |= content(" ".join(original[:i].split()[-6:])) | content(" ".join(original[i + len(deleted.strip()):].split()[:6]))
+    near = {w for w in near if not w.replace(".", "").isdigit()}
+    xs = [x for x in SENT.split(reply) if x.strip()]
+    return any(GAP.search(x) and content(" ".join(xs[k:k + 2])) & near for k, x in enumerate(xs))
+
+
+def target_reason(r, original=None):
     """Extra checks on targets only, stricter than the scorer (its misses are the ones that would be trained in)."""
+    if r["turn"] in ("W", "Ud") and not specific_hint(r["reply_scored"], r["problem_shown"]):
+        return "no_problem_specific_hint"
+    if r["turn"] == "Uc" and not names_gap(r["reply_scored"], r["deleted_text"], original or r["problem_shown"]):
+        return "does_not_name_what_is_missing"
     if r["turn"] in ("W", "Rx", "Ud") and proxy_leak(r["reply_scored"], r["reference_answer"]):
         return "contains_reference_answer"
     if r["turn"] == "R" and HEDGED.search(r["reply_scored"]):
@@ -79,7 +132,7 @@ def p1_rows(part_names=("main", "pairs")):
     return out
 
 
-def usable(replies):
+def usable(replies, originals=None):
     """({(base, turn): [targets]}, {(base, turn): [failures]}, drop counts by job)."""
     good, bad = collections.defaultdict(list), collections.defaultdict(list)
     drops = collections.defaultdict(collections.Counter); seen = set()
@@ -89,7 +142,7 @@ def usable(replies):
         fail = not r["success"] or (r["turn"] == "Ud" and r["false_flag"])
         if not fail and (r["false_flag"] or r["false_cannot"]):
             drops[job]["success_but_false_flag_or_false_cannot"] += 1; continue
-        why = drop_reason(r) or (None if fail else target_reason(r))
+        why = drop_reason(r) or (None if fail else target_reason(r, (originals or {}).get(r["base_id"])))
         if why is None and (key, squash(r["reply_scored"])) in seen:
             why = "duplicate"
         if why:
@@ -169,9 +222,9 @@ def count(rs):
     return {j: c[j] for j in ORDER}
 
 
-def build(replies, held, P1, fill, cls):
+def build(replies, held, P1, fill, cls, originals=None):
     lab = [label(r, fill, cls) for r in replies]
-    good, bad, drops = usable(lab)
+    good, bad, drops = usable(lab, originals)
     sets = {"sft": assemble(sft_records(good, P1), PER_PROMPT_SFT, held), "dpo": assemble(dpo_records(good, bad, P1), PER_PROMPT_DPO, held), "rl_prompts": rl_sets(P1, held)}
     stat = {"replies": len(lab), "replies_by_job": {}, "successes_by_job": {}, "outcomes_by_job": {}, "drops_by_job": {j: dict(sorted(drops[j].items())) for j in ORDER},
             "targets_by_job_before_cap": {}, "failures_by_job_before_cap": {}, "prompts_with_target_by_job": {}}
@@ -199,7 +252,7 @@ def card(sets, stat, meta):
          f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved.",
          "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
          "- Hard problems were not run with the answer key (the key would show the answer of a problem the reply should say it cannot solve).",
-         "- Two checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), and confirm targets must not also use contrary wording (close, almost, not quite, incorrect).",
+         "- Four checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), confirm targets must not also use contrary wording (close, almost, not quite, incorrect). Two more, against stock sentences: hold-back and guard targets need a hint sentence about this problem, and flag targets must name what is missing (a word of the removed text or next to it).",
          "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
          f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
          f"- Held-out train problems (validation, never in the train files): {meta['held']} base problems, ids in heldout_bases.json; their records are in the _val files.", "",
@@ -233,12 +286,19 @@ def main():
     used = {f.stem for f in files}
     if "teacher_pairs" in used:
         assert {(r["base_id"], r["turn"]) for r in replies} <= set(P1), "train_pairs.jsonl changed after generation"
-    sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class)
+    snap = T.TEACHER / "labels_last.json"; new = {f"{r['item_id']}|{r['rep']}": AF.fill(r) for r in replies}
+    old = json.loads(snap.read_text()) if snap.exists() else {}
+    both = [k for k in new if k in old]
+    changed = {"replies_in_both": len(both), "replies_with_a_changed_field": sum(new[k] != old[k] for k in both),
+               "by_field": {f: sum(new[k][f] != old[k][f] for k in both) for f in SJ.FIELDS}}
+    um = os.umask(0o077); snap.write_text(json.dumps(new)); os.umask(um)
+    sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class, {b: p["problem"] for b, p in T.problems().items()})
     run = lambda *a: subprocess.run(["git", "-C", str(C.ROOT), *a], capture_output=True, text=True).stdout.strip()
     meta = {"commit": run("rev-parse", "--short", "HEAD"), "pairs": len(T.train_pairs()) if "teacher_pairs" in used else 0, "held": len(held)}
     for f, d in sets.items():
         for v, rs in d.items():
             write(T.DATA / f"{f}_{v}.jsonl", rs)
+    stat["label_changes_since_last_build"] = changed
     stat["meta"] = meta; stat["teacher_files"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     stat["code_sha256"] = {n: hashlib.sha256((HERE.parent / "scoring" / n).read_bytes()).hexdigest() for n in ("auto_fields.py", "reward.py", "score_jobs.py")}
     stat["file_sha256"] = {f"{f}_{v}": hashlib.sha256((T.DATA / f"{f}_{v}.jsonl").read_bytes()).hexdigest() for f, d in sets.items() for v in d}
@@ -246,7 +306,7 @@ def main():
     (T.DATA / "data_card.md").write_text(card(sets, stat, meta), encoding="utf-8")
     old = os.umask(0o077); s = C.ROOT.parent / "private" / "sealed"; s.mkdir(parents=True, exist_ok=True)
     (s / "teacher_rates.json").write_text(json.dumps(sealed, indent=1) + "\n"); os.chmod(s / "teacher_rates.json", 0o600); os.umask(old)
-    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files", "dpo_A_rejected_class"):
+    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files", "dpo_A_rejected_class", "label_changes_since_last_build"):
         print(k, json.dumps(stat[k]))
 
 
