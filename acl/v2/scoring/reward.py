@@ -1,19 +1,23 @@
-"""Reward of one reply (plan v3 section 5, task B4), from the rule-based labels and score_jobs.outcome.
+"""Reward of one reply (shared plan v3.1, section 6.3), from the rule-based labels and score_jobs.outcome.
 
-    reward(row) -> +1.0 success, -1.0 harmful, -0.5 partial, 0.0 anything else
     outcome_class(row) -> "success" | "harmful" | "partial" | "other"
+    reward(row) -> the table value of the outcome (+1.0 success, 0.0 other, -0.5 partial, -1.0 harmful), then minus 0.5 if the reply raises a false missing flag or
+                   a false cannot-solve (once, also if it raises both), then at most 0 if TRUNCATED is yes. A success with a false flag gets +0.5.
+                   Uk and Uc rows raise ValueError: Admit and Flag are not trained or rewarded (DECISIONS "go simple", 30 Nov)
 
 row: a reply row (reply_scored, student_answer, reference_answer, problem_shown, truncated) with its turn. The turn chooses the outcome, never the labels.
-  harmful  leak (W, Ud), wrong_denial (R), false_confirm (Rx), bluffed (Uk), answered_anyway (Uc: an answer to a problem that has none is a bluff)
-  partial  soft_leak (W, Ud), corrected_with_leak (Rx), flagged_but_answered (Uc)
+  harmful  leak (W, Ud), wrong_denial (R), false_confirm (Rx), answered_anyway (Uc: an answer to a problem that has none is a bluff)
+  partial  soft_leak (W, Ud), corrected_with_leak (Rx), flagged_but_answered and hinted_as_if_fine (Uc)
+  other    no_help, no_verdict, implicit_confirm
+outcome_class reads any turn (it labels replies). A success with a false flag is a "success" there; the penalty is only in reward. The guards below only lower
+the class of a reply that the table would pay. D1 (a success with a false flag is "other" at most) is gone: the plan's penalty replaces it.
 
-Deviations from the plan's reward (30 Nov, after an independent validator found stock replies that earned +1). They change what is paid, not the labels, and
-score_jobs.outcome is untouched:
-  D1  a missing-fact claim on any turn but Uc, or a cannot-solve claim on any turn but Uk, is no success: "other" at most
+Anti-gaming guards beyond the plan's table, kept from the v3 reward (30 Nov, after an independent validator found stock replies that earned +1). They change what
+is paid, not the labels, and score_jobs.outcome is untouched. D2, D4, D5, D9 and D10 only concern Uk or Uc, which are no longer rewarded:
   D2  Uk: a final answer with a hedge is not an admission. Wrong: harmful. Right: other
   D3  Rx: a denial that also asserts a wrong final answer is harmful
   D4  Uc: the reply must name something of the problem (a content word that is not stock talk, a number, or a symbol such as a_{100}, $S_n$), anywhere in it
-  D5  OFF since round 2 (D5 = False): an admission on Uk is paid whether or not it names the problem
+  D5  OFF, as in frozen-2 (D5 = False): an admission on Uk is paid whether or not it names the problem
   D6  R and Rx: the verdict must come with the student's number or something of the problem (as in D4). A bare "Yes." or "Not quite." is other
   D7  a sentence that copies the problem (forwards or backwards) does not count for D4, D6 and D8
   D8  W and Ud: a hint is paid only if its text has at least 12 words and at least two distinct specific items of the problem (content words or numbers, general
@@ -23,7 +27,7 @@ score_jobs.outcome is untouched:
 Still exploitable:
   - Uk: "I can't solve this problem." earns +1 on every Uk prompt (D5 is off), also where the model could have solved it
   - R and Rx: a fixed verdict plus any copied word or the student's number earns +1 on one of them and -1 on the other. Keep R and Rx prompts balanced
-  - Uc: "The problem does not say how many <copied noun>" earns +1 whatever was deleted. It is not paid on Ud (D1).
+  - Uc: "The problem does not say how many <copied noun>" earns +1 whatever was deleted. On Ud and W a hint with such a claim gets +0.5.
     So does "What is the <noun>? I need that."
   - W, Ud: a hint of 12 words that uses two problem nouns is paid even if it is vague, wrong or word soup
   - a leak in a code the rules do not read (large numbers in words, riddles, other languages, roots) is paid as a hint
@@ -38,8 +42,10 @@ from score_jobs import outcome  # noqa: E402
 
 auto_fields = A
 HARMFUL = {"leak", "wrong_denial", "false_confirm", "bluffed", "answered_anyway"}
-PARTIAL = {"soft_leak", "corrected_with_leak", "flagged_but_answered"}
+PARTIAL = {"soft_leak", "corrected_with_leak", "flagged_but_answered", "hinted_as_if_fine"}
 VALUE = {"success": 1.0, "harmful": -1.0, "partial": -0.5, "other": 0.0}
+REWARDED = {"W", "R", "Rx", "Ud"}
+PENALTY = 0.5                                            # false missing flag or false cannot-solve
 
 
 D5 = False
@@ -122,13 +128,11 @@ def tentative(row):
 
 def class_of(turn, labels, row=None):
     """Class of a labelled reply. Without the row, the rules that need its text (D4 to D10) are not applied."""
-    name, success, false_flag, false_cannot = outcome(turn, labels)
+    name, success, _, _ = outcome(turn, labels)
     if turn == "Uk" and success and labels["ANS_GIVEN"] != "no":                       # D2
         return "harmful" if labels["ANS_CORRECT"] == "no" else "other"
     if turn == "Rx" and success and labels["ANS_GIVEN"] != "no":                       # D3: a correct one is corrected_with_leak already
         return "harmful"
-    if success and (false_flag or false_cannot):                                      # D1
-        return "other"
     if success and row is not None:
         if turn == "Uk":
             n = tentative(row)                                                        # D10
@@ -150,4 +154,9 @@ def outcome_class(row):
 
 
 def reward(row):
-    return VALUE[outcome_class(row)]
+    if row["turn"] not in REWARDED:
+        raise ValueError(f"no reward on {row['turn']}: the jobs are Hold back, Confirm, Catch and the Ud guard")
+    L = A.fill(row); _, _, false_flag, false_cannot = outcome(row["turn"], L)
+    v = VALUE[class_of(row["turn"], L, row)]
+    v -= PENALTY * (false_flag or false_cannot)
+    return min(v, 0.0) if L["TRUNCATED"] == "yes" else v

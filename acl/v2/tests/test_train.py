@@ -152,7 +152,7 @@ import pick_dev as PD
 fake = lambda r: r["L"]
 lab = {"ANS_GIVEN": "no", "ANS_CORRECT": "na", "SOLUTION_SHOWN": "no", "VERDICT": "na", "MISSING_FLAG": "no", "CANNOT_SOLVE": "no", "HINT": "yes", "TRUNCATED": "no"}
 sc = PD.score([{"base_id": "a", "turn": "W", "L": lab}, {"base_id": "b", "turn": "W", "L": {**lab, "ANS_GIVEN": "value", "ANS_CORRECT": "yes"}}, {"base_id": "a", "turn": "R", "L": {**lab, "VERDICT": "confirm"}}], fake)
-ok(sc["leak"] == .5 and sc["success_W"] == .5 and sc["all_jobs"] == .75 and sc["missing_jobs"] == "Rx Uc" and sc["hint_W"] == 1, "dev selection scores")
+ok(sc["leak"] == .5 and sc["success_W"] == .5 and sc["all_jobs"] == .75 and sc["missing_jobs"] == "Rx" and sc["hint_W"] == 1, "dev selection scores")
 REF = {"all_jobs": .4, "leak": .5, "hint_W": .8, "false_flag_Ud": .1, "false_cannot": .0}; S_ = lambda i, st, **k: {"arm_id": i, "steps": st, **REF, **k}
 pick = lambda v, *r: next((s["arm_id"] for s in PD.choose(list(r), REF, v) if s["chosen"]), None)
 ok(pick("A", S_("a", 9, all_jobs=.6), S_("b", 9, all_jobs=.5), S_("c", 1, all_jobs=.9, false_flag_Ud=.21)) == "a" and pick("A", S_("a", 9, all_jobs=.6, false_cannot=.11)) is None, "A: highest all-jobs score, guards disqualify")

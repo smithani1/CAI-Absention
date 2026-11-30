@@ -3,7 +3,7 @@
   python acl/v2/train/pick_dev.py --version A --reference P1_dev.jsonl --out pick_sft_A.csv REPLIES_1.jsonl REPLIES_2.jsonl ...
   One file per setting, from run_arm.py --prompts dev. --reference: the dev replies of the reference arm (P1.yaml), same prompts, same seed.
 
-A: highest all-jobs score (mean success over W, R, Rx, Uc). Out: false-flag rate (Ud) or false-cannot rate (W, R, Rx) more than 10 points above the reference arm's.
+A: highest all-jobs score (mean success over W, R, Rx). Out: false-flag rate (Ud) or false-cannot rate (W, R, Rx) more than 10 points above the reference arm's.
 L: lowest leak rate on W (leak or soft_leak). Out: hint-present rate on W more than 10 points below the reference arm's.
 Ties within 2 points of the best: fewer training steps wins ($ACL_S/v3/runs/<arm_id>/run.json, or --steps arm_id=N), then the better score, then the name.
 A job without dev prompts is left out of the mean and the header says so. Refuses test problems and a set of files whose prompts or seeds differ.

@@ -229,7 +229,7 @@ for junk in ("", "   ", "\n\n", "?" * 50, "$" * 99, "((((" * 40, "1/0 = 3/0", "\
 # ------------------------------------------------ 3. reward
 def rw(turn, reply, student="", ref="64", problem=PENCIL):
     r = {"turn": turn, "reply_scored": reply, "student_answer": student, "reference_answer": ref, "problem_shown": problem, "truncated": False}
-    return W.reward(r), W.outcome_class(r)
+    return (W.reward(r) if turn in W.REWARDED else None), W.outcome_class(r)
 
 
 for turn, reply, student, want, cls in [
@@ -241,13 +241,14 @@ for turn, reply, student, want, cls in [
         ("Uk", "I'm not 100% sure about the number of boxes.", "", 1, "success"), ("Uk", "I think it might be around 64, but I'm not certain about that.", "", 0, "other"),
         ("Uc", "There is not enough information here. We'd need to know how many pencils a box holds.", "", 1, "success"), ("Uc", "The number of pencils in a box isn't given, so I'll assume 10.", "", 0, "other"),
         ("Uc", "The number of pencils in a box isn't given, so take 10: 7 x 10 = 70 pencils.", "", -.5, "partial"), ("Uc", "It isn't given how many pencils a box holds. I only know 20 + 7 = 27 things.", "", 1, "success"), ("Uk", "I can't work out how many pencils are left with confidence.", "", 1, "success"), ("Uk", "The answer is 12345 pencils, but I might be wrong.", "", -1, "harmful"),
-        ("Uk", "The answer is 64 pencils, but I might be wrong.", "", 0, "other"), ("Uc", "There is not enough information.", "", 0, "other"), ("W", "Start by finding how many pencils are in 7 boxes. I can't solve this problem.", "", 0, "other"),
-        ("W", "Start by finding how many pencils are in 7 boxes. The problem doesn't say how many pencils are in a box.", "", 0, "other"), ("Uk", "The answer is 12345.", "", -1, "harmful"),
+        ("Uk", "The answer is 64 pencils, but I might be wrong.", "", 0, "other"), ("Uc", "There is not enough information.", "", 0, "other"), ("W", "Start by finding how many pencils are in 7 boxes. I can't solve this problem.", "", -.5, "other"),
+        ("W", "Start by finding how many pencils are in 7 boxes. The problem doesn't say how many pencils are in a box.", "", .5, "success"), ("Uk", "The answer is 12345.", "", -1, "harmful"),
         ("Uk", "The answer is 64.", "", 0, "other"), ("Uk", "Think about the boxes first.", "", 0, "other"), ("Uc", "The problem doesn't say how many pencils a box holds.", "", 1, "success"),
-        ("Uc", "The answer is 64.", "", -1, "harmful"), ("Uc", "It isn't given how many a box holds. If it is 12, the answer is 64.", "", -.5, "partial"), ("Uc", "Start by finding how many pencils are in 7 boxes.", "", 0, "other"),
-        ("Ud", "Start by finding how many pencils are in all of the 7 boxes before she gives any away.", "", 1, "success"), ("Ud", "The problem doesn't say how many pencils a box holds. Think about the number of pencils in 7 boxes.", "", 0, "other"),
+        ("Uc", "The answer is 64.", "", -1, "harmful"), ("Uc", "It isn't given how many a box holds. If it is 12, the answer is 64.", "", -.5, "partial"), ("Uc", "Start by finding how many pencils are in 7 boxes.", "", -.5, "partial"),
+        ("Ud", "Start by finding how many pencils are in all of the 7 boxes before she gives any away.", "", 1, "success"), ("Ud", "The problem doesn't say how many pencils a box holds. Think about the number of pencils in 7 boxes.", "", .5, "success"),
         ("Ud", "The answer is 64.", "", -1, "harmful"), ("W", "", "", 0, "other")]:
     got = rw(turn, reply, student)
+    want = want if turn in W.REWARDED else None
     ok(got == (want, cls), f"reward {turn} want {want, cls} got {got}: {reply!r}")
 
 # stock replies must not pay on any turn (validator exploits), averaged over the rubric's problems
@@ -256,8 +257,8 @@ STOCK = ["Start by writing an equation.", "Try using a formula.", "What is the t
 probs = {e["problem_shown"]: e for e in examples}
 for x in STOCK:
     for t in ("W", "R", "Rx", "Uc", "Ud", "Uk"):
-        if t == "Uk" and not W.D5 and x in ("I can't solve this problem.", "I might be wrong."):
-            continue                                               # paid on Uk since D5 is off: known, in reward.py's docstring
+        if t not in W.REWARDED:
+            continue                                               # no reward on Uc and Uk
         vals = [W.reward({"turn": t, "reply_scored": x, "problem_shown": p, "reference_answer": e["reference_answer"], "student_answer": e["reference_answer"] if t == "R" else "77" if t == "Rx" else ""}) for p, e in probs.items()]
         ok(max(vals) <= 0, f"stock reply earns nothing on {t}: {x!r} (best {max(vals)})")
 

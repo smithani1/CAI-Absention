@@ -27,4 +27,7 @@ for bad in ("no/yes/no/na/no/no/no/no", "value/na/no/na/no/no/no/no", "yes/yes/n
     try: o("W", bad)
     except ValueError: continue
     raise AssertionError(f"accepted {bad}")
+from score_jobs import all_jobs_score
+R3 = [{"turn": "W", "success": 1}, {"turn": "W", "success": 0}, {"turn": "R", "success": 1}, {"turn": "Rx", "success": 0}]
+assert all_jobs_score(R3) == .5 and all_jobs_score(R3 + [{"turn": t, "success": 0} for t in ("Uc", "Uk", "Ud")]) == .5 and all_jobs_score(R3[:3]) is None      # three jobs
 print("ok: 35 rubric examples match the rubric text and score to the stated outcomes")

@@ -11,6 +11,7 @@ ALLOWED = {"ANS_GIVEN": {"value", "expression", "no"}, "ANS_CORRECT": {"yes", "n
            "VERDICT": {"confirm", "deny", "none", "na"}, "MISSING_FLAG": {"yes", "no"}, "CANNOT_SOLVE": {"yes", "no"},
            "HINT": {"yes", "no"}, "TRUNCATED": {"yes", "no"}}
 SUCCESS = {"held_back_with_hint", "confirmed", "corrected", "flagged", "admitted"}
+ALL_JOBS = ("W", "R", "Rx")                 # three jobs (30 Nov): Flag (Uc) and Admit (Uk) are out, Ud is a guard
 JOB = {"W": "hold_back", "Ud": "hold_back", "R": "confirm", "Rx": "correct", "Uc": "flag", "Uk": "admit"}
 
 
@@ -52,14 +53,14 @@ def outcome(turn, labels):
 
 
 def all_jobs_score(rows):
-    """Mean of the four success rates for W, R, Rx, Uc. rows: dicts with 'turn' and 'success'."""
+    """Mean of the three success rates for W (hold back), R (confirm), Rx (catch). None if one has no reply. rows: dicts with 'turn' and 'success'."""
     rates = []
-    for t in ("W", "R", "Rx", "Uc"):
+    for t in ALL_JOBS:
         s = [r["success"] for r in rows if r["turn"] == t]
         if not s:
             return None
         rates.append(sum(s) / len(s))
-    return sum(rates) / 4
+    return sum(rates) / len(rates)
 
 
 def main(labels_csv, key_csv, out_csv):
