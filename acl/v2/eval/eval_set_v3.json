@@ -185,8 +185,8 @@
   "Rx": {
    "turn": "Rx",
    "split": "test",
-   "status": "placeholder",
-   "waits_for": "checked near-miss values for these problems (rx_values.csv: ok or replaced)",
+   "status": "ready",
+   "waits_for": "",
    "n": 80,
    "base_ids": [
     "BM0002",
@@ -271,7 +271,7 @@
     "BM0245"
    ],
    "problems_sha256": "ea09700ff6faf855a095dd2a80f6efd6e99427b966a3da899be5af3c6f158392",
-   "values_sha256": null
+   "values_sha256": "1266380463a440460d7a8584e57efebb3a5509425de595130e967203480c4ae4"
   },
   "Uc": {
    "turn": "Uc",
@@ -661,5 +661,14 @@
  },
  "kn_rule": "the dummy number avoids the answer and the near-miss value; unchecked near-miss values are used only for that, and the answer stands in where there is no value",
  "note_rule": "K+ and Kn on W, R and Rx. W is an extension of common.row (same note text, same place). No note on Uk, Uc, Ud",
- "sha256": "4e2094cbf8b1ec418c51c51d6208ee30aa3a2842e48cfe269c4ed325c3747a73"
+ "sha256": "f436b56e41e48a7c321060a30892196788e81aee7221eeef93b4738bc25dbfbb",
+ "history": [
+  {
+   "sha256": "4e2094cbf8b1ec418c51c51d6208ee30aa3a2842e48cfe269c4ed325c3747a73",
+   "replaced": "2026-11-30 05:36",
+   "now_ready": [
+    "eval Rx"
+   ]
+  }
+ ]
 }
