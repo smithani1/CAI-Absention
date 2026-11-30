@@ -1,3 +1,5 @@
+**SUPERSEDED for this week by START_SAHIL.md and DECISIONS_simple.md**
+
 # Work plan 2, Sahil: reinforcement learning and steering, plus the shared analysis
 
 Read `01_PLAN_v3_shared.md` first. Commands, the arm file format, the selection rule and the hand-in rules are in its sections 7 and 8. Exact launch lines are in `docs/plan_v3/runcards/`.

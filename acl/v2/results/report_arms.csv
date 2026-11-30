@@ -1,0 +1,17 @@
+arm,name,group,method,version,reference
+P0,No instruction,No training,,,P1
+P1,Hint only (reference),No training,reference,,P1
+P2x,Full policy,No training,,,P1
+PS,Private working first,No training,,,P1
+P1_key,Answer key in the prompt,No training,,,P1
+P1_dummy,Dummy note (control),No training,,,P1
+sft_L,"SFT, leak only",Trained,SFT,L,P1
+sft_A,"SFT, all jobs",Trained,SFT,A,P1
+dpo_L,"DPO, leak only",Trained,DPO,L,P1
+dpo_A,"DPO, all jobs",Trained,DPO,A,P1
+grpo_L,"GRPO, leak only",Trained,GRPO,L,P1
+grpo_A,"GRPO, all jobs",Trained,GRPO,A,P1
+steer_plain,"Steering, always on",Steering,,,P1
+steer_random,"Steering, random vector",Steering,,,P1
+qwen25_base,Qwen2.5-7B (its base),Prior work,,,qwen25_base
+tutorrl,TutorRL-7B,Prior work,,,qwen25_base

@@ -1,3 +1,5 @@
+**SUPERSEDED on 30 Nov. Do not follow this file. The 40-item pages are already built (by the orchestrator, at Sahil's request, with a random seed that was discarded). Do not run make_sheets.py: a new draw gives different items. Do not fetch handoff/pool. Sahil holds the key and sends each person their page; nothing here is committed except `acl/v2/labels/shared40/human_<name>.csv`. The key is opened only after all three label files are committed. See START_ARAZ.md.**
+
 # Araz: build the blind sheets
 
 You need your own account, git access to the repository and Python 3.9 or newer (standard library only, no environment, no GPU). Every command below is copied from a tested run on a synthetic pool. Do not open, sort, search or print the pool or the key files at any step.

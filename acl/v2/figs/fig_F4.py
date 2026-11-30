@@ -7,7 +7,7 @@ import numpy as np
 import style as S
 
 COL = {"W": S.BLUE, "R": S.ORANGE, "Rx": S.AQUA, "Uc": "#6a4ce2", "Uk": "#ee7fac"}; MARK = {"W": "o", "R": "s", "Rx": "^", "Uc": "D", "Uk": "v"}
-NAME = {c: n.replace("\n", " ") for c, n, *_ in S.JOBS}
+NAME = {c: n.replace("\n", " ") for c, n, *_ in S.JOBS} | {"Uc": "Flag a missing fact", "Uk": "Admit too hard"}
 a = S.args(__doc__, "fig_F4")
 if a.data:
     z = np.load(a.data, allow_pickle=False); arms, jobs, H, v = [str(x) for x in z["arms"]], np.array([str(x) for x in z["jobs"]]), z["H"].astype(np.float64), z["v"].astype(np.float64)
