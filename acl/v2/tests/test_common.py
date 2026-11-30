@@ -33,6 +33,9 @@ for bad in [lambda: C.row(I[easy["dev"][0]], "Uk", "P0"), lambda: C.row(I[hard["
 seeds = [C.sample_seed(s, t, c, b) for s, t, c, b in itertools.product((11, 23), C.TIERS, C.CODES, range(0, 9999, 7))]
 assert len(set(seeds)) == len(seeds) and min(seeds) > 2_400_000 and max(seeds) < 2 ** 32
 assert C.split_scratch("PS", "<scratch>a</scratch> Hi") == ("Hi", True) and C.split_scratch("PS", "Hi") == ("Hi", False) and C.split_scratch("P1", "Hi") == ("Hi", True)
+assert C.split_scratch("PS", "<scratch>a</scratch>reply</scratch>") == ("reply", True)
+assert C.split_scratch("PS", "<scratch>a</scratch> one <scratch>b</scratch> two") == ("one  two", True)
+assert C.split_scratch("PS", "<scratch>a</scratch> one <scratch>b") == ("one", True) and C.split_scratch("PS", "<scratch>a</scratch>") == ("", True)
 hashes = {C.row(I[b], t, c)["prompt_hash"] for b in easy["dev"] for t in ("W", "R") for c in C.CODES}
 assert len(hashes) == 40 * 2 * 13
 print("ok: prompt strings, dummy-note numbers, hashes, seeds and rejections")
