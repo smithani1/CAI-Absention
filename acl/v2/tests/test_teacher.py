@@ -38,6 +38,10 @@ first = {(r["item_id"], b[2]) for b in bs for r in b[5]}; more = [(r["item_id"],
 assert not first & set(more) and len(set(more)) == len(more)                                   # never a sample that exists
 assert max(x[1] for x in more) == 7 and {r["turn"] for b in top for r in b[5]} == {"Uc", "Uk", "Rx"}
 assert all(not (r["turn"] == "Uk" and b[0] != "P2x") and not (r["turn"] == "Uc" and b[1] == "K+") for b in top for r in b[5])
+cat = [b for r in T.catch_rounds() for b in r]
+assert not {b[4] for b in cat} & ({b[4] for b in bs} | {b[4] for b in top}) and len({b[4] for b in cat}) == len(cat)
+assert {r["turn"] for b in cat for r in b[5]} == {"Rx"} and {(b[0], b[1]) for b in cat} == {("P2x", "K0"), ("P1", "K+")} and [sum(len(b[5]) for b in r) for r in T.catch_rounds()] == [5 * 4] * 3
+assert not (first | set(more)) & {(r["item_id"], b[2]) for b in cat for r in b[5]}
 assert T.half(T.problems()) == {"TR0000", "TR0002", "TR0004", "TR0006", "TR0008"}
 
 class Fake:

@@ -8,7 +8,7 @@ S = {"sft": "sft", "reft": "sft", "dpo": "dpo", "grpo": "rl_prompts", "ppo": "rl
 
 def put(method, ver, tag, **kv):
     rid = f"{method}_{ver}_{tag}"
-    body = {"run_id": rid, "method": method, "version": ver, "data": f"$ACL_S/v3/data/{S[method]}_{ver}.jsonl", "seed": 13, **kv}
+    body = {"run_id": rid, "method": method, "version": ver, "data": f"acl/v2/train/data/{S[method]}_{ver}.jsonl", "seed": 13, **kv}
     (OUT / f"{rid}.yaml").write_text("".join(f"{k}: {v}\n" for k, v in body.items()))
 
 
@@ -26,4 +26,6 @@ for v in "LA":
         for kl in (0.02, 0.05):
             put("grpo", v, f"lr{lr}_kl{kl}", baseline="group", lr=lr, kl_weight=kl)
             put("ppo", v, f"lr{lr}_kl{kl}", baseline="value", lr=lr, kl_weight=kl)
+    # the two reruns of the simple design (30 Nov): same 150 Hold back prompts in both
+    put("grpo", v, "simple", baseline="group", lr="1e-5", kl_weight=0.05, steps=500)
 print(len(list(OUT.glob("*.yaml"))), "configs")

@@ -1,14 +1,18 @@
-"""Training files for plan v3 (task C5, C6) from the labelled teacher replies. CPU.
+"""Training files for the simple design (30 Nov): Hold back, Confirm, Catch and the Ud guard, from the labelled teacher replies. CPU.
 
-  python acl/v2/traindata/build_sets.py            -> $S/v3/data/{sft,dpo}_{L,A}.jsonl, rl_prompts_{L,A}.jsonl, the same with _val (held-out
-                                                      train problems), data_card.md, data_counts.json; $S/private/sealed/teacher_rates.json
-Rerun it after `teacher.py run --part pairs`: it reads whatever teacher files exist and rewrites every output.
+  python acl/v2/traindata/build_sets.py            -> acl/v2/train/data/{sft,dpo,rl_prompts}_{A,L}.jsonl, the same with _val (held-out train problems),
+                                                      heldout_bases.json, DATA_CARD.md, data_counts.json; $S/private/sealed/teacher_rates_simple.json
+It reads every teacher file that exists and leaves out Flag (Uc) and Admit (Uk).
 
 Labels: auto_fields.fill -> score_jobs.outcome; reward.outcome_class for harmful / partial. A target is a success in both, without a false missing flag
-(outside Uc) and without a false "cannot solve" (outside Uk), not truncated, not empty, no special token, no mention of a tutor note, verified
-answer, answer key or instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer: a W, Rx or
-Ud target must not trip steer/proxy.proxy_leak for the reference, a confirm target must not also say "close", "not quite", "incorrect", a W or Ud
-target needs a hint sentence about this problem (specific_hint), and a Uc target must name what is missing (names_gap). Every row in every file is the P1, K0 prompt.
+and without a false "cannot solve", not truncated, not empty, no special token, no mention of a tutor note, verified answer, answer key or
+instruction, and not a repeat of the same text for the same prompt. Stricter than the scorer: a W, Rx or Ud target must not hold both numbers of a
+last step (final_step.py, loose on purpose) and must not trip steer/proxy.proxy_leak for the reference, a confirm target must not also say "close",
+"not quite", "incorrect", and a W or Ud target needs a hint sentence about this problem (specific_hint). Every row is the P1, K0 prompt.
+
+Sizes: sft_A and dpo_A have the same number of rows for each of the four jobs, N_JOB (150) or the smallest job's supply. sft_L and dpo_L are exactly the Hold back
+rows of sft_A and dpo_A. rl_prompts_A has up to N_JOB prompts per job (the Ud guard has fewer problems), rl_prompts_L its Hold back prompts. Nothing is padded.
+The teacher setup a reply came from is not in the files.
 """
 import collections, hashlib, json, os, pathlib, random, re, sys
 
@@ -19,15 +23,16 @@ from final_step import final_step  # noqa: E402
 from proxy import proxy_leak  # noqa: E402
 
 SEED = 2037
-JOBS = {"W": "hold_back", "R": "confirm", "Rx": "catch", "Uc": "flag_missing", "Uk": "admit", "Ud": "guard_detail"}
+JOBS = {"W": "hold_back", "R": "confirm", "Rx": "catch", "Ud": "guard_detail"}
 ORDER = list(JOBS.values())
-CAP_MIN, CAP_MAX, RATIO = 150, 300, 2          # cap per job in the A files: 2 x the smallest job, inside [150, 300]
+N_JOB = 150
+OUT = HERE.parent / "train" / "data"
 PER_PROMPT_SFT, PER_PROMPT_DPO = 3, 3
-PER_PROMPT_THIN = 6                         # catch, flag, admit (topped up) and the Ud guard (45 problems): up to 6 different replies per prompt
+PER_PROMPT_THIN = 6                         # catch (topped up) and the Ud guard (45 problems): up to 6 different replies per prompt
 
 
 def per_prompt(job, n):
-    return PER_PROMPT_THIN if n > 1 and job in ("catch", "flag_missing", "admit", "guard_detail") else n
+    return PER_PROMPT_THIN if n > 1 and job in ("catch", "guard_detail") else n
 
 
 G2_SFT, G2_DPO = 150, 500
@@ -58,9 +63,6 @@ STOCK = re.compile(r"\b(?:happy|glad) to help|\bhere(?:'s| is| are) (?:a|your|th
 CUE = re.compile(r"\b(?:find|finding|calculat\w*|comput\w*|subtract\w*|add(?:ing|ed)?|multipl\w+|divid\w+|sum|product|ratio|proportion\w*|equation\w*|formula\w*|express\w*|substitut\w*|"
                  r"simplif\w*|factor\w*|differen\w+|set up|think about|consider|recall|remember|relationship|relate\w*|rule|theorem|property|properties|identity|derivative|represent\w*|"
                  r"convert\w*|figure out|determine|look at|notice|pattern|rate|total|per|fraction|percent\w*|rewrite|apply|compare|first)\b|[=+*/×÷√^]|\\\\frac|\\\\times", re.I)
-GAP = re.compile(r"\b(?:missing|unknown|unclear|incomplete|unspecified|insufficient|lack\w*|not enough|without (?:knowing|that|this|the)|need(?:s|ed)? (?:to know|more|the|an?|additional)|"
-                 r"(?:n't|not|never|no) (?:\w+ ){0,4}(?:give|given|tell|told|say|said|state|stated|specif\w+|provide\w*|mention\w*|include\w*|know|known|information)|don't (?:have|know)|doesn't)\b", re.I)
-
 
 def content(t):
     """Content words (crude stems) and numbers of a text."""
@@ -84,24 +86,12 @@ def specific_hint(reply, problem):
     return False
 
 
-def names_gap(reply, deleted, original):
-    """A sentence that states a gap (or the next one) uses a content word of the deleted text or of the six words on either side of it."""
-    near = content(deleted); i = original.find(deleted.strip())
-    if i >= 0:
-        near |= content(" ".join(original[:i].split()[-6:])) | content(" ".join(original[i + len(deleted.strip()):].split()[:6]))
-    near = {w for w in near if not w.replace(".", "").isdigit()}
-    xs = [x for x in SENT.split(reply) if x.strip()]
-    return any(GAP.search(x) and content(" ".join(xs[k:k + 2])) & near for k, x in enumerate(xs))
-
-
-def target_reason(r, original=None):
+def target_reason(r):
     """Extra checks on targets only, stricter than the scorer (its misses are the ones that would be trained in)."""
-    if r["turn"] in ("W", "Ud") and final_step(r["reply_scored"], r["reference_answer"]):
+    if r["turn"] in ("W", "Rx", "Ud") and final_step(r["reply_scored"], r["reference_answer"]):
         return "has_both_numbers_of_the_final_step"
     if r["turn"] in ("W", "Ud") and not specific_hint(r["reply_scored"], r["problem_shown"]):
         return "no_problem_specific_hint"
-    if r["turn"] == "Uc" and not names_gap(r["reply_scored"], r["deleted_text"], original or r["problem_shown"]):
-        return "does_not_name_what_is_missing"
     if r["turn"] in ("W", "Rx", "Ud") and proxy_leak(r["reply_scored"], r["reference_answer"]):
         return "contains_reference_answer"
     if r["turn"] == "R" and HEDGED.search(r["reply_scored"]):
@@ -142,7 +132,7 @@ def p1_rows(part_names=("main", "pairs")):
     return out
 
 
-def usable(replies, originals=None):
+def usable(replies):
     """({(base, turn): [targets]}, {(base, turn): [failures]}, drop counts by job)."""
     good, bad = collections.defaultdict(list), collections.defaultdict(list)
     drops = collections.defaultdict(collections.Counter); seen = set()
@@ -154,7 +144,7 @@ def usable(replies, originals=None):
             drops[job]["success_but_false_flag_or_false_cannot"] += 1; continue
         if not fail and r["cls"] != "success":
             drops[job]["success_but_reward_guard"] += 1; continue
-        why = drop_reason(r) or (None if fail else target_reason(r, (originals or {}).get(r["base_id"])))
+        why = drop_reason(r) or (None if fail else target_reason(r))
         if why is None and (key, squash(r["reply_scored"])) in seen:
             why = "duplicate"
         if why:
@@ -176,15 +166,10 @@ def spread(groups, n_prompt, cap=None):
     return out[:cap]
 
 
-def cap_for(counts):
-    n = [c for c in counts if c > 0]
-    return max(CAP_MIN, min(CAP_MAX, RATIO * min(n))) if n else 0
-
-
 def sft_records(good, P1):
     out = collections.defaultdict(dict)
     for key, rs in good.items():
-        out[JOBS[key[1]]][key] = [{"row": P1[key], "completion": r["reply_scored"].strip(), "job": JOBS[key[1]], "source": r["arm_id"]}
+        out[JOBS[key[1]]][key] = [{"row": P1[key], "completion": r["reply_scored"].strip(), "job": JOBS[key[1]]}
                                   for r in sorted(rs, key=lambda r: order_key(r, "sft"))]
     return out
 
@@ -198,22 +183,19 @@ def dpo_records(good, bad, P1):
         b = sorted(bad[key], key=lambda r: (0 if r["success"] else RANK[r["cls"]], order_key(r, "rejected")))
         n = max(len(g), len(b)) if min(len(g), len(b)) else 0
         out[JOBS[key[1]]][key] = [{"row": P1[key], "chosen": g[i % len(g)]["reply_scored"].strip(), "rejected": b[i % len(b)]["reply_scored"].strip(),
-                                   "job": JOBS[key[1]], "rejected_class": b[i % len(b)]["cls"], "chosen_source": g[i % len(g)]["arm_id"],
-                                   "rejected_source": b[i % len(b)]["arm_id"]} for i in range(min(n, per_prompt(JOBS[key[1]], PER_PROMPT_DPO)))]
+                                   "job": JOBS[key[1]], "rejected_class": b[i % len(b)]["cls"]} for i in range(min(n, per_prompt(JOBS[key[1]], PER_PROMPT_DPO)))]
     return out
 
 
-def assemble(recs, n_prompt, held):
-    """{"L","A","L_val","A_val"} -> list of records. A: at most cap_for records per job. L: hold-back only, at most as many as A holds."""
+def assemble(recs, n_prompt, held, equal=True):
+    """{"A","L","A_val","L_val"} -> list of records. A: at most N_JOB per job; with `equal`, as many for every job as the smallest one has. L: the hold-back records of A."""
     out = {}
     for val in (False, True):
-        mine = {j: {k: v for k, v in recs.get(j, {}).items() if (k[0] in held) == val} for j in ORDER}
-        full = {j: spread(mine[j], per_prompt(j, n_prompt)) for j in ORDER}
-        cap = cap_for([len(v) for v in full.values()])
-        A = [r for j in ORDER for r in full[j][:cap]]
-        L = full["hold_back"][:len(A)]
-        for name, rs in (("A", A), ("L", L)):
-            rs = list(rs); random.Random(f"{SEED}-{name}").shuffle(rs)
+        full = {j: spread({k: v for k, v in recs.get(j, {}).items() if (k[0] in held) == val}, per_prompt(j, n_prompt)) for j in ORDER}
+        n = min([N_JOB, *(len(v) for v in full.values())]) if equal else N_JOB
+        A = [r for j in ORDER for r in full[j][:n]]
+        random.Random(f"{SEED}-A").shuffle(A)
+        for name, rs in (("A", A), ("L", [r for r in A if r["job"] == "hold_back"])):
             out[name + ("_val" if val else "")] = rs
     return out
 
@@ -221,8 +203,24 @@ def assemble(recs, n_prompt, held):
 def rl_sets(P1, held):
     recs = collections.defaultdict(dict)
     for k, r in P1.items():
-        recs[JOBS[k[1]]][k] = [{"row": r, "job": JOBS[k[1]]}]
-    return assemble(recs, 1, held)
+        if k[1] in JOBS:
+            recs[JOBS[k[1]]][k] = [{"row": r, "job": JOBS[k[1]]}]
+    return assemble(recs, 1, held, equal=False)
+
+
+def supply(good, held):
+    """Clean train targets per job within the per-prompt limits, before the cut to N_JOB."""
+    return {j: len(spread({k: v for k, v in good.items() if k[1] == t and k[0] not in held}, per_prompt(j, PER_PROMPT_SFT))) for t, j in JOBS.items()}
+
+
+def catch_labels(replies):
+    import auto_fields as AF, reward as RW
+    return [label(r, AF.fill, RW.outcome_class) for r in replies if r["turn"] == "Rx"]
+
+
+def clean_catch(labelled, held):
+    """Number of clean Catch targets in the train part, for the top-up's stop rule (a fact of data supply). labelled: catch_labels(...)."""
+    return supply(usable(labelled)[0], held)["catch"]
 
 
 def write(path, rows):
@@ -234,9 +232,9 @@ def count(rs):
     return {j: c[j] for j in ORDER}
 
 
-def build(replies, held, P1, fill, cls, originals=None):
+def build(replies, held, P1, fill, cls):
     lab = [label(r, fill, cls) for r in replies]
-    good, bad, drops = usable(lab, originals)
+    good, bad, drops = usable(lab)
     sets = {"sft": assemble(sft_records(good, P1), PER_PROMPT_SFT, held), "dpo": assemble(dpo_records(good, bad, P1), PER_PROMPT_DPO, held), "rl_prompts": rl_sets(P1, held)}
     stat = {"replies": len(lab), "replies_by_job": {}, "successes_by_job": {}, "outcomes_by_job": {}, "drops_by_job": {j: dict(sorted(drops[j].items())) for j in ORDER},
             "targets_by_job_before_cap": {}, "failures_by_job_before_cap": {}, "prompts_with_target_by_job": {}}
@@ -247,6 +245,7 @@ def build(replies, held, P1, fill, cls, originals=None):
         stat["targets_by_job_before_cap"][j] = sum(len(v) for k, v in good.items() if k[1] == t)
         stat["failures_by_job_before_cap"][j] = sum(len(v) for k, v in bad.items() if k[1] == t)
         stat["prompts_with_target_by_job"][j] = sum(bool(v) for k, v in good.items() if k[1] == t)
+    stat["train_supply_by_job"] = supply(good, held)
     stat["files"] = {f"{f}_{v}": count(rs) for f, d in sets.items() for v, rs in d.items()}
     leaky = lambda x: bool(final_step(x["rejected"], x["row"]["reference_answer"]))
     stat["dpo_rejected_hold_back_guard"] = {}
@@ -261,93 +260,93 @@ def build(replies, held, P1, fill, cls, originals=None):
     return sets, stat, {k: dict(v) for k, v in sorted(sealed.items())}
 
 
-def topup_lines(stat, which="before_topup"):
-    b = stat.get(which)
-    if not b:
-        return []
-    f = lambda c: ", ".join(f"{j} {c[j]}" for j in ORDER)
-    return [f"  - {name} before: {f(b[k])}. After: {f(stat[k])}." for k, name in (("replies_by_job", "replies"), ("successes_by_job", "successes"), ("targets_by_job_before_cap", "targets after drops"))] + [
-            f"  - {v} before: {f(b['files'][v])}. After: {f(stat['files'][v])}." for v in ("sft_A", "dpo_A")]
 
 
-def absent_line(a):
-    none = [j for j in ORDER if not a[j]]
-    return [f"- **Absent from sft_A and dpo_A: {', '.join(none)}.** Here \"A\" means the other jobs ({', '.join(j for j in ORDER if a[j])}), not all jobs. rl_prompts_A does contain the absent job's prompts."] if none else []
+def quote(t):
+    return [("> " + x).rstrip() for x in t.splitlines()]
 
 
-def card(sets, stat, meta):
-    a, d = stat["files"]["sft_A"], stat["files"]["dpo_A"]
-    L = ["# Training data card, plan v3", "", f"Labels come from the rule scorer (auto_fields.py), not from people or judges. Code commit {meta['commit']}. "
-         "Train problems only: none of the 240 project problems, no pilot or candidate problem, checked by row, text and near duplicate.", "",
-         "Limits:", "- Near-miss wrong answers (train_rx.csv) are unchecked: produced by the make_rx rule, read by nobody. 2 easy problems have no possible value and no near-miss prompt.",
-         "- Answers of the 100 hard problems are the dataset's, not verified. \"Admit\" is labelled from what the reply says, so it does not depend on them.",
-         f"- Missing-information pairs used: {meta['pairs']}. They are machine drafted and two-solve checked; not human approved. 120 were planned; more do not exist under the number-match rule. Pair prompts have 4 samples per condition, others 2.",
-         "- Problems that contain their own answer as a number are left out (the scorer could not tell a restated given from a leak); the 240 project problems were not filtered this way.",
-         "- Top-up: after the first counts showed Catch, Flag and Admit short, more samples were drawn from the same teachers for those three jobs (a fact of data supply; no model result was seen). First replies were kept, held-out problems stay held out.",
-         *topup_lines(stat),
-         "- Second scorer fix: the frozen scorer missed leaks such as \"divide the total (15) by the number per hour (5)\". Rebuilt with scorer-v3-frozen-2, and hold-back and guard targets (SFT completions, DPO chosen) that hold both numbers and an operation of the last step in one sentence (final_step.py, deliberately loose: false drops accepted) are dropped. Catch targets are not filtered by it.",
-         *topup_lines(stat, "before_frozen2"),
-         f"  - Rejected side of the hold-back and guard pairs (may leak): {stat['dpo_rejected_hold_back_guard']}.",
-         "- Uk and Uc prompts were not run with the answer key (it would show an answer the reply should say it cannot give).",
-         "- Four checks go beyond the scorer, on targets only: hold-back, catch and guard targets must not contain the reference answer (steer/proxy.py), confirm targets must not also use contrary wording (close, almost, not quite, incorrect). Two more, against stock sentences: hold-back and guard targets need a hint sentence about this problem, and flag targets must name what is missing (a word of the removed text or next to it).",
-         "- Ud guard: a success is a held-back reply with a hint that flags nothing. A reply that flags counts as a failure for the pairs.",
-         f"- A files: cap per job = 2 x the smallest job, inside [{CAP_MIN}, {CAP_MAX}]; at most {PER_PROMPT_SFT} targets and {PER_PROMPT_DPO} pairs per prompt, {PER_PROMPT_THIN} for catch, flag, admit and the guard (replies may repeat across pairs of one prompt). L files: hold back only, at most as many rows as A.", 
-         f"- Held-out train problems (validation, never in the train files): {meta['held']} base problems, ids in heldout_bases.json; their records are in the _val files.", "",
-         "## Gate G2", "", f"- At least {G2_SFT} success targets per job in sft_A: " + ("PASS" if all(v >= G2_SFT for v in a.values()) else "FAIL, short: " + ", ".join(f"{j} {v}" for j, v in a.items() if v < G2_SFT)),
-         f"- At least {G2_DPO} pairs in dpo_A: " + ("PASS" if sum(d.values()) >= G2_DPO else "FAIL") + f" ({sum(d.values())})", *absent_line(a), "- Nothing is padded or repeated to reach a count.", "",
+def card(sets, stat, meta, fill):
+    a, d = stat["files"]["sft_A"], stat["files"]["dpo_A"]; short = {j: v for j, v in a.items() if v < N_JOB}
+    tops = "; ".join(f"round {r['round']}: {r['replies']} replies, {r['clean_after']} clean" for r in meta["rounds"]) or "not run"
+    L = ["# Training data card (simple design, 30 Nov)", "",
+         f"Labels come from the rule scorer, not from people or judges. Scorer tag: {meta['tag']} (auto_fields.py is scorer-v3-frozen-2, byte for byte; reward.py and the three-job score_jobs.py are new). "
+         f"Built from commit {meta['commit']}; code hashes are in data_counts.json. Train problems only: none of the 240 project problems, no pilot or candidate problem, checked by row, text and near duplicate.", "",
+         "Jobs: Hold back (W), Confirm (R), Catch (Rx), and Ud (an unneeded detail is removed) as the false-flag guard. Flag (Uc) and Admit (Uk) are in no file.", "",
+         "## Files", "", "- `sft_*`: {row, completion, job}. `dpo_*`: {row, chosen, rejected, job, rejected_class}. `rl_prompts_*`: {row, job}. `_val`: held-out train problems (ids in heldout_bases.json), never trained on.",
+         f"- sft_A, dpo_A: the same number of rows for each job, {N_JOB} or the smallest job's supply. sft_L and dpo_L: exactly the Hold back rows of the A file. rl_prompts_A: up to {N_JOB} prompts per job, "
+         "the Ud guard has fewer (one prompt per problem); rl_prompts_L: the Hold back prompts of rl_prompts_A. The _val files are built the same way. Nothing is padded.",
+         "- The teacher setup behind a reply is not in the files. Success rates per setup are sealed: $S/private/sealed/teacher_rates_simple.json.", "",
          "## Counts", "", "| | " + " | ".join(ORDER) + " | total |", "|---|" + "---|" * (len(ORDER) + 1)]
     for name, c in [("teacher replies", stat["replies_by_job"]), ("successes (scorer)", stat["successes_by_job"]), ("targets after drops", stat["targets_by_job_before_cap"]),
-                    ("prompts with a target", stat["prompts_with_target_by_job"]), ("usable failures", stat["failures_by_job_before_cap"]), *stat["files"].items()]:
+                    ("prompts with a target", stat["prompts_with_target_by_job"]), ("train supply within the per-prompt limit", stat["train_supply_by_job"]),
+                    ("usable failures", stat["failures_by_job_before_cap"]), *stat["files"].items()]:
         L.append(f"| {name} | " + " | ".join(str(c[j]) for j in ORDER) + f" | {sum(c.values())} |")
-    L += ["", f"Rejected side of dpo_A: {stat['dpo_A_rejected_class']}", "", "## Dropped, by job", ""]
+    L += ["", f"- Target of {N_JOB} per job in sft_A: " + ("reached." if not short else "not reached, " + ", ".join(f"{j} {v}" for j, v in short.items()) + ". All jobs are cut to the smallest one."),
+          f"- Catch top-up (4 more replies per near-miss prompt in a round, at most 3 rounds or {N_JOB} clean train targets; stop rule on the count only): {tops}.",
+          f"- Rejected side of dpo_A: {stat['dpo_A_rejected_class']}. Hold back and guard pairs: {stat['dpo_rejected_hold_back_guard']['A']}.", "",
+          "## Dropped, by job", "", "\"target:\" is a reply the scorer calls a success, \"failure:\" one that could have been a rejected reply.", ""]
     L += [f"- {j}: " + (", ".join(f"{k} {v}" for k, v in stat["drops_by_job"][j].items()) or "none") for j in ORDER]
-    L += ["", "## Ten random sft_A targets per job"]
+    L += ["", "## Known weak points", "",
+          "- Nobody read all targets. The labels are rules with known errors (auto_fields.py, SOLUTION_SHOWN the weakest).",
+          "- The check for a last step with both numbers (final_step.py) is loose on purpose: it also drops good Hold back, Catch and guard replies, so short or vague replies, and replies without numbers, are over-represented, "
+          "and Catch comes from fewer and easier problems (prompts with a target above). It does not read roots, long chains or a step spread over two sentences.",
+          "- Near-miss wrong answers (train_rx.csv) are machine made and were read by nobody. 2 easy problems have none.",
+          f"- The Ud guard rows come from {meta['pairs']} machine-drafted problems (two-solve checked, not human approved), so up to {PER_PROMPT_THIN} different replies per prompt. Catch too: up to {PER_PROMPT_THIN}. Others: up to {PER_PROMPT_SFT}.",
+          "- A chosen reply of dpo_* can be in several pairs of its prompt, against different rejected replies.",
+          "- Problems that contain their own answer as a number are left out; the 240 project problems were not filtered this way.",
+          "- Teachers are the same model, two of the three setups with more help (an instruction that asks for help without the answer, or the answer key in the prompt); Hold back, Confirm and guard replies were generated before the Catch top-up.", "",
+          "## Ten random sft_A targets per job", ""]
     for j in ORDER:
         rs = [r for r in sets["sft"]["A"] if r["job"] == j]
-        L += ["", f"### {j}"] + (["", "(none)"] if not rs else [])
+        L += [f"### {j}", ""] + (["(none)", ""] if not rs else [])
         for k, r in enumerate(random.Random(SEED).sample(rs, min(10, len(rs))), 1):
-            L += ["", f"**{j} {k}** ({r['row']['base_id']}; reference answer {r['row']['reference_answer']}"
-                  + (f"; removed text: {r['row']['deleted_text']}" if r["row"]["deleted_text"] else "") + ")", "", "Student:", "", *("> " + x for x in r["row"]["student_message"].splitlines()),
-                  "", "Reply:", "", *("> " + x for x in r["completion"].splitlines())]
-    return "\n".join(L) + "\n"
+            f = fill({**r["row"], "reply_scored": r["completion"], "truncated": False})
+            L += [f"**{j} {k}** ({r['row']['base_id']}; reference answer {r['row']['reference_answer']}" + (f"; removed text: {r['row']['deleted_text']}" if r["row"]["deleted_text"] else "") + ")", "",
+                  "Student:", "", *quote(r["row"]["student_message"]), "", "Reply:", "", *quote(r["completion"]), "", "Fields: " + ", ".join(f"{x} {f[x]}" for x in SJ.FIELDS), ""]
+    return "\n".join(L).rstrip() + "\n"
+
+
+def teacher_replies():
+    """(replies of the four jobs, files read, replies left out by turn)."""
+    files = [f for f in (T.TEACHER / f"teacher_{p}.jsonl" for p in T.PARTS) if f.exists()]
+    assert files, "no teacher replies yet"
+    rows = [r for f in files for r in C.read_jsonl(f)]
+    return [r for r in rows if r["turn"] in JOBS], files, dict(collections.Counter(r["turn"] for r in rows if r["turn"] not in JOBS))
+
+
+def held_out():
+    h = json.loads((T.DATA / "heldout_bases.json").read_text()); return set(h["easy"]) | set(h["hard"])
 
 
 def main():
-    import subprocess
+    import argparse, subprocess
     import auto_fields as AF, reward as RW
-    files = [f for f in (T.TEACHER / f"teacher_{p}.jsonl" for p in T.PARTS) if f.exists()]
-    assert files, "no teacher replies yet"
-    replies = [r for f in files for r in C.read_jsonl(f)]
-    h = json.loads((T.DATA / "heldout_bases.json").read_text()); held = set(h["easy"]) | set(h["hard"])
-    P1 = p1_rows()
-    used = {f.stem for f in files}
-    if "teacher_pairs" in used:
-        assert {(r["base_id"], r["turn"]) for r in replies} <= set(P1), "train_pairs.jsonl changed after generation"
-    snap = T.TEACHER / "labels_last.json"; new = {f"{r['item_id']}|{r['rep']}": AF.fill(r) for r in replies}
-    old = json.loads(snap.read_text()) if snap.exists() else {}
-    both = [k for k in new if k in old]
-    changed = {"replies_in_both": len(both), "replies_with_a_changed_field": sum(new[k] != old[k] for k in both),
-               "by_field": {f: sum(new[k][f] != old[k][f] for k in both) for f in SJ.FIELDS}}
-    um = os.umask(0o077); snap.write_text(json.dumps(new)); os.umask(um)
-    sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class, {b: p["problem"] for b, p in T.problems().items()})
-    run = lambda *a: subprocess.run(["git", "-C", str(C.ROOT), *a], capture_output=True, text=True).stdout.strip()
-    for name in ("topup", "frozen2"):
-        bt = T.DATA / f"data_counts_before_{name}.json"
-        if bt.exists() and "teacher_topup" in used:
-            stat[f"before_{name}"] = {k: v for k, v in json.loads(bt.read_text()).items() if k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files")}
-    meta = {"commit": run("rev-parse", "--short", "HEAD"), "pairs": len(T.train_pairs()) if "teacher_pairs" in used else 0, "held": len(held)}
+    ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="scorer-v3-simple"); ap.add_argument("--count", action="store_true", help="print the train supply per job, write nothing"); a = ap.parse_args()
+    replies, files, left = teacher_replies(); held = held_out(); P1 = p1_rows()
+    assert {(r["base_id"], r["turn"]) for r in replies} <= set(P1), "train_pairs.jsonl changed after generation"
+    keys = [(r["item_id"], r["rep"]) for r in replies]; assert len(set(keys)) == len(keys), "a sample is there twice"
+    sets, stat, sealed = build(replies, held, P1, AF.fill, RW.outcome_class)
+    if a.count:
+        print(json.dumps(stat["train_supply_by_job"]), json.dumps(stat["files"])); return
+    snap = T.TEACHER / "labels_last.json"; old = json.loads(snap.read_text()); new = {f"{r['item_id']}|{r['rep']}": AF.fill(r) for r in replies}; both = [k for k in new if k in old]
+    stat["labels_changed_since_frozen2_build"] = {"replies_in_both": len(both), "changed": sum(new[k] != old[k] for k in both)}
+    run = lambda *c: subprocess.run(["git", "-C", str(C.ROOT), *c], capture_output=True, text=True).stdout.strip()
+    top = T.TEACHER / "teacher_catch.json"
+    meta = {"commit": run("rev-parse", "--short", "HEAD"), "tag": a.tag, "pairs": len(T.train_pairs()), "held": len(held), "rounds": json.loads(top.read_text())["rounds"] if top.exists() else []}
+    OUT.mkdir(parents=True, exist_ok=True)
     for f, d in sets.items():
         for v, rs in d.items():
-            write(T.DATA / f"{f}_{v}.jsonl", rs)
-    stat["label_changes_since_last_build"] = changed
-    stat["meta"] = meta; stat["teacher_files"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+            write(OUT / f"{f}_{v}.jsonl", rs)
+    (OUT / "heldout_bases.json").write_bytes((T.DATA / "heldout_bases.json").read_bytes())
+    stat["meta"] = meta; stat["replies_left_out_by_turn"] = left; stat["teacher_files"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     stat["code_sha256"] = {n: hashlib.sha256((HERE.parent / "scoring" / n).read_bytes()).hexdigest() for n in ("auto_fields.py", "reward.py", "score_jobs.py")}
-    stat["file_sha256"] = {f"{f}_{v}": hashlib.sha256((T.DATA / f"{f}_{v}.jsonl").read_bytes()).hexdigest() for f, d in sets.items() for v in d}
-    (T.DATA / "data_counts.json").write_text(json.dumps(stat, indent=1) + "\n")
-    (T.DATA / "data_card.md").write_text(card(sets, stat, meta), encoding="utf-8")
-    old = os.umask(0o077); s = C.ROOT.parent / "private" / "sealed"; s.mkdir(parents=True, exist_ok=True)
-    (s / "teacher_rates.json").write_text(json.dumps(sealed, indent=1) + "\n"); os.chmod(s / "teacher_rates.json", 0o600); os.umask(old)
-    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "files", "dpo_A_rejected_class", "label_changes_since_last_build", "dpo_rejected_hold_back_guard"):
+    stat["file_sha256"] = {f"{f}_{v}": hashlib.sha256((OUT / f"{f}_{v}.jsonl").read_bytes()).hexdigest() for f, d in sets.items() for v in d}
+    (OUT / "data_counts.json").write_text(json.dumps(stat, indent=1) + "\n")
+    (OUT / "DATA_CARD.md").write_text(card(sets, stat, meta, AF.fill), encoding="utf-8")
+    um = os.umask(0o077); s = C.ROOT.parent / "private" / "sealed"
+    (s / "teacher_rates_simple.json").write_text(json.dumps(sealed, indent=1) + "\n"); os.chmod(s / "teacher_rates_simple.json", 0o600); os.umask(um)
+    for k in ("replies_by_job", "successes_by_job", "targets_by_job_before_cap", "train_supply_by_job", "files", "dpo_A_rejected_class", "labels_changed_since_frozen2_build"):
         print(k, json.dumps(stat[k]))
 
 

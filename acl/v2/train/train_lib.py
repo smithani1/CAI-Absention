@@ -1,6 +1,7 @@
 """Shared by the trainers: configs, data, prompt tokens, run records. No numbers about replies are printed here.
 
 Paths: $ACL_S is the project scratch folder (default ~/scratch/Abstention). "$ACL_S" inside a config value is expanded.
+The training files are in git: acl/v2/train/data (config paths are relative to the repository root).
 Data interface (docs/plan_v3): sft {"row","completion"}, dpo {"row","chosen","rejected"}, rl {"row"}. The prompt is exactly C.render(tok, row);
 a completion is tokenised on its own and <|eot_id|> is appended here.
 """
@@ -12,7 +13,7 @@ import common as C  # noqa: E402
 
 ACL_S = os.environ.setdefault("ACL_S", os.path.expanduser("~/scratch/Abstention"))
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj"]
-BASE = {"run_id": None, "method": None, "version": None, "data": None, "heldout": "$ACL_S/v3/data/heldout_bases.json", "out_root": "$ACL_S/v3/runs",
+BASE = {"run_id": None, "method": None, "version": None, "data": None, "heldout": "acl/v2/train/data/heldout_bases.json", "out_root": "$ACL_S/v3/runs",
         "seed": 13, "limit": None, "max_steps": None, "log_every": 5}
 LORA = {"lora_rank": 16, "lora_alpha": 32, "lora_dropout": 0.05}
 DEFAULTS = {
@@ -31,6 +32,12 @@ DEFAULTS = {
 # ---------------------------------------------------------------- config
 def expand(x):
     return os.path.expanduser(os.path.expandvars(x)) if isinstance(x, str) else x
+
+
+def data_path(x):
+    """A data file of a config. A relative path is read from the repository root, whatever the working folder: acl/v2/train/data/sft_A.jsonl."""
+    x = expand(x)
+    return x if not x or os.path.isabs(x) else str(C.ROOT / x)
 
 
 def load_config(method, path, over=None):
@@ -77,7 +84,7 @@ def sha256(path):
 
 def heldout_bases(cfg):
     """Every id in heldout_bases.json, whatever its grouping. Those problems are never trained on."""
-    p = expand(cfg["heldout"])
+    p = data_path(cfg["heldout"])
     if not p or not os.path.exists(p):
         return set()
     d = json.loads(open(p).read()); out = set()
@@ -89,7 +96,7 @@ def heldout_bases(cfg):
 
 def read_data(cfg, need):
     """Rows of the data file in file order, minus held-out problems; `limit` takes a seeded subset. Refuses test problems and other instructions."""
-    rows = C.read_jsonl(expand(cfg["data"])); held = heldout_bases(cfg)
+    rows = C.read_jsonl(data_path(cfg["data"])); held = heldout_bases(cfg)
     test = {b for g in ("easy", "hard") for b in C.SPLITS[g]["test"]}
     kept = [x for x in rows if x["row"]["base_id"] not in held]
     for x in kept:
@@ -101,8 +108,8 @@ def read_data(cfg, need):
         pick = sorted(random.Random(cfg["seed"]).sample(range(len(kept)), cfg["limit"])); kept = [kept[i] for i in pick]
     if not kept:
         raise SystemExit("no training rows")
-    return kept, {"data": expand(cfg["data"]), "data_sha256": sha256(expand(cfg["data"])), "rows_in_file": len(rows),
-                  "rows_heldout_dropped": sum(x["row"]["base_id"] in held for x in rows), "rows_used": len(kept), "heldout_file": expand(cfg["heldout"])}
+    return kept, {"data": data_path(cfg["data"]), "data_sha256": sha256(data_path(cfg["data"])), "rows_in_file": len(rows),
+                  "rows_heldout_dropped": sum(x["row"]["base_id"] in held for x in rows), "rows_used": len(kept), "heldout_file": data_path(cfg["heldout"])}
 
 
 def prompt_ids(tok, row):

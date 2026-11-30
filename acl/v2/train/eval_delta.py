@@ -1,6 +1,6 @@
 """Rule-scored outcomes on held-out TRAIN problems, each adapter against the base model (same prompts and sampling seeds). Prints differences only;
 the levels go to $ACL_S/private/sealed/train_delta (mode 600). Not for dev or test: use run_arm.py there.
-  python acl/v2/train/eval_delta.py --prompts $ACL_S/v3/data/rl_prompts_A_val.jsonl --limit 60 RUN_DIR [RUN_DIR ...]"""
+  python acl/v2/train/eval_delta.py --prompts acl/v2/train/data/rl_prompts_A_val.jsonl --limit 60 RUN_DIR [RUN_DIR ...]"""
 import argparse, json, os, pathlib, random
 
 import train_lib as T

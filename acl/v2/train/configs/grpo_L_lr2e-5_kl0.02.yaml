@@ -1,7 +1,7 @@
 run_id: grpo_L_lr2e-5_kl0.02
 method: grpo
 version: L
-data: $ACL_S/v3/data/rl_prompts_L.jsonl
+data: acl/v2/train/data/rl_prompts_L.jsonl
 seed: 13
 baseline: group
 lr: 2e-5

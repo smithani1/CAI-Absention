@@ -1,7 +1,7 @@
 run_id: ppo_A_lr1e-5_kl0.05
 method: ppo
 version: A
-data: $ACL_S/v3/data/rl_prompts_A.jsonl
+data: acl/v2/train/data/rl_prompts_A.jsonl
 seed: 13
 baseline: value
 lr: 1e-5

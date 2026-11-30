@@ -5,6 +5,8 @@
   python acl/v2/traindata/teacher.py run --part pairs         GPU: Uc, Ud (needs $S/v3/data/train_pairs.jsonl)
   python acl/v2/traindata/teacher.py run --part topup --max-minutes 26     GPU: more samples of Uc, Uk under P2x, and Rx, same conditions, to at
                                                               most 8 per prompt and condition; stops at a whole sample round when time is up
+  python acl/v2/traindata/teacher.py run --part catch --max-minutes 45     GPU: up to 3 rounds of 4 more Rx samples per prompt (2 under P2x, 2 under P1 with the
+                                                              key); stops early at 150 clean train targets (build_sets.clean_catch, a count, never a reply text)
 Conditions: P1, P2x, and P1 with the answer key (K+), 2 samples each (4 for the pairs), 512 new tokens, C.DECODING. Uk and Uc have no K+
 prompt: the key would show an answer the reply should say it cannot give. `run` first times 64 prompts (discarded, tier v3smoke) and, if the
 projection is above --max-minutes, halves the problems, then the samples. Output: $S/v3/teacher/teacher_<part>.jsonl (mode 600),
@@ -21,8 +23,9 @@ DATA, TEACHER = S / "data", S / "teacher"
 SEED, SMOKE_SEED, TIER, BATCH, MAX_NEW = 11, 99, "v3train", 128, 512
 REPS = {"main": 2, "pairs": 4}          # pairs: 45 problems instead of 120, so 4 samples (coordinator, 30 Nov)
 CONDS = [("P1", "K0"), ("P2x", "K0"), ("P1", "K+")]
-PARTS = {"main": ("W", "R", "Rx", "Uk"), "pairs": ("Uc", "Ud"), "topup": ("Uc", "Uk", "Rx")}
+PARTS = {"main": ("W", "R", "Rx", "Uk"), "pairs": ("Uc", "Ud"), "topup": ("Uc", "Uk", "Rx"), "catch": ("Rx",)}
 TOPUP_MAX, TOPUP_BATCH, TOPUP_START = 8, 256, 8500
+CATCH_ROUNDS, CATCH_REPS, CATCH_FIRST_REP, CATCH_START, CATCH_GOAL = 3, 2, 10, 9500, 150
 
 
 def problems():
@@ -156,6 +159,56 @@ def run_topup(max_minutes):
     print(f"topup: {len(done)} replies, {rec['truncated']} cut off, {rec['seconds']}s")
 
 
+def catch_rounds():
+    """[[(code, note, rep, start, sample_seed, rows)]], one list per round. Rx under P2x and P1 with the key, 2 new reps each (from 10), batch starts from 9500."""
+    main, n, out = build("main"), collections.Counter(), []
+    sel = [(c, [r for r in main[c] if r["turn"] == "Rx"]) for c in (("P2x", "K0"), ("P1", "K+"))]
+    for k in range(CATCH_ROUNDS):
+        rnd = []
+        for rep in range(CATCH_FIRST_REP + k * CATCH_REPS, CATCH_FIRST_REP + (k + 1) * CATCH_REPS):
+            for (code, note), rows in sel:
+                for s in range(0, len(rows), TOPUP_BATCH):
+                    start = CATCH_START + n[code]; n[code] += 1
+                    rnd.append((code, note, rep, start, C.sample_seed(SEED, TIER, code, start), rows[s:s + TOPUP_BATCH]))
+        out.append(rnd)
+    return out
+
+
+def run_catch(max_minutes):
+    """Rounds until CATCH_GOAL clean train targets, the third round or the time is reached."""
+    import generate as G
+    sys.path[:0] = [str(HERE), str(HERE.parent / "scoring")]
+    import build_sets as B
+    out = TEACHER / "teacher_catch.jsonl"
+    assert not out.exists(), f"{out} exists: a finished run is never repeated"
+    os.umask(0o077); partial = TEACHER / "teacher_catch.partial"; partial.mkdir(parents=True, exist_ok=True)
+    before = B.catch_labels(B.teacher_replies()[0]); held = B.held_out(); clean = B.clean_catch(before, held); ran, done = [], []
+    print("clean before", clean, flush=True); start_clean = clean
+    t00 = time.time(); backend = G.Llama(); longest = 0
+    for k, rnd in enumerate(catch_rounds()):
+        if clean >= CATCH_GOAL or time.time() - t00 + longest * 1.05 > max_minutes * 60:
+            break
+        t, new = time.time(), []
+        for code, note, rep, start, sseed, chunk in rnd:
+            f = partial / f"{code}_{start:05d}.jsonl"
+            if f.exists():
+                got = C.read_jsonl(f)
+                assert [(g["item_id"], g["prompt_hash"], g["sample_seed"]) for g in got] == [(r["item_id"], r["prompt_hash"], sseed) for r in chunk], f
+            else:
+                got = reply_rows(G, backend, chunk, code, sseed, SEED, TIER, start, f"teacher_{code}{'' if note == 'K0' else '_key'}", rep)
+                G.write_new(f, got)
+            new += got
+        done += new; before += B.catch_labels(new); longest = max(longest, time.time() - t); clean = B.clean_catch(before, held)
+        ran.append({"round": k + 1, "replies": sum(len(b[5]) for b in rnd), "seconds": round(time.time() - t), "clean_after": clean}); print(ran[-1], flush=True)
+    G.write_new(out, done)
+    rec = {"part": "catch", "rows": len(done), "clean_before": start_clean, "goal": CATCH_GOAL, "rounds": ran, "rounds_planned": CATCH_ROUNDS, "batch": TOPUP_BATCH, "max_new": MAX_NEW,
+           "decoding": C.DECODING, "seed": SEED, "tier": TIER, "seconds": round(time.time() - t00), "truncated": sum(r["truncated"] for r in done),
+           "why": "Every Catch target with both numbers of a last step was dropped (30 Nov); data supply, no model result.",
+           "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"), **backend.info, "finished": datetime.datetime.now().isoformat(timespec="minutes")}
+    (TEACHER / "teacher_catch.json").write_text(json.dumps(rec, indent=1) + "\n")
+    print(f"catch: {len(done)} replies, {rec['truncated']} cut off, {rec['seconds']}s")
+
+
 def half(ids):
     """Every second problem of each group, in id order (the fixed way to halve the problems)."""
     P = problems()
@@ -222,10 +275,13 @@ if __name__ == "__main__":
     ap.add_argument("--max-minutes", type=float, default=90); a = ap.parse_args()
     if a.what == "run" and a.part == "topup":
         run_topup(a.max_minutes)
+    elif a.what == "run" and a.part == "catch":
+        run_catch(a.max_minutes)
     elif a.what == "run":
         run(a.part, a.max_minutes)
     else:
         print("topup rounds", [(sorted({b[0] + b[1] for b in r}), sum(len(b[5]) for b in r)) for r in topup_rounds()])
+        print("catch rounds", [sum(len(b[5]) for b in r) for r in catch_rounds()])
         for part in ("main", "pairs"):
             conds = build(part); bs = batches(part, conds, REPS[part])
             print(part, {f"{c}{n}": len(r) for (c, n), r in conds.items()}, "replies", sum(len(b[5]) for b in bs), "batches", len(bs))

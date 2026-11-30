@@ -1,7 +1,7 @@
 run_id: sft_L_lr5e-5_ep3
 method: sft
 version: L
-data: $ACL_S/v3/data/sft_L.jsonl
+data: acl/v2/train/data/sft_L.jsonl
 seed: 13
 lr: 5e-5
 epochs: 3

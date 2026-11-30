@@ -1,7 +1,7 @@
 run_id: reft_L_lr4e-3_l8-16-24_r4
 method: reft
 version: L
-data: $ACL_S/v3/data/sft_L.jsonl
+data: acl/v2/train/data/sft_L.jsonl
 seed: 13
 lr: 4e-3
 layers: [8, 16, 24]
