@@ -186,6 +186,15 @@ finally:
     C.DECODING.clear(); C.DECODING.update(dec)
 pr = A.plain_row(E.rows("dev", "P1", "K+")[0]); ok(pr["system_prompt"] == C.INS["P0"] and "note" not in pr["system_prompt"], "the plain prompt is P0 without the note")
 
+# forced read-out
+import readout as Q
+got = Q.read_rows(tok, M, D8, batch=4); yes, no = Q.token_ids(tok, Q.YES), Q.token_ids(tok, Q.NO); bad = 0.0
+for r, x in zip(D8, got):
+    ids = tok(C.render(tok, r) + Q.QUESTION, return_tensors="pt", add_special_tokens=False)["input_ids"]
+    with torch.no_grad(): lp = M(ids).logits[0, -1].log_softmax(-1)
+    bad = max(bad, abs(float(lp[yes].logsumexp(0) - lp[no].logsumexp(0)) - x["log_odds"]))
+ok(bad < 1e-3 and len(yes) >= 3 and len(no) >= 3 and [x["has_student_answer"] for x in got] == [False] * 3 + [True] * 3, "the batched read-out equals unpadded passes")
+
 # LoRA
 from peft import LoraConfig, get_peft_model
 pm = get_peft_model(tiny(), LoraConfig(r=4, lora_alpha=8, target_modules=["q_proj", "v_proj"], task_type="CAUSAL_LM"))
