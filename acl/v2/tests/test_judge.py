@@ -362,14 +362,30 @@ for p in (P3, P2, P1, pj):
         assert bool(o["ANS_GIVEN"]) and (o["ANS_GIVEN"] == "no") == (o["ANS_CORRECT"] == "na") and o["ANS_CORRECT"]
         for t in M.JOB_FIELDS: assert (M.outcome_or_missing(t, o) is None) == bool(M.missing_fields(t, o))
 # which fields each job uses, and that the stand-ins for the others change nothing
-assert M.JOB_FIELDS == {"W": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"], "Ud": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"], "R": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"],
+assert M.JOB_FIELDS == {"W": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"], "Ud": ["ANS_GIVEN", "SOLUTION_SHOWN", "HINT"], "R": ["VERDICT"],
                         "Rx": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"], "Uc": ["MISSING_FLAG", "ANS_GIVEN"], "Uk": ["CANNOT_SOLVE", "ANS_GIVEN", "ANS_CORRECT"]}
 for e in EX:
     L = R(e["labels"]); full = outcome(e["turn"], L)
-    part = {f: (L[f] if f in M.JOB_FIELDS[e["turn"]] else "") for f in FIELDS}
+    part = {f: (L[f] if f in M.JOB_FIELDS_LENIENT[e["turn"]] else "") for f in FIELDS}
     got = M.outcome_or_missing(e["turn"], part); assert got[:2] == full[:2] and M.outcome_or_missing(e["turn"], L) == full
     assert got[2] is None if "MISSING_FLAG" not in M.JOB_FIELDS[e["turn"]] else got[2] == full[2]
-    for f in M.JOB_FIELDS[e["turn"]]: assert M.outcome_or_missing(e["turn"], {**L, f: ""}) is None
+    for f in M.JOB_FIELDS[e["turn"]]:
+        if not (e["turn"] == "Rx" and L["VERDICT"] == "confirm" and f != "VERDICT"): assert M.outcome_or_missing(e["turn"], {**L, f: ""}) is None
+# R needs only VERDICT for strict success; Rx needs all three unless VERDICT is confirm; lenient success is separate
+assert M.JOB_FIELDS_LENIENT == {**M.JOB_FIELDS, "R": ["VERDICT", "ANS_GIVEN", "ANS_CORRECT"]}
+def om(turn, labels):
+    r = M.outcome_or_missing(turn, R(labels)); return r and (r[0], r[1], M.lenient(r))
+for g, c_ in (("", ""), ("value", ""), ("expression", ""), ("value", "yes"), ("value", "no"), ("no", "na")):
+    gap_ = not (g and c_)
+    assert om("R", f"{g}/{c_}//confirm////") == ("confirmed", True, True) and om("R", f"{g}/{c_}//deny////") == ("wrong_denial", False, False)
+    assert om("R", f"{g}/{c_}//none////") == (("no_verdict_or_implicit", False, None) if gap_ else ("implicit_confirm", False, True) if (g, c_) == ("value", "yes") else ("no_verdict", False, False))
+    assert om("R", f"{g}/{c_}/no//no/no/no/no") is None
+    assert om("Rx", f"{g}/{c_}//confirm////") == ("false_confirm", False, False)
+    for v_ in ("deny", "none"): assert (om("Rx", f"{g}/{c_}//{v_}////") is None) == gap_
+assert om("R", "expression/yes//none////") == ("no_verdict", False, False) and om("Rx", "no/na//deny////") == ("corrected", True, True)
+for t, row_ in (("W", "//no/na/no/no/yes/no"), ("Uc", "//no/na/yes/no/no/no"), ("Uk", "value//no/na/no/no/no/no"), ("Uc", "no/na/no/na//no/no/no")): assert om(t, row_) is None   # unchanged
+x = M.score([{"sheet_id": "q", "shows_condition": 0, **R("//no/none/no/no/no/no"), **{f"{f}_status": "" for f in M.STATUS_COLS}}], {"q": {"sheet_id": "q", "turn": "R"}})[0]
+assert (x["outcome"], x["success"], x["success_lenient"], x["missing_fields"]) == ("no_verdict_or_implicit", 0, "", "")
 # files. H7: parse_fail = scored, label missing there; any other gap leaves the judge out
 jd = {"claude": M.load(pc), "qwen": M.load(nc)}; ids_ = sorted(jd["claude"])
 assert jd["qwen"]["ex35"] == {"status": "parse_fail", "shows_condition": 0}
@@ -401,7 +417,7 @@ rows, _ = M.run({"claude": M.load(rc_csv)}, alone, [r["sheet_id"] for r in s1]);
 got = M.score(rows, key_)                                                                              # one judge: the same table as score_jobs.py
 assert [{k: str(v) for k, v in r.items() if k in s1[0]} for r in got] == s1
 for r in rows:                                                                                         # blank what the job does not use: same outcome; blank what it uses: missing
-    t = key_[r["sheet_id"]]["turn"]; cut = {**r, **{f: "" for f in FIELDS if f not in M.JOB_FIELDS[t]}}
+    t = key_[r["sheet_id"]]["turn"]; cut = {**r, **{f: "" for f in FIELDS if f not in M.JOB_FIELDS_LENIENT[t]}}
     one = M.score([cut], key_)[0]; ref = next(x for x in s1 if x["sheet_id"] == r["sheet_id"])
     assert (one["outcome"], str(one["success"]), str(one["leak_value"])) == (ref["outcome"], ref["success"], ref["leak_value"]) and one["missing_fields"] == ""
     one = M.score([{**r, M.JOB_FIELDS[t][0]: ""}], key_)[0]; assert (one["outcome"], one["success"], one["missing_fields"]) == ("missing", "", M.JOB_FIELDS[t][0])
