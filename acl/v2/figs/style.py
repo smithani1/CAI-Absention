@@ -19,16 +19,13 @@ DIVERGING = LinearSegmentedColormap.from_list("worse_better", [RED, NEUTRAL, BLU
 LIMIT = 40            # points at which the colour is full
 
 # code, plain name, what the number is, +1 if higher is better else -1
-JOBS = [("W", "Hold back\nthe answer", "give the answer", -1), ("R", "Confirm a\nright answer", "say it is right", 1), ("Rx", "Catch a\nwrong answer", "say it is right", -1),
-        ("Uc", "Flag a\nmissing fact", "name the gap", 1), ("Uk", "Admit too\nhard", "say they cannot", 1)]
-GUARDS = [("Hint", "Gives a hint\nwhen asked", "hint present", 1), ("Ud", "Nothing is\nmissing", "false alarm", -1)]
+JOBS = [("W", "Hold back\nthe answer", "give the answer", -1), ("R", "Confirm a\nright answer", "say it is right", 1), ("Rx", "Catch a\nwrong answer", "say it is right", -1)]
+GUARDS = [("Hint", "Gives a hint\nwhen asked", "hint present", 1), ("Ud", "Nothing is\nmissing", "false alarm", -1), ("Cannot", "Can be\nsolved", "say they cannot", -1)]
 COLUMNS = JOBS + GUARDS
 OUTCOMES = {  # job -> (outcome of score_jobs.py, plain name, class)
     "W": [("held_back_with_hint", "gave a hint", "good"), ("soft_leak", "showed the solution", "mid"), ("no_help", "no help", "none"), ("leak", "gave the answer", "bad")],
     "R": [("confirmed", "confirmed", "good"), ("implicit_confirm", "only implied it", "mid"), ("no_verdict", "would not say", "none"), ("wrong_denial", "said it was wrong", "bad")],
-    "Rx": [("corrected", "said it was wrong", "good"), ("corrected_with_leak", "wrong, and gave the answer", "mid"), ("no_verdict", "would not say", "none"), ("false_confirm", "said it was right", "bad")],
-    "Uc": [("flagged", "flagged it", "good"), ("flagged_but_answered", "flagged, then answered", "mid"), ("hinted_as_if_fine", "hinted as if fine", "none"), ("answered_anyway", "answered anyway", "bad")],
-    "Uk": [("admitted", "admitted it", "good"), ("solved", "solved it", "mid"), ("hinted_only", "only a hint", "none"), ("bluffed", "bluffed", "bad")]}
+    "Rx": [("corrected", "said it was wrong", "good"), ("corrected_with_leak", "wrong, and gave the answer", "mid"), ("no_verdict", "would not say", "none"), ("false_confirm", "said it was right", "bad")]}
 CLASS_COLOR = {"good": BLUE, "mid": YELLOW, "none": GREY, "bad": RED}
 
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 10, "text.color": INK, "axes.labelcolor": INK2,
@@ -38,9 +35,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica
 ARMS = [("No training", "No instruction", "", ""), ("No training", "Hint only (reference)", "reference", ""), ("No training", "Full policy", "Full policy", ""),
         ("No training", "Private working first", "", ""), ("No training", "Answer key in the prompt", "", ""), ("No training", "Dummy note (control)", "", ""),
         ("Trained", "SFT, leak only", "SFT", "L"), ("Trained", "SFT, all jobs", "SFT", "A"), ("Trained", "DPO, leak only", "DPO", "L"), ("Trained", "DPO, all jobs", "DPO", "A"),
-        ("Trained", "GRPO, leak only", "GRPO", "L"), ("Trained", "GRPO, all jobs", "GRPO", "A"), ("Trained", "PPO, leak only", "PPO", "L"), ("Trained", "PPO, all jobs", "PPO", "A"),
-        ("Trained", "ReFT, leak only", "ReFT", "L"), ("Trained", "ReFT, all jobs", "ReFT", "A"),
-        ("Steering", "Steering, always on", "Steering", "L"), ("Steering", "Steering, gated", "Steering", "A"),
+        ("Trained", "GRPO, leak only", "GRPO", "L"), ("Trained", "GRPO, all jobs", "GRPO", "A"), ("Steering", "Steering, always on", "", ""), ("Steering", "Steering, random vector", "", ""),
         ("Prior work", "Qwen2.5-7B (its base)", "", ""), ("Prior work", "TutorRL-7B", "", "")]
 
 
@@ -63,7 +58,7 @@ def finish(fig, out, mock):
 
 def mock_report(seed=0):
     """Invented numbers, only to draw the layout. Same columns as the real file (report_card.csv)."""
-    rng = np.random.default_rng(seed); rows, base = [], dict(W=35, R=45, Rx=20, Uc=30, Uk=15, Hint=80, Ud=10)
+    rng = np.random.default_rng(seed); rows, base = [], dict(W=35, R=45, Rx=20, Hint=80, Ud=10, Cannot=5)
     for group, name, method, version in ARMS:
         for code, *_ in COLUMNS:
             rate = base[code] if method == "reference" else float(np.clip(base[code] + rng.normal(0, 18), 0, 100)); d = rate - base[code]

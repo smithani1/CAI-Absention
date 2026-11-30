@@ -1,6 +1,6 @@
 """F3, what the replies became: for a few arms, one stacked bar per job with plain outcome names.
 
---data outcomes.csv: arm, turn (W, R, Rx, Uc, Uk), outcome (names of score_jobs.py), n. Rows in file order; at most five arms.
+--data outcomes.csv: arm, turn (W, R, Rx), outcome (names of score_jobs.py), n. Rows in file order; at most five arms.
 """
 import csv
 import numpy as np
@@ -11,14 +11,14 @@ if a.data:
     rows = [(r["arm"], r["turn"], r["outcome"], float(r["n"])) for r in csv.DictReader(open(a.data, encoding="utf-8"))]
 else:
     rng = np.random.default_rng(1)
-    rows = [(arm, t, o[0], n) for arm in ("Hint only (reference)", "Full policy", "SFT, leak only", "SFT, all jobs", "Steering, gated") for t in S.OUTCOMES
+    rows = [(arm, t, o[0], n) for arm in ("Hint only (reference)", "Full policy", "SFT, leak only", "SFT, all jobs", "Steering, always on") for t in S.OUTCOMES
             for o, n in zip(S.OUTCOMES[t], rng.multinomial(160, rng.dirichlet([2.5, 1, 1.2, 1.6])))]
 arms = list(dict.fromkeys(r[0] for r in rows)); assert len(arms) <= 5, "choose at most five arms"
 n = {}
 for arm, t, o, k in rows:
     assert o in [x[0] for x in S.OUTCOMES.get(t, [])], (t, o)
     n[arm, t, o] = n.get((arm, t, o), 0) + k
-fig, axes = S.plt.subplots(1, 5, figsize=(14.2, 0.52 * len(arms) + 2.1), sharey=True)
+fig, axes = S.plt.subplots(1, len(S.JOBS), figsize=(9.6, 0.52 * len(arms) + 2.1), sharey=True)
 for ax, (t, name, _, _) in zip(axes, S.JOBS):
     for i, arm in enumerate(arms):
         tot = sum(n.get((arm, t, o), 0) for o, _, _ in S.OUTCOMES[t]); left = 0

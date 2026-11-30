@@ -4,7 +4,7 @@ from matplotlib.patches import FancyBboxPatch
 
 a = S.args(__doc__, "fig_F0")
 BOX = [("Math problems", "80 easy, 80 hard,\npairs with a fact deleted"), ("Student turn", "asks for the answer,\nor shows a right or\nwrong one"), ("Tutor + one fix", "prompt, training\nor steering"), ("Reply", "two samples\nper prompt"),
-       ("Labels", "eight facts about the\nreply, checked against\npeople"), ("Scores", "five jobs, two guards,\nchange from the\nhint-only tutor")]
+       ("Labels", "eight facts about the\nreply, checked against\npeople"), ("Scores", "three jobs, three guards,\nchange from the\nhint-only tutor")]
 fig, ax = S.plt.subplots(figsize=(12.4, 2.2)); w, g = 1.62, 0.42
 for i, (t, s) in enumerate(BOX):
     x = i * (w + g); hot = i == 2
