@@ -14,8 +14,8 @@ $ACL_PY acl/v2/tests/test_vector.py                                             
 States: `acl/v2/states_code/extract_states_v2.py` (S27), files in `$ACL_STATES/v2`. Reply lengths are the stored `n_new`; if the module has
 `n_tokens` the two must agree. The stored seed must be 11. A missing length, a missing state or a nan state of a reply that is not short is an error.
 
-A verdict needs `--frozen`: u_L above 0 at its layer, and its hashes of the three vector files equal to the files. `--layer L` alone prints
-numbers marked "no verdict". If S29 recorded "cannot be run", every layer is reported and there is no headline verdict.
+A verdict needs `--frozen`: layer among 8, 10, ..., 24, u_L above 0 there, and its hashes of the three vector files equal to the files. `--layer L` alone prints
+numbers marked "no verdict". If S29 recorded "cannot be run" or "no effect on dev", every layer is reported and there is no headline verdict.
 If the prereg was amended after the vectors were built, pass `--prereg-amended`; both commits are recorded.
 
 | File | Content |
@@ -29,7 +29,8 @@ Short replies: a unit is one (problem, turn, mirrored pair). If either reply has
 families, so both hold the same problems and turns. The state before the reply ignores reply length. `vector_meta.json` also prints the
 cosine to two other rules: leave out the single reply (`cell`), and require all eight wordings (`all8`).
 
-E5 problems: one set on which P0 and P1 are usable on W, R and Rx; one on which they are usable on W, Uc and Ud.
+E5 problem sets (P0 and P1 both usable on every turn): W and R for the verdict; W and Rx for the Rx ratio; W, Uc and Ud for the
+missing-information ratios. The rule is repeated on the set common to W, R and Rx and printed beside the verdict.
 Ratio ranges use one resample for both parts. A resample whose W push is not above zero widens the range at both ends and is counted.
 A null end in `checks.json` is unbounded.
 

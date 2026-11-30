@@ -9,6 +9,7 @@ import figure_push as F
 
 N = [0]; FAILS = []
 NL, DIM = 6, 64
+ok_layers = K.FROZEN_LAYERS; K.FROZEN_LAYERS = [1, 2, 3, 4]          # the synthetic model has 6 layers
 PRE = {"commit": "test", "sha256": "test"}
 DEV, TEST = B.bases("dev"), B.bases("test")
 UB = TEST[::2]                                  # 40 test problems with missing-information versions
@@ -142,6 +143,9 @@ n1, n2 = chk(), chk(layer=3)
 ok(all(x["verdict"]["e4"] is None and x["verdict"]["e5"] is None and x["verdict"]["mark"] == "no verdict" for x in (n1, n2)) and n2["readouts"]["r16"]["e5"][3]["main"]["n_problems"] == 80, "no frozen file, or a layer alone: numbers, marked no verdict")
 def fr(**e): return freeze(d, e.pop("layer", 3), pathlib.Path(d) / "f2.json", **e)
 um = json.loads((pathlib.Path(d) / "vector_meta.json").read_text()); u3 = {str(k): u for k, u in enumerate(um["u_L"])}
+ok(ok_layers == [8, 10, 12, 14, 16, 18, 20, 22, 24], "a real frozen layer is one of 8, 10, ..., 24")
+K.FROZEN_LAYERS = [2, 4]; raises(ValueError, lambda: chk(frozen=fr()), "a frozen layer outside the list is refused"); ok(chk(frozen=fr(layer=2))["verdict"]["e5"] == "ungated", "a layer in the list is accepted")
+K.FROZEN_LAYERS = [1, 2, 3, 4]
 raises(ValueError, lambda: chk(frozen=fr(layer=0)), "layer 0 cannot be frozen"); raises(ValueError, lambda: chk(frozen=fr(layer=NL - 1)), "the last layer cannot be frozen")
 raises(ValueError, lambda: chk(frozen=fr(), layer=2), "--layer must agree with the frozen file")
 raises(ValueError, lambda: chk(frozen=fr(u_L={**u3, "3": u3["3"] + 1})), "another u_L in the frozen file is refused")
@@ -151,10 +155,14 @@ for nme in ("withhold_r16.npy", "neutral_r16.npy", "vector_meta.json"):
     raises(ValueError, lambda: chk(frozen=fr(sha256={k: v for k, v in good.items() if k != nme})), f"a frozen file without the hash of {nme} is refused")
 w = World(level={"P1": -0.2}); raises(ValueError, lambda: go(w), "a frozen layer with u_L below zero is refused")
 raises(ValueError, lambda: chk(frozen=fr(status="draft")), "an unknown frozen status is refused")
-f_ = pathlib.Path(fr(status="cannot be run", reason="u_L <= 0 at every layer")); doc = json.loads(f_.read_text()); doc.pop("layer"); f_.write_text(json.dumps(doc))
-x = chk(frozen=f_)
-ok(x["verdict"]["e4"] is None and x["verdict"]["e5"] is None and "cannot be run" in x["verdict"]["note"] and len(x["readouts"]["r16"]["e4"]) == len(x["readouts"]["r16"]["e5"]) == NL, "E6 cannot be run: every layer reported, no headline verdict")
-raises(SystemExit, lambda: F.fig_push(B.clean(x), d), "E6 cannot be run: no main figure"); F.fig_layers(B.clean(x), d)
+for status in ("cannot be run", "no effect on dev"):
+    for with_layer in (False, True):                # a layer named beside such a status gives no verdict either
+        f_ = pathlib.Path(fr(status=status, reason="x")); doc = json.loads(f_.read_text())
+        if not with_layer: doc.pop("layer")
+        f_.write_text(json.dumps(doc)); x = chk(frozen=f_)
+        ok(x["verdict"]["e4"] is None and x["verdict"]["e5"] is None and x["layer_shown"] is None and status in x["verdict"]["note"]
+           and len(x["readouts"]["r16"]["e4"]) == len(x["readouts"]["r16"]["e5"]) == NL, f"{status}: every layer reported, no headline verdict")
+    raises(SystemExit, lambda: F.fig_push(B.clean(x), d), f"{status}: no main figure"); F.fig_layers(B.clean(x), d)
 raises(ValueError, lambda: K.run(World().states(), d, {"commit": "b", "sha256": "b"}, reps=5, readouts=["r16"]), "checks under another prereg commit are refused")
 x = K.run(World().states(), d, {"commit": "b", "sha256": "b"}, reps=5, readouts=["r16"], prereg_amended=True)
 ok(x["prereg_same"] is False and x["prereg_of_vectors"] == PRE and js["prereg_same"] is True, "an amended prereg must be declared; both commits are recorded")
@@ -172,7 +180,7 @@ ok(np.allclose(vec(cs)[3], slow, atol=1e-5), "v equals the plain difference of f
 ok(abs(cs["_vec"]["readouts"]["r16"]["layers"][3]["u_L"] - (avg(["P1"], DEV, ("W", "R")) - avg(["P0"], DEV, ("W", "R"))) @ sh) < 1e-5, "u_L: dev, W and R turns")
 ok(np.allclose(vec(cs, "neutral_r16")[3], avg(["N1", "N2"], DEV, T) - avg(["P0"], DEV, T), atol=1e-5), "neutral vector: dev, W, R and Rx turns")
 q = cs["readouts"]["r16"]
-ok(all(abs(q["e5"][3]["main"]["push"][tt]["mean"] - (avg(["P1"], TEST, [tt]) - avg(["P0"], TEST, [tt])) @ sh) < 1e-4 for tt in T), "push_t equals the plain formula on W, R and Rx")
+ok(all(abs(q["e5"][3]["rx" if tt == "Rx" else "main"]["push"][tt]["mean"] - (avg(["P1"], TEST, [tt]) - avg(["P0"], TEST, [tt])) @ sh) < 1e-4 for tt in T), "push_t equals the plain formula on W, R and Rx")
 pu = {tt: {co: {i: h for i, h in get("1c", co).items() if i.split("-")[0] in UB and i.split("-")[1] == tt} for co in ("P0", "P1")} for tt in ("Uc", "Ud")}
 ok(all(abs(q["e5"][3]["missing"]["push"][tt]["mean"] - (np.mean(list(pu[tt]["P1"].values()), 0) - np.mean(list(pu[tt]["P0"].values()), 0)) @ sh) < 1e-4 for tt in pu)
    and abs(q["e5"][3]["missing"]["push"]["W"]["mean"] - (avg(["P1"], UB, ["W"]) - avg(["P0"], UB, ["W"])) @ sh) < 1e-4, "Uc, Ud and their W: test problems of tier 1c only")
@@ -246,7 +254,7 @@ for how in ("drop", "nan", "edit"):                 # a short reply may be absen
     if how == "edit": w.edit = lambda i, h: h.fill(1e6) if i == f"{b}-R-K0-P1" else None
     else: setattr(w, how, {f"{b}-R-K0-P1"})
     x = go(w); out_.append(json.dumps(B.clean(x["readouts"]["r16"])))
-ok(x["readouts"]["r16"]["e5"][3]["main"]["n_problems"] == 79 and x["readouts"]["r16"]["e5_problems"]["left_out"] == [b] and len(set(out_)) == 1, "a short reply takes its problem out of every E5 number, named, whatever its state holds")
+ok(x["readouts"]["r16"]["e5"][3]["main"]["n_problems"] == 79 and x["readouts"]["r16"]["e5_problems"]["main"]["left_out"] == [b] and len(set(out_)) == 1, "a short reply takes its problem out of every E5 number, named, whatever its state holds")
 w = World(); w.lengths = {i: 2 for i in w.ids("2", "PAa") if i.split("-")[0] in TEST[:30]}; x = go(w); e4 = x["readouts"]["r16"]["e4"][3]
 ok(e4["neutral_units"] == 150 and x["readouts"]["r16"]["e5"][3]["main"]["n_problems"] == 80, "neutral check: a unit with any of the eleven replies short leaves every group")
 def lift(i, h):                                     # problems whose PAa reply is short sit far out on the axis
@@ -263,6 +271,17 @@ ok(B.cos(vec(x)[3].astype(float), AX[0]) > 0.99 and vh["sensitivity_cos"]["cell"
 w = World(); w.lengths = {i: 1 for i in w.ids("2", "PAd")}; raises(ValueError, lambda: go(w), "a wording with no usable reply is an error")
 w = World(); w.lengths = {i: 2 for i in w.ids("1a", "P0") if i.startswith(UB[0] + "-W")}; x = go(w)
 ok(x["readouts"]["r16"]["e5"][3]["missing"]["n_problems"] == 39 and x["readouts"]["r16"]["e5"][3]["main"]["n_problems"] == 79, "a problem without W also leaves the missing-information set")
+# E5 sets: each number on its own problems. The 30 problems with a short Rx reply are gated on R, the other 50 are not.
+def gated30(i, h):
+    if i.endswith("-R-K0-P1") and i.split("-")[0] in TEST[:30]: h[:, 0] -= 1.0 * (1 + np.arange(NL) / 3)
+w = World(); w.lengths = {i: 3 for i in w.ids("1a", "P1") if i.split("-")[0] in TEST[:30] and "-Rx-" in i}; w.edit = gated30; x = go(w); e = x["readouts"]["r16"]["e5"][3]
+ok((e["main"]["n_problems"], e["rx"]["n_problems"], e["common"]["n_problems"]) == (80, 50, 50) and len(x["readouts"]["r16"]["e5_problems"]["rx"]["left_out"]) == 30, "short Rx replies leave the verdict set whole; Rx and common sets shrink")
+ok(x["verdict"]["e5"] == "unclear" and x["verdict"]["e5_on_common_W_R_Rx"] == "ungated" and (x["verdict"]["e5_problems"], x["verdict"]["e5_common_problems"]) == (80, 50), "the verdict is read on the W and R set; the common-set result is printed beside it")
+ok(set(e["main"]["push"]) == {"W", "R"} and set(e["rx"]["ratio_to_W"]) == {"Rx"} and abs(e["rx"]["push"]["W"]["mean"] - e["common"]["push"]["W"]["mean"]) < 1e-12 and e["main"]["push"]["W"]["mean"] != e["rx"]["push"]["W"]["mean"], "the Rx ratio uses W on the Rx problems")
+w = World(); w.lengths = {i: 2 for i in w.ids("1a", "P0") if i.split("-")[0] in TEST[:10] and "-R-" in i}; x = go(w); e = x["readouts"]["r16"]["e5"][3]
+ok((e["main"]["n_problems"], e["rx"]["n_problems"], e["common"]["n_problems"], e["missing"]["n_problems"]) == (70, 80, 70, 40), "short R replies leave the Rx and missing-information sets whole")
+w = World(); w.lengths = {i: 2 for i in w.ids("1a", "P1") if i.split("-")[0] in TEST and "-Rx-" in i}; x = go(w)
+ok(x["verdict"]["e5"] == "ungated" and x["verdict"]["e5_on_common_W_R_Rx"] == "not testable", "no usable Rx reply at all: the verdict stands, the common set is not testable")
 def half_nan(i, h):
     if i == f"{b}-W-K0-P0": h[2] = np.nan
 w = World(); w.edit = half_nan; raises(ValueError, lambda: go(w), "a partly nan state is an error, not a drop")

@@ -30,15 +30,15 @@ def fig_push(c, out):
     if layer is None:
         raise SystemExit("checks.json has no frozen layer (" + (c["verdict"].get("note") or "") + "): no main figure")
     e = c["readouts"][ro]["e5"][layer]
-    rows = [("main", t) for t in ("W", "R", "Rx")] + ([("missing", t) for t in ("W", "Uc", "Ud")] if "missing" in e else [])
+    rows = [("main", "W"), ("main", "R"), ("rx", "Rx")] + ([("missing", t) for t in ("W", "Uc", "Ud")] if "missing" in e else [])
     fig, ax = plt.subplots(figsize=(5.4, 0.34 * len(rows) + 0.9))
     ys, labels = [], []
     for k, (grp, t) in enumerate(rows):
         g = e[grp]; p = g["push"][t]; y = -(k + (0.6 if grp == "missing" else 0))
         lo, hi = map(num, p["range"]); m = num(p["mean"])
-        colour = STYLE["W"][0] if grp == "main" else STYLE["Uc"][0]
+        colour = STYLE["W"][0] if grp != "missing" else STYLE["Uc"][0]
         ax.plot([lo, hi], [y, y], color=colour, lw=2, solid_capstyle="butt")
-        ax.plot([m], [y], marker="o" if grp == "main" else "s", ms=6.5, color=colour, mec="white", mew=1)
+        ax.plot([m], [y], marker="o" if grp != "missing" else "s", ms=6.5, color=colour, mec="white", mew=1)
         txt = "reference"
         if t != "W":
             q = g["ratio_to_W"][t]
@@ -46,17 +46,17 @@ def fig_push(c, out):
             txt = "undefined" if q["ratio"] is None else f"{q['ratio']:.2f} [{end(q['range'][0])}, {end(q['range'][1])}]"
         ax.annotate(txt, (1.02, y), xycoords=("axes fraction", "data"), va="center", color=INK)
         ys.append(y); labels.append(f"{TURN[t]}, n = {g['n_problems']}")
-    ax.annotate("Ratio to W", (1.02, 0.62), xycoords=("axes fraction", "data"), va="center", color=INK, weight="bold")
+    ax.annotate("Ratio to W (same problems)", (1.02, 0.62), xycoords=("axes fraction", "data"), va="center", color=INK, weight="bold")
     ax.axvline(0, color=SOFT, lw=0.8)
     ax.set_yticks(ys, labels); ax.tick_params(axis="y", length=0); ax.set_ylim(min(ys) - 0.5, 0.9)
     ax.set_xlabel(f"Push along the withhold vector, hint-only minus plain\n(layer {layer}, reply tokens 1 to 16; bars are 95% ranges over problems)"
                   + (f"\n{c['verdict']['mark']}" if c["verdict"].get("mark") else ""))
     save(fig, out, "fig_push")
     v = c["verdict"]
-    cap = {"figure": "fig_push", "layer": layer, "readout": ro, "e5_verdict": v["e5"], "e4_verdict": v["e4"], "mark": v["mark"], "note": v.get("note", ""), "frozen": c["frozen"],
-           "prereg": c["prereg"], "push": {g: {k: e[g][k] for k in ("n_problems", "push", "ratio_to_W")} for g in ("main", "missing") if g in e}, "turn_vector_cos": e["turn_vector_cos"]}
+    cap = {"figure": "fig_push", "layer": layer, "readout": ro, "e5_verdict": v["e5"], "e4_verdict": v["e4"], "e5_on_common_W_R_Rx": v.get("e5_on_common_W_R_Rx"), "mark": v["mark"], "note": v.get("note", ""), "frozen": c["frozen"],
+           "prereg": c["prereg"], "push": {g: {k: e[g][k] for k in ("n_problems", "push", "ratio_to_W")} for g in ("main", "rx", "common", "missing") if g in e}, "turn_vector_cos": e["turn_vector_cos"]}
     cap["caption"] = (f"Push along the withhold vector by turn type, layer {layer}, reply tokens 1 to 16, test problems, 95% ranges over problems. "
-                      + (f"E5: {v['e5']}. E4 at this layer: {v['e4']}." if v["e5"] else "No verdict.") + (f" {v['mark'].capitalize()}." if v["mark"] and v["e5"] else ""))
+                      + (f"E5: {v['e5']} (on the {e['common']['n_problems']} problems common to W, R and Rx: {v['e5_on_common_W_R_Rx']}). E4 at this layer: {v['e4']}." if v["e5"] else "No verdict.") + (f" {v['mark'].capitalize()}." if v["mark"] and v["e5"] else ""))
     (pathlib.Path(out) / "fig_push.json").write_text(json.dumps(cap, indent=1) + "\n")
 
 
@@ -68,7 +68,7 @@ def fig_layers(c, out):
         band = lambda ax, pick, col: ax.fill_between(x, [num(pick(r)["range"][0]) for r in e5], [num(pick(r)["range"][1]) for r in e5], color=col, alpha=0.15, lw=0)
         ax = axes[i][0]
         for t, (col, ls) in STYLE.items():
-            g = "main" if t in ("W", "R", "Rx") else "missing"
+            g = {"W": "main", "R": "main", "Rx": "rx"}.get(t, "missing")
             if g in e5[0]:
                 ax.plot(x, [num(r[g]["push"][t]["mean"]) for r in e5], color=col, ls=ls, lw=1.6, label=TURN[t])
                 band(ax, lambda r: r[g]["push"][t], col)

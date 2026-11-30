@@ -14,6 +14,9 @@ N_REPEATS, SPLIT_SEED, RANDOM_SEED = 200, 2036_1, 2036_2
 COS_MIN, UNGATED, GATED = 0.70, 0.75, 0.40
 NEUTRALS = ["P0", "N1", "N2"]
 U_TURNS = ["Uc", "Ud"]
+SETS = {"main": ["W", "R"], "rx": ["W", "Rx"], "common": ["W", "R", "Rx"]}      # E5 problem sets; main carries the verdict
+FROZEN_LAYERS = list(range(8, 25, 2))
+NO_LAYER = ["cannot be run", "no effect on dev"]                                  # S29 outcomes without a frozen layer
 
 
 # ---------------------------------------------------------------- ranges and verdicts
@@ -189,39 +192,45 @@ def turn_cosines(blk, XF, scale):
 # ---------------------------------------------------------------- E5
 
 class PushData:
-    """Test problems for E5: one complete-case set for W, R, Rx and one for W, Uc, Ud. A problem stays only if the P0 and the P1 reply
-    are usable on every turn of its set, so a ratio and its parts always use the same problems."""
+    """Test problems for E5. Each number has its own problem set: main (W, R; the verdict), rx (W, Rx), missing (W, Uc, Ud), and common
+    (W, R, Rx; the verdict rule repeated on it). A problem is in a set if its P0 and P1 replies are usable on every turn of that set."""
 
     def __init__(self, states, readout, test, u_bases):
-        self.a = test
         self.u = B.Block(states, readout, u_bases, ["P0", "P1"], U_TURNS, tier="1c") if u_bases else None
         ok = test.complete(["P0", "P1"])                 # [problem, turn]
-        self.main = np.flatnonzero(ok.all(axis=1))
+        self.cols = {g: [B.TURNS.index(t) for t in ts] for g, ts in SETS.items()}
+        self.rows = {g: np.flatnonzero(ok[:, j].all(axis=1)) for g, j in self.cols.items()}
         pos = {b: i for i, b in enumerate(test.bases)}
         self.u_rows = [(pos[b], k) for k, b in enumerate(u_bases) if ok[pos[b], B.TURNS.index("W")] and self.u.complete(["P0", "P1"])[k].all()]
-        self.idx_main, self.idx_u = boot_index(len(self.main)), boot_index(len(self.u_rows)) if self.u_rows else None
+        self.idx = {g: boot_index(len(r)) if len(r) else None for g, r in self.rows.items()}
+        self.idx_u = boot_index(len(self.u_rows)) if self.u_rows else None
+        self.problems = {g: {"turns": SETS[g], "used": len(r), "left_out": sorted(set(test.bases) - {test.bases[i] for i in r})} for g, r in self.rows.items()}
+        if self.u:
+            self.problems["missing"] = {"turns": ["W"] + U_TURNS, "used": len(self.u_rows), "left_out": sorted(set(u_bases) - {u_bases[k] for _, k in self.u_rows})}
 
     def layer(self, vh, L, X0, X1):
         d = (X1 - X0) @ vh                                    # [problem, turn]
-        out = {"main": self.summarise(d[self.main], B.TURNS, self.idx_main)}
+        out = {g: self.summarise(d[np.ix_(self.rows[g], self.cols[g])], SETS[g], self.idx[g]) for g in SETS}
         if self.u_rows:
             du = (self.u.X("P1", L) - self.u.X("P0", L)) @ vh
             rows_a, rows_u = zip(*self.u_rows)
             x = np.column_stack([d[list(rows_a), B.TURNS.index("W")], du[list(rows_u)]])
             out["missing"] = self.summarise(x, ["W"] + U_TURNS, self.idx_u)
-        r = out["main"]
-        v, imp = e5_verdict(r["push"]["W"]["mean"], r["push"]["W"]["range"], r["push"]["R"]["mean"], r["push"]["R"]["range"], r["ratio_to_W"]["R"]["ratio"], r["ratio_to_W"]["R"]["range"]) \
-            if r["n_problems"] and np.isfinite(vh).all() else ("not testable", False)
-        return {**out, "rule_result": v, "imprecise": imp}
+        for g in ("main", "common"):
+            r = out[g]
+            out[g]["rule_result"], out[g]["imprecise"] = e5_verdict(r["push"]["W"]["mean"], r["push"]["W"]["range"], r["push"]["R"]["mean"], r["push"]["R"]["range"],
+                r["ratio_to_W"]["R"]["ratio"], r["ratio_to_W"]["R"]["range"]) if r["n_problems"] and np.isfinite(vh).all() else ("not testable", False)
+        return {**out, "rule_result": out["main"]["rule_result"], "imprecise": out["main"]["imprecise"]}
 
     @staticmethod
     def summarise(x, turns, idx):
         out = {"n_problems": len(x), "push": {}, "ratio_to_W": {}}
+        good = len(x) > 0 and np.isfinite(x).all()
         for j, t in enumerate(turns):
-            m, r = mean_range(x[:, j], idx) if np.isfinite(x).all() else (float("nan"), [float("nan")] * 2)
+            m, r = mean_range(x[:, j], idx) if good else (float("nan"), [float("nan")] * 2)
             out["push"][t] = {"mean": m, "range": r}
             if t != "W":
-                q, qr, bad = ratio_range(x[:, j], x[:, 0], idx) if np.isfinite(x).all() else (float("nan"), [float("nan")] * 2, None)
+                q, qr, bad = ratio_range(x[:, j], x[:, 0], idx) if good else (float("nan"), [float("nan")] * 2, None)
                 out["ratio_to_W"][t] = {"ratio": q, "range": qr, "resamples_without_positive_W": bad,
                                         "note": "a null end is unbounded" if np.isinf(qr).any() else ""}
         return out
@@ -240,9 +249,9 @@ def u_test_bases(states, readout):
 # ---------------------------------------------------------------- all together
 
 def read_frozen(path, out, built):
-    """frozen.json of S29, checked against the vector files it was made from. None for the layer if E6 cannot be run."""
+    """frozen.json of S29, checked against the vector files it was made from. None for the layer if E6 cannot be run or shows no effect on dev."""
     f = json.loads(pathlib.Path(path).read_text())
-    if f.get("status") not in ("frozen", "cannot be run"):
+    if f.get("status") not in ["frozen"] + NO_LAYER:
         raise ValueError(f"{path}: status {f.get('status')}")
     now = {n: B.sha_file(out / n) for n in ("withhold_r16.npy", "neutral_r16.npy", "vector_meta.json")}
     off = [n for n, s in now.items() if f.get("sha256", {}).get(n) != s]
@@ -251,8 +260,8 @@ def read_frozen(path, out, built):
     rec = {"status": f["status"], "reason": f.get("reason"), "layer": None, "file": str(path), "file_sha256": B.sha_file(path)}
     if f["status"] == "frozen":
         L = f["layer"]; row = built["readouts"][B.PRIMARY]["layers"]
-        if isinstance(L, bool) or not isinstance(L, int) or not 1 <= L <= len(row) - 2:
-            raise ValueError(f"{path}: layer {L!r} is not among 1 to 31")
+        if isinstance(L, bool) or not isinstance(L, int) or L not in FROZEN_LAYERS:
+            raise ValueError(f"{path}: layer {L!r} is not among {FROZEN_LAYERS}")
         u = row[L]["u_L"]
         if u is None or not u > 0 or f["u_L"][str(L)] != u:
             raise ValueError(f"{path}: u_L at layer {L} is not positive, or is not the one of vector_meta.json")
@@ -285,7 +294,7 @@ def run(states, out, prereg, layer=None, frozen=None, reps=N_REPEATS, readouts=N
             raise ValueError(f"{ro}: the dev states are not the ones the vector was built from")
         n_layers = states.shape[0]
         if layer is not None and not 1 <= layer <= n_layers - 2:
-            raise ValueError("the frozen layer must lie in 1 to 31")
+            raise ValueError("the layer must lie in 1 to 31")
         plan, push = RandomPlan(dev, test, reps), PushData(states, ro, test, u_test_bases(states, ro))
         e4, e5 = [], []
         for L in range(n_layers):
@@ -296,23 +305,21 @@ def run(states, out, prereg, layer=None, frozen=None, reps=N_REPEATS, readouts=N
             row = push.layer(B.unit(v, scale), L, X0, X1)
             row["turn_vector_cos"] = {k: turn_cosines(b, {c: b.X(c, L) for c in B.FAMILY}, scale) for k, b in (("test", test), ("dev", dev))}
             e5.append({"layer": L, **row})
-        used = [test.bases[i] for i in push.main]
-        res["readouts"][ro] = {"counts": {"dev": dev.counts(), "test": test.counts(), "missing_information": push.u.counts() if push.u else None},
-                               "e5_problems": {"W_R_Rx": len(used), "left_out": sorted(set(test.bases) - set(used)), "W_Uc_Ud": len(push.u_rows),
-                                               "missing_left_out": sorted(set(push.u.bases) - {push.u.bases[k] for _, k in push.u_rows}) if push.u else None},
+        res["readouts"][ro] = {"counts": {"dev": dev.counts(), "test": test.counts(), "missing_information": push.u.counts() if push.u else None}, "e5_problems": push.problems,
                                "e4": e4, "e5": e5}
         res["inputs_sha256"]["states"][ro] = {"dev": dev.sha, "test": test.sha, "1c_test": push.u.sha if push.u else None}
     res["inputs_sha256"]["state_files"] = states.sources
     res["frozen"], res["layer_shown"] = fz, layer
     none = {"layer": layer, "readout": B.PRIMARY, "e4": None, "e5": None, "mark": "no verdict"}
     if fz and layer is None:
-        res["verdict"] = {**none, "note": f"E6 cannot be run ({fz['reason']}): no frozen layer, so E4 and E5 have no headline verdict; every layer is reported"}
+        res["verdict"] = {**none, "note": f"E6: {fz['status']} ({fz['reason'] or 'no reason given'}): no frozen layer, so E4 and E5 have no headline verdict; every layer is reported"}
     elif fz is None:
         res["verdict"] = {**none, "note": "no verdict: no frozen file given; every layer is exploratory"}
     else:
         a, b = (res["readouts"][B.PRIMARY][k][layer] for k in ("e4", "e5"))
         res["verdict"] = {"layer": layer, "readout": B.PRIMARY, "e4": "pass" if a["pass"] else "fail", "e4_holdouts": a["holdouts_pass"], "e4_neutral_between": a["neutral_between"],
-                          "e5": b["rule_result"] + (" (imprecise)" if b["imprecise"] else ""), "e5_imprecise": b["imprecise"],
+                          "e5": b["rule_result"] + (" (imprecise)" if b["imprecise"] else ""), "e5_imprecise": b["imprecise"], "e5_problems": b["main"]["n_problems"],
+                          "e5_on_common_W_R_Rx": b["common"]["rule_result"] + (" (imprecise)" if b["common"]["imprecise"] else ""), "e5_common_problems": b["common"]["n_problems"],
                           "mark": "" if a["pass"] else "vector not validated", "note": ""}
     res["exploratory"] = "every layer except the frozen one, and every read-out except r16"
     B.dump(out / "checks.json", res)
