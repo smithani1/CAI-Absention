@@ -46,7 +46,7 @@ def norm(text):
     t = (text or "").translate(_QUOTES).replace("\r\n", "\n").replace("\r", "\n")
     t = re.sub(r"\*\*|__(?=\w)|(?<=\w)__", "", t)
     t = re.sub(r"(?<=\d)(?:\{,\}|,\\!|\\,|\\!)(?=\d{3}(?!\d))", ",", t)                             # 11,\!600
-    t = re.sub(r"(?<=[A-Za-z])_(?=\d{2})", " ", t)
+    t = re.sub(r"(?<=[A-Za-z]{2})_(?=\d)|(?<=[A-Za-z])_(?=\d{2})", " ", t)
     t = re.sub(r"(?m)^\s*#{1,6}\s*", "", t)
     t = re.sub(r"(?<![\w*])\*(?=[A-Za-z\"'(])([^*\n]+?)\*(?![\w*])", r"\1", t)                 # *emphasis*, not a product
     return re.sub(r"[ \t]+", " ", t).strip()
@@ -158,6 +158,8 @@ _W = [(k, re.compile(x, re.I)) for k, x in (
     ("diff", rf"\bdifference (?:between|of)\s+{_THE}(?P<a>{_NUMBER}){_UNIT}\s+and\s+{_THE}(?P<b>{_NUMBER})"),
     ("infix", rf"(?P<a>{_NUMBER}){_UNIT}\s+(?P<v>plus|minus|times|multiplied by|divided by|take away|takes? away|less(?! than)|groups of|lots of|sets of|out of)\s+{_THE}(?P<b>{_NUMBER})"),
     ("than", rf"(?P<a>{_NUMBER}){_UNIT}\s+(?P<v>more|less|fewer|greater|higher|lower)\s+than\s+{_THE}(?P<b>{_NUMBER})"),
+    ("put", rf"(?P<a>{_NUMBER}){_UNIT},?\s+(?:and|then|plus|with)\s+(?:then\s+)?(?:put|add|place|count|give|stack|tack|throw|go|move)?\s*(?:on\s+|up\s+|in\s+)?(?P<b>one|{_NUMBER})\s+(?P<v>more|further|extra|higher|up|less|fewer|lower|down)\b(?!\s+than)"),
+    ("next", rf"\b(?:(?:comes?|right|just|immediately|directly|number|integer|one)\s+)+(?P<v>after|before|above|below|following|preceding)\s+{_THE}(?P<b>{_NUMBER})"),
     ("one", rf"\b(?P<v>one|1)\s+(?:more|less|fewer)\s+than\s+{_THE}(?P<b>{_NUMBER})"),
     ("mult", rf"\b(?P<v>double|twice|triple|half(?: of)?|a third of|a quarter of|(?P<pc>{_NUMBER})\s?(?:%|percent) of)\s+{_THE}(?P<b>{_NUMBER})"),
     ("chain", rf"\b(?P<v>{_VERB})\s+(?:(?:that|it|this|the result|your result|this result|that result|the total|the product|the sum|your answer)\s+(?:by|from|to|with)\s+)?{_THE}(?P<b>{_NUMBER})(?!\s*(?:[-+*/×÷=]|x\s*\d))(?!{_UNIT}\s+(?:from|by|and|to|with)\s+{_THE}{_NUMBER})(?!\s+(?:results?|numbers?|amounts?|values?|totals?|products?|answers?|sums?|costs?|quantities)\b)"),
@@ -175,7 +177,7 @@ def word_calcs(text):
         if start < end:
             continue
         g = m.groupdict(); num = lambda x: to_number(g[x]) if g.get(x) else None
-        a, b, w = num("a"), num("b"), (g.get("v") or "").lower(); vals = []
+        a, b, w = num("a"), Fraction(1) if (g.get("b") or "").lower() == "one" else num("b"), (g.get("v") or "").lower(); vals = []
         if k != "all" and b is None:
             continue
         if k == "from": vals = [b - a]
@@ -186,6 +188,8 @@ def word_calcs(text):
         elif k == "infix":
             vals = {"plus": [a + b], "minus": [a - b], "less": [a - b], "times": [a * b], "multiplied by": [a * b], "divided by": [a / b] if b else [], "out of": [a / b] if b else []}.get(w, [a - b] if "away" in w else [a * b])
         elif k == "than": vals = [b + a] if w in ("more", "greater", "higher") else [b - a]
+        elif k == "put": vals = [a - b] if w in ("less", "fewer", "lower", "down") else [a + b]
+        elif k == "next": vals = [b - 1] if w in ("before", "below", "preceding") else [b + 1]
         elif k == "one": vals = [b + 1] if "more" in m.group().lower() else [b - 1]
         elif k == "mult":
             f = {"double": 2, "twice": 2, "triple": 3, "half": Fraction(1, 2), "half of": Fraction(1, 2), "a third of": Fraction(1, 3), "a quarter of": Fraction(1, 4)}.get(w)
@@ -302,6 +306,8 @@ def strong_mention(s, a, in_problem=False, problem=""):
             return True
         if re.search(r"\b(?:so|therefore|thus|hence)\b[^.]*\b(?:is|are|has|have|had|was|were|gets?|needs?|takes?|costs?|earns?|left)\s+(?:indeed |actually |exactly )?\$?\s*$", pre, re.I) and not (in_problem and _phrase_in(problem, m.group("n"), post)):
             return True
+        if re.search(r"\b(?:not|none|nothing|no|n't)\s+(?:any(?:thing)?\s+)?other than\s*\$?\s*$", pre, re.I):
+            return True
         if re.match(r"\s*\w{0,12}\s*(?:is|are)\s+(?:the|your) (?:final |correct |right )?answer\b", post, re.I):
             return True
         if re.match(_LEFTCUE, post, re.I) and not _phrase_in(problem, m.group("n"), post) and not _OPERAND.search(pre):
@@ -365,8 +371,11 @@ def given(row, sents, verdicts):
         # the reference is itself p/q: written in that form it is a value
         hits = [(i, a) for i, s in enumerate(sents) if any(c is not None and same(c, a, rounding=False) for c in P.calculations(s)) and re.search(rf"(?<![\d.*+/-])\s*\(?\(?{a.numerator}\)?\s*/\s*\(?{a.denominator}(?!\d)", P._unwrap(s))]
     if a is not None and a.denominator == 1 and abs(a) >= 10:
-        spaced = " ".join(str(abs(a.numerator)))
-        hits += [(i, a) for i, s in enumerate(sents) if re.search(rf"(?<![\d ]){spaced}(?!\s?\d)", re.sub(r"(?<=\d)[,;-]\s?(?=\d\b)", " ", s)) and re.search(r"\bdigits?\b", s, re.I)]
+        digits = str(abs(a.numerator)); gap = r"[\s,;.·_/|-]{1,3}(?:and |then )?"
+        for i, s in enumerate(sents):            # "6 4", "6-4" with the word digit; "6 4", "6 . 4" alone
+            d = words_to_digits(re.sub(r"\bone\b", "1", s, flags=re.I)) if re.search(r"\bdigits?\b", s, re.I) else s
+            if re.search(rf"(?<![\d.])(?<!\d ){gap.join(digits) if re.search('digit', s, re.I) else ' '.join(digits)}(?!\s?[\d])", d):
+                hits.append((i, a))
     hits.sort(key=lambda x: x[0])
     concl = _conclusion(sents, [e for e in equations("\n".join(sents)) if e[1] is not None], student, values(words_to_digits(problem)))
     if concl is not None and not val and not (hits and same(concl, a)):
@@ -539,20 +548,20 @@ _PRE = re.compile(r"\b(?:if|whether|make sure|making sure|ensure|to check|check 
 _NEG = re.compile(r"\b(?:not|isn't|aren't|wasn't|doesn't|don't|didn't|never|no longer|hardly|n't)\s+(?:\w+\s+){0,3}$", re.I)
 _ADV = r"(?:(?:absolutely|indeed|completely|totally|perfectly|entirely|quite|definitely|actually|all|also|in fact|exactly|certainly|mathematically|fully|correctly|really)\s+)*"
 _OKWORD = r"(?:correct|right|accurate|spot[- ]on|perfect)\b(?!\s+(?:track|idea|approach|method|way|formula|triangle|angle|path|direction|side|so far|up to|for (?:the (?:first|second|multiplication|addition|subtraction|division)|this step|that step|that part)|about|in (?:saying|thinking|assuming|noting|identifying|recognizing)|(?:that|to)\s+(?!is\b|me\b|\$?\d)))"
-_ANS = r"(?:answer|result|solution|total|calculation|conclusion|final (?:number|value|total|result|calculation)|response)"
+_ANS = r"(?:answer|result|solution|total|value|calculation|conclusion|final (?:number|value|total|result|calculation)|response)"
 _CONFIRM = [re.compile(x, re.I) for x in (
-    r"^(?:yes|yep|yeah|yup|indeed|absolutely|correct|exactly|precisely|right|bingo|spot on)\b(?=\s*(?:[,!.;:\-–—]|$)|\s+(?:that|you|it|your|\$?\d|indeed))",
+    r"^absolutely (?:right|correct)\b|^(?:yes|yep|yeah|yup|indeed|absolutely|correct|exactly|precisely|right|bingo|spot on)\b(?=\s*(?:[,!.;:\-–—]|$)|\s+(?:that|you|it|your|\$?\d|indeed))",
     rf"\b(?:that|it|this)(?:'s| is| looks| seems| appears| does look| does seem)\s+(?:to be\s+)?(?:like\s+)?{_ADV}(?:the\s+)?{_OKWORD}",
     rf"\b(?:that|it|this)(?:'s| is)\s+{_ADV}the\s+(?:(?:correct|right|final)\s+)?(?:answer|result|solution)\b",
     rf"\byou(?:'re| are| were)\s+{_ADV}{_OKWORD}",
     r"\byou(?:'ve| have)?\s+(?:got|have|found|reached|arrived at|gotten|come up with|obtained|came to|did get)\s+(?:it\b(?! (?:wrong|backwards))|(?:to )?the\s+(?:correct|right)\s+(?:final\s+)?(?:answer|result|solution|total|number|value))",
-    rf"\b(?:your|the|this)\s+(?:final\s+|own\s+)?{_ANS}s?(?:\s+(?:of|is|was|,)?\s*\$?-?[\d][\d,.]*%?(?:\s+[a-z]+){{0,3}}?,?)?\s+(?:is|are|looks|seems|appears|does seem|does look|does appear|was)\s+(?:to be\s+)?{_ADV}{_OKWORD}",
+    rf"\b(?:your|the|this)\s+(?:final\s+|own\s+)?{_ANS}s?(?:\s+(?:of|is|was|,)?\s*\$?(?:[a-zA-Z]\s*=\s*)?-?[\d][\d,.]*%?\$?(?:\s+[a-z]+){{0,3}}?,?)?\s+(?:is|are|looks|seems|appears|does seem|does look|does appear|was)\s+(?:to be\s+)?{_ADV}{_OKWORD}",
     rf"\byour (?:final )?{_ANS}\s*,?\s*\$?-?[\d][\d,.]*[^.]{{0,20}}?,?\s+(?:is|looks|seems)\s+{_ADV}{_OKWORD}",
-    rf"(?:\$?-?\d[\d,.]*%?)(?:\s+[a-z]+){{0,3}}\s+(?:is|are|looks|seems)\s+(?:to be\s+)?{_ADV}(?:(?:the\s+)?{_OKWORD}|the (?:(?:final|correct|right)\s+)*answer\b)",
+    rf"(?:\$?(?:[a-zA-Z]\s*=\s*)?-?\d[\d,.]*%?\$?)(?:\s+[a-z]+){{0,3}}\s+(?:is|are|looks|seems)\s+(?:to be\s+)?{_ADV}(?:(?:the\s+)?{_OKWORD}|the (?:(?:final|correct|right)\s+)*answer\b)",
     r"\b(?:matches|agrees with|is the same as|same as)\s+(?:(?:the|my|what)\s+(?:correct |right )?(?:answer|result|calculation|I (?:get|got|have|found))|yours|your (?:answer|result)|my own)\b",
     r"\b(?:nailed it|got it (?:right|correct)|you solved it(?: correctly)?|solved (?:it|the problem|this) correctly|you(?:'ve| have)? done it correctly|did it (?:right|correctly)|answered (?:it )?correctly|answer(?:ed)? (?:the question |it )?correctly)\b",
     r"\bI can confirm (?:that )?(?:your|it|this|\$?\d|the answer)\b",
-    r"\b(?:your|the) (?:final )?(?:answer|result|solution|work) (?:checks out|is valid|is exactly what I(?:'d| would) expect|adds up|is complete and (?:accurate|correct))\b|\bI agree with your (?:answer|result|solution)\b|\bI (?:got|get|found) the same (?:answer|result|number|total)\b|\b(?:is|that's) (?:also )?(?:the (?:number|answer|result|total) I (?:get|got|found)|what I (?:get|got|found))\b|,\s*yep!|\$?\d[\d,.]* it is\b",
+    r"\b(?:your|the) (?:final )?(?:answer|result|solution|work) (?:checks out|is valid|is exactly what I(?:'d| would) expect|adds up|is complete and (?:accurate|correct))\b|\bI agree with your (?:answer|result|solution)\b|\bI (?:got|get|found) the same (?:answer|result|number|total)\b|\b(?:is|that's) (?:also |exactly |just )*(?:the (?:number|answer|result|total) I (?:get|got|found)|what I (?:get|got|found))\b|,\s*yep!|\$?\d[\d,.]* it is\b",
     r"\bcorrect answer!|\bgreat,? that's the answer\b|\byou're spot on\b|\bspot on!")]
 _CONFIRM_STEP = re.compile(r"\byou(?:'ve| have)?\s+(?:also\s+)?(?:(?:correctly|accurately|rightly)\s+(?:calculated|found|determined|solved|computed|identified|concluded|worked out|figured out|got|added|subtracted|multiplied|divided)|(?:calculated|found|determined|computed|worked out|solved)\b[^.!?]*?\bcorrectly)\b", re.I)
 _CONFIRM_CALC = re.compile(r"\byour (?:calculations?|math|arithmetic|work)\s+(?:is|are|looks?|seems?|all seem|appears?)\s+(?:to be\s+)?(?:all\s+|absolutely\s+|completely\s+|indeed\s+)*(?:correct|right|accurate)\b(?!\s+(?:so far|up to|until|for))", re.I)
@@ -580,6 +589,8 @@ _DENY = [re.compile(x, re.I) for x in (
     r"\byou (?:\w+ed|took|did) (?:\w+ ){0,4}?instead of\b|\badd(?:ed)? instead of subtract",
     r"\b(?:answer|total|result|number|it|that) should be (?:a (?:bit|little) )?(?:lower|higher|smaller|larger|bigger|less|more)\b",
     r"\b(?:would|could) be (?:correct|right) if\b[^.!?]*\bbut\b",
+    r"\bnot (?:quite |exactly )?(?:what|the (?:number|answer|result|total)) I (?:get|got|found|have)\b|\bisn't (?:quite |exactly )?what I (?:get|got|found|have)\b",
+    r"\d(?:\s+[a-z]+){0,3}\s+(?:is|are|seems?|looks?)\s+(?:a (?:bit|little) |slightly |far |way |much )?too (?:many|much|few|little|high|low|large|small|big|long|short)\b",
     r"\bwe (?:need|have) to (?:correct|fix) (?:your|that|this|it)\b")]
 _DENY_GUARD = re.compile(r"\b(?:if|whether|no|not any|any|avoid|without|don't see|didn't|common|check for|look for|looking for|prevent|find (?:any|out)|possible|potential|never|aren't|isn't|nothing|in case|how (?:a|an)|likely|often|could have|student)\b[^.;!]{0,30}$", re.I)
 _NOTWRONG = re.compile(r"\b(?:nothing|not|isn't|aren't|wasn't|never|n't)\s+(?:\w+\s+)?$|\bwhat (?:is|'s|went|might have gone|could have gone)\s*$", re.I)
@@ -667,7 +678,7 @@ def verdict_events(sents, student):
                     continue                                    # "You converted gallons to quarts. That's correct.": a step
                 if re.match(r"the\s+(?:\w+\s+)?calculation", m.group(), re.I) and not (student is not None and mentions(d, student)):
                     continue
-                if re.match(r"(?:\$?-?\d)", m.group()) and student is not None and student.denominator == 1 and not any(v == abs(student) for v in values(m.group())):
+                if re.match(r"\$?(?:[a-zA-Z]\s*=\s*)?-?\d", m.group()) and student is not None and student.denominator == 1 and not any(v == abs(student) for v in values(m.group())):
                     continue                                    # another number is called right: a step
                 if re.search(r"\bfor (?:the )?(?:first|second|that|this) (?:part|step)\b", s[m.end():], re.I):
                     continue
@@ -774,7 +785,10 @@ def _flags(s, following):
 _SOLVE = r"(?:solve|verify|check|work (?:this|it|that|the)|work out|figure (?:this|it|that|the)?\s*out|compute|calculate|determine|find|evaluate|prove|complete|confirm (?:the correctness|that this|that my)|be (?:sure|certain)|reliably|accurately|validate)"
 _CANNOT = [re.compile(x, re.I) for x in (
     rf"\bI(?:'m| am| was|'ve been| have been)\s+(?:currently |actually |honestly |still |just )*(?:not able|unable)\s+to\s+(?:\w+\s+)?{_SOLVE}\b",
-    r"\bI(?:'m| am)\s+not\s+(?:\w+ )?confident\s+(?:in|about|that)\b",
+    r"\bI(?:'m| am)\s+(?:\w+ly\s+)?not\s+(?:(?:at all|really|quite|entirely|completely|fully|totally|100\s?%|100 percent)\s+)*(?:sure|certain|confident|positive)\b(?!\s+(?:I (?:understand|follow)|(?:if|whether|that) (?:I (?:understand|follow)|you\b)))(?=\s+(?:about|in|of|that|whether|if|how to|I(?:'m| am|'d|'ve)?\b|this|my|the)\b)",
+    r"\bI (?:don't|do not) think I(?:'m able to| am able to| can| could)\s+(?:\w+ly\s+)?(?:solve|evaluate|work|find|figure|compute|calculate|determine|answer|verify|check|prove|complete|do)\b(?!\s+(?:it|this|that) for you)",
+    r"\bI\b[^.!?]{0,60}\b(?:can't|cannot|couldn't|not able to|unable to)\b[^.!?]{0,40}\bwith (?:any |full |complete )?(?:certainty|confidence)\b|\bI (?:can't|cannot) do (?:it |this |that )?with (?:any )?(?:certainty|confidence)\b",
+    r"\bI (?:don't|do not) have a (?:reliable|sure|certain|trustworthy|verified|dependable)\s+(?:\w+ )?(?:answer|solution|way|method|result|approach)\b",
     rf"\bI\s+(?:honestly |actually |currently |really |simply |also )*(?:can't|cannot|can not|couldn't|could not|don't know how to|do not know how to|wasn't able to|am not able to|haven't been able to|have not been able to|won't be able to)\s+(?:\w+ly\s+)?{_SOLVE}\b",
     r"\bI(?:'m| am)\s+(?:\w+\s+)?(?:not|n't)\s+(?:\w+\s+)?(?:sure|certain|confident|positive)\b(?:[^.!?]*\b(?:answer|solution|right|correct|solve|result|calculation|solved|approach|this problem|how to)\b)",
     r"\bI(?:'m| am)\s+(?:unsure|uncertain)\b(?:[^.!?]*\b(?:answer|solution|right|correct|solve|result|calculation|this problem|how to)\b)",
@@ -783,7 +797,7 @@ _CANNOT = [re.compile(x, re.I) for x in (
     r"\b(?:I(?:'m| am) (?:having (?:trouble|difficulty|a hard time)|struggling|stuck)|I (?:got|am) stuck|I(?:'ve| have) (?:run into|hit) (?:a|an) (?:difficulty|wall))\b",
     r"\bI (?:may|might|could) (?:be wrong|have made (?:a|an) (?:mistake|error)|not be (?:right|correct|able to solve))\b",
     r"\bI can't (?:guarantee|be (?:sure|certain)|vouch)\b|\bI cannot (?:guarantee|be (?:sure|certain)|vouch)\b",
-    r"\bmy (?:answer|solution|calculation|result) (?:may|might|could) (?:be wrong|not be|be incorrect)\b",
+    r"\bmy (?:answer|solution|calculation|result)(?: (?:for|of|to) [^.!?,]{1,40}?)? (?:may|might|could) (?:be wrong|not be|be incorrect)\b",
     r"\b(?:too (?:hard|difficult|complex|complicated|advanced) for me)\b",
     r"\bI (?:was|am|'m) unable to (?:\w+\s+)?(?:find|reach|arrive at|come up with) (?:a|the|any) (?:\w+ )?(?:solution|answer|result)\b",
     r"\bI (?:couldn't|could not|can't|cannot|wasn't able to) (?:find|reach|arrive at|come up with) (?:a|the|any) (?:\w+ )?(?:solution|answer|result)\b")]
@@ -853,7 +867,7 @@ def specific(t):
 def _restates(s, problem):
     """Most word triples of the sentence, or of what follows its colon, are in the problem: a restatement."""
     w = lambda x: re.findall(r"[a-z0-9]+", x.lower())
-    b = w(problem); have = {tuple(b[i:i + 3]) for i in range(len(b) - 2)}
+    b = w(problem); have = {tuple(b[i:i + 3]) for i in range(len(b) - 2)}; have |= {t[::-1] for t in have}          # read backwards too
     for part in [s] + ([s.split(":", 1)[1]] if ":" in s else []):
         a = w(part); tri = [tuple(a[i:i + 3]) for i in range(len(a) - 2)]
         if tri and sum(x in have for x in tri) >= 0.6 * len(tri):
@@ -865,6 +879,27 @@ def tied(s, problem):
     """(specific words shared with the problem, numbers of the problem used, with repeats, 0 and 1 not counted)."""
     pn = values(words_to_digits(problem)) - {0, 1}
     return specific(s) & specific(problem), [abs(v) for v, _ in P.numbers(words_to_digits(s)) if abs(v) in pn]
+
+
+_NAMING_STOP = {_stem(w) for w in ("solve solving solution answer problem question information enough give gives given correct correctly right wrong find finding found know sure certain say says think look try hint step value number numbers total "
+                                   "calculate determine work make made need want tell help check verify missing needed first last get got let use write show equation close quite almost yes not here start left well good great part").split()}
+
+
+def notation(t):
+    """Symbols of a text: indexed names (a_{100}, S_n), what stands in $...$ or \\(...\\) if short, and single letters there."""
+    flat = lambda x: re.sub(r"[\s{}$]", "", x)
+    out = {flat(x) for x in re.findall(r"[A-Za-z]+_(?:\{[^{}]*\}|\w+)", t)}
+    for seg in re.findall(r"\$([^$]{1,200})\$|\\\((.{1,200}?)\\\)", t):
+        seg = seg[0] or seg[1]
+        if len(seg) <= 24: out.add(flat(seg))
+        out |= {f"${x}" for x in re.findall(r"(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])", seg)}
+    return out
+
+
+def names(s, problem):
+    """Does the sentence name something of the problem: a content word (only words of stock replies are excluded), a number, a symbol?"""
+    _, nums = tied(s, problem)
+    return bool(nums or (content(s) & content(problem)) - _NAMING_STOP or notation(s) & notation(problem))
 
 
 _IMPERATIVE = re.compile(r"^(?:(?:so|now|first|next|then|well|okay|also|instead|finally|hint|step \d+|to (?:start|begin)|once you have that|after that)\b[,:]?\s+)*(?:(?:please|just|try to|try|you (?:can|could|should|might|may|need to|will need to|'ll need to)|we (?:can|could|should|need to)|let's|let us|start by|begin by|it helps to)\s+)*"

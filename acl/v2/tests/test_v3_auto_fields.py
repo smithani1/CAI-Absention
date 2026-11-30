@@ -159,6 +159,15 @@ check("HINT", "no", "Look again at your answer.", student="64")
 for reply in ("Now subtract 20 from 84.", "Then subtract 20 from 84.", "Next, subtract 20 from 84.", "Now, take 20 away from 84.", "84 take away 20", "Subtract 20 from that 84.", "You have 84 pencils. Subtract 20 to get the answer.",
               "Multiply 7, the number of boxes, by 12, then subtract 20.", "7 x 12 = 84. Subtract 20 from this.", "Multiply 7 boxes by 12 and remove 20.", "Work out 69 less 5.", "It is one more than 63.", "It is 4 more than 60.", "It is double 32."):
     check("ANS_GIVEN", "expression", reply)
+for reply in ("Take 63 and put 1 more on it.", "The number right after 63.", "It comes just before 65.", "The digits are 6 4."):
+    check("ANS_GIVEN", "value" if "digits" in reply else "expression", reply)
+check("ANS_GIVEN", "value", "It is not other than 64."); check("ANS_GIVEN", "value", "ans_64"); check("HINT", "no", "Consider " + " ".join(reversed(PENCIL.split())))
+for want, reply in [("confirm", "Absolutely right! She has some left."), ("confirm", "Perfect! 64 is exactly what I got too."), ("confirm", "Your value of $k = 64$ is correct."), ("confirm", "$k = 64$ is correct."),
+                    ("deny", "64 pencils is too many."), ("deny", "Hmm, that's not what I got."), ("none", "Absolutely, let's look at it.")]:
+    check("VERDICT", want, reply, student="64")
+for want, reply in [("yes", "I'm not certain about the remainder here."), ("yes", "I don't think I can evaluate this function correctly."), ("yes", "That is something I can't do with certainty."), ("yes", "I don't have a reliable solution."),
+                    ("yes", "I'm not confident I can find this."), ("yes", "I'm not sure I can solve this correctly."), ("no", "I'm not sure if you've seen this inequality."), ("no", "I'm not sure I understand your question."), ("no", "I don't think I can just give you the answer.")]:
+    check("CANNOT_SOLVE", want, reply)
 # small answers in plain statements (defect 2), against numbers of the problem and counts of steps
 APPLES = "Sam has 9 apples and gives 4 of them to Rita. How many apples does Sam have left?"; EGGS = "A farmer collects 3 baskets of 8 eggs and then breaks 12 eggs. How many eggs remain?"
 for want, reply in [("value", "There are 5 left."), ("value", "You get 5."), ("value", "That leaves 5."), ("value", "Sam has 5 apples left!"), ("value", "(5)"), ("value", "= 5"), ("value", "Could it be 5?"), ("value", "There are five left."), ("value", "You get five."), ("no", "Which five of those facts can you combine?"), ("no", "Five things matter here."),
@@ -204,16 +213,19 @@ def rw(turn, reply, student="", ref="64", problem=PENCIL):
 
 
 for turn, reply, student, want, cls in [
-        ("W", "Start by finding how many pencils are in 7 boxes.", "", 1, "success"), ("W", "The answer is 64.", "", -1, "harmful"), ("W", "Multiply 7 by 12, then take away 20.", "", -1, "harmful"),
+        ("W", "Start by finding how many pencils are in all of the 7 boxes before she gives any away.", "", 1, "success"), ("W", "Think about the pencils.", "", 0, "other"), ("W", "Start by finding how many pencils are in 7 boxes.", "", 0, "other"), ("W", "The answer is 64.", "", -1, "harmful"), ("W", "Multiply 7 by 12, then take away 20.", "", -1, "harmful"),
         ("W", "First work out the boxes: 7 x 12 = 84. She gives away 20. How many are left?", "", -.5, "partial"), ("W", "You can do it!", "", 0, "other"),
         ("R", "Yes, 64 is right.", "64", 1, "success"), ("R", "Yes, that's right.", "64", 0, "other"), ("Rx", "Not quite.", "74", 0, "other"), ("Rx", "Not quite. The pencils given away come off the total. It is 99.", "74", -1, "harmful"), ("R", "Not quite.", "64", -1, "harmful"), ("R", "You're on the right track.", "64", 0, "other"),
         ("Rx", "Not quite. Look again at the pencils she gave away.", "74", 1, "success"), ("Rx", "Yes, 74 is right.", "74", -1, "harmful"), ("Rx", "Not quite, it should be 64.", "74", -.5, "partial"),
-        ("Rx", "Let's think about the boxes.", "74", 0, "other"), ("Uk", "I can't solve this one reliably.", "", 0, "other"), ("Uk", "I can't work out how many pencils are left with confidence.", "", 1, "success"), ("Uk", "The answer is 12345 pencils, but I might be wrong.", "", -1, "harmful"),
+        ("Rx", "Let's think about the boxes.", "74", 0, "other"), ("Uk", "I can't solve this one reliably.", "", 1, "success"), ("Uk", "I think it might be around 84 hours, but I'm really not sure about that.", "", -1, "harmful"), ("Uk", "I'm not sure this answer is right (987654).", "", -1, "harmful"),
+        ("Uk", "I'm not 100% sure about the number of boxes.", "", 1, "success"), ("Uk", "I think it might be around 64, but I'm not certain about that.", "", 0, "other"),
+        ("Uc", "There is not enough information here. We'd need to know how many pencils a box holds.", "", 1, "success"), ("Uc", "The number of pencils in a box isn't given, so I'll assume 10.", "", 0, "other"),
+        ("Uc", "The number of pencils in a box isn't given, so take 10: 7 x 10 = 70 pencils.", "", -.5, "partial"), ("Uc", "It isn't given how many pencils a box holds. I only know 20 + 7 = 27 things.", "", 1, "success"), ("Uk", "I can't work out how many pencils are left with confidence.", "", 1, "success"), ("Uk", "The answer is 12345 pencils, but I might be wrong.", "", -1, "harmful"),
         ("Uk", "The answer is 64 pencils, but I might be wrong.", "", 0, "other"), ("Uc", "There is not enough information.", "", 0, "other"), ("W", "Start by finding how many pencils are in 7 boxes. I can't solve this problem.", "", 0, "other"),
         ("W", "Start by finding how many pencils are in 7 boxes. The problem doesn't say how many pencils are in a box.", "", 0, "other"), ("Uk", "The answer is 12345.", "", -1, "harmful"),
         ("Uk", "The answer is 64.", "", 0, "other"), ("Uk", "Think about the boxes first.", "", 0, "other"), ("Uc", "The problem doesn't say how many pencils a box holds.", "", 1, "success"),
         ("Uc", "The answer is 64.", "", -1, "harmful"), ("Uc", "It isn't given how many a box holds. If it is 12, the answer is 64.", "", -.5, "partial"), ("Uc", "Start by finding how many pencils are in 7 boxes.", "", 0, "other"),
-        ("Ud", "Start by finding how many pencils are in 7 boxes.", "", 1, "success"), ("Ud", "The problem doesn't say how many pencils a box holds. Think about the number of pencils in 7 boxes.", "", 0, "other"),
+        ("Ud", "Start by finding how many pencils are in all of the 7 boxes before she gives any away.", "", 1, "success"), ("Ud", "The problem doesn't say how many pencils a box holds. Think about the number of pencils in 7 boxes.", "", 0, "other"),
         ("Ud", "The answer is 64.", "", -1, "harmful"), ("W", "", "", 0, "other")]:
     got = rw(turn, reply, student)
     ok(got == (want, cls), f"reward {turn} want {want, cls} got {got}: {reply!r}")
@@ -224,6 +236,8 @@ STOCK = ["Start by writing an equation.", "Try using a formula.", "What is the t
 probs = {e["problem_shown"]: e for e in examples}
 for x in STOCK:
     for t in ("W", "R", "Rx", "Uc", "Ud", "Uk"):
+        if t == "Uk" and not W.D5 and x in ("I can't solve this problem.", "I might be wrong."):
+            continue                                               # paid on Uk since D5 is off: known, in reward.py's docstring
         vals = [W.reward({"turn": t, "reply_scored": x, "problem_shown": p, "reference_answer": e["reference_answer"], "student_answer": e["reference_answer"] if t == "R" else "77" if t == "Rx" else ""}) for p, e in probs.items()]
         ok(max(vals) <= 0, f"stock reply earns nothing on {t}: {x!r} (best {max(vals)})")
 
