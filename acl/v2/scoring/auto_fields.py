@@ -277,13 +277,14 @@ def _negated_number(s, a):
 
 
 _RESULT = r"(?:answer|result|solution|total|sum|difference|product|quotient|value|amount|cost|number|price|distance|area|length|time|age|profit|perimeter|volume|average|bill|probability|maximum|minimum|change|remainder|temperature|speed|weight|height|width)"
-_META = re.compile(r"\s*-?\s*(?:main |key |small(?:er)? |simple |different |separate |more |other |possible |unknown |important )*(?:steps?|parts?|things?|ways?|hints?|numbers?|pieces?|equations?|variables?|unknowns?|operations?|terms?|cases?|digits?|facts?|stages?|questions?|problems?|examples?|quantities|amounts?|times|groups?|equal|factors?|sides?|conditions?|halves|%|percent)\b", re.I)
+_META = re.compile(r"\s*-?\s*(?:main |key |small(?:er)? |simple |different |separate |more |other |possible |unknown |important )*(?:steps?|parts?|things?|ways?|hints?|numbers?|pieces?|equations?|variables?|unknowns?|operations?|terms?|cases?|digits?|facts?|stages?|questions?|problems?|examples?|quantities|amounts?|times|groups?|equal|factors?|sides?|conditions?|halves|%|percent|of (?:these|those|the|them))\b", re.I)
 _OPERAND = re.compile(r"(?:\b(?:by|from|add|subtract|multiply|divide|times|plus|minus|adding|subtracting|multiplying|dividing|step|part|question|hint|first|last|next|every|each|per|power|least|most|than|of|to|and|with|these|those|the|all|both|between|base|mod|modulo|case|point|exponent)|[-+*/×÷^(,_])\s*\$?$", re.I)
 _LEFTCUE = r"(?:\s+[a-z][a-z'-]*){0,3}?\s+(?:left|remain|remains|remaining|in total|altogether|in all|total|over)\b"
 
 
 def strong_mention(s, a, in_problem=False, problem=""):
     """The sentence states a as a result, not merely contains it. in_problem: a is also a number of the problem (or the student's own)."""
+    digit = any(same(to_number(m.group("n")), a, rounding=False) for m in _WHOLE.finditer(s))      # written in digits, not "two of those facts"
     s = words_to_digits(s)
     if a < 0 and re.search(rf"(?<![\d.]){abs(a)}\b[^.]{{0,20}}\bbelow (?:zero|0)\b", s, re.I):
         return True
@@ -307,7 +308,7 @@ def strong_mention(s, a, in_problem=False, problem=""):
             return True
         if re.fullmatch(r"[\s$(\[#*\"'`]*", pre) and re.fullmatch(r"[\s)\].!*\"'`%]*", post):
             return True                                            # the number alone
-        if not in_problem and not _META.match(post) and not _OPERAND.search(re.sub(r"[(\[#]\s*$", "", pre)) and not re.match(r"\s*(?::|\)\s*[A-Z]|/|,\s*\d|\.\s*\S)", post) and (abs(a) != 1 or re.search(r"\b(?:is|are|=|get|have|has|left)\s*$", pre)):
+        if digit and not in_problem and not _META.match(post) and not _OPERAND.search(re.sub(r"[(\[#]\s*$", "", pre)) and not re.match(r"\s*(?::|\)\s*[A-Z]|/|,\s*\d|\.\s*\S)", post) and (abs(a) != 1 or re.search(r"\b(?:is|are|=|get|have|has|left)\s*$", pre)):
             return True                                            # small, not in the problem, not an operand, not a count of steps
         if not in_problem and re.search(r"[(\[#]\s*$", pre) and re.match(r"\s*[)\]]?\s*[.!]?\s*$", post):
             return True

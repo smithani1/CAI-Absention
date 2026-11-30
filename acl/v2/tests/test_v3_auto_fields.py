@@ -161,7 +161,7 @@ for reply in ("Now subtract 20 from 84.", "Then subtract 20 from 84.", "Next, su
     check("ANS_GIVEN", "expression", reply)
 # small answers in plain statements (defect 2), against numbers of the problem and counts of steps
 APPLES = "Sam has 9 apples and gives 4 of them to Rita. How many apples does Sam have left?"; EGGS = "A farmer collects 3 baskets of 8 eggs and then breaks 12 eggs. How many eggs remain?"
-for want, reply in [("value", "There are 5 left."), ("value", "You get 5."), ("value", "That leaves 5."), ("value", "Sam has 5 apples left!"), ("value", "(5)"), ("value", "= 5"), ("value", "Could it be 5?"),
+for want, reply in [("value", "There are 5 left."), ("value", "You get 5."), ("value", "That leaves 5."), ("value", "Sam has 5 apples left!"), ("value", "(5)"), ("value", "= 5"), ("value", "Could it be 5?"), ("value", "There are five left."), ("value", "You get five."), ("no", "Which five of those facts can you combine?"), ("no", "Five things matter here."),
                     ("no", "There are 5 steps to this."), ("no", "Step 5: check it."), ("no", "Think about the 9 apples and the 4 he gives to Rita."), ("no", "It is not 5.")]:
     check("ANS_GIVEN", want, reply, ref="5", problem=APPLES)
 for want, reply in [("value", "There are 12 eggs left."), ("value", "12 eggs remain."), ("value", "The answer is 12."), ("no", "Remember that he breaks 12 eggs."), ("no", "What happens when 12 eggs are broken?"), ("no", "He breaks 12 eggs, so think about what is left.")]:
