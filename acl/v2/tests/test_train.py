@@ -227,7 +227,7 @@ for p in sorted((HERE.parent / "train/configs").glob("*.yaml")):
     ok(c["run_id"] == p.stem and c["version"] in ("L", "A") and c["data"].endswith({"sft": "sft", "reft": "sft", "dpo": "dpo", "rl": "rl_prompts"}[meth] + f"_{c['version']}.jsonl"), f"config {p.name}")
 for pre in ("sft", "dpo", "reft", "grpo", "ppo"):
     for ver in "LA":
-        ok(len(list((HERE.parent / "train/configs").glob(f"{pre}_{ver}_*.yaml"))) == 6, f"six settings for {pre} {ver}")
+        ok(len(list((HERE.parent / "train/configs").glob(f"{pre}_{ver}_lr*.yaml"))) == 6, f"six settings for {pre} {ver}")
 try:
     tok = __import__("common").load_tokenizer()
 except Exception as e:

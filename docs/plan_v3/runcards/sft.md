@@ -4,7 +4,7 @@ First read `setup.md`. Script `acl/v2/train/train_sft.py` (TRL SFTTrainer 0.24.0
 
 | | |
 | --- | --- |
-| Data | `$ACL_S/v3/data/sft_L.jsonl` (leak only), `sft_A.jsonl` (all jobs) |
+| Data | `acl/v2/train/data/sft_L.jsonl` (leak only), `sft_A.jsonl` (all jobs) |
 | Config | `acl/v2/train/configs/sft_{L,A}_lr{5e-5,1e-4,2e-4}_ep{2,3}.yaml`: the six settings per version |
 | Fixed | LoRA rank 16, alpha 32, dropout 0.05, q k v o projections; bf16; 16 rows per optimiser step (8 x 2); linear decay, 5% warm-up; gradient norm 1.0; seed 13 |
 | Output | `$ACL_S/v3/runs/<run_id>/adapter`, `<run_id>.yaml`, `log.jsonl`, `run.json` |

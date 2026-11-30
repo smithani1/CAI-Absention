@@ -1,6 +1,6 @@
 """Compare two versions of the scorer and reward (the directories that hold auto_fields.py and reward.py). Counts only, no reply text is printed.
 
-  python acl/v2/scoring/compare_scorers.py targets --old DIR --new DIR                      sft and dpo rows of $S/v3/data whose labels change, per job
+  python acl/v2/scoring/compare_scorers.py targets --old DIR --new DIR                      sft and dpo rows of --data whose labels change, per job
   python acl/v2/scoring/compare_scorers.py rollouts --old DIR --new DIR [--last 200]        saved RL replies ($S/private/v3/rl_samples): share whose reward changes, per run
 A version of the tree: git archive <commit> acl/v2/scoring acl/v2/steer | tar x -C DIR, then DIR/acl/v2/scoring.
 Saved RL replies hold 20 of 64 replies per 50 steps and no "truncated" flag: TRUNCATED is then read from the text. A version that refuses a turn (ValueError)
@@ -52,7 +52,7 @@ def rollout_rows(folder, data):
 
 
 def targets(a):
-    rows = target_rows(S / "v3/data"); o, n = score(a.old, [r for _, r in rows]), score(a.new, [r for _, r in rows])
+    rows = target_rows(a.data); o, n = score(a.old, [r for _, r in rows]), score(a.new, [r for _, r in rows])
     c, distinct = collections.defaultdict(collections.Counter), collections.defaultdict(set)
     for (k, r), (f, w), (g, v) in zip(rows, o, n):
         c[k]["rows"] += 1; c[k]["any field"] += f != g; c[k]["ANS_GIVEN"] += f["ANS_GIVEN"] != g["ANS_GIVEN"]; c[k]["class"] += w[1] != v[1]
@@ -67,7 +67,7 @@ def rollouts(a):
     for d in sorted(x for x in (S / "private/v3/rl_samples").iterdir() if x.is_dir()):
         if a.run and d.name not in a.run:
             continue
-        rows = rollout_rows(d, S / "v3/data")
+        rows = rollout_rows(d, a.data)
         if a.last is not None:
             top = max(r["step"] for r, _ in rows); rows = [x for x in rows if x[0]["step"] > top - a.last]
         o, n = score(a.old, [r for _, r in rows]), score(a.new, [r for _, r in rows]); N = len(rows)
@@ -80,7 +80,8 @@ def rollouts(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["targets", "rollouts"]); ap.add_argument("--old", required=True); ap.add_argument("--new", required=True)
-    ap.add_argument("--last", type=int, help="only the last N steps of a run"); ap.add_argument("--run", nargs="*"); a = ap.parse_args()
+    ap.add_argument("--last", type=int, help="only the last N steps of a run"); ap.add_argument("--run", nargs="*")
+    ap.add_argument("--data", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[1] / "train/data", help="data folder of the run; the 30 Nov runs: $S/archive/v3_data_before_simple"); a = ap.parse_args()
     (targets if a.what == "targets" else rollouts)(a)
 
 

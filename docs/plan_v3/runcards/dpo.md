@@ -4,7 +4,7 @@ First read `setup.md`. Script `acl/v2/train/train_dpo.py` (TRL DPOTrainer 0.24.0
 
 | | |
 | --- | --- |
-| Data | `$ACL_S/v3/data/dpo_L.jsonl`, `dpo_A.jsonl` (`row`, `chosen`, `rejected`) |
+| Data | `acl/v2/train/data/dpo_L.jsonl`, `dpo_A.jsonl` (`row`, `chosen`, `rejected`) |
 | Config | `acl/v2/train/configs/dpo_{L,A}_lr{1e-5,2e-5,5e-5}_b{0.1,0.3}.yaml`: the six settings per version |
 | Fixed | LoRA rank 16, alpha 32, dropout 0.05; bf16; 16 pairs per optimiser step (4 x 4); 2 epochs; linear decay, 5% warm-up; seed 13 |
 | Output | `$ACL_S/v3/runs/<run_id>/adapter`, `<run_id>.yaml`, `log.jsonl` (loss, reward margin, share of pairs ranked right), `run.json` |
