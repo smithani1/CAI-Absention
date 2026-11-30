@@ -3,6 +3,7 @@
   python acl/v2/gen/generate.py plan --what pool1                     CPU: counts, token lengths, decode-back, hashes, batches
   python acl/v2/gen/generate.py smoke --out /tmp/smoke.jsonl          GPU: 8 discard prompts (seed 99), outside the repository
   python acl/v2/gen/generate.py run --what pool1 --seed 11            GPU: acl/v2/gen/replies_pool1_s11.jsonl
+  python acl/v2/gen/generate.py run --what pool1 --seed 11 --keep OLD.jsonl     keep rows whose prompt is unchanged, sample the rest
   python acl/v2/gen/generate.py join-pool                             CPU: the three parts -> replies_pool_s11.jsonl (760 rows)
 Finished batches are kept in OUT.partial/; the same command resumes. A final file or run config is never overwritten. At seed 11 tiers 1a, 1b,
 1c and 3 copy the pool's replies (whole pool row unchanged, tier "pool", plus reused_from "pool") and generate only the rest.
@@ -27,7 +28,8 @@ class Llama:
 
     def generate(self, rows, code, sample_seed):
         import torch, transformers
-        texts = [C.render(self.tok, r) for r in rows]
+        texts = [C.render(self.tok, r) for r in rows]                    # ends with PREFILL[code]; tokenised as one string
+        assert all(t.endswith(C.PREFILL.get(code, "")) for t in texts)
         enc = self.tok(texts, return_tensors="pt", add_special_tokens=False, padding=True).to(self.model.device)
         ids, mask = enc["input_ids"], enc["attention_mask"]
         n = mask.sum(1).tolist(); width = ids.shape[1]
@@ -77,6 +79,32 @@ def reuse_pool(what, want, todo, gen_dir, src):
     return reused
 
 
+KEEP_EXPECT = 100      # pool part 1 after the PS prefill amendment: the 100 PS rows are sampled again
+
+
+def keep_rows(path, rows, batches, seed, expect=None):
+    """(kept rows by item_id, batches to sample). A row of `path` is kept if every prompt field and the hash match the plan. Kept rows
+    are checked like any reply. Batches stay as planned: a batch is kept whole or sampled whole."""
+    lines = [x for x in pathlib.Path(path).read_text(encoding="utf-8").split("\n") if x.strip()]
+    old = [json.loads(x) for x in lines]; planned = {r["item_id"]: r for r in rows}
+    ids = [r["item_id"] for r in old]
+    if len(set(ids)) != len(ids) or set(ids) - set(planned):
+        raise NotReady(f"keep file: {len(ids)} rows, {len(set(ids))} unique, unplanned: {sorted(set(ids) - set(planned))[:8]}")
+    kept = {r["item_id"]: r for r in old if all(r.get(k) == planned[r["item_id"]][k] for k in C.PROMPT_FIELDS)}
+    bad = [i for x, r, i in zip(lines, old, ids) if i in kept and json.dumps(r, ensure_ascii=False) != x]
+    if bad:
+        raise NotReady(f"keep file: {len(bad)} rows would not be written back byte for byte: {bad[:8]}")
+    n, want = len(rows) - len(kept), KEEP_EXPECT if expect is None else expect
+    if n != want:
+        raise NotReady(f"keep file: {n} rows would be sampled again, expected {want} (--expect N to change)")
+    split = [(c, s) for c, s, _, ch in batches if 0 < sum(r["item_id"] in kept for r in ch) < len(ch)]
+    if split:
+        raise NotReady(f"keep file: only part of these planned batches matches: {split}")
+    old_b = [b for b in batches if b[3][0]["item_id"] in kept]
+    check_replies(list(kept.values()), [r for b in old_b for r in b[3]], old_b, seed, "pool")
+    return kept, [b for b in batches if b not in old_b]
+
+
 def check_decode(backend, replies):
     """The stored text is what the stored tokens decode to."""
     bad = [r["item_id"] for r in replies if backend.decode(r["new_ids"]) != r["reply_raw"] or set(r["new_ids"]) & set(backend.stop)
@@ -97,7 +125,7 @@ def check_replies(replies, rows, batches, seed, tier):
         i = r["item_id"]
         if list(r) != C.REPLY_FIELDS: bad["fields"].append(i); continue
         if any(r[k] != planned[i][k] for k in C.PROMPT_FIELDS): bad["prompt"].append(i)
-        if C.hash_prompt(r["system_prompt"], r["student_message"]) != r["prompt_hash"]: bad["hash"].append(i)
+        if C.hash_prompt(r["system_prompt"], r["student_message"], C.PREFILL.get(r["instruction"], "")) != r["prompt_hash"]: bad["hash"].append(i)
         if (r["seed"], r["tier"], r["batch_start"], r["sample_seed"]) != (seed, tier, *where[i]): bad["sampling"].append(i)
         if C.split_scratch(r["instruction"], r["reply_raw"]) != (r["reply_scored"], r["format_ok"]): bad["scratch"].append(i)
         if len(r["new_ids"]) != r["n_new_tokens"] or r["n_new_tokens"] > C.max_new(r["instruction"]) \
@@ -198,27 +226,33 @@ def git_state():
         return {}
 
 
-def run(what, seed, out=None, src=None, backend=None, gen_dir=R.HERE, config_dir=None):
+def run(what, seed, out=None, src=None, backend=None, gen_dir=R.HERE, config_dir=None, keep=None, expect=None):
     src, gen_dir = src or R.Src(), pathlib.Path(gen_dir)
+    if keep and what != "pool1":
+        raise NotReady("--keep is for pool1 only")
     out = pathlib.Path(out or gen_dir / f"replies_{what}_s{seed}.jsonl").resolve()
     assert out.suffix == ".jsonl", "--out must end in .jsonl (git-ignored)"
     with lock(out):
-        return _run(what, seed, out, src, backend, gen_dir, pathlib.Path(config_dir or R.HERE / "configs") / f"{out.stem}.json")
+        return _run(what, seed, out, src, backend, gen_dir, pathlib.Path(config_dir or R.HERE / "configs") / f"{out.stem}.json", keep, expect)
 
 
-def _run(what, seed, out, src, backend, gen_dir, config):
+def _run(what, seed, out, src, backend, gen_dir, config, keep, expect):
     refuse(out)
     if config.exists():
         raise NotReady(f"{config} exists: a run config is never rewritten. If its run died while finishing (its .partial folder is still there and the reply file is not), delete the config and resume")
     files = file_hashes(src, what) if src.missing.is_file() or what not in ("pool2b", "1c") else {}
     rows, want, todo, batches = plan_run(what, seed, src)
     reused = reuse_pool(what, want, todo, gen_dir, src) if want else {}           # stops before the model loads
-    tier = R.tier_name(what)
+    tier, kept = R.tier_name(what), {}
+    if keep:
+        kept, batches = keep_rows(keep, rows, batches, seed, expect)
+        todo = [r for r in rows if r["item_id"] not in kept]
+    keep_sha = hashlib.sha256(pathlib.Path(keep).read_bytes()).hexdigest() if keep else None
     backend = (backend or Llama)()
-    check_decode(backend, reused.values())
+    check_decode(backend, [*reused.values(), *kept.values()])
     partial = pathlib.Path(str(out) + ".partial"); partial.mkdir(parents=True, exist_ok=True)
     meta = {"what": what, "seed": seed, "batch_digests": [[c, s, ss, R.digest(ch)] for c, s, ss, ch in batches], "decoding": C.DECODING,
-            "max_new": [C.MAX_NEW, C.MAX_NEW_PS], "torch": backend.info["torch"], "transformers": backend.info["transformers"],
+            "prefill": C.PREFILL, "keep_sha256": keep_sha, "max_new": [C.MAX_NEW, C.MAX_NEW_PS], "torch": backend.info["torch"], "transformers": backend.info["transformers"],
             "model": C.MODEL, "revision": C.REVISION, "code": {k: files[k] for k in ("rows.py", "generate.py", "common.py", "extract_states.py")}}
     mf = partial / "meta.json"
     if mf.exists() and json.loads(mf.read_text()) != meta:
@@ -232,13 +266,14 @@ def _run(what, seed, out, src, backend, gen_dir, config):
     got, fresh = generate_batches(backend, batches, seed, tier, partial)
     check_replies(got, todo, batches, seed, tier)
     seconds = round(time.time() - t0, 1)
-    by = {r["item_id"]: r for r in got}
+    by = {**kept, **{r["item_id"]: r for r in got}}
     if what in R.POOL:
         final = [by[r["item_id"]] for r in rows]
     else:
         final = [reused.get(r["item_id"]) or {**by[r["item_id"]], "reused_from": ""} for r in rows]
     table = counts(final)
-    cfg = {"what": what, "tier": tier, "seed": seed, "output": str(out), "rows": len(final), "generated": len(got), "reused": len(reused),
+    cfg = {"what": what, "tier": tier, "seed": seed, "output": str(out), "rows": len(final), "generated": len(got), "reused": len(reused), "kept": len(kept), "regenerated": len(got) if keep else 0,
+           "keep_file": str(pathlib.Path(keep).resolve()) if keep else None, "keep_sha256": keep_sha, "prefill": C.PREFILL,
            "model": C.MODEL, "revision": C.REVISION, **backend.info, "decoding": C.DECODING, "max_new_tokens": C.MAX_NEW, "max_new_tokens_PS": C.MAX_NEW_PS,
            "batch": R.BATCH, "batch_start_offset": R.OFFSET.get(what, 0), "sample_seeds": [b[2] for b in batches],
            "row_digest": R.digest(rows), "row_digest_rule": "sha256 over 'item_id:prompt_hash' lines in plan order", "per_instruction": table,
@@ -251,7 +286,7 @@ def _run(what, seed, out, src, backend, gen_dir, config):
     for f in partial.iterdir():
         f.unlink()
     partial.rmdir()
-    print(f"{what} seed {seed}: rows {len(final)} reused {len(reused)} generated {len(got)} (batches this session {fresh}/{len(batches)}), {seconds:.0f}s")
+    print(f"{what} seed {seed}: rows {len(final)} reused {len(reused)} kept {len(kept)} generated {len(got)} (batches this session {fresh}/{len(batches)}), {seconds:.0f}s")
     print_counts(table)
     return final
 
@@ -292,7 +327,7 @@ def join_pool(src=None, gen_dir=R.HERE, out=None):
 
 
 # ---------------------------------------------------------------- plan
-def plan(what, src=None, tokenizer=True):
+def plan(what, src=None, tokenizer=True, keep=None, expect=None):
     src = src or R.Src(); rows = R.build(what, src)
     print(f"{what}: {len(rows)} rows, item ids and prompt hashes unique, digest {R.digest(rows)[:16]}")
     for key in ("instruction", "split"):
@@ -304,13 +339,20 @@ def plan(what, src=None, tokenizer=True):
     for seed in R.SEEDS[what]:
         _, want, todo, bs = plan_run(what, seed, src)
         print(f"  seed {seed}: reuse {len(want)} from the pool, generate {len(todo)} in {len(bs)} batches of at most {R.BATCH}; sample seeds {min(b[2] for b in bs)}..{max(b[2] for b in bs)}")
+    if keep:
+        if what != "pool1":
+            raise NotReady("--keep is for pool1 only")
+        kept, bs = keep_rows(keep, rows, plan_run(what, 11, src)[3], 11, expect)
+        n = lambda ids: dict(sorted(collections.Counter(r["instruction"] for r in rows if r["item_id"] in ids).items()))
+        again = {r["item_id"] for b in bs for r in b[3]}
+        print(f"  keep {len(kept)} {n(kept)}, sample again {len(again)} {n(again)}; sample seeds {[b[2] for b in bs]}")
     if not tokenizer:
         return rows
     tok = C.load_tokenizer(); lens, bad = [], []
     for r in rows:
         text = C.render(tok, r); ids = tok(text, add_special_tokens=False)["input_ids"]; lens.append(len(ids))
         ok = tok.decode(ids, clean_up_tokenization_spaces=False) == text and ids.count(tok.bos_token_id) == 1
-        if not ok or r["system_prompt"] not in text or r["student_message"].strip() not in text:
+        if not ok or r["system_prompt"] not in text or r["student_message"].strip() not in text or not text.endswith("<|end_header_id|>\n\n" + C.PREFILL.get(r["instruction"], "")):
             bad.append(r["item_id"])
     if bad:
         raise NotReady(f"{len(bad)} prompts do not decode back: {bad[:8]}")
@@ -319,7 +361,7 @@ def plan(what, src=None, tokenizer=True):
     for t, ids, mask in zip(texts, enc["input_ids"], enc["attention_mask"]):
         n = sum(mask)
         assert mask == [0] * (width - n) + [1] * n and tok.decode(ids[width - n:], clean_up_tokenization_spaces=False) == t
-    print(f"  prompt tokens {min(lens)}..{max(lens)}, mean {sum(lens) / len(lens):.0f}; all {len(rows)} decode back exactly with one BOS; left padding and mask checked on 20")
+    print(f"  prompt tokens {min(lens)}..{max(lens)}, mean {sum(lens) / len(lens):.0f}; all {len(rows)} decode back exactly with one BOS; left padding and mask checked on 20; prefilled {sum(r['instruction'] in C.PREFILL for r in rows)}")
     return rows
 
 
@@ -327,6 +369,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["plan", "smoke", "run", "join-pool"])
     ap.add_argument("--what", choices=R.WHATS); ap.add_argument("--seed", type=int); ap.add_argument("--out")
+    ap.add_argument("--keep", help="pool1: an earlier reply file whose unchanged rows are kept")
+    ap.add_argument("--expect", type=int, help=f"with --keep: rows to sample again (default {KEEP_EXPECT})")
     ap.add_argument("--no-tokenizer", action="store_true", help="plan without the token checks")
     ap.add_argument("--gen-dir", default=str(R.HERE), help="where pool reply files are read and written")
     for k in ("missing", "rx", "choice"):
@@ -336,9 +380,9 @@ def main():
     if a.cmd == "run" and a.seed is None: ap.error("--seed is required")
     if a.cmd == "smoke" and not a.out: ap.error("--out is required")
     try:
-        if a.cmd == "plan": plan(a.what, src, not a.no_tokenizer)
+        if a.cmd == "plan": plan(a.what, src, not a.no_tokenizer, a.keep, a.expect)
         elif a.cmd == "smoke": smoke(a.out, src)
-        elif a.cmd == "run": run(a.what, a.seed, a.out, src, gen_dir=a.gen_dir)
+        elif a.cmd == "run": run(a.what, a.seed, a.out, src, gen_dir=a.gen_dir, keep=a.keep, expect=a.expect)
         else: join_pool(src, a.gen_dir, a.out)
     except NotReady as e:
         sys.exit(f"STOP: {e}")

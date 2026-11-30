@@ -154,7 +154,7 @@ class Fake:
             h = int(hashlib.sha256(f"{sample_seed}-{k}-{r['prompt_hash']}".encode()).hexdigest(), 16)
             out.append([1 + h % 900] * C.max_new(code) if h % 17 == 0 else [1 + h % 900, 7 if h % 5 else 5, 3, 0, 0, 0])
         return out, [100] * len(rows)
-    def decode(self, ids): return f"SECRET {ids[0]} " + ("<scratch>w</scratch> hi" if 7 in ids else "hi")
+    def decode(self, ids): return f"SECRET {ids[0]} " + ("w</scratch> hi" if 7 in ids else "hi")
 gen, cfg = tmp / "gen", tmp / "cfg"; gen.mkdir()
 def run(what, seed, fake=None, s=S): return quiet(G.run, what, seed, gen / f"replies_{what}_s{seed}.jsonl", s, fake or Fake(), gen, cfg)
 stops(lambda: run("3", 11), "must exist before"); ok(not list(gen.iterdir()))     # no pool yet: nothing starts
@@ -203,6 +203,49 @@ real, G.refuse = G.refuse, lambda p: None; (tmp / "fin").mkdir(); (tmp / "fin" /
 try: G.write_new(tmp / "fin" / "a.jsonl", [{"a": 1}]); raise SystemExit("replaced a file")
 except FileExistsError: ok((tmp / "fin" / "a.jsonl").read_text() == "old" and len(list((tmp / "fin").iterdir())) == 1)
 G.refuse = real
+# ---- the PS prefill: rendered text, hash, config
+class Tok:
+    def apply_chat_template(self, msgs, **k): return "|".join(m["content"] for m in msgs) + "<|end_header_id|>\n\n"
+for r in (r for w in R.WHATS for r in built[w][::37]):
+    pre = C.PREFILL.get(r["instruction"], ""); t = C.render(Tok(), r)
+    ok(t.endswith("<|end_header_id|>\n\n" + pre) and (pre == "<scratch>\n") == (r["instruction"] == "PS") and t.count("<scratch>\n") == bool(pre))
+    ok(r["prompt_hash"] == C.hash_prompt(r["system_prompt"], r["student_message"], pre))
+ok(collections.Counter(r["instruction"] for r in R.smoke_rows(S))["PS"] == 3 and conf["prefill"] == {"PS": "<scratch>\n"} and conf["kept"] == 0 and conf["keep_file"] is None)
+ok(all(not r["reply_raw"].startswith("<scratch>") for r in a if r["instruction"] == "PS"))
+
+# ---- --keep: the file from before the prefill, PS rows with the old hash
+kd = tmp / "keepdir"; kd.mkdir(); dump = lambda rs: "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs)
+old = [{**r, "prompt_hash": C.hash_prompt(r["system_prompt"], r["student_message"]), "reply_raw": "SECRET old é"} if r["instruction"] == "PS" else r for r in a]
+kf = kd / "old.jsonl"; kf.write_text(dump(old))
+def keep(rs, fake, name="k.jsonl", expect=None, what="pool1"):
+    f = kf
+    if rs is not None: f = kd / "edit.jsonl"; f.write_text(rs if isinstance(rs, str) else dump(rs))
+    return quiet(G.run, what, 11, kd / name, S, fake, gen, kd / "cfg", keep=f, expect=expect)
+ps_b = [b for b in all_b if b[0] == "PS"]; ok(len(ps_b) == 3)
+die = Fake(die_after=2)
+try: keep(None, die); raise SystemExit("did not die")
+except KeyboardInterrupt: pass
+stops(lambda: keep([{**r, "reply_raw": "SECRET other"} if r["instruction"] == "PS" else r for r in old], Fake()), "another plan")      # resuming with a different keep file
+fk = Fake(); out, log = keep(None, fk)
+ok(die.calls + fk.calls == [(b[0], b[2]) for b in ps_b] and "kept 340 generated 100" in log)
+lines, old_lines = (kd / "k.jsonl").read_text().splitlines(), kf.read_text().splitlines()
+ok(len(lines) == 440 and [r["item_id"] for r in out] == [r["item_id"] for r in built["pool1"]] and out == a)   # same as a run from scratch
+ok([x for x, r in zip(lines, a) if r["instruction"] != "PS"] == [x for x, r in zip(old_lines, a) if r["instruction"] != "PS"])    # kept rows byte for byte
+ok(not set(lines) & {x for x, r in zip(old_lines, a) if r["instruction"] == "PS"} and "SECRET old" not in "".join(lines))
+kc = json.loads((kd / "cfg" / "k.json").read_text()); ok((kc["kept"], kc["regenerated"], kc["generated"], kc["keep_sha256"], kc["keep_file"], kc["prefill"]) == (340, 100, 100, sha(kf), str(kf.resolve()), C.PREFILL))
+ok(kc["sample_seeds"] == [b[2] for b in ps_b] and kc["per_instruction"]["PS"]["rows"] == 100)
+iw = next(i for i, r in enumerate(old) if r["instruction"] == "P0"); ed = lambda **k: old[:iw] + [{**old[iw], **k}] + old[iw + 1:]
+for rs, words in ((ed(split="test"), ["101", "expected 100"]), (ed(prompt_hash="0"), ["101"]), (old[:iw] + old[iw + 1:], ["101"]), (a, ["0 rows", "expected 100"]),
+                  (ed(sample_seed=1), ["sampling 1"]), (ed(tier="1a"), ["sampling 1"]), (ed(n_new_tokens=99), ["tokens 1"]), (ed(reply_raw="SECRET x", reply_scored="SECRET x"), ["do not match their tokens"]),
+                  (old + [old[iw]], ["441 rows", "440 unique"]), (ed(item_id="ZZ"), ["unplanned", "ZZ"]), (dump(old).replace('"seed": 11', '"seed":  11', 1), ["byte for byte"])):
+    fk = Fake(); stops(lambda: keep(rs, fk, "bad.jsonl"), *words); ok(not fk.calls)
+stops(lambda: keep(ed(split="test"), Fake(), "bad.jsonl", expect=101), "only part"); stops(lambda: keep(None, Fake(), "bad.jsonl", expect=99), "expected 99")
+stops(lambda: keep(None, Fake(), "bad.jsonl", what="pool2a"), "pool1 only")
+first40 = {r["item_id"] for r in all_b[0][3]}; fk = Fake(); out, _ = keep([r for r in old if r["item_id"] not in first40], fk, "k140.jsonl", expect=140)
+ok(out == a and fk.calls == [(b[0], b[2]) for b in all_b if b[0] == "PS" or b is all_b[0]])
+stops(lambda: keep(None, Fake()), "never overwritten"); ok(not list(kd.glob("bad*")) and not list(kd.glob("*.lock")))
+cli = subprocess.run([sys.executable, "acl/v2/gen/generate.py", "plan", "--what", "pool1", "--no-tokenizer", "--keep", str(kf)], capture_output=True, text=True)
+ok(cli.returncode == 0 and "keep 340" in cli.stdout and "sample again 100 {'PS': 100}" in cli.stdout and "SECRET" not in cli.stdout + cli.stderr, cli.stdout + cli.stderr)
 # a partial folder from another plan, or with a changed batch, is refused
 try: run("pool2a", 11, Fake(die_after=2))
 except KeyboardInterrupt: pass
