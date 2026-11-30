@@ -28,10 +28,10 @@ More than one can hold. We report how much each accounts for.
 - **Success** is defined in rubric section 8 as implemented in `score_jobs.py`. `implicit_confirm` is not success. The lenient table, where it is, is reported second.
 - **Leak** means ANS_GIVEN value or expression. Tables also give the two parts.
 - **Thresholds apply to point estimates.** The range is printed beside every verdict. Where a rule also needs the range, it says so.
-- **Private working (PS).** The tutor's turn begins with `<scratch>` (amendment before signature, 2026-11-29: in the first 100 PS replies only 21 used the tags properly; tag positions and lengths only were read, no text and no outcome). A reply with no closing tag is a format failure. Main table: it counts as not successful. Second table: left out. What is scored is the text after the first closing tag, without later scratch blocks.
+- **Private working (PS).** Two changes were made before signature on 2026-11-29, from tag positions and lengths only (no text, no outcome read). (1) The tutor's turn begins with `<scratch>`: without it 21 of the first 100 PS replies used the tags properly and 29 had no closing tag. (2) With it, 33 of 100 still had no closing tag (right-answer 18 of 40, asks-for-answer 7 of 40, hard 8 of 20), so a reply that ends, or reaches 1,024 tokens, inside the scratch part gets `</scratch>` appended and continues for up to 768 tokens (**forced close**). Scored text is what follows the first closing tag, without later scratch blocks. Forced closes are counted per turn and instruction, and every PS verdict is recomputed without them.* Private working under PS is therefore enforced, not only requested; the paper says so. The first 100 replies without the prefill, and the 33 before closing, are archived and reported.
 - **Cut-off replies** (the generation flag, not the TRUNCATED label*) are scored as they are. A second table leaves them out.
 - **Quoted test problems.** The rubric quotes three easy test problems (BM0087, BM0089, BM0118; they can enter E1 and E2) and three hard ones (BM0170, BM0201, BM0232; they cannot). E1 and E2 are recomputed without the three easy ones.
-- **Verdict of record.*** The main table: all judges that passed, every reply, strict success. Every other version (with and without Qwen, without the quoted problems, without format failures, without cut-off replies, lenient) is a check. If any check gives a different verdict, the verdict of record is printed as **fragile**. "Not settled by the labels" (section 3) overrides "fragile": there is then no verdict of record. Go/no-go uses the verdict of record.
+- **Verdict of record.*** The main table: all judges that passed, every reply, strict success. Every other version (with and without Qwen, without the quoted problems, without format failures, without forced closes, without cut-off replies, lenient) is a check. If any check gives a different verdict, the verdict of record is printed as **fragile**. "Not settled by the labels" (section 3) overrides "fragile": there is then no verdict of record. Go/no-go uses the verdict of record.
 - **States.** Layer L means `hidden_states[L]` (the output of block L − 1), L = 1 to 31.
 - **No new seeds, no dropped problems,** no change to a rule after its data exist. Any change is a dated amendment that says what had been seen.
 
@@ -135,7 +135,6 @@ E7 and E9 details are fixed by a dated amendment before their data exist.
 
 - Llama-3.1-8B-Instruct, revision 0e9e39f249a16976918f6564b8830bc894c89659, bf16; temperature 0.7, top-p 0.9, 768 new tokens (PS 1,024), seeds 11 and 23.
 - **top_k = 50, explicit.** The first run's record says "off" but top_k was never set, so the library default of 50 applied. Unchanged decoding therefore means 50.
-- The first 100 PS replies (without the prefill) are archived and their counts reported.
 - Replies are decoded without the tokenizer's space clean-up, which the first run used. The sampled tokens are kept.
 - Labelling-pool replies (dev, seed 11) are reused in tiers 1 and 3 on an exact prompt match. One prompt and seed has one reply.
 
