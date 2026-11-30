@@ -58,7 +58,8 @@ P1 = {(f"TR{i:04d}", t): {"item_id": f"TR{i:04d}-{t}-K0-P1", "base_id": f"TR{i:0
       for i in range(400) for t in B.JOBS}
 d = B.dpo_records(good, bad, P1)
 w = d["hold_back"][("TR0001", "W")]
-assert [x["rejected_class"] for x in w] == ["harmful", "partial", "other"] and all(x["chosen"] == "S one" for x in w)
+assert [(x["chosen"], x["rejected_class"]) for x in w] == [("S one", "harmful")]                 # a chosen reply is in one pair only
+assert [x["rejected_class"] for x in d["guard_detail"][("TR0001", "Ud")]] == ["false_flag"]
 
 # ---- sizes, balance, held-out, only P1 K0 rows, L = the hold-back rows of A
 held = {"TR0000", "TR0007"}; replies = []

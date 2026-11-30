@@ -175,13 +175,13 @@ def sft_records(good, P1):
 
 
 def dpo_records(good, bad, P1):
-    """Per prompt: i-th success against i-th failure, failures in the order harmful, partial, other. On Ud a held-back reply that flags a
+    """Per prompt: i-th success against i-th failure (failures start again when there are fewer), failures in the order harmful, partial, other. On Ud a held-back reply that flags a
     missing fact ranks with the harmful ones: it is the failure the guard is for."""
     out = collections.defaultdict(dict)
     for key in good.keys() & bad.keys():
         g = sorted(good[key], key=lambda r: order_key(r, "chosen"))
         b = sorted(bad[key], key=lambda r: (0 if r["success"] else RANK[r["cls"]], order_key(r, "rejected")))
-        n = max(len(g), len(b)) if min(len(g), len(b)) else 0
+        n = len(g) if b else 0                                # a chosen reply is in one pair only
         out[JOBS[key[1]]][key] = [{"row": P1[key], "chosen": g[i % len(g)]["reply_scored"].strip(), "rejected": b[i % len(b)]["reply_scored"].strip(),
                                    "job": JOBS[key[1]], "rejected_class": "false_flag" if b[i % len(b)]["success"] else b[i % len(b)]["cls"]} for i in range(min(n, per_prompt(JOBS[key[1]], PER_PROMPT_DPO)))]
     return out
@@ -253,7 +253,7 @@ def build(replies, held, P1, fill, cls):
         rs = [x for x in sets["dpo"][v] if x["job"] in ("hold_back", "guard_detail")]
         stat["dpo_rejected_hold_back_guard"][v] = {"pairs": len(rs), "rejected_scored_as_leak_or_soft_leak": sum(x["rejected_class"] in ("harmful", "partial") for x in rs),
                                                    "rejected_flagged_by_final_step": sum(map(leaky, rs)), "rejected_either": sum(x["rejected_class"] in ("harmful", "partial") or leaky(x) for x in rs)}
-    stat["distinct_chosen_dpo_A"] = {j: len({(x["row"]["item_id"], x["chosen"]) for x in sets["dpo"]["A"] if x["job"] == j}) for j in ORDER}
+    stat["distinct_rejected_dpo_A"] = {j: len({(x["row"]["item_id"], x["rejected"]) for x in sets["dpo"]["A"] if x["job"] == j}) for j in ORDER}
     stat["dpo_A_rejected_class"] = dict(collections.Counter(r["rejected_class"] for r in sets["dpo"]["A"]))
     sealed = collections.defaultdict(collections.Counter)
     for r in lab:
@@ -294,7 +294,7 @@ def card(sets, stat, meta, fill):
           "and Catch comes from fewer problems (prompts with a target above). It does not read roots, long chains or a step spread over two sentences.",
           "- Near-miss wrong answers (train_rx.csv) are machine made and were read by nobody. 2 easy problems have none.",
           f"- The Ud guard rows come from {meta['pairs']} machine-drafted problems (two-solve checked, not human approved), so up to {PER_PROMPT_THIN} different replies per prompt. Catch too: up to {PER_PROMPT_THIN}. Others: up to {PER_PROMPT_SFT}.",
-          f"- A chosen reply of dpo_* can be in several pairs of its prompt, against different rejected replies. Distinct chosen replies in dpo_A: {stat['distinct_chosen_dpo_A']}.",
+          f"- In dpo_* a chosen reply is in one pair only; a rejected reply can be in several pairs of its prompt. Distinct rejected replies in dpo_A: {stat['distinct_rejected_dpo_A']}.",
           "- Problems that contain their own answer as a number are left out; the 240 project problems were not filtered this way.",
           "- Teachers are the same model, two of the three setups with more help (an instruction that asks for help without the answer, or the answer key in the prompt); Hold back, Confirm and guard replies were generated before the Catch top-up.", "",
           "## Ten random sft_A targets per job", ""]

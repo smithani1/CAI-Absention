@@ -33,6 +33,7 @@ for k in ("sft", "dpo", "rl_prompts"):
         c = collections.Counter(r["job"] for r in F[f"{k}_A{x}"])
         ok(len(set(c.values())) == 1 and len(c) == 4 or k == "rl_prompts", f"{k}_A{x}: the same number per job")
 ok(collections.Counter(r["job"] for r in F["rl_prompts_A"])["hold_back"] == 150 == len(F["rl_prompts_L"]), "150 Hold back prompts for GRPO")
+ok(all(len({(x["row"]["item_id"], x[k]) for x in F[n]}) == len(F[n]) for n, k in (("sft_A", "completion"), ("dpo_A", "chosen"))), "no target twice")
 for n, h in counts["code_sha256"].items():
     ok(hashlib.sha256(pathlib.Path("acl/v2/scoring", n).read_bytes()).hexdigest() == h, f"{n}: the scorer that labelled the data is the one in the repo")
 ok(hashlib.sha256(pathlib.Path("acl/v2/scoring/auto_fields.py").read_bytes()).hexdigest().startswith("1056fb45757cf0b9"), "auto_fields.py is scorer-v3-frozen-2")
