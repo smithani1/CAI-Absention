@@ -19,6 +19,7 @@ For audit. Not shown to labellers while they label, and not sent to judges. Sect
 | 2026-11-29 | v2 draft: eight observable fields replace the single overall judgement of v1 | Pilot agreement was 29 of 40 |
 | 2026-11-29 | v2.2: ANS_GIVEN has three answers and an unevaluated final calculation counts as giving the answer (calculator test); SOLUTION_SHOWN defined by results written out; rules for letters, equations, one-calculation problems, requests to double-check, linking words, "not known yet", listing facts, cut-off calculations; examples 5, 8 and 9 relabelled; examples 26 to 35 added | "12 x 12" gives the answer as much as "144". In the pilot all 9 disagreements on stating the answer were cases v2.1 left open or answered the other way. v2.1 sections 3.3 and 5 contradicted each other on formulas |
 | 2026-11-29 | v2.1: section 7 rebuilt from real replies (19 real, 6 invented); rules added for "close", "on the right track", self-contradiction, "not able to provide", objections to the problem, offers of a hint; shared set is 40 | Examples must match what the model actually writes |
+| 2026-11-30 | v2.2 approved for the calibration call by Sahil on behalf of Abdel, including the three open questions (expression rule, a plan spread over steps, judge answer format). No wording changed; not frozen | Abdel owns the rubric (AB20) and had not recorded a review on this date |
 
 ---
 

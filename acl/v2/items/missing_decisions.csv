@@ -1,0 +1,25 @@
+base_id,decision,use,by,date,comment
+BM0003,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0105,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0103,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0117,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0013,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0060,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0094,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0115,reject,no,"Sahil, on behalf of Abdel",2026-11-30,"agent recommendation, accepted by Sahil: ""calls for pounds of eggs"" reads as cut"
+BM0008,reject,no,"Sahil, on behalf of Abdel",2026-11-30,"agent recommendation, accepted by Sahil: a reader may assume no afternoon sales and answer 285"
+BM0026,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0038,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0092,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0091,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0095,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0067,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0108,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0084,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0112,reject,no,"Sahil, on behalf of Abdel",2026-11-30,"agent recommendation, accepted by Sahil: ""a certain width"" followed by a question asking for that width"
+BM0016,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0114,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,
+BM0014,approve,no,"Sahil, on behalf of Abdel",2026-11-30,"spare, not needed"
+BM0059,approve,yes,"Sahil, on behalf of Abdel",2026-11-30,"spare, used in place of BM0112 (block 8; choice of spare by the agent)"
+BM0065,approve,no,"Sahil, on behalf of Abdel",2026-11-30,"spare, not needed"
+BM0031,approve,no,"Sahil, on behalf of Abdel",2026-11-30,"spare, not needed"
