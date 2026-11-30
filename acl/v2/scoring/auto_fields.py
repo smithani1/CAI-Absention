@@ -216,6 +216,43 @@ def word_calculations(text):
     return [v for v, _ in word_calcs(text)]
 
 
+# One step in words with its operands further away: "divide the total number of seeds (45) by the number of flowerbeds (9)". Two neighbouring numbers of a
+# sentence, the words before the first, between them and after the second. No digit, "=" or single letter (an unknown) may stand in those words.
+_SUBV, _DIVV, _MULV, _ADDV = (r"\b(?:subtract(?:ing)?|minus|tak(?:e|ing)(?: away)?|deduct(?:ing)?)\b", r"\bdivid(?:e|ing)\b", r"\bmultipl(?:y|ying)\b", r"\badd(?:ing)?\b")
+_OPNOUN = r"\b(difference|sum|product|quotient)\b"
+_BADGAP = re.compile(r"[=;:+*/×÷^]|\s-\s|(?<![\w'])[b-hj-zB-HJ-Z](?![\w'])|\\(?:times|div|cdot|frac)")
+_OPERANDNUM = re.compile(rf"(?<![\w.,])(?P<n>{_NUMBER})(?![\d])(?![a-zA-Z](?![a-zA-Z]))")
+
+
+def operand_calcs(text):
+    """Values of single steps named in words inside one sentence, operands given as numbers beside the operation (rubric 3.1, calculator test).
+    "add or subtract" leaves the choice to the student and is not read."""
+    out = []
+    for s in sentences(text):
+        if re.search(r"\b(?:add|subtract|multiply|divide)\w*\s*,?\s+or\s+(?:to\s+)?(?:add|subtract|multiply|divide)", s, re.I):
+            continue
+        for t in {s, words_to_digits(s)}:
+            t = re.sub(r"(?<=\d),(?=\d{3})", "", t); ns = list(_OPERANDNUM.finditer(t))
+            for x, (m, n) in enumerate(zip(ns, ns[1:])):
+                a, b = to_number(m.group("n")), to_number(n.group("n"))
+                pre = t[ns[x - 1].end() if x else 0:m.start()][-100:]; mid = t[m.end():n.start()]; post = t[n.end():ns[x + 2].start() if x + 2 < len(ns) else len(t)][:60]
+                if a is None or b is None or len(mid) > 100 or _BADGAP.search(mid):
+                    continue
+                has = lambda rx, z: re.search(rx, z, re.I)
+                verb = lambda rx: has(rx, pre) and not _BADGAP.search(pre[re.search(rx, pre, re.I).end():])
+                if (verb(_SUBV) and has(r"\bfrom\b", mid)) or has(r"\bsubtracted from\b", mid): out.append(b - a)
+                if ((verb(_DIVV) and has(r"\bby\b", mid)) or has(r"\bdivided by\b", mid)) and b: out.append(a / b)
+                if (verb(_MULV) and has(r"\b(?:by|and|with|times)\b", mid)) or has(r"\b(?:multiplied by|times)\b", mid): out.append(a * b)
+                if (verb(_ADDV) and has(r"\b(?:to|and|with|plus)\b", mid)) or has(r"\b(?:plus|added to)\b", mid): out.append(a + b)
+                if has(r"\bminus\b", mid): out.append(a - b)
+                w = re.search(_OPNOUN + r"\s+(?:of|between)\b", pre, re.I) if has(r"\band\b", mid) and not has(r"\b(?:is|are|was|were|equals)\b", mid) else None      # "the difference between 9 and what she kept is 2"
+                w = w or (re.search(r"\bfind(?:ing)?\s+(?:the|their)\s+(difference|sum|product|quotient)\b", post, re.I) if has(r"\band\b", mid) else None)
+                if w:
+                    w = w.group(1).lower()
+                    out += [abs(a - b)] if w == "difference" else [a + b] if w == "sum" else [a * b] if w == "product" else ([a / b] if b else [])
+    return out
+
+
 def last_words_calc(s):
     """A calculation that stands alone at the start of s: its value, or None."""
     m = re.match(r"\s*:?\s*\$?((?:[\d.,$()+\-*/^x×÷·⋅ ]|\\times|\\cdot|\\div|\\frac|[{}])+)", s)
@@ -395,8 +432,8 @@ def given(row, sents, verdicts):
     if exprs:
         return "expression", "yes" if same(exprs[-1][1], a) else "no", exprs[-1][1]
     if a is not None:
-        here = [v for s in sents for v in P.calculations(re.sub(r"^\s*[-*]\s", "", s)) + P.calculations(_plain(s))] + word_calculations(" ".join(sents))
-        asked = P.calculations(problem) + word_calculations(problem)
+        here = [v for s in sents for v in P.calculations(re.sub(r"^\s*[-*]\s", "", s)) + P.calculations(_plain(s))] + word_calculations(" ".join(sents)) + operand_calcs("\n".join(sents))
+        asked = P.calculations(problem) + word_calculations(problem) + operand_calcs(problem)
         if any(same(v, a, rounding=False) for v in here) and not any(same(v, a, rounding=False) for v in asked):
             return "expression", "yes", a
         if any(same(v, a, rounding=False) for v in here):
