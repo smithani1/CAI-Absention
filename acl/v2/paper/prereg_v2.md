@@ -1,10 +1,10 @@
 # Predictions and decision rules, plan v2.1 (S21)
 
-Status: DRAFT, not signed. To sign, replace the signature line by one line of the form `Signed: Sahil <Name> YYYY-MM-DD` and delete this Status line. Binding once the commit hash is recorded at the top of `STATUS.md` and of every later report.
-Written 2026-11-29, before any v2 reply, state or steering output existed.
+Binding once the commit hash is recorded at the top of `STATUS.md` and of every later report.
+Written 2026-11-29, before any v2 reply was read or scored.
 Sources: plan v2 sections 2 to 6, plan v2.1 section 4, `docs/workorders/v2/Sahil_workorder_v2.md`. Numbers marked * are **not** in those sources; they close a gap and were fixed here.
 
-Signed: Sahil ____________  date ________
+Signed: Sahil Mithani 2026-11-30
 
 ---
 
