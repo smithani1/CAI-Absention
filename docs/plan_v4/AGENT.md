@@ -7,8 +7,8 @@ This starts from `STATUS_NOW.md` (18:02). It replaces `DECISIONS_simple.md` and 
 ## 0. Two facts from Sahil (he fills these in before giving you this file)
 
 ```
-Labelling of the 40:   [ each person alone  |  together or discussed ]
-Calibration call:      [ held  |  not held ]
+Labelling of the 40:   each person alone (Sahil, 30 Nov)
+Calibration call:      held (Sahil, 30 Nov)
 ```
 
 - "Each person alone": report the kappas as agreement between independent labellers. Note that all three used the same item order.
