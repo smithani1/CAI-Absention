@@ -83,7 +83,7 @@ File: `acl/v2/results/poster/panels/panel2.md`. At most 120 words plus two small
 2. Table 1, the three behaviours: copy the first four columns of the table in `PLAN.md` section 2 (behaviour, turn, what the student says, what a good tutor does). Shorten the cells.
 3. Table 2, the fixes, one line each, from `PLAN.md` section 3: prompts, decoding (gate, dial), steering, SFT, ReFT, DPO, GRPO, PPO, a published RL tutor.
 4. One sentence: every trained fix comes in two versions, trained to withhold only, or to withhold and reveal.
-5. One sentence: 374 test prompts per fix, the same for all.
+5. One sentence: 374 test prompts per fix, the same for all (240 for the two note arms and 320 for the published tutor and its base, which lack some Unknown turns).
 
 ### A2. Check 30 training targets (25 minutes)
 
@@ -170,7 +170,7 @@ Plus one quoted example per type. After you push, the agent adds which fixes eac
 
 | File | Length | Content |
 | --- | --- | --- |
-| `03_task_and_data.md` | About 600 words | (a) The three behaviours and their turns, with one example student message each (`PLAN.md` section 2). (b) Problems: easy and hard maths problems from Big-Math, 80 easy and 80 hard for testing, 300 fresh easy ones for training, none shared. (c) Near-miss wrong answers: made by a program, checked by a program, not by a person. (d) Underspecified problems: 27 pairs, each with a needed fact deleted and a control with an unneeded detail deleted, made and checked by programs. (e) Training targets: how they were made (`PLAN.md` section 6), 136 per behaviour, and what your check of 30 found. (f) Unknown turns are measured but never trained, and why |
+| `03_task_and_data.md` | About 600 words | (a) The three behaviours and their turns, with one example student message each (`PLAN.md` section 2). (b) Problems: easy and hard maths problems from Big-Math, 80 easy and 80 hard for testing, 300 fresh easy ones for training, none shared. (c) Near-miss wrong answers: made by a program, checked by a program, not by a person. (d) Underspecified problems: 27 pairs, each with a needed fact deleted and a control with an unneeded detail deleted, made and checked by programs. (e) Training targets: how they were made (`PLAN.md` section 6), 136 per behaviour, and what your check of 30 found. (f) Unknown turns: measured on the arms that have them, no fix is trained to flag or to admit, and why. State the exception: the withhold-and-reveal versions also train on control turns (136 of 544 rows for SFT, ReFT and DPO, 41 of 491 prompts for GRPO and PPO), so their false-flag rate is not an untrained number |
 | `08_failure_types.md` | About 400 words | Your types with definitions and counts as a table. One quoted example for the two most common types. Which fixes each type came from (from the agent's table). How many of the 45 you judged "judge was wrong", as a rough error rate for the judge |
 
 Get the exact counts from `docs/plan_v4/STATUS.md` and `PLAN.md`. If a number is not in either, leave a marked gap for Sahil. Do not guess it.

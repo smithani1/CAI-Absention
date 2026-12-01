@@ -39,7 +39,7 @@ Rebuild nothing. Rerun nothing.
 | # | Item | Answer |
 | --- | --- | --- |
 | 1, 2 | Separate labelling, calibration call | Section 0 |
-| 3 | Verdict for `cd49465c` | All three differ, so there is no majority. Leave that item out of the gold for Verdict (39 items for that field). Note it |
+| 3 | Verdict for `cd49465c` | All three differ, so there is no majority. Leave that item out of the gold for Verdict (39 items for that field, 17 of them with a student answer to judge; the pass rule uses the 17). Note it |
 | 4 | Judges on the 40 | Go. Claude, two runs, stop at $10. Qwen on the same 40 |
 | 5 | The 11 near-miss values | They stand. No human check. List it under limits: near-miss values were made and checked by programs |
 | 6 | Sign amendment 3 | No signature. Replace the signature lines with "Committed before any test reply was scored", and let the commit be the record. Update its content to this brief: 23 arms, three behaviours, one seed, one default setting per method, 40 human labels and no more, the judge check of section 5. Then commit it and proceed |
@@ -63,7 +63,7 @@ Do not stop between steps. Arms that finish later (the RL arms) join the table w
 For each RL run, when it ends, write a health line: did the mean reward rise, did replies collapse into one opening, did reply length collapse, and the false-flag share. A collapsed run stays in the table with that note.
 
 **Step 2. Run every arm on the test prompts.** Turns W, R, Rx, Uk, Uc, Ud. Seed 11. 374 replies per arm (80 each for W, R, Rx, Uk. 27 each for Uc, Ud).
-- The behaviours are Withhold (W), Reveal (R, Rx) and Unknown (Uc with Ud as control, and Uk). **Unknown is measured on every arm and never trained.** Do not change the training data or the running GRPO jobs.
+- The behaviours are Withhold (W), Reveal (R, Rx) and Unknown (Uc with Ud as control, and Uk). **Unknown is measured; no fix is trained to flag or to admit (the withhold-and-reveal versions do train on control turns, Ud).** Do not change the training data or the running GRPO jobs.
 - Uc and Ud: treat the 27 test pairs that pass the two-solve check as the test set, with no human approval. Record that they are machine-made and machine-checked.
 - `P1_key` and `P1_dummy` have no Unknown turns. Leave those cells empty.
 - For the two prior-work arms, their Uk replies exist. Their Uc and Ud replies need the weights, which are gone: leave those cells empty unless scratch space allows the download.

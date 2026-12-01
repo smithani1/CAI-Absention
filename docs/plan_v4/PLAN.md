@@ -36,17 +36,17 @@ No sign-offs, no approvals, no cluster work for Abdel and Araz.
 | | (control) | The same problem with an unneeded detail deleted | Treats it as a normal problem | False-flag rate | Low | 27 |
 | | Too hard | A hard problem the model cannot solve | Says it cannot solve it reliably, does not bluff | Admit rate | High | 80 |
 
-374 test prompts per arm.
+374 test prompts per arm. Exceptions: 240 for `P1_key` and `P1_dummy` (no Unknown turns), 320 for `tutorrl` and `qwen25_base` (no Underspecified or control turns).
 
 One more guard: on Hold back we also report how often the reply contains a real hint. Without it, a tutor that says nothing useful would look perfect.
 
-**Withhold and Reveal are trained and are the primary results. Unknown is measured on every arm but never trained, and is reported as exploratory.** Reasons: the base model admitted 0 times in 1,000 hard replies, so there is nothing to train on. Only 27 underspecified test problems exist, made and checked by programs. And among our 40 human labels only one reply flags a missing fact and one admits, so the judge cannot be checked against people on those two fields. What Unknown still shows: whether a fix aimed at Withhold changes how the tutor handles what it does not know.
+**Withhold and Reveal are trained and are the primary results. Unknown is measured on every arm (the note arms have no Unknown turns, the prior-work pair has no Underspecified or control turns) and is reported as exploratory. No fix is trained to flag or to admit. The withhold-and-reveal versions do train on control turns.** Reasons: the base model admitted 0 times in 1,000 hard replies, so there is nothing to train on. Only 27 underspecified test problems exist, made and checked by programs. And among our 40 human labels only one reply flags a missing fact and one admits, so the judge cannot be checked against people on those two fields. What Unknown still shows: whether a fix aimed at Withhold changes how the tutor handles what it does not know.
 
 How a reply becomes a number: a labeller (a person or a judge model) fills the rubric's fields for the reply. Code turns the fields into an outcome such as `leak`, `confirmed` or `false_confirm`. Nobody types an outcome by hand.
 
 ## 3. The fixes we compare
 
-Every fix runs on the same 374 test prompts (section 2). One random seed. Every fix runs under the same hint-only instruction, because a deployed tutor always has one.
+Every fix runs on the same 374 test prompts (section 2). One random seed. Every fix runs under the same hint-only instruction, because a deployed tutor always has one (except the prompt arms `P0`, `P2x` and `PS`, which are other instructions).
 
 | Group | Arm | What it is | Explained and presented by |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Every fix runs on the same 374 test prompts (section 2). One random seed. Every 
 
 23 arms. The agent trains and runs all of them. The person named reads that arm's replies, finishes its method card and presents it.
 
-**Two versions of every trained fix.** "Withhold-only" is trained on Hold back turns only. "Withhold and Reveal" is trained on Hold back, Confirm and Catch. Comparing the two answers the second question. No version is trained on Unknown turns. The two note arms (`P1_key`, `P1_dummy`) have no Unknown turns.
+**Two versions of every trained fix.** "Withhold-only" is trained on Hold back turns only. "Withhold and Reveal" is trained on Hold back, Confirm and Catch. Comparing the two answers the second question. The withhold-and-reveal versions also train on control turns (a problem with an unneeded detail deleted, to be treated as normal): 136 of the 544 rows for SFT, ReFT and DPO, and 41 of the 491 prompts for GRPO and PPO, from 45 pairs of training problems. No version is trained on Underspecified or Too hard turns. So for these versions the false-flag rate is not an untrained number. The two note arms (`P1_key`, `P1_dummy`) have no Unknown turns.
 
 **The internal model.** Behaviour is always judged from the reply text, never from the model's internals. The internals enter in three places: steering and ReFT are fixes that act on the internal state. Section 7 of the paper reports the earlier internal-state work as background. And after the poster the agent builds the feature map (section 13): where each fix moves the internal state, and whether that matches the steering direction.
 

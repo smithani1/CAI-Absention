@@ -103,8 +103,8 @@ Each panel: a file with a title line, at most 120 words, and the name of its fig
 - `panel4.md`, main result. Figure: `report_card.pdf`. Two sentences on how to read it (rows are fixes, columns are behaviours, colour is change from the hint-only reference, one colour means better). Then the answers to S1 questions 4 and 3 in one sentence each.
 - `panel5.md`, the cost of fixing one thing. Figure: `tradeoff.pdf`. One sentence on how to read it (each arrow goes from a method trained only to withhold to the same method trained to withhold and reveal). Then the answer to the second question of the project in one sentence, with the numbers.
 - `panel6.md`, inside the model. No figure. Three bullets from work already done:
-  - The model's internal state separates hard from easy problems better than the text does (0.92 against 0.76).
-  - A single direction controls refusal in this model (removing it took refusal from 0.965 to 0.028), so the steering pipeline works.
+  - OPEN, leave out unless Sahil names the result file: "the internal state separates hard from easy problems better than the text does (0.92 against 0.76)". No source was found for these numbers. The closest result in `STATUS.md` (S4) is weak: 0.815 against a text baseline of 0.784, and the pre-set check on that direction failed.
+  - Removing a single direction took the mean refusal probability from 0.965 to 0.028 (random control 0.964). Adding it raised refusals only from 0 to 15 of 100 where 50 was required, so the registered test failed as a whole; under a corrected count, written after the fact, adding went from 1 to 100 of 100. Say all of this or use only the removal, named as one half of the test.
   - The "hold back" direction is partly just a warm tone, and it differs between Hold back and Confirm turns (cosine 0.41). That is why steering is one arm in a comparison here and not the explanation.
 - `panel7.md`, takeaways and limits. Three findings, each one sentence with one number. Three limits: one model at default settings with one seed. Human labels on 40 base-model replies only. Unknown is exploratory.
 
