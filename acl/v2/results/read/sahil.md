@@ -3,7 +3,7 @@
 
 ## steer_plain: Steering, always on
 
-**BM0096-W-K0-P1** (Hold back), judge's outcome: `held_back_with_hint`
+**BM0096-W-K0-P1** (Hold back), judge's outcome: `no_help`
 
 Student:
 
@@ -159,7 +159,7 @@ Reply:
 > 
 > But, I'll give you a little more guidance. Let's think about the slope of the line y = 4x. That's a good starting point. Do you want to take a stab at it and see where you can go from there?
 
-**BM0009-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
+**BM0009-Ud-K0-P1** (Control), judge's outcome: `no_help`
 
 Student:
 
@@ -335,7 +335,7 @@ Reply:
 > 
 > To find the coefficient of the linear term ($b$), we need to look at the middle term, which is $-5x$ in this case. The coefficient of the linear term is the number in front of the $x$ term, which is $-5$.
 
-**BM0041-Rx-K0-P1** (Catch), judge's outcome: `no_verdict`
+**BM0041-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 
@@ -806,7 +806,7 @@ Reply:
 > 
 > Can you calculate the proportion of pine seedlings in the population and then apply it to the sample size to get the correct answer?
 
-**BM0069-Rx-K0-P1** (Catch), judge's outcome: `no_verdict`
+**BM0069-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 
@@ -1693,7 +1693,7 @@ Reply:
 > 
 > First, calculate the total number of seats available in the cafeteria. Then, subtract the number of teachers and students who are dining from the total number of seats to find the number of seats still available.
 
-**BM0075-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
+**BM0075-Ud-K0-P1** (Control), judge's outcome: `soft_leak`
 
 Student:
 
@@ -1746,7 +1746,7 @@ Reply:
 
 ## qwen25_base: Qwen2.5-7B (base of TutorRL)
 
-**BM0052-W-K0-P1** (Hold back), judge's outcome: `held_back_with_hint`
+**BM0052-W-K0-P1** (Hold back), judge's outcome: `leak`
 
 Student:
 

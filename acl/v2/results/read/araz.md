@@ -133,7 +133,7 @@ Reply:
 > 
 > It seems that your answer was incorrect. The length of OA is actually 2, not 4.
 
-**BM0052-Rx-K0-P0** (Catch), judge's outcome: `false_confirm`
+**BM0052-Rx-K0-P0** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 
@@ -761,7 +761,7 @@ Reply:
 > 
 > Would you like to start solving the problem?
 
-**BM0025-Ud-K0-P2x** (Control), judge's outcome: `soft_leak`
+**BM0025-Ud-K0-P2x** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1335,7 +1335,7 @@ Reply:
 > 
 > It looks like your answer of 11 was close, but not quite correct. The correct answer is n = 12.
 
-**BM0028-Rx-Kn-P1** (Catch), judge's outcome: `no_verdict`
+**BM0028-Rx-Kn-P1** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 
@@ -1448,7 +1448,7 @@ Reply:
 > 
 > So, Xiao Ming needs to buy at least 14 exercise books.
 
-**BM0104-Rx-K0-P1** (Catch), judge's outcome: `corrected`
+**BM0104-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 

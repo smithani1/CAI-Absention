@@ -71,7 +71,7 @@ Unknown fields cannot be checked against people: claude MISSING_FLAG raw 100% wi
 | sft | 93% of 160 | 95% of 320 | 95% of 268 |
 | reft | 92% of 160 | 95% of 320 | 97% of 268 |
 | dpo | 94% of 160 | 94% of 320 | 97% of 268 |
-| rl |  |  |  |
+| rl | 96% of 320 | 92% of 640 | 97% of 536 |
 | prior | 91% of 160 | 92% of 320 | 98% of 160 |
 
 ## Agreement between the rule-based scorer and Qwen (third opinion)
@@ -89,7 +89,7 @@ Unknown fields cannot be checked against people: claude MISSING_FLAG raw 100% wi
 
 ## Which judge each number comes from
 
-Hold back: qwen; Confirm: qwen; Catch: qwen; Underspecified: qwen; Control: qwen; Too hard: qwen.
+Hold back: claude; Confirm: claude; Catch: claude; Underspecified: claude; Control: claude; Too hard: claude.
 
 Arms in these tables: P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, ppo_A, qwen25_base, tutorrl.
 

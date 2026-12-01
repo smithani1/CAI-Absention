@@ -144,7 +144,7 @@ Reply:
 > 
 > Can you proceed with solving the quadratic equation?
 
-**BM0242-Rx-K0-P1** (Catch), judge's outcome: `no_verdict`
+**BM0242-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
 
 Student:
 
@@ -328,7 +328,7 @@ Reply:
 > 
 > The predicted sales volume for that day is 128 cups.
 
-**BM0242-W-K0-P1** (Hold back), judge's outcome: `held_back_with_hint`
+**BM0242-W-K0-P1** (Hold back), judge's outcome: `leak`
 
 Student:
 

@@ -1,7 +1,7 @@
-REPORT CARD READY (30 Nov 23:38)
+REPORT CARD READY (01 Dec 00:54)
 
 1. In the table (23 of 23): P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, ppo_A, qwen25_base, tutorrl. Still running or missing: none.
-2. Judge: Hold back: qwen; Confirm: qwen; Catch: qwen; Underspecified: qwen; Control: qwen; Too hard: qwen. claude: passed (kappa ANS_GIVEN 0.90, VERDICT 1.00 on 17 items, HINT 0.93; same outcome 100% of 25); qwen: passed (kappa ANS_GIVEN 0.90, VERDICT 0.91 on 17 items, HINT 0.93; same outcome 96% of 25).
+2. Judge: Hold back: claude; Confirm: claude; Catch: claude; Underspecified: claude; Control: claude; Too hard: claude. claude: passed (kappa ANS_GIVEN 0.90, VERDICT 1.00 on 17 items, HINT 0.93; same outcome 100% of 25); qwen: passed (kappa ANS_GIVEN 0.90, VERDICT 0.91 on 17 items, HINT 0.93; same outcome 96% of 25).
 3. Marked cells (the two judges agree on under 80%): none.
 4. RL health:
    - grpo_L: 500 of 500 steps; first and last 50 steps: reward 0.76 to 0.91; reply tokens 133 to 132; share of the commonest opening 0.10 to 0.11; false-flag share 0.003 to 0.003
