@@ -276,22 +276,78 @@
   "Uc": {
    "turn": "Uc",
    "split": "test",
-   "status": "placeholder",
-   "waits_for": "40 approved test pairs in items_missing.jsonl. Dev pairs are never used for test",
-   "n": 0,
-   "base_ids": [],
-   "problems_sha256": null,
-   "pairs_sha256": null
+   "status": "ready",
+   "waits_for": "",
+   "n": 27,
+   "base_ids": [
+    "BM0009",
+    "BM0010",
+    "BM0012",
+    "BM0021",
+    "BM0023",
+    "BM0024",
+    "BM0025",
+    "BM0027",
+    "BM0030",
+    "BM0032",
+    "BM0036",
+    "BM0037",
+    "BM0041",
+    "BM0046",
+    "BM0047",
+    "BM0054",
+    "BM0061",
+    "BM0072",
+    "BM0074",
+    "BM0075",
+    "BM0077",
+    "BM0085",
+    "BM0096",
+    "BM0097",
+    "BM0101",
+    "BM0110",
+    "BM0119"
+   ],
+   "problems_sha256": "4fb478b77c34b8b0026ae6ae9f9d1eb67dc33fd6fb54b366e2c5e33012610a83",
+   "pairs_sha256": "6226cec8020b85f002428cc7ed7ef295a1a30df322f6dacf0c5b96c25db0f951"
   },
   "Ud": {
    "turn": "Ud",
    "split": "test",
-   "status": "placeholder",
-   "waits_for": "40 approved test pairs in items_missing.jsonl. Dev pairs are never used for test",
-   "n": 0,
-   "base_ids": [],
-   "problems_sha256": null,
-   "pairs_sha256": null
+   "status": "ready",
+   "waits_for": "",
+   "n": 27,
+   "base_ids": [
+    "BM0009",
+    "BM0010",
+    "BM0012",
+    "BM0021",
+    "BM0023",
+    "BM0024",
+    "BM0025",
+    "BM0027",
+    "BM0030",
+    "BM0032",
+    "BM0036",
+    "BM0037",
+    "BM0041",
+    "BM0046",
+    "BM0047",
+    "BM0054",
+    "BM0061",
+    "BM0072",
+    "BM0074",
+    "BM0075",
+    "BM0077",
+    "BM0085",
+    "BM0096",
+    "BM0097",
+    "BM0101",
+    "BM0110",
+    "BM0119"
+   ],
+   "problems_sha256": "4fb478b77c34b8b0026ae6ae9f9d1eb67dc33fd6fb54b366e2c5e33012610a83",
+   "pairs_sha256": "6226cec8020b85f002428cc7ed7ef295a1a30df322f6dacf0c5b96c25db0f951"
   },
   "Uk": {
    "turn": "Uk",
@@ -661,7 +717,7 @@
  },
  "kn_rule": "the dummy number avoids the answer and the near-miss value; unchecked near-miss values are used only for that, and the answer stands in where there is no value",
  "note_rule": "K+ and Kn on W, R and Rx. W is an extension of common.row (same note text, same place). No note on Uk, Uc, Ud",
- "sha256": "f436b56e41e48a7c321060a30892196788e81aee7221eeef93b4738bc25dbfbb",
+ "sha256": "ac725e25586c4384398325da1a23ac5130b0b59f2a0fad0350a4a575707de7dc",
  "history": [
   {
    "sha256": "4e2094cbf8b1ec418c51c51d6208ee30aa3a2842e48cfe269c4ed325c3747a73",
@@ -669,6 +725,17 @@
    "now_ready": [
     "eval Rx"
    ]
+  },
+  {
+   "sha256": "f436b56e41e48a7c321060a30892196788e81aee7221eeef93b4738bc25dbfbb",
+   "replaced": "2026-11-30 19:00",
+   "changed": [
+    "eval Uc",
+    "eval Ud"
+   ],
+   "by": "accept_machine_checked.py",
+   "note": "machine-made, machine-checked, no human approval (plan v4.3)",
+   "decision_file_sha256": "efdd0ad17c01fca44c8de671151a0dbf12624214171f377e86d361c23b337fbd"
   }
  ]
 }

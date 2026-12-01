@@ -4,7 +4,7 @@ Everything for the current plan lives here. Older work (`acl/probe`, `acl/gen`, 
 
 ## Start here
 
-**Since 30 Nov 2026 read only `docs/plan_v3/START_<your name>.md`. The table below is the older plan.**
+**Since 30 Nov 2026 read only `docs/plan_v4/PLAN.md and docs/plan_v4/<YOUR NAME>.md`. The table below is the older plan.**
 
 | You are | Read first | Your first task |
 | --- | --- | --- |
