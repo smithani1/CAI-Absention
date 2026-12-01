@@ -55,11 +55,12 @@ def one(r, L):
     return {"outcome": o, "success": ok, "false_flag": ff, "false_cannot": fc, "hint": L["HINT"] == "yes"}
 
 
-def judged(path, rows):
-    """{reply id: scored row} for the replies the judge has a label for. Parse failures are left out."""
-    if not path.exists():
+def judged(folder, judge, arm, rows):
+    """{reply id: scored row} for the replies the judge has a label for. Parse failures are left out. Claude judges an arm in parts (core: W R Rx, unknown, sample)."""
+    fs = [f for part in ("", "_core", "_unknown", "_sample") if (f := folder / f"judge_{judge}_{safe(arm)}{part}_r1.jsonl").exists()]
+    if not fs:
         return None
-    lab = {x["sheet_id"]: x["labels"] for x in jl(path) if x["status"] == "ok"}; out = {}
+    lab = {x["sheet_id"]: x["labels"] for f in fs for x in jl(f) if x["status"] == "ok"}; out = {}
     for r in rows:
         if not r["format_ok"]:
             out[rid(r)] = one(r, None)
@@ -145,7 +146,7 @@ def main(argv=None):
     S, OUT = a.s, a.out; P = OUT / "poster"; P.mkdir(parents=True, exist_ok=True)
     arms = [x for x in rd(HERE / "arms_v4.csv")]; info = {x["arm"]: x for x in arms}
     replies = {x["arm"]: jl(f) for x in arms if (f := S / f"v4/replies/{x['arm']}_s11.jsonl").exists()}
-    score = {j: {m: s for m in replies if (s := judged(S / f"v4/judges/judge_{j}_{safe(m)}_r1.jsonl", replies[m])) is not None} for j in JUDGES}
+    score = {j: {m: s for m in replies if (s := judged(S / "v4/judges", j, m, replies[m])) is not None} for j in JUDGES}
     import auto_fields
     score["rule"] = {m: {rid(r): one(r, auto_fields.fill(r) if r["format_ok"] else None) for r in rows} for m, rows in replies.items()}
     ready = [m for m in replies if m in score["qwen"] or m in score["claude"]]
