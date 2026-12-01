@@ -47,7 +47,7 @@ It is then asked once more with the identical request, and if that fails the row
 ## Commands
 
 ```
-# Claude. Needs `anthropic` 1.4+ (the tutoreval env has it). The key: ANTHROPIC_API_KEY, else ~/.anthropic_key
+# Claude. Needs `anthropic` 1.4+ (the tutoreval env has it). The key: ANTHROPIC_API_KEY
 PY=/home/hice1/smithani6/scratch/tutoreval/env/bin/python
 $PY acl/v2/judges/run_judge.py --provider claude --input acl/v2/labels/shared40/sheet_sahil.csv --set shared40 --run 1 --dry-run
 $PY acl/v2/judges/run_judge.py --project 4480

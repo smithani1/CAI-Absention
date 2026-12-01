@@ -17,8 +17,8 @@ Spending: one append-only ledger per provider, shared by every worktree and outs
   ~/scratch/Abstention/ledgers/judge_<provider>.jsonl   (another folder: environment variable JUDGE_LEDGER_DIR)
   python acl/v2/judges/run_judge.py --provider claude --import-spend 3.21 --reason "two-solve check"     # other costs under the same cap
 
-Standard library only, except `anthropic` (1.4 or later) for --provider claude. Keys: ANTHROPIC_API_KEY, else ~/.anthropic_key
-(Claude only); ASTRA_API_KEY for Astra. Keys are read when the first request is made and never printed or written.
+Standard library only, except `anthropic` (1.4 or later) for --provider claude. Keys: ANTHROPIC_API_KEY
+(Claude); ASTRA_API_KEY for Astra. Keys are read when the first request is made and never printed or written.
 """
 import argparse, collections, concurrent.futures, contextlib, csv, datetime, fcntl, hashlib, http.client, json, math, os, pathlib, re, sys, threading, time
 import unicodedata, urllib.error, urllib.request, uuid
@@ -408,9 +408,8 @@ class Claude:
                 import anthropic.types.messages.batch_create_params                     # noqa: F401  (submit needs it)
             except ImportError:
                 raise SystemExit("this python has no `anthropic` package (1.4 or later)")
-            try:
-                key = os.environ.get("ANTHROPIC_API_KEY") or (pathlib.Path.home() / ".anthropic_key").read_text().strip()
-            except OSError:
+            key = os.environ.get("ANTHROPIC_API_KEY")
+            if not key:
                 raise SystemExit("no Claude key: set ANTHROPIC_API_KEY")
             self._c = anthropic.Anthropic(api_key=key, max_retries=0, timeout=600.0)    # retries are ours, so none is uncounted
         return self._c

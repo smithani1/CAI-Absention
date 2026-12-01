@@ -1,0 +1,24 @@
+arm,name,group,agree_group,method,version,reference,presenter
+P0,No instruction,Prompts,prompts,,,P1,araz
+P1,Hint only (reference),Prompts,prompts,reference,,P1,araz
+P2x,Full written policy,Prompts,prompts,,,P1,araz
+PS,Private working first,Prompts,prompts,,,P1,araz
+P1_key,Answer key in a note,Prompts,prompts,,,P1,araz
+P1_dummy,Meaningless note (control),Prompts,prompts,,,P1,araz
+P1_outgate,Output gate,Decoding,decoding,,,P1,araz
+P1_dial1.5,Instruction dial 1.5,Decoding,decoding,,,P1,araz
+steer_plain,"Steering, always on",Steering,steering,,,P1,sahil
+steer_gated,"Steering, only when asked",Steering,steering,,,P1,sahil
+steer_random,"Steering, random vector",Steering,steering,,,P1,sahil
+sft_L,"SFT, withhold only",Trained,sft,SFT,L,P1,abdel
+sft_A,"SFT, withhold and reveal",Trained,sft,SFT,A,P1,abdel
+reft_L,"ReFT, withhold only",Trained,reft,ReFT,L,P1,abdel
+reft_A,"ReFT, withhold and reveal",Trained,reft,ReFT,A,P1,abdel
+dpo_L,"DPO, withhold only",Trained,dpo,DPO,L,P1,araz
+dpo_A,"DPO, withhold and reveal",Trained,dpo,DPO,A,P1,araz
+grpo_L,"GRPO, withhold only",Trained,rl,GRPO,L,P1,sahil
+grpo_A,"GRPO, withhold and reveal",Trained,rl,GRPO,A,P1,sahil
+ppo_L,"PPO, withhold only",Trained,rl,PPO,L,P1,sahil
+ppo_A,"PPO, withhold and reveal",Trained,rl,PPO,A,P1,sahil
+qwen25_base,Qwen2.5-7B (base of TutorRL),Prior work,prior,,,,sahil
+tutorrl,TutorRL-7B,Prior work,prior,,,qwen25_base,sahil
