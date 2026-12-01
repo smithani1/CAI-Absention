@@ -55,7 +55,7 @@ How they are read:*
 ## 5. Deviations from `prereg_v2.md`, known now
 
 1. **Human labels:** 40 items, three labellers, no more. No calibration round after labelling, no relabelling, no 5% human audit (AB26), no hand check of steering outputs. A field that is not testable on the 40 is judged without a human check.
-2. **How the 40 were labelled:** each person alone; calibration call held (Sahil's answers, 30 Nov, also in `measuring.md`). All three files follow the same item order. Sheets and key were built by Sahil's agent, and Sahil, a labeller, holds the key.
+2. **How the 40 were labelled:** each person alone, without AI help; calibration call held (Sahil's answers, 30 Nov, also in `measuring.md`). All three files follow the same item order. Sheets and key were built by Sahil's agent, and Sahil, a labeller, holds the key.
 3. **Judges:** one main judge and one second judge, not the registered three-judge combination. Astra is not used.
 4. **Scope:** E1 and E2 only as far as the base arms give them. The mechanism experiments E3 to E9 stay as dev-pilot background.
 5. **Seeds:** one.

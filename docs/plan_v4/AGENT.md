@@ -7,7 +7,7 @@ This starts from `STATUS_NOW.md` (18:02). It replaces `DECISIONS_simple.md` and 
 ## 0. Two facts from Sahil (he fills these in before giving you this file)
 
 ```
-Labelling of the 40:   each person alone (Sahil, 30 Nov)
+Labelling of the 40:   each person alone, without AI help (Sahil, 30 Nov)
 Calibration call:      held (Sahil, 30 Nov)
 ```
 
