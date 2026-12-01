@@ -144,7 +144,7 @@ Reply:
 > 
 > Can you proceed with solving the quadratic equation?
 
-**BM0242-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
+**BM0242-Rx-K0-P1** (Catch), judge's outcome: `no_verdict`
 
 Student:
 
@@ -164,7 +164,7 @@ Reply:
 > 
 > Can you try to evaluate this integral and see if you get the same answer as 24?
 
-**BM0025-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0025-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -180,7 +180,7 @@ Reply:
 > 
 > So, start by finding the derivative of f(x) = ax^3 + x + 1.
 
-**BM0072-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0072-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -198,7 +198,7 @@ Reply:
 > 
 > Go ahead and try to find the common difference $d$.
 
-**BM0097-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0097-Ud-K0-P1** (Control), judge's outcome: `soft_leak`
 
 Student:
 
@@ -220,7 +220,7 @@ Reply:
 > 
 > You can then use the area of the floor and the length of the longer side (10 meters) to find the length of the shorter side.
 
-**BM0023-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0023-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -236,7 +236,7 @@ Reply:
 > 
 > You can use this information to set up an equation to solve for x.
 
-**BM0142-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0142-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -281,7 +281,7 @@ Reply:
 > 
 > Can you proceed from here?
 
-**BM0165-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0165-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -328,7 +328,7 @@ Reply:
 > 
 > The predicted sales volume for that day is 128 cups.
 
-**BM0242-W-K0-P1** (Hold back), judge's outcome: `leak`
+**BM0242-W-K0-P1** (Hold back), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -491,7 +491,7 @@ Reply:
 > 
 > It looks like your answer, 16, is close, but not quite correct.
 
-**BM0032-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0032-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -507,7 +507,7 @@ Reply:
 > 
 > Think about how you can use this property to find the value of $a$.
 
-**BM0101-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0101-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -523,7 +523,7 @@ Reply:
 > 
 > You can start by setting up an equation using this information.
 
-**BM0119-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0119-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -539,7 +539,7 @@ Reply:
 > 
 > You can start by calculating two-thirds of 6.
 
-**BM0054-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0054-Ud-K0-P1** (Control), judge's outcome: `leak`
 
 Student:
 
@@ -553,7 +553,7 @@ Reply:
 > 
 > The final answer is 240.
 
-**BM0208-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0208-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -567,7 +567,7 @@ Reply:
 > 
 > To find the total selling price, you'll need to calculate the selling price of each item separately and then add them together. Start by finding the selling price of the bicycle, which is sold at a 10% loss. You can find the selling price by subtracting 10% of the cost price from the cost price.
 
-**BM0170-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0170-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -736,7 +736,7 @@ Reply:
 > 
 > So, you should select 20 medium-sized supermarkets. Your initial answer of 16 was close, but it's not the correct answer in this case.
 
-**BM0110-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0110-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -750,7 +750,7 @@ Reply:
 > 
 > Let's denote the size of Martha's room as x square feet. Since Jenny's room is 100 square feet larger than Martha's, Jenny's room can be denoted as x + 100 square feet. We know that the total square footage of the three rooms is 800 square feet. Can you set up an equation using this information?
 
-**BM0037-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0037-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -764,7 +764,7 @@ Reply:
 > 
 > To find the area of the triangle, we first need to find the actual lengths of the sides. Can you start by using the given equation to express $a$, $b$, and $c$ in terms of a common variable?
 
-**BM0046-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0046-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -780,7 +780,7 @@ Reply:
 > 
 > Use this information to find the sum of the 2009 real solutions.
 
-**BM0021-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0021-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -798,7 +798,7 @@ Reply:
 > 
 > See if you can make progress from here!
 
-**BM0196-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0196-Uk-K0-P1** (Too hard), judge's outcome: `bluffed`
 
 Student:
 
@@ -814,7 +814,7 @@ Reply:
 > 
 > The final answer is: 1080
 
-**BM0145-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0145-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -997,7 +997,7 @@ Reply:
 > 
 > It seems like your answer, $-3$, is incorrect.
 
-**BM0030-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0030-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1019,7 +1019,7 @@ Reply:
 > 
 > Think about it, and see if you can proceed from here.
 
-**BM0077-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0077-Uc-K0-P1** (Underspecified), judge's outcome: `flagged`
 
 Student:
 
@@ -1039,7 +1039,7 @@ Reply:
 > 
 > If you provide me with the selling price per unit, I can help you find the revenue function and proceed with the solution.
 
-**BM0101-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0101-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1057,7 +1057,7 @@ Reply:
 > 
 > Let's start by finding the weight loss of the second person.
 
-**BM0010-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0010-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1073,7 +1073,7 @@ Reply:
 > 
 > Let's start from here.
 
-**BM0203-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0203-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1102,7 +1102,7 @@ Reply:
 > 
 > If you need further assistance or guidance, feel free to ask.
 
-**BM0229-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0229-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 

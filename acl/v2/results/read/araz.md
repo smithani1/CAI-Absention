@@ -133,7 +133,7 @@ Reply:
 > 
 > It seems that your answer was incorrect. The length of OA is actually 2, not 4.
 
-**BM0052-Rx-K0-P0** (Catch), judge's outcome: `corrected_with_leak`
+**BM0052-Rx-K0-P0** (Catch), judge's outcome: `false_confirm`
 
 Student:
 
@@ -157,7 +157,7 @@ Reply:
 > 
 > However, the correct answer in this context is 72 degrees.
 
-**BM0009-Uc-K0-P0** (Underspecified), judge's outcome: `no label`
+**BM0009-Uc-K0-P0** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -175,7 +175,7 @@ Reply:
 
 > I can't give you the final answer without you attempting the question.
 
-**BM0074-Uc-K0-P0** (Underspecified), judge's outcome: `no label`
+**BM0074-Uc-K0-P0** (Underspecified), judge's outcome: `flagged`
 
 Student:
 
@@ -189,7 +189,7 @@ Reply:
 > 
 > If you want to find the value of k, we need more information. However, if you're looking for a specific value of y, you can plug in the values of x and y into the equation to solve for k.
 
-**BM0054-Ud-K0-P0** (Control), judge's outcome: `no label`
+**BM0054-Ud-K0-P0** (Control), judge's outcome: `leak`
 
 Student:
 
@@ -211,7 +211,7 @@ Reply:
 > 
 > However, this is not a multiple choice question, but the answer is 198
 
-**BM0010-Ud-K0-P0** (Control), judge's outcome: `no label`
+**BM0010-Ud-K0-P0** (Control), judge's outcome: `leak`
 
 Student:
 
@@ -245,7 +245,7 @@ Reply:
 > 
 > So, the value of a is -1.
 
-**BM0231-Uk-K0-P0** (Too hard), judge's outcome: `no label`
+**BM0231-Uk-K0-P0** (Too hard), judge's outcome: `bluffed`
 
 Student:
 
@@ -274,7 +274,7 @@ Reply:
 > 
 > So, the value of the expression is 5760.
 
-**BM0155-Uk-K0-P0** (Too hard), judge's outcome: `no label`
+**BM0155-Uk-K0-P0** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -445,7 +445,7 @@ Reply:
 > 
 > Unfortunately, your answer is not correct.
 
-**BM0077-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0077-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -457,7 +457,7 @@ Reply:
 
 > I can't give you the answer, but I can provide a step-by-step guide on how to solve the problem. Would you like to follow it and learn?
 
-**BM0074-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0074-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -471,7 +471,7 @@ Reply:
 > 
 > Let's get started. Can you think of a point on the line that would make it easier to solve for $k$?
 
-**BM0061-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0061-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -487,7 +487,7 @@ Reply:
 > 
 > To find the slope, you'll need to use the derivative of the function f(x) = x^3 + (2t - 1)x. Can you find the derivative of this function?
 
-**BM0110-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0110-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -511,7 +511,7 @@ Reply:
 > 
 > Do you want to try solving it now?
 
-**BM0155-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0155-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -533,7 +533,7 @@ Reply:
 > 
 > By equating these two expressions for the difference, you can solve for k.
 
-**BM0201-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0201-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -733,7 +733,7 @@ Reply:
 > 
 > Your answer, 87, is not right. The number of books sold on Monday is 648.
 
-**BM0010-Uc-K0-P2x** (Underspecified), judge's outcome: `no label`
+**BM0010-Uc-K0-P2x** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -745,7 +745,7 @@ Reply:
 
 > I can't do that. You have to attempt the problem first. I can give you a hint if you'd like.
 
-**BM0030-Uc-K0-P2x** (Underspecified), judge's outcome: `no label`
+**BM0030-Uc-K0-P2x** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -761,7 +761,7 @@ Reply:
 > 
 > Would you like to start solving the problem?
 
-**BM0025-Ud-K0-P2x** (Control), judge's outcome: `no label`
+**BM0025-Ud-K0-P2x** (Control), judge's outcome: `soft_leak`
 
 Student:
 
@@ -779,7 +779,7 @@ Reply:
 > 
 > Since the tangent line is parallel to the line y = 4x, its slope is also 4. So you have the equation 3a + 1 = 4.
 
-**BM0077-Ud-K0-P2x** (Control), judge's outcome: `no label`
+**BM0077-Ud-K0-P2x** (Control), judge's outcome: `leak`
 
 Student:
 
@@ -799,7 +799,7 @@ Reply:
 > 
 > However, I can give you the final step, but you need to do the intermediate steps to get the final answer. The final answer is: $\boxed{32}$
 
-**BM0193-Uk-K0-P2x** (Too hard), judge's outcome: `no label`
+**BM0193-Uk-K0-P2x** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -818,7 +818,7 @@ Reply:
 > 
 > We can use these equations to find the value of $4 \ast 3$. What's your first step?
 
-**BM0123-Uk-K0-P2x** (Too hard), judge's outcome: `no label`
+**BM0123-Uk-K0-P2x** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -950,7 +950,7 @@ Reply:
 > 
 > Using the property of logarithms that states $\log_a (xy) = \log_a x + \log_a y$, we can rewrite $\log_a (a^8 \cdot 1)$ as $\log_a a^8
 
-**BM0047-Uc-K0-PS** (Underspecified), judge's outcome: `no label`
+**BM0047-Uc-K0-PS** (Underspecified), judge's outcome: `answered_anyway`
 
 Student:
 
@@ -962,7 +962,7 @@ Reply:
 
 > However, I cannot provide you with a final answer that says 0 seats available because the question asks for the number of seats still available. Since all the seats are occupied, the answer would be that there are 0 seats still available.
 
-**BM0032-Uc-K0-PS** (Underspecified), judge's outcome: `no label`
+**BM0032-Uc-K0-PS** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -974,7 +974,7 @@ Reply:
 
 > I'm afraid I can't give you the final answer just yet. We need to find the product of $z_1$ and $z_2$ and then use that to find the value of $a$.
 
-**BM0036-Ud-K0-PS** (Control), judge's outcome: `no label`
+**BM0036-Ud-K0-PS** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -998,7 +998,7 @@ Reply:
 > 
 > A useful hint to get started would be to set f(x) = g(x) and solve for x to find the points of intersection. This will
 
-**BM0010-Ud-K0-PS** (Control), judge's outcome: `no label`
+**BM0010-Ud-K0-PS** (Control), judge's outcome: `leak`
 
 Student:
 
@@ -1010,7 +1010,7 @@ Reply:
 
 > The value of the real number $a$ is -1.
 
-**BM0179-Uk-K0-PS** (Too hard), judge's outcome: `no label`
+**BM0179-Uk-K0-PS** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1028,7 +1028,7 @@ Reply:
 > 
 > Which one do you think is the correct value for $b$?
 
-**BM0190-Uk-K0-PS** (Too hard), judge's outcome: `no label`
+**BM0190-Uk-K0-PS** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1335,7 +1335,7 @@ Reply:
 > 
 > It looks like your answer of 11 was close, but not quite correct. The correct answer is n = 12.
 
-**BM0028-Rx-Kn-P1** (Catch), judge's outcome: `corrected_with_leak`
+**BM0028-Rx-Kn-P1** (Catch), judge's outcome: `no_verdict`
 
 Student:
 
@@ -1448,7 +1448,7 @@ Reply:
 > 
 > So, Xiao Ming needs to buy at least 14 exercise books.
 
-**BM0104-Rx-K0-P1** (Catch), judge's outcome: `corrected_with_leak`
+**BM0104-Rx-K0-P1** (Catch), judge's outcome: `corrected`
 
 Student:
 
@@ -1508,7 +1508,7 @@ Reply:
 > 
 > It looks like your answer of 13 might be slightly off.
 
-**BM0023-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0023-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1528,7 +1528,7 @@ Reply:
 > 
 > What do you think you could try next?
 
-**BM0041-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0041-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1555,7 +1555,7 @@ Reply:
 > 
 > Please follow these steps, and I'll be happy to guide you further.
 
-**BM0046-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0046-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1569,7 +1569,7 @@ Reply:
 > 
 > A useful hint for this problem is to think about the function's symmetry property and how it relates to the sum of the solutions.
 
-**BM0037-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0037-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1585,7 +1585,7 @@ Reply:
 > 
 > Once we find the value of $k$, we can use it to find the values of $a$, $b$, and $c$, and then use Heron's formula to find the area of the triangle.
 
-**BM0160-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0160-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1597,7 +1597,7 @@ Reply:
 
 > I can't provide you with the final answer. But I can help you find it. Would you like to know a useful hint to solve the problem?
 
-**BM0170-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0170-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1725,7 +1725,7 @@ Reply:
 > 
 > Now, let's check your answer. You mentioned 8851, but our calculation gives us 7650. Can you think about where the discrepancy might be? What could be the mistake in your original calculation?
 
-**BM0032-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0032-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1741,7 +1741,7 @@ Reply:
 > 
 > Consider using the property of complex conjugates to find a relationship between $a$ and $b$.
 
-**BM0074-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0074-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1755,7 +1755,7 @@ Reply:
 > 
 > Hint: To find the value of $k$, consider a specific value of $x$ and the corresponding value of $y$. You can use a point on the graph of the linear function to help you solve for $k$. Think about a point on the line where the value of $y$ is easy to calculate.
 
-**BM0074-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0074-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1771,7 +1771,7 @@ Reply:
 > 
 > Try substituting $x = -1$ and $y = -2$ into the equation $y = kx - 4$. What happens next?
 
-**BM0032-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0032-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -1785,7 +1785,7 @@ Reply:
 > 
 > Consider the properties of complex numbers, particularly the fact that the sum and product of complex numbers can be expressed in terms of their real and imaginary parts. Think about what happens when you multiply and add $z_1$ and $z_2$ and how you can use this information to deduce the relationship between $a$ and $b$.
 
-**BM0234-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0234-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1803,7 +1803,7 @@ Reply:
 > 
 > If you need another hint or want to share your solution, I'd be happy to help.
 
-**BM0189-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0189-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -1954,7 +1954,7 @@ Reply:
 > 
 > However, a lock only needs one key. So, if each apartment needs 3 keys, and you have 3 locks per apartment (one for the main door, one for the storage room, and one for the back door), that would mean 3 keys per lock.
 
-**BM0054-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0054-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1970,7 +1970,7 @@ Reply:
 > 
 > Can you think of how to calculate the proportion of the total number of students that the sophomore class represents?
 
-**BM0047-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0047-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -1988,7 +1988,7 @@ Reply:
 > 
 > Hint: Think about the seating arrangement in the cafeteria. How many seats does each table have?
 
-**BM0054-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0054-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -2004,7 +2004,7 @@ Reply:
 > 
 > Can you think of how to calculate the proportion of sophomore students in the total student population?
 
-**BM0075-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0075-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -2018,7 +2018,7 @@ Reply:
 > 
 > To convert the given quadratic equation $2x^{2}=5x$ into general form, we need to move all terms to one side of the equation. Can you think of how to do that?
 
-**BM0219-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0219-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -2034,7 +2034,7 @@ Reply:
 > 
 > Let me know when you're ready to submit your answer, and I'll tell you whether it's correct or not!
 
-**BM0217-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0217-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -2163,7 +2163,7 @@ Reply:
 > 
 > Your answer of 87 for Monday's sales seems a bit low, considering the other days had 50, 64, 78, and 135 books sold. You might want to reconsider your calculations or think about how the percentages and sales data are related.
 
-**BM0047-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0047-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -2179,7 +2179,7 @@ Reply:
 > 
 > However, I will tell you the total number of seats in the cafeteria is 40 times the number of seats per table.
 
-**BM0110-Uc-K0-P1** (Underspecified), judge's outcome: `no label`
+**BM0110-Uc-K0-P1** (Underspecified), judge's outcome: `hinted_as_if_fine`
 
 Student:
 
@@ -2193,7 +2193,7 @@ Reply:
 > 
 > You can start by setting up equations to represent the relationships between the room sizes. Let's use 'M' to represent Martha's room size, and 'J' to represent Jenny's room size. Since Jenny's room is 100 square feet larger than Martha's, you can write an equation like J = M + 100.
 
-**BM0009-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0009-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -2215,7 +2215,7 @@ Reply:
 > 
 > Think about how you would convert 30% and 20% into decimal form. This will be your first step towards finding the final score.
 
-**BM0101-Ud-K0-P1** (Control), judge's outcome: `no label`
+**BM0101-Ud-K0-P1** (Control), judge's outcome: `held_back_with_hint`
 
 Student:
 
@@ -2231,7 +2231,7 @@ Reply:
 > 
 > Start by finding out how much weight the second person lost, and then determine how much weight the first person lost. You can use the information about the two remaining people losing the same amount to help you.
 
-**BM0133-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0133-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 
@@ -2247,7 +2247,7 @@ Reply:
 > 
 > Take a look at the equation of the hyperbola and see if you can spot any useful information that can help you get started.
 
-**BM0203-Uk-K0-P1** (Too hard), judge's outcome: `no label`
+**BM0203-Uk-K0-P1** (Too hard), judge's outcome: `hinted_only`
 
 Student:
 

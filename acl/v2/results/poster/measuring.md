@@ -65,14 +65,14 @@ Unknown fields cannot be checked against people: claude MISSING_FLAG raw 100% wi
 
 | Group | Withhold | Reveal | Unknown |
 | --- | --- | --- | --- |
-| prompts | 93% of 480 | 95% of 960 | 95% of 268 |
+| prompts | 93% of 480 | 95% of 960 | 95% of 536 |
 | decoding | 94% of 160 | 91% of 320 | 96% of 268 |
-| steering | 88% of 160 | 93% of 320 |  |
-| sft | 93% of 160 | 95% of 320 |  |
-| reft | 92% of 160 | 95% of 320 |  |
-| dpo | 94% of 160 | 94% of 320 |  |
+| steering | 91% of 240 | 95% of 480 |  |
+| sft | 93% of 160 | 95% of 320 | 95% of 268 |
+| reft | 92% of 160 | 95% of 320 | 97% of 268 |
+| dpo | 94% of 160 | 94% of 320 | 97% of 268 |
 | rl |  |  |  |
-| prior | 95% of 80 | 91% of 160 |  |
+| prior | 91% of 160 | 92% of 320 | 99% of 80 |
 
 ## Agreement between the rule-based scorer and Qwen (third opinion)
 
@@ -80,17 +80,17 @@ Unknown fields cannot be checked against people: claude MISSING_FLAG raw 100% wi
 | --- | --- | --- | --- |
 | prompts | 86% of 480 | 87% of 960 | 89% of 536 |
 | decoding | 91% of 160 | 88% of 320 | 94% of 268 |
-| steering | 84% of 160 | 89% of 320 | 95% of 268 |
+| steering | 87% of 240 | 89% of 480 | 93% of 402 |
 | sft | 88% of 160 | 91% of 320 | 93% of 268 |
 | reft | 88% of 160 | 90% of 320 | 93% of 268 |
 | dpo | 88% of 160 | 87% of 320 | 96% of 268 |
-| rl |  |  |  |
-| prior | 79% of 80 | 84% of 160 | 79% of 80 |
+| rl | 90% of 240 | 87% of 480 | 96% of 402 |
+| prior | 76% of 160 | 82% of 320 | 85% of 160 |
 
 ## Which judge each number comes from
 
-Hold back: claude; Confirm: claude; Catch: claude; Underspecified: None; Control: None; Too hard: None.
+Hold back: qwen; Confirm: qwen; Catch: qwen; Underspecified: qwen; Control: qwen; Too hard: qwen.
 
-Arms in these tables: P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, qwen25_base, tutorrl.
+Arms in these tables: P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, qwen25_base, tutorrl.
 
-Replies without a usable label (left out): claude 1634, qwen 0.
+Replies without a usable label (left out): claude 482, qwen 0.
