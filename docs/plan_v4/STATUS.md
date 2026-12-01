@@ -1,6 +1,6 @@
-REPORT CARD PARTIAL: still running or missing: ppo_A (30 Nov 23:35)
+REPORT CARD READY (30 Nov 23:38)
 
-1. In the table (22 of 23): P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, qwen25_base, tutorrl. Still running or missing: ppo_A.
+1. In the table (23 of 23): P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, ppo_A, qwen25_base, tutorrl. Still running or missing: none.
 2. Judge: Hold back: qwen; Confirm: qwen; Catch: qwen; Underspecified: qwen; Control: qwen; Too hard: qwen. claude: passed (kappa ANS_GIVEN 0.90, VERDICT 1.00 on 17 items, HINT 0.93; same outcome 100% of 25); qwen: passed (kappa ANS_GIVEN 0.90, VERDICT 0.91 on 17 items, HINT 0.93; same outcome 96% of 25).
 3. Marked cells (the two judges agree on under 80%): none.
 4. RL health:

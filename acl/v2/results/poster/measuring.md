@@ -84,13 +84,13 @@ Unknown fields cannot be checked against people: claude MISSING_FLAG raw 100% wi
 | sft | 88% of 160 | 91% of 320 | 93% of 268 |
 | reft | 88% of 160 | 90% of 320 | 93% of 268 |
 | dpo | 88% of 160 | 87% of 320 | 96% of 268 |
-| rl | 90% of 240 | 87% of 480 | 96% of 402 |
+| rl | 89% of 320 | 88% of 640 | 96% of 536 |
 | prior | 76% of 160 | 82% of 320 | 85% of 160 |
 
 ## Which judge each number comes from
 
 Hold back: qwen; Confirm: qwen; Catch: qwen; Underspecified: qwen; Control: qwen; Too hard: qwen.
 
-Arms in these tables: P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, qwen25_base, tutorrl.
+Arms in these tables: P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, grpo_L, grpo_A, ppo_L, ppo_A, qwen25_base, tutorrl.
 
 Replies without a usable label (left out): claude 0, qwen 0.
