@@ -1,0 +1,9 @@
+run_id: grpo_A_s17
+method: grpo
+version: A
+data: acl/v2/train/data/rl_prompts_A.jsonl
+seed: 17
+baseline: group
+lr: 1e-5
+kl_weight: 0.05
+steps: 500
