@@ -23,6 +23,31 @@ def reward_fns():
     return m.reward, m.outcome_class, m.__name__, auto_fields.fill
 
 
+OVERRIDABLE = {"corrected_with_leak": "Rx"}       # outcome -> the one turn on which its table value may be replaced (post hoc run ppo_A_catch1)
+
+
+def with_overrides(reward, overrides):
+    """reward, except that on the turn of OVERRIDABLE the table value of a named outcome is replaced; the false-flag penalty and the truncation cap
+    are applied as in reward.reward. Without overrides the function is reward itself, so earlier runs pay exactly what they paid. reward.py is unchanged."""
+    if not overrides:
+        return reward
+    bad = sorted(set(overrides) - set(OVERRIDABLE))
+    if bad:
+        raise SystemExit(f"reward_overrides: only {sorted(OVERRIDABLE)} can be replaced, not {bad}")
+    import reward as m
+    table = {k: float(v) for k, v in overrides.items()}
+
+    def f(row):
+        if row["turn"] not in OVERRIDABLE.values():
+            return reward(row)
+        L = m.A.fill(row); name, _, false_flag, false_cannot = m.outcome(row["turn"], L)
+        if name not in table or OVERRIDABLE[name] != row["turn"] or m.class_of(row["turn"], L, row) != "partial":
+            return reward(row)                     # a guard that moved the reply out of the table's class keeps the plain reward
+        v = table[name] - m.PENALTY * (false_flag or false_cannot)
+        return min(v, 0.0) if L["TRUNCATED"] == "yes" else v
+    return f
+
+
 def code_hashes():
     """The scorer a run was trained on: its files change while the reward is being fixed."""
     d = pathlib.Path(__file__).resolve().parent.parent / "scoring"
@@ -170,7 +195,7 @@ def step_rewards(reps, reward, outcome_class, seconds=10):
 def main():
     cfg = T.cli("rl", __doc__); assert cfg["baseline"] in ("group", "value") and cfg["lora_dropout"] == 0.0
     run = T.Run(cfg); import torch
-    reward, outcome_class, rname, fill = reward_fns(); scorer = code_hashes()
+    reward, outcome_class, rname, fill = reward_fns(); scorer = code_hashes(); reward = with_overrides(reward, cfg["reward_overrides"])
     tok = C.load_tokenizer(); data, info = T.read_data(cfg, ["row"]); rows = [x["row"] for x in data]
     ck = find_ckpt(run.dir / "ckpt")
     model, params, opt = build(cfg, ck); stop = C.stop_ids(tok, model)
