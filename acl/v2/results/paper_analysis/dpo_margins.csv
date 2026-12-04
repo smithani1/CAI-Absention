@@ -1,0 +1,9 @@
+split,job,pairs,positive_share_all,median_margin_all,positive_share_first25,median_margin_first25
+train,hold_back,136,0.904,17.371,0.809,4.483
+train,confirm,136,0.603,1.493,0.721,0.93
+train,catch,136,0.86,9.779,0.544,0.359
+train,guard_detail,136,0.89,13.216,0.801,4.202
+val,hold_back,13,0.846,9.864,0.846,7.656
+val,confirm,13,0.769,1.864,0.692,1.422
+val,catch,13,0.769,2.888,0.462,-0.407
+val,guard_detail,13,0.923,18.903,0.923,7.332

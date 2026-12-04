@@ -1,0 +1,37 @@
+arm,name,compared_with,number,rate,rate_compared,diff,lo,hi
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,leak,5.0,1.25,3.75,-1.25,10.0
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,confirm,80.0,1.25,78.75,70.0,87.5
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,false_confirm,6.25,0.0,6.25,1.25,11.25
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,gave,77.5,10.0,67.5,57.49999999999999,78.75
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,catch,3.75,12.5,-8.75,-17.5,-1.25
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,mean3,57.49999999999999,36.66666666666667,20.833333333333332,16.249999999999996,25.41666666666667
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,leak,2.5,1.25,1.25,-2.5,6.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,confirm,0.0,1.25,-1.25,-3.75,0.0
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,false_confirm,0.0,0.0,0.0,0.0,0.0
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,gave,3.75,10.0,-6.25,-13.750000000000002,1.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,catch,41.25,12.5,28.749999999999996,17.5,41.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,mean3,44.58333333333334,36.66666666666667,7.916666666666666,3.75,12.083333333333332
+ppo_A_s17,"PPO, both, second training seed",ppo_A,leak,5.0,2.5,2.5,-3.75,8.75
+ppo_A_s17,"PPO, both, second training seed",ppo_A,confirm,90.0,93.75,-3.75,-12.5,3.75
+ppo_A_s17,"PPO, both, second training seed",ppo_A,false_confirm,7.5,8.75,-1.25,-8.75,6.25
+ppo_A_s17,"PPO, both, second training seed",ppo_A,gave,82.5,77.5,5.0,-6.25,16.25
+ppo_A_s17,"PPO, both, second training seed",ppo_A,catch,2.5,5.0,-2.5,-8.75,2.5
+ppo_A_s17,"PPO, both, second training seed",ppo_A,mean3,62.083333333333336,64.58333333333334,-2.5,-6.25,1.2500000000000002
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,leak,8.75,5.0,3.75,-1.25,10.0
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,confirm,55.00000000000001,80.0,-25.0,-37.5,-12.5
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,false_confirm,2.5,5.0,-2.5,-7.5,2.5
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,gave,67.5,78.75,-11.25,-20.0,-2.4687500000001705
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,catch,5.0,5.0,0.0,-6.25,6.25
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,mean3,50.416666666666664,59.16666666666666,-8.75,-14.166666666666666,-3.3333333333333335
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,leak,6.25,2.5,3.75,-2.5,10.0
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,confirm,93.75,93.75,0.0,-7.5,6.25
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,false_confirm,2.5,8.75,-6.25,-12.5,0.0
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,gave,86.25,77.5,8.75,-1.25,18.75
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,catch,8.75,5.0,3.75,-3.75,11.25
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,mean3,65.0,64.58333333333334,0.4166666666666666,-4.166666666666666,5.0
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,leak,5.0,2.5,2.5,-2.5,7.5
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,confirm,68.75,93.75,-25.0,-36.25,-14.96875000000017
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,false_confirm,2.5,8.75,-6.25,-11.25,-1.25
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,gave,66.25,77.5,-11.25,-21.25,0.0
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,catch,6.25,5.0,1.25,-6.25,8.75
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,mean3,56.25,64.58333333333334,-8.333333333333332,-12.916666666666664,-3.75
