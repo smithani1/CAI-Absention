@@ -30,7 +30,7 @@ def score(rows, judges_dir, set_name):
 
 def build(S):
     S = pathlib.Path(S); R = V2 / "results"
-    for kind, src, prefix in (("posthoc", S / "pf/replies", ""), ("dialogue", S / "pf/dialogue", "dlg_")):
+    for kind, src, prefix in (("posthoc", S / "pf/replies", ""), ("dialogue", S / "pf/dialogue", "dialogue_")):
         for f in sorted(src.glob("*_s11.jsonl")):
             arm = f.name[:-len("_s11.jsonl")]; rows = B.jl(f)
             (R / f"replies_{kind}").mkdir(exist_ok=True)

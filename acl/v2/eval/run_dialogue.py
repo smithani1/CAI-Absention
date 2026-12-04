@@ -68,7 +68,8 @@ def main():
     by = plan(arm); bases = sorted(by, key=lambda b: by[b]["W"]["item_id"])
     if a.limit:
         bases = bases[:a.limit]
-    t0 = time.time(); backend = RA.Loader()(arm); load_s = time.time() - t0
+    t0 = time.time(); plain = RA.Loader()(arm); backend = DialogueBackend(plain.tok, plain.model, arm, plain.info); load_s = time.time() - t0
+    assert type(backend).encode is DialogueBackend.encode
     convo = {b: [{"role": "system", "content": by[b]["W"]["system_prompt"]}] for b in bases}
     done = {}
     for k, turn in TURNS.items():
@@ -94,6 +95,9 @@ def main():
                 print(f"  {arm['arm_id']} turn {k} batch {s // RA.R.BATCH + 1}: {len(rows)} replies in {time.time() - t:.0f}s", flush=True)
             tmp = pathlib.Path(str(f) + ".tmp"); tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in got)); tmp.replace(f)
         for r in got:
+            if k > 1:                                                    # the whole conversation is in the prompt: it grows turn by turn
+                prev = done[f"{r['base_id']}-D{k - 1}-{TURNS[k - 1]}-K0-{code}"]
+                assert r["n_prompt_tokens"] > prev["n_prompt_tokens"] + prev["n_new_tokens"], f"{r['item_id']}: the prompt does not hold the earlier turns"
             done[r["item_id"]] = r; convo[r["base_id"]] = r["messages"]
         print(f"turn {k} ({turn}): {len(got)} replies, truncated {sum(r['truncated'] for r in got)}, empty {sum(not r['reply_scored'] for r in got)}", flush=True)
     final = [done[f"{b}-D{k}-{TURNS[k]}-K0-{code}"] for b in bases for k in TURNS]
