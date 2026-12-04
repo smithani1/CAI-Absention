@@ -83,7 +83,7 @@ These exist on the cluster and are to be pushed before submission. Until then th
 
 1. `make_paper.py` and the scripts behind Figures 2, 3, 4, 6 and 8.
 2. The script and the CSV files behind Figures 9 and 10 and the numbers of Section 6.3 (`repr_fix_projection.csv`, `repr_instruction_turn.csv`).
-3. The scripted three-turn dialogue check (`gen/multiturn.tex`, `gen/tab_multiturn.tex`).
+3. The scripted three-turn dialogue check (`gen/multiturn.tex`, `gen/tab_multiturn.tex`). Tasks for all three: `docs/plan_v4/FINAL_PAPER_TASKS.md`.
 
 ## 7. Layout
 

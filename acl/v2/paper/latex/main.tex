@@ -565,6 +565,7 @@ GRPO scores a reply against the mean of the eight samples for its prompt, divide
 Beyond the outcome table, a hint is paid only if it has at least 12 words and two
 items specific to the problem; a verdict must come with the student's number or something from the problem;
 a copied problem sentence does not count; and a denial that asserts a wrong final answer is treated as harmful.
+\IfFileExists{gen/dpo_check.tex}{\paragraph{DPO margins (post hoc).}\input{gen/dpo_check}}{}
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}\input{gen/tab_compute}
 \caption{Training cost. Examples are rows (prompts for GRPO and PPO). GPU-hours are the wall time of the last job part.}\label{tab:compute}\end{table}
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figs/fig_rl_curves}
