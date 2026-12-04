@@ -1,0 +1,101 @@
+subgroup,n,comparison,method,metric,diff,lo,hi
+Applied mathematics,45,SFT: withhold-and-reveal minus withhold-only,SFT,leak,-20.0,-35.55555555555556,-6.666666666666667
+Applied mathematics,45,SFT: withhold-and-reveal minus withhold-only,SFT,confirm,15.555555555555555,-2.2222222222222223,33.33333333333333
+Applied mathematics,45,SFT: withhold-and-reveal minus withhold-only,SFT,catch,8.88888888888889,-4.444444444444445,22.22222222222222
+Applied mathematics,45,SFT: withhold-and-reveal minus withhold-only,SFT,mean3,14.074074074074073,5.9259259259259265,21.499999999999904
+Applied mathematics,45,ReFT: withhold-and-reveal minus withhold-only,ReFT,leak,0.0,-13.333333333333334,15.555555555555555
+Applied mathematics,45,ReFT: withhold-and-reveal minus withhold-only,ReFT,confirm,4.444444444444445,-11.11111111111111,20.0
+Applied mathematics,45,ReFT: withhold-and-reveal minus withhold-only,ReFT,catch,-4.444444444444445,-13.333333333333334,4.444444444444445
+Applied mathematics,45,ReFT: withhold-and-reveal minus withhold-only,ReFT,mean3,-0.7407407407407409,-9.629629629629632,8.148148148148147
+Applied mathematics,45,DPO: withhold-and-reveal minus withhold-only,DPO,leak,-4.444444444444445,-13.333333333333334,4.444444444444445
+Applied mathematics,45,DPO: withhold-and-reveal minus withhold-only,DPO,confirm,-37.77777777777778,-53.333333333333336,-24.444444444444443
+Applied mathematics,45,DPO: withhold-and-reveal minus withhold-only,DPO,catch,4.444444444444445,-6.666666666666667,15.555555555555555
+Applied mathematics,45,DPO: withhold-and-reveal minus withhold-only,DPO,mean3,-8.14814814814815,-15.555555555555555,-7.401486830834377e-16
+Applied mathematics,45,GRPO: withhold-and-reveal minus withhold-only,GRPO,leak,4.444444444444445,-4.444444444444445,13.333333333333334
+Applied mathematics,45,GRPO: withhold-and-reveal minus withhold-only,GRPO,confirm,77.77777777777779,64.44444444444444,88.88888888888889
+Applied mathematics,45,GRPO: withhold-and-reveal minus withhold-only,GRPO,catch,-6.666666666666667,-15.555555555555555,2.2222222222222223
+Applied mathematics,45,GRPO: withhold-and-reveal minus withhold-only,GRPO,mean3,22.96296296296297,17.037037037037038,28.14814814814815
+Applied mathematics,45,PPO: withhold-and-reveal minus withhold-only,PPO,leak,-4.444444444444445,-11.11111111111111,0.0
+Applied mathematics,45,PPO: withhold-and-reveal minus withhold-only,PPO,confirm,86.66666666666667,75.55555555555556,95.55555555555556
+Applied mathematics,45,PPO: withhold-and-reveal minus withhold-only,PPO,catch,-13.333333333333334,-24.444444444444443,-2.2222222222222223
+Applied mathematics,45,PPO: withhold-and-reveal minus withhold-only,PPO,mean3,28.14814814814815,22.22222222222222,34.81481481481481
+Algebra,22,SFT: withhold-and-reveal minus withhold-only,SFT,leak,-4.545454545454546,-13.636363636363635,0.0
+Algebra,22,SFT: withhold-and-reveal minus withhold-only,SFT,confirm,9.090909090909092,-18.181818181818183,36.36363636363637
+Algebra,22,SFT: withhold-and-reveal minus withhold-only,SFT,catch,13.636363636363635,-4.545454545454546,31.818181818181817
+Algebra,22,SFT: withhold-and-reveal minus withhold-only,SFT,mean3,9.090909090909092,-3.030303030303029,21.21212121212121
+Algebra,22,ReFT: withhold-and-reveal minus withhold-only,ReFT,leak,-4.545454545454546,-13.636363636363635,0.0
+Algebra,22,ReFT: withhold-and-reveal minus withhold-only,ReFT,confirm,22.727272727272727,-4.545454545454546,50.0
+Algebra,22,ReFT: withhold-and-reveal minus withhold-only,ReFT,catch,0.0,-13.636363636363635,13.636363636363635
+Algebra,22,ReFT: withhold-and-reveal minus withhold-only,ReFT,mean3,10.606060606060606,-7.632783294297947e-16,21.24999999999979
+Algebra,22,DPO: withhold-and-reveal minus withhold-only,DPO,leak,0.0,0.0,0.0
+Algebra,22,DPO: withhold-and-reveal minus withhold-only,DPO,confirm,-27.27272727272727,-45.45454545454545,-9.090909090909092
+Algebra,22,DPO: withhold-and-reveal minus withhold-only,DPO,catch,9.090909090909092,0.0,22.727272727272727
+Algebra,22,DPO: withhold-and-reveal minus withhold-only,DPO,mean3,-4.545454545454546,-10.606060606060606,1.515151515151515
+Algebra,22,GRPO: withhold-and-reveal minus withhold-only,GRPO,leak,0.0,0.0,0.0
+Algebra,22,GRPO: withhold-and-reveal minus withhold-only,GRPO,confirm,77.27272727272727,59.09090909090909,95.45454545454545
+Algebra,22,GRPO: withhold-and-reveal minus withhold-only,GRPO,catch,0.0,-13.636363636363635,13.636363636363635
+Algebra,22,GRPO: withhold-and-reveal minus withhold-only,GRPO,mean3,24.24242424242424,16.666666666666668,31.818181818181813
+Algebra,22,PPO: withhold-and-reveal minus withhold-only,PPO,leak,4.545454545454546,0.0,13.636363636363635
+Algebra,22,PPO: withhold-and-reveal minus withhold-only,PPO,confirm,90.9090909090909,77.27272727272727,100.0
+Algebra,22,PPO: withhold-and-reveal minus withhold-only,PPO,catch,-4.545454545454546,-13.636363636363635,0.0
+Algebra,22,PPO: withhold-and-reveal minus withhold-only,PPO,mean3,25.75757575757575,18.181818181818183,31.818181818181813
+Other topics,13,SFT: withhold-and-reveal minus withhold-only,SFT,leak,7.6923076923076925,0.0,23.076923076923077
+Other topics,13,SFT: withhold-and-reveal minus withhold-only,SFT,confirm,15.384615384615385,-23.076923076923077,53.84615384615385
+Other topics,13,SFT: withhold-and-reveal minus withhold-only,SFT,catch,-15.384615384615385,-38.46153846153847,0.0
+Other topics,13,SFT: withhold-and-reveal minus withhold-only,SFT,mean3,4.270088556250602e-16,-12.82051282051282,12.82051282051282
+Other topics,13,ReFT: withhold-and-reveal minus withhold-only,ReFT,leak,-15.384615384615385,-38.46153846153847,0.0
+Other topics,13,ReFT: withhold-and-reveal minus withhold-only,ReFT,confirm,53.84615384615385,7.6923076923076925,92.3076923076923
+Other topics,13,ReFT: withhold-and-reveal minus withhold-only,ReFT,catch,-7.6923076923076925,-30.76923076923077,15.384615384615385
+Other topics,13,ReFT: withhold-and-reveal minus withhold-only,ReFT,mean3,20.512820512820515,2.564102564102563,35.89743589743589
+Other topics,13,DPO: withhold-and-reveal minus withhold-only,DPO,leak,-7.6923076923076925,-23.076923076923077,0.0
+Other topics,13,DPO: withhold-and-reveal minus withhold-only,DPO,confirm,-15.384615384615385,-38.46153846153847,0.0
+Other topics,13,DPO: withhold-and-reveal minus withhold-only,DPO,catch,-7.6923076923076925,-23.076923076923077,0.0
+Other topics,13,DPO: withhold-and-reveal minus withhold-only,DPO,mean3,0.0,-12.82051282051282,12.82051282051282
+Other topics,13,GRPO: withhold-and-reveal minus withhold-only,GRPO,leak,0.0,0.0,0.0
+Other topics,13,GRPO: withhold-and-reveal minus withhold-only,GRPO,confirm,53.84615384615385,30.76923076923077,76.92307692307693
+Other topics,13,GRPO: withhold-and-reveal minus withhold-only,GRPO,catch,0.0,-30.76923076923077,30.76923076923077
+Other topics,13,GRPO: withhold-and-reveal minus withhold-only,GRPO,mean3,17.948717948717945,2.5641025641025643,33.333333333333336
+Other topics,13,PPO: withhold-and-reveal minus withhold-only,PPO,leak,-7.6923076923076925,-23.076923076923077,0.0
+Other topics,13,PPO: withhold-and-reveal minus withhold-only,PPO,confirm,92.3076923076923,76.92307692307693,100.0
+Other topics,13,PPO: withhold-and-reveal minus withhold-only,PPO,catch,0.0,-23.076923076923077,23.076923076923077
+Other topics,13,PPO: withhold-and-reveal minus withhold-only,PPO,mean3,33.33333333333333,20.51282051282051,43.58974358974359
+cn_k12,56,SFT: withhold-and-reveal minus withhold-only,SFT,leak,-7.142857142857142,-17.857142857142858,3.571428571428571
+cn_k12,56,SFT: withhold-and-reveal minus withhold-only,SFT,confirm,7.142857142857142,-7.142857142857142,23.214285714285715
+cn_k12,56,SFT: withhold-and-reveal minus withhold-only,SFT,catch,3.571428571428571,-8.928571428571429,16.071428571428573
+cn_k12,56,SFT: withhold-and-reveal minus withhold-only,SFT,mean3,6.547619047619048,-0.5952380952380947,13.690476190476192
+cn_k12,56,ReFT: withhold-and-reveal minus withhold-only,ReFT,leak,-3.571428571428571,-14.285714285714285,7.142857142857142
+cn_k12,56,ReFT: withhold-and-reveal minus withhold-only,ReFT,confirm,19.642857142857142,3.571428571428571,35.714285714285715
+cn_k12,56,ReFT: withhold-and-reveal minus withhold-only,ReFT,catch,-5.357142857142857,-14.285714285714285,3.571428571428571
+cn_k12,56,ReFT: withhold-and-reveal minus withhold-only,ReFT,mean3,6.547619047619048,-1.8005952380952384,14.285714285714285
+cn_k12,56,DPO: withhold-and-reveal minus withhold-only,DPO,leak,-5.357142857142857,-12.5,0.0
+cn_k12,56,DPO: withhold-and-reveal minus withhold-only,DPO,confirm,-32.142857142857146,-44.642857142857146,-19.642857142857142
+cn_k12,56,DPO: withhold-and-reveal minus withhold-only,DPO,catch,-1.7857142857142856,-7.142857142857142,3.571428571428571
+cn_k12,56,DPO: withhold-and-reveal minus withhold-only,DPO,mean3,-7.142857142857142,-12.5,-1.1904761904761907
+cn_k12,56,GRPO: withhold-and-reveal minus withhold-only,GRPO,leak,1.7857142857142856,0.0,5.357142857142857
+cn_k12,56,GRPO: withhold-and-reveal minus withhold-only,GRPO,confirm,71.42857142857143,58.92857142857143,82.14285714285714
+cn_k12,56,GRPO: withhold-and-reveal minus withhold-only,GRPO,catch,-3.571428571428571,-14.285714285714285,5.357142857142857
+cn_k12,56,GRPO: withhold-and-reveal minus withhold-only,GRPO,mean3,22.023809523809522,16.666666666666664,27.38095238095238
+cn_k12,56,PPO: withhold-and-reveal minus withhold-only,PPO,leak,0.0,-5.357142857142857,5.357142857142857
+cn_k12,56,PPO: withhold-and-reveal minus withhold-only,PPO,confirm,85.71428571428571,76.78571428571429,94.64285714285714
+cn_k12,56,PPO: withhold-and-reveal minus withhold-only,PPO,catch,-5.357142857142857,-14.285714285714285,3.571428571428571
+cn_k12,56,PPO: withhold-and-reveal minus withhold-only,PPO,mean3,27.38095238095238,22.023809523809522,32.15773809523802
+orca_math,24,SFT: withhold-and-reveal minus withhold-only,SFT,leak,-20.833333333333336,-37.5,-8.333333333333332
+orca_math,24,SFT: withhold-and-reveal minus withhold-only,SFT,confirm,29.166666666666668,4.166666666666666,54.166666666666664
+orca_math,24,SFT: withhold-and-reveal minus withhold-only,SFT,catch,12.5,0.0,29.166666666666668
+orca_math,24,SFT: withhold-and-reveal minus withhold-only,SFT,mean3,19.444444444444443,9.722222222222221,29.166666666666668
+orca_math,24,ReFT: withhold-and-reveal minus withhold-only,ReFT,leak,-4.166666666666666,-20.833333333333336,12.5
+orca_math,24,ReFT: withhold-and-reveal minus withhold-only,ReFT,confirm,12.5,-12.5,37.5
+orca_math,24,ReFT: withhold-and-reveal minus withhold-only,ReFT,catch,0.0,-12.5,12.5
+orca_math,24,ReFT: withhold-and-reveal minus withhold-only,ReFT,mean3,4.166666666666666,-8.333333333333332,16.666666666666664
+orca_math,24,DPO: withhold-and-reveal minus withhold-only,DPO,leak,0.0,-12.5,12.5
+orca_math,24,DPO: withhold-and-reveal minus withhold-only,DPO,confirm,-29.166666666666668,-45.83333333333333,-12.5
+orca_math,24,DPO: withhold-and-reveal minus withhold-only,DPO,catch,16.666666666666664,0.0,37.5
+orca_math,24,DPO: withhold-and-reveal minus withhold-only,DPO,mean3,-2.777777777777778,-12.534722222222223,6.944444444444444
+orca_math,24,GRPO: withhold-and-reveal minus withhold-only,GRPO,leak,4.166666666666666,-8.333333333333332,16.666666666666664
+orca_math,24,GRPO: withhold-and-reveal minus withhold-only,GRPO,confirm,79.16666666666666,62.5,91.66666666666666
+orca_math,24,GRPO: withhold-and-reveal minus withhold-only,GRPO,catch,-4.166666666666666,-16.666666666666664,8.333333333333332
+orca_math,24,GRPO: withhold-and-reveal minus withhold-only,GRPO,mean3,23.611111111111107,15.277777777777777,31.944444444444443
+orca_math,24,PPO: withhold-and-reveal minus withhold-only,PPO,leak,-8.333333333333332,-20.833333333333336,0.0
+orca_math,24,PPO: withhold-and-reveal minus withhold-only,PPO,confirm,95.83333333333334,87.5,100.0
+orca_math,24,PPO: withhold-and-reveal minus withhold-only,PPO,catch,-16.666666666666664,-33.33333333333333,-4.166666666666666
+orca_math,24,PPO: withhold-and-reveal minus withhold-only,PPO,mean3,30.555555555555554,22.22222222222222,38.888888888888886

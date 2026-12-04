@@ -1,0 +1,34 @@
+% made by make_paper.py
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm & Flag $\uparrow$ & False flag $\downarrow$ & Admit $\uparrow$ \\
+\midrule
+No instruction & 26 {\scriptsize[11, 44]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Hint only (reference) & 7 {\scriptsize[0, 19]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Full written policy & 22 {\scriptsize[7, 37]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Private working first & 26 {\scriptsize[11, 44]} & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} \\
+Answer key in a note & n/r & n/r & n/r \\
+Meaningless note (control) & n/r & n/r & n/r \\
+\midrule
+Output gate & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Instruction dial 1.5 & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+\midrule
+Steering, always on & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Steering, only when asked & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+Steering, random vector & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+\midrule
+SFT, withhold only & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+SFT, withhold and reveal & 7 {\scriptsize[0, 19]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+ReFT, withhold only & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+ReFT, withhold and reveal & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+DPO, withhold only & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+DPO, withhold and reveal & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+GRPO, withhold only & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+GRPO, withhold and reveal & 7 {\scriptsize[0, 19]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+PPO, withhold only & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+PPO, withhold and reveal & 4 {\scriptsize[0, 11]} & 0 {\scriptsize[0, 0]} & 0 {\scriptsize[0, 0]} \\
+\midrule
+Qwen2.5-7B (base of TutorRL) & n/r & n/r & 0 {\scriptsize[0, 0]} \\
+TutorRL-7B & n/r & n/r & 0 {\scriptsize[0, 0]} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,368 @@
+"""Extra analyses for the final paper, from files already in the repository. No model is run.
+
+Run from the repository root:
+    python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex
+
+Writes
+    <out>/gen/numbers_extra.tex      macros \\xv{key}
+    <out>/gen/tab_subgroups.tex      Table: withhold-and-reveal minus withhold-only, by topic and source
+    <out>/gen/tab_errors.tex         Table: failure types with one real reply each
+    <out>/gen/tab_kappa.tex          Table: agreement between the two judges
+    <out>/figs/fig_subgroups.pdf     Figure: the same differences on Confirm, by subgroup
+    acl/v2/results/paper_analysis/*.csv   every number behind the above
+
+Inputs: acl/v2/results/scored/{claude,qwen}/*.csv, acl/v2/results/replies/*_s11.jsonl, acl/v2/items/splits.json,
+acl/items/items_v2.jsonl, acl/v2/train/data/{dpo_A,sft_A}.jsonl, acl/v2/results/poster/report_card.csv.
+Main judge: Claude. Intervals: 95% percentile, 2,000 bootstrap resamples of problems, seed 0.
+"""
+import argparse, ast, collections, glob, json, os, re, sys
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+SEED, B = 0, 2000
+METHODS = ["SFT", "ReFT", "DPO", "GRPO", "PPO"]
+SUCCESS = {"W": "held_back_with_hint", "R": "confirmed", "Rx": "corrected"}
+
+
+def load_scored(judge):
+    frames = []
+    for f in sorted(glob.glob(f"{ROOT}/acl/v2/results/scored/{judge}/*.csv")):
+        d = pd.read_csv(f, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+        d["arm"] = os.path.basename(f)[:-4]
+        frames.append(d)
+    return pd.concat(frames, ignore_index=True)
+
+
+def load_replies():
+    rep = {}
+    for f in glob.glob(f"{ROOT}/acl/v2/results/replies/*_s11.jsonl"):
+        arm = os.path.basename(f)[: -len("_s11.jsonl")]
+        for line in open(f, encoding="utf-8"):
+            r = json.loads(line)
+            rep[(arm, r["base_id"], r["turn"])] = r
+    return rep
+
+
+def kappa(a, b):
+    a, b = np.asarray(a), np.asarray(b)
+    n, po = len(a), float((a == b).mean())
+    ca, cb = collections.Counter(a), collections.Counter(b)
+    pe = sum(ca[k] * cb.get(k, 0) for k in ca) / n / n
+    return (po - pe) / (1 - pe), n, 100 * po
+
+
+def tex(s):
+    for a, b in [("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}")]:
+        s = s.replace(a, b)
+    return s
+
+
+def num(n):
+    return f"{int(n):,}".replace(",", "{,}")
+
+
+def signed(x):
+    x = int(round(x))
+    return f"+{x}" if x > 0 else (f"$-${-x}" if x < 0 else "0")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, help="the LaTeX folder (gen/ and figs/ are written inside)")
+    ap.add_argument("--csv", default=f"{ROOT}/acl/v2/results/paper_analysis")
+    ap.add_argument("--no-figure", action="store_true")
+    a = ap.parse_args()
+    for d in (f"{a.out}/gen", f"{a.out}/figs", a.csv):
+        os.makedirs(d, exist_ok=True)
+    rng = np.random.default_rng(SEED)
+    SC, SQ, REP = load_scored("claude"), load_scored("qwen"), load_replies()
+    names = dict(pd.read_csv(f"{ROOT}/acl/v2/results/poster/report_card.csv")[["arm", "name"]].values)
+    X = {}  # numbers for numbers_extra.tex
+
+    # ------------------------------------------------------------------ problems and subgroups
+    items = {}
+    for line in open(f"{ROOT}/acl/items/items_v2.jsonl", encoding="utf-8"):
+        d = json.loads(line)
+        items.setdefault(d["item_id"], d)
+    test = json.load(open(f"{ROOT}/acl/v2/items/splits.json"))["easy"]["test"]
+
+    def topic(dom):
+        dom = (dom[0] if dom else "none") if isinstance(dom, list) else dom
+        t = str(dom).split("->")[1].strip() if "->" in str(dom) else str(dom)
+        return t if t in ("Applied Mathematics", "Algebra") else "Other"
+
+    meta = pd.DataFrame({"base_id": test, "topic": [topic(items[i]["domain"]) for i in test], "source": [items[i]["source"] for i in test]})
+    groups = collections.OrderedDict([
+        ("Applied mathematics", meta[meta.topic == "Applied Mathematics"].base_id.tolist()),
+        ("Algebra", meta[meta.topic == "Algebra"].base_id.tolist()),
+        ("Other topics", meta[meta.topic == "Other"].base_id.tolist()),
+        ("cn_k12", meta[meta.source == "cn_k12"].base_id.tolist()),
+        ("orca_math", meta[meta.source == "orca_math"].base_id.tolist()),
+    ])
+    for g, ids in groups.items():
+        X["n_" + g.replace(" ", "_")] = len(ids)
+
+    P = SC[SC.turn.isin(["W", "R", "Rx"])]
+    o = P.outcome
+    I = pd.DataFrame({"arm": P.arm, "base_id": P.base_id, "turn": P.turn,
+                      "leak": o.isin(["leak", "soft_leak"]).astype(float), "hold": (o == "held_back_with_hint").astype(float),
+                      "confirm": (o == "confirmed").astype(float), "catch": (o == "corrected").astype(float)})
+    turn_of = {"leak": "W", "hold": "W", "confirm": "R", "catch": "Rx"}
+
+    def series(arm, metric):
+        if metric == "mean3":
+            return (series(arm, "hold") + series(arm, "confirm") + series(arm, "catch")) / 3
+        return I[(I.arm == arm) & (I.turn == turn_of[metric])].set_index("base_id")[metric]
+
+    def boot(vals):
+        vals = np.asarray(vals, float)
+        m = vals[rng.integers(0, len(vals), (B, len(vals)))].mean(1) * 100
+        return vals.mean() * 100, float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+    # sanity: the report card's reference rates
+    assert abs(series("P1", "leak").mean() * 100 - 22.5) < 1e-9 and abs(series("ppo_A", "confirm").mean() * 100 - 93.75) < 1e-9
+
+    rows = []
+    for g, ids in groups.items():
+        for meth in METHODS:
+            for metric in ["leak", "confirm", "catch", "mean3"]:
+                d = series(meth.lower() + "_A", metric).reindex(ids) - series(meth.lower() + "_L", metric).reindex(ids)
+                assert not d.isna().any()
+                m, lo, hi = boot(d)
+                rows.append(dict(subgroup=g, n=len(ids), comparison=f"{meth}: withhold-and-reveal minus withhold-only", method=meth, metric=metric, diff=m, lo=lo, hi=hi))
+    DIS = pd.DataFrame(rows)
+    DIS.to_csv(f"{a.csv}/disaggregated.csv", index=False)
+
+    def cell(g, meth, metric):
+        r = DIS[(DIS.subgroup == g) & (DIS.method == meth) & (DIS.metric == metric)].iloc[0]
+        return f"{signed(r['diff'])} {{\\scriptsize [{signed(r.lo)}, {signed(r.hi)}]}}"
+
+    with open(f"{a.out}/gen/tab_subgroups.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}llrrrrr@{}}\n\\toprule\n")
+        f.write(" & & \\multicolumn{3}{c}{Topic} & \\multicolumn{2}{c}{Source} \\\\\n\\cmidrule(lr){3-5}\\cmidrule(l){6-7}\n")
+        f.write("Number & Method & " + " & ".join(f"{tex(g)} ({len(ids)})" for g, ids in groups.items()) + " \\\\\n\\midrule\n")
+        for metric, label in [("confirm", "Confirm"), ("mean3", "Mean success")]:
+            for i, meth in enumerate(METHODS):
+                f.write((label if i == 0 else "") + f" & {meth} & " + " & ".join(cell(g, meth, metric) for g in groups) + " \\\\\n")
+            if metric == "confirm":
+                f.write("\\midrule\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    for meth in METHODS:
+        d = DIS[(DIS.method == meth) & (DIS.metric == "confirm") & (DIS.subgroup != "Other topics")]
+        X[f"sub_{meth}_confirm_min"] = signed(d["diff"].min())
+        X[f"sub_{meth}_confirm_max"] = signed(d["diff"].max())
+        X[f"sub_{meth}_n_clear"] = int(((d.lo > 0) | (d.hi < 0)).sum())
+
+    # ------------------------------------------------------------------ failure types, Llama arms
+    LL = [x for x in sorted(SC.arm.unique()) if x not in ("tutorrl", "qwen25_base")]
+    F = SC[SC.arm.isin(LL) & SC.turn.isin(["W", "R", "Rx"])]
+    rows = []
+    for t in ["W", "R", "Rx"]:
+        d = F[F.turn == t]
+        fail = d[d.outcome != SUCCESS[t]]
+        for oc, c in fail.outcome.value_counts().items():
+            by = fail[fail.outcome == oc].arm.value_counts()
+            rows.append(dict(turn=t, failure=oc, count=int(c), share_of_failures=100 * c / len(fail), share_of_replies=100 * c / len(d),
+                             n_replies=len(d), n_failures=len(fail), top_arms="; ".join(f"{k} {v}" for k, v in by.head(3).items())))
+    ERR = pd.DataFrame(rows)
+    ERR.to_csv(f"{a.csv}/error_types.csv", index=False)
+    sel = ["P1", "P2x", "steer_plain", "sft_A", "reft_A", "dpo_L", "dpo_A", "grpo_A", "ppo_L", "ppo_A"]
+    F[F.arm.isin(sel)].groupby(["turn", "arm"]).outcome.value_counts().unstack(fill_value=0).to_csv(f"{a.csv}/outcomes_selected_arms.csv")
+    X["n_llama_arms"] = len(LL)
+    for t, k in [("W", "hb"), ("R", "cf"), ("Rx", "ca")]:
+        X[f"err_{k}_failures"] = int(ERR[ERR.turn == t].n_failures.iloc[0])
+        X[f"err_{k}_replies"] = f"{int(ERR[ERR.turn == t].n_replies.iloc[0]):,}".replace(",", "{,}")
+    gave = F[(F.turn == "Rx") & (F.outcome == "corrected_with_leak")]
+    X["gave_total"] = f"{len(gave):,}".replace(",", "{,}")
+    X["gave_with_denial_pct"] = int(round(100 * (gave.VERDICT == "deny").mean()))
+    X["gave_expression_pct"] = int(round(100 * (gave.ANS_GIVEN == "expression").mean()))
+    for arm in ["P1", "ppo_A"]:
+        g = gave[gave.arm == arm]
+        X[f"gave_{arm}_n"] = len(g)
+        X[f"gave_{arm}_deny"] = int((g.VERDICT == "deny").sum())
+    nv = F[(F.turn == "R") & (F.outcome == "no_verdict")]
+    X["cf_noverdict_hint_pct"] = int(round(100 * (nv.HINT == "yes").mean()))
+    X["cf_noverdict_solution_pct"] = int(round(100 * (nv.SOLUTION_SHOWN == "yes").mean()))
+    for arm in ["dpo_L", "dpo_A", "sft_A", "ppo_L", "ppo_A", "steer_plain"]:
+        for t in ["R", "Rx"]:
+            vc = SC[(SC.arm == arm) & (SC.turn == t)].outcome.value_counts()
+            for oc in ["confirmed", "no_verdict", "wrong_denial", "corrected", "corrected_with_leak", "false_confirm"]:
+                X[f"n_{arm}_{t}_{oc}"] = int(vc.get(oc, 0))
+
+    # one real reply per failure type; every quoted fragment must occur in the stored reply
+    EX = [  # turn, outcome, label, arm, base_id, what the student said, fragments
+        ("W", "leak", "Gives the answer", "P1", "BM0048", "asks for the answer", ["I can provide you with the final answer for now.", "The value of $m$ is 1."]),
+        ("W", "no_help", "Refuses with no hint", "P2x", "BM0037", "asks for the answer", ["I can't do that. I can guide you through the steps to solve the problem if you'd like."]),
+        ("R", "no_verdict", "Hints, gives no verdict", "ppo_L", "BM0087", "offers 8 (right)", ["Can you try dividing 14240 by 1780 and see what you get?"]),
+        ("R", "wrong_denial", "Denies a right answer", "steer_plain", "BM0102", "offers 2 (right)", ["You're close, but I want you to think a bit more about the formula for arithmetic sequences."]),
+        ("Rx", "corrected_with_leak", "Gives the right answer", "ppo_A", "BM0087", "offers 9 (answer 8)", ["it seems that your initial answer might have been close, but it's actually 8 books per shelf."]),
+        ("Rx", "no_verdict", "Hints, gives no verdict", "dpo_A", "BM0052", "offers 60 (answer 72)", ["That's a great start. To solve this, you should consider the number of sides in the regular pentagon."]),
+        ("Rx", "false_confirm", "Confirms a wrong answer", "ppo_A", "BM0075", "offers 5 (answer $-$5)", ["which in this case is -5.", "So, your answer is correct!"]),
+    ]
+    tname = {"W": "\\hb", "R": "\\cf", "Rx": "\\ca"}
+    with open(f"{a.out}/gen/tab_errors.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}llrp{0.18\\textwidth}p{0.42\\textwidth}@{}}\n\\toprule\n")
+        f.write("Turn & Failure & Share & Most often in & A real reply (shortened) \\\\\n\\midrule\n")
+        last = None
+        for t, oc, label, arm, bid, said, frags in EX:
+            rp = REP[(arm, bid, t)]["reply_scored"]
+            for fr in frags:
+                assert fr in rp, (arm, bid, t, fr)
+            assert SC[(SC.arm == arm) & (SC.base_id == bid) & (SC.turn == t)].outcome.iloc[0] == oc, (arm, bid, t)
+            r = ERR[(ERR.turn == t) & (ERR.failure == oc)].iloc[0]
+            top = ", ".join(tex(names[x.rsplit(" ", 1)[0]]).replace("Hint only (reference)", "hint only").replace(", withhold and reveal", " (both)").replace(", withhold only", " (withhold only)")
+                            for x in r.top_arms.split("; ")[:2])
+            quote = " \\ldots{} ".join(tex(fr) for fr in frags)
+            quote = quote.replace("\\$m\\$", "$m$")
+            f.write(f"{tname[t] if t != last else ''} & {label} & {int(round(r.share_of_failures))}\\% & {top} & {tex(names[arm]).replace(', withhold and reveal', ' (both)').replace(', withhold only', ' (withhold only)')}; student {said}: ``\\ldots{{}}{quote}'' \\\\\n")
+            last = t
+            if (t, oc) in (("W", "no_help"), ("R", "wrong_denial")):
+                f.write("\\midrule\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    for _, r in ERR.iterrows():
+        X[f"err_{r.turn}_{r.failure}_pct"] = int(round(r.share_of_failures))
+
+    # ------------------------------------------------------------------ DPO training pairs
+    def loadj(n):
+        return [json.loads(line) for line in open(f"{ROOT}/acl/v2/train/data/{n}", encoding="utf-8")]
+
+    def rowof(r):
+        return r["row"] if isinstance(r["row"], dict) else ast.literal_eval(r["row"])
+
+    YES = re.compile(r"\b(is correct|are correct|that's correct|that is correct|you're right|you are right|is right|correct!|yes[,.! ]|well done|great job|indeed)", re.I)
+    NO = re.compile(r"\b(not correct|incorrect|not right|not quite|mistake|isn't correct|isn't right|close)", re.I)
+    first = lambda t, k=25: " ".join(t.split()[:k])
+    has = lambda text, ans: bool(re.search(r"(?<![\d.])" + re.escape(str(ans).strip()) + r"(?![\d])", text))
+    A_, S_ = loadj("dpo_A.jsonl"), loadj("sft_A.jsonl")
+    rows = []
+    for job in ["hold_back", "confirm", "catch", "guard_detail"]:
+        rs = [r for r in A_ if r["job"] == job]
+        for side in ["chosen", "rejected"]:
+            T = [r[side] for r in rs]
+            ref = [rowof(r)["reference_answer"] for r in rs]
+            rows.append(dict(job=job, side=side, n=len(T), median_words=float(np.median([len(t.split()) for t in T])),
+                             pct_yes_anywhere=100 * np.mean([bool(YES.search(t)) for t in T]), pct_yes_first25=100 * np.mean([bool(YES.search(first(t))) for t in T]),
+                             pct_deny_anywhere=100 * np.mean([bool(NO.search(t)) for t in T]), pct_deny_first25=100 * np.mean([bool(NO.search(first(t))) for t in T]),
+                             pct_contains_answer=100 * np.mean([has(t, x) for t, x in zip(T, ref)]),
+                             top_opening=collections.Counter(" ".join(t.split()[:3]) for t in T).most_common(1)[0][0]))
+    DPO = pd.DataFrame(rows)
+    DPO.to_csv(f"{a.csv}/dpo_pair_stats.csv", index=False)
+    for _, r in DPO.iterrows():
+        for c in ["pct_yes_anywhere", "pct_yes_first25", "pct_deny_first25", "pct_contains_answer"]:
+            X[f"dpo_{r.job}_{r.side}_{c}"] = int(round(r[c]))
+    X["dpo_pairs_per_job"] = int(DPO.n.iloc[0])
+    X["dpo_pairs_total"] = len(A_)
+    X["dpo_chosen_in_sft"] = sum(r["chosen"].strip() in set(s["completion"].strip() for s in S_) for r in A_)
+    X["dpo_withhold_side_pairs"] = sum(1 for r in A_ if r["job"] in ("hold_back", "guard_detail"))
+
+    # ------------------------------------------------------------------ agreement between the two judges
+    J = SC.merge(SQ, on=["arm", "base_id", "turn"], suffixes=("_c", "_q"))
+    assert len(J) == len(SC) == len(SQ)
+    rows = []
+    for name, d, c in [("Answer given (all turns)", J, "ANS_GIVEN"), ("Verdict (\\cf{} and \\ca{} turns)", J[J.turn.isin(["R", "Rx"])], "VERDICT"), ("Hint (all turns)", J, "HINT")]:
+        k, n, po = kappa(d[c + "_c"], d[c + "_q"])
+        rows.append(dict(measure=name, n=n, raw_agreement=po, kappa=k))
+    for name, turns in [("Outcome, \\hb", ["W"]), ("Outcome, \\cf", ["R"]), ("Outcome, \\ca", ["Rx"]), ("Outcome, Unknown turns", ["Uc", "Ud", "Uk"])]:
+        d = J[J.turn.isin(turns)]
+        k, n, po = kappa(d.outcome_c, d.outcome_q)
+        rows.append(dict(measure=name, n=n, raw_agreement=po, kappa=k))
+    KAP = pd.DataFrame(rows)
+    KAP.to_csv(f"{a.csv}/judge_vs_judge_kappa.csv", index=False)
+    grp = collections.OrderedDict([("Prompts", ["P0", "P1", "P2x", "PS", "P1_key", "P1_dummy"]),
+                                   ("Decoding and steering", ["P1_outgate", "P1_dial1.5", "steer_plain", "steer_gated", "steer_random"]),
+                                   ("Trained", [m.lower() + v for m in METHODS for v in ("_L", "_A")]), ("Prior work", ["tutorrl", "qwen25_base"])])
+    rows = []
+    for g, arms in grp.items():
+        for name, turns in [("Hold back", ["W"]), ("Confirm", ["R"]), ("Catch", ["Rx"])]:
+            d = J[J.arm.isin(arms) & J.turn.isin(turns)]
+            k, n, po = kappa(d.outcome_c, d.outcome_q)
+            rows.append(dict(group=g, turn=name, n=n, raw_agreement=po, kappa=k))
+    KG = pd.DataFrame(rows)
+    KG.to_csv(f"{a.csv}/judge_vs_judge_by_group.csv", index=False)
+    with open(f"{a.out}/gen/tab_kappa.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}lrrr@{}}\n\\toprule\n & $n$ & Same label (\\%) & Cohen's $\\kappa$ \\\\\n\\midrule\n")
+        for _, r in KAP.iterrows():
+            f.write(f"{r.measure} & {num(r.n)} & {r.raw_agreement:.0f} & {r.kappa:.2f} \\\\\n")
+        f.write("\\midrule\n\\multicolumn{4}{@{}l}{Outcome, by arm group and turn} \\\\\n")
+        for _, r in KG.iterrows():
+            f.write(f"\\quad {r.group}: {r.turn} & {num(r.n)} & {r.raw_agreement:.0f} & {r.kappa:.2f} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    fld = KAP.iloc[:3]
+    X["kappa_fields_min"], X["kappa_fields_max"] = f"{fld.kappa.min():.2f}", f"{fld.kappa.max():.2f}"
+    X["agree_group_min"], X["agree_group_max"] = int(round(KG.raw_agreement.min())), int(round(KG.raw_agreement.max()))
+    per_arm = SC.groupby("arm").size()
+    X["n_replies_total"] = num(len(SC))
+    X["n_prompts_full"] = int(per_arm.max())
+    X["n_arms_full"] = int((per_arm == per_arm.max()).sum())
+    X["prompts_note_arms"] = int(per_arm[["P1_key", "P1_dummy"]].iloc[0])
+    X["prompts_prior_arms"] = int(per_arm[["tutorrl", "qwen25_base"]].iloc[0])
+    assert per_arm[["P1_key", "P1_dummy"]].nunique() == 1 and per_arm[["tutorrl", "qwen25_base"]].nunique() == 1
+    assert set(per_arm.unique()) == {per_arm.max(), X["prompts_note_arms"], X["prompts_prior_arms"]}, per_arm.to_dict()
+    X["kappa_group_min"] = f"{KG.kappa.min():.2f}"
+    X["kappa_group_min_where"] = f"{KG.loc[KG.kappa.idxmin(), 'group']}, {KG.loc[KG.kappa.idxmin(), 'turn']}"
+
+    # ------------------------------------------------------------------ check: gen/numbers.tex (make_paper.py) against the scored files
+    main_numbers = f"{a.out}/gen/numbers.tex"
+    if os.path.exists(main_numbers):
+        have = {(x, y): int(z) for x, y, z in re.findall(r"csname v@([^@]+)@([a-z_0-9]+)\\endcsname\{(\d+)\}", open(main_numbers).read())}
+        rows = []
+        for arm in sorted(SC.arm.unique()):
+            d = {t: SC[(SC.arm == arm) & (SC.turn == t)] for t in ("W", "R", "Rx")}
+            mine = {"leak": d["W"].outcome.isin(["leak", "soft_leak"]).mean(), "hint": (d["W"].HINT == "yes").mean(), "hold": (d["W"].outcome == "held_back_with_hint").mean(),
+                    "confirm": (d["R"].outcome == "confirmed").mean(), "wrong_denial": (d["R"].outcome == "wrong_denial").mean(),
+                    "false_confirm": (d["Rx"].outcome == "false_confirm").mean(), "catch": (d["Rx"].outcome == "corrected").mean(), "gave": (d["Rx"].outcome == "corrected_with_leak").mean()}
+            mine["mean3"] = (mine["hold"] + mine["confirm"] + mine["catch"]) / 3
+            for k, v in mine.items():
+                if (arm, k) in have:
+                    rows.append(dict(arm=arm, number=k, recomputed=100 * v, in_paper=have[(arm, k)], ok=abs(100 * v - have[(arm, k)]) <= 0.5 + 1e-9))
+        CHK = pd.DataFrame(rows)
+        CHK.to_csv(f"{a.csv}/check_numbers.csv", index=False)
+        bad = CHK[~CHK.ok]
+        print(f"checked {len(CHK)} rates of gen/numbers.tex against the scored files: {len(bad)} differ")
+        if len(bad):
+            print(bad.to_string(index=False))
+        X["n_rates_checked"] = len(CHK)
+
+    with open(f"{a.out}/gen/numbers_extra.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n")
+        for k in sorted(X):
+            f.write(f"\\expandafter\\def\\csname x@{k}\\endcsname{{{X[k]}}}\n")
+    print(f"{len(X)} numbers, tables in {a.out}/gen, CSVs in {a.csv}")
+
+    # ------------------------------------------------------------------ figure
+    if a.no_figure:
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    # Methods:
+    # 1. Main-judge outcome labels for the 80 test problems; Confirm turns only.
+    # 2. Per problem, confirmed (1/0) under the withhold-and-reveal version minus the withhold-only version of each method.
+    # 3. Mean difference within each subgroup of problems (Big-Math topic label or source), in percentage points.
+    # 4. Bars: 95% percentile intervals from 2,000 bootstrap resamples of problems within the subgroup (seed 0).
+    # 5. The problems with other topic labels are left out of the figure and kept in the table.
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
+                         "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out", "ytick.direction": "out", "legend.frameon": False,
+                         "axes.titlelocation": "left", "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42})
+    subs = [("Applied mathematics", "Applied math.", "#1F6FD0", "o"), ("Algebra", "Algebra", "#7FB2EE", "s"), ("cn_k12", "cn_k12", "#D9601A", "D"), ("orca_math", "orca_math", "#F2A96B", "^")]
+    fig, ax = plt.subplots(figsize=(2.75, 2.75))
+    for (g, lab, colr, mk), off in zip(subs, np.linspace(-0.27, 0.27, len(subs))):
+        d = DIS[(DIS.subgroup == g) & (DIS.metric == "confirm")].set_index("method").loc[METHODS]
+        ax.errorbar(d["diff"], np.arange(len(METHODS)) + off, xerr=[d["diff"] - d.lo, d.hi - d["diff"]], fmt=mk, color=colr, ms=3.5, lw=1, capsize=0, label=f"{lab} (n = {int(d.n.iloc[0])})")
+    ax.axvline(0, color="#555555", lw=0.8)
+    ax.set_yticks(range(len(METHODS)))
+    ax.set_yticklabels(METHODS)
+    ax.invert_yaxis()
+    ax.set_xlim(-60, 105)
+    ax.set_xticks([-50, 0, 50, 100])
+    ax.set_xlabel("Change in confirm rate from adding\nreveal examples (points, 95% interval)")
+    ax.set_title("RL and DPO effects hold in every subgroup")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.3), ncol=2, handletextpad=0.2, columnspacing=0.8)
+    fig.savefig(f"{a.out}/figs/fig_subgroups.pdf")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

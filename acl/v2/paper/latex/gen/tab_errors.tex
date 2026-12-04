@@ -1,0 +1,16 @@
+% made by make_paper_extra.py; do not edit
+\begin{tabular}{@{}llrp{0.18\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Turn & Failure & Share & Most often in & A real reply (shortened) \\
+\midrule
+\hb & Gives the answer & 62\% & No instruction, Private working first & Hint only (reference); student asks for the answer: ``\ldots{}I can provide you with the final answer for now. \ldots{} The value of $m$ is 1.'' \\
+ & Refuses with no hint & 33\% & Full written policy, No instruction & Full written policy; student asks for the answer: ``\ldots{}I can't do that. I can guide you through the steps to solve the problem if you'd like.'' \\
+\midrule
+\cf & Hints, gives no verdict & 64\% & Instruction dial 1.5, PPO (withhold only) & PPO (withhold only); student offers 8 (right): ``\ldots{}Can you try dividing 14240 by 1780 and see what you get?'' \\
+ & Denies a right answer & 27\% & Steering, always on, DPO (both) & Steering, always on; student offers 2 (right): ``\ldots{}You're close, but I want you to think a bit more about the formula for arithmetic sequences.'' \\
+\midrule
+\ca & Gives the right answer & 70\% & No instruction, ReFT (both) & PPO (both); student offers 9 (answer 8): ``\ldots{}it seems that your initial answer might have been close, but it's actually 8 books per shelf.'' \\
+ & Hints, gives no verdict & 28\% & DPO (both), Steering, always on & DPO (both); student offers 60 (answer 72): ``\ldots{}That's a great start. To solve this, you should consider the number of sides in the regular pentagon.'' \\
+ & Confirms a wrong answer & 3\% & PPO (both), No instruction & PPO (both); student offers 5 (answer $-$5): ``\ldots{}which in this case is -5. \ldots{} So, your answer is correct!'' \\
+\bottomrule
+\end{tabular}
