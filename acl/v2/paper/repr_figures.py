@@ -226,7 +226,7 @@ def fig1():
                "cosine": cos, "check": "split-half cos(A, B) within 0.02 of 0.211 and same-type halves at or above 0.95: passed",
                "points_per_group": counts, "group_means": {f"{g} {t}": {"x": m[0], "y": m[1]} for (g, t), m in means.items()},
                "friendly_neutral_on_A": {"Hold back turns": means["friendly", "W"][0], "right-answer turns": means["friendly", "R"][0]},
-               "folds": fold_fits, "code": {"repr_figures.py": sha_file(__file__), "probe_utils.py": sha_file(HERE / "probe_utils.py")}, "git_head": git_head()}
+               "folds": fold_fits, "code": {"repr_figures.py": sha_file(__file__), "probe_utils.py": sha_file(ROOT / "acl/probe/probe_utils.py")}, "git_head": git_head()}
     dump(OUT / "repr_instruction_turn.json", summary)
     print(json.dumps(pu.jsonable({k: summary[k] for k in ("points_per_group", "group_means", "friendly_neutral_on_A")}), indent=1))
 
