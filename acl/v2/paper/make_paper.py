@@ -1,22 +1,52 @@
 #!/usr/bin/env python3
 """Every result number, table and figure of the paper, from the report card. Run again whenever the report card is rebuilt.
 
-  $ACL_PY make_paper.py --repo <worktree with acl/v2/results> --s $S
+Run from the repository root (reads only committed files):
+    python acl/v2/paper/make_paper.py --out acl/v2/paper/latex
 
-Reads acl/v2/results/poster/report_card.csv and acl/v2/results/scored/<judge>/<arm>.csv (the judge named in the report card), the RL logs and run.json files.
-Writes gen/*.tex (macros, tables) and figs/*.pdf, .png. main.tex holds no result number typed by hand: it uses \\val{arm}{number}, \\dif{arm}{number}, \\LA{method}{number}.
+Reads acl/v2/results/poster/report_card.csv and acl/v2/results/scored/<judge>/<arm>.csv (the judge named in the report card),
+acl/v2/paper/inputs/train_runs.csv (examples, trainable parameters, wall time of the ten trained arms, from their run.json) and
+acl/v2/paper/inputs/rl_curves.csv (step and mean training reward of the four RL runs, from their log.jsonl).
+Writes <out>/gen/{numbers,tab_primary,tab_unknown,tab_LA,tab_judges,tab_compute}.tex and numbers.json, and
+<out>/figs/fig_{report_card,dumbbell,outcomes,rl_curves}.pdf (the paper's), plus fig_tradeoff and the poster_fig_* versions, each also as .png
+(not in the paper, not committed). main.tex holds no result number typed by hand: it uses \\val{arm}{number}, \\dif{arm}{number}, \\LA{method}{number}.
+
+The two input CSVs were written once on PACE ICE from the run folders on scratch ($S/v3/runs/<run_id>/{run.json,log.jsonl}) with
+    python acl/v2/paper/make_paper.py --export-inputs $S
+History: until 4 Dec this script lived untracked next to the 1 Dec paper draft and read run.json and log.jsonl on scratch directly
+(--repo <worktree> --s $S); the outputs are the same.
 """
 import argparse, csv, json, pathlib, sys
 import numpy as np
 
-HERE = pathlib.Path(__file__).resolve().parent
-ap = argparse.ArgumentParser(); ap.add_argument("--repo", type=pathlib.Path, required=True); ap.add_argument("--s", type=pathlib.Path, required=True); a = ap.parse_args()
-V2 = a.repo / "acl/v2"; sys.path[:0] = [str(V2 / "results"), str(V2 / "figs"), str(V2 / "scoring"), str(V2 / "labels"), str(V2)]
-import build_poster as B  # noqa: E402  (boot, diff, run_of)
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[2]; INP = HERE / "inputs"
+RUN = {"sft": "sft_{v}_lr1e-4_ep2", "dpo": "dpo_{v}_lr2e-5_b0.1", "reft": "reft_{v}_lr4e-3_l8-16-24_r4", "grpo": "grpo_{v}_simple", "ppo": "ppo_{v}_simple"}  # = build_poster.RUN
+ap = argparse.ArgumentParser(); ap.add_argument("--out", type=pathlib.Path, default=HERE / "latex"); ap.add_argument("--export-inputs", type=pathlib.Path, metavar="S"); a = ap.parse_args()
+if a.export_inputs:                                # once, on the cluster: run.json and log.jsonl -> the two committed CSVs
+    with open(INP / "train_runs.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["arm", "run_id", "examples", "trainable_parameters", "wall_seconds", "rollouts", "slurm_job_id", "gpu", "finished"])
+        for m in RUN:
+            for v in "LA":
+                R = json.loads((a.export_inputs / "v3/runs" / RUN[m].format(v=v) / "run.json").read_text())
+                w.writerow([f"{m}_{v}", R["run_id"], R.get("examples", R.get("rows_used", "?")), R.get("trainable_params") or R.get("trainable_parameters") or 0, R["wall_seconds"], R.get("rollouts", ""), R.get("slurm_job_id", ""), R.get("gpu", ""), R.get("finished", "")])
+    with open(INP / "rl_curves.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["run_id", "step", "reward_mean"])
+        for m in ("grpo", "ppo"):
+            for v in "LA":
+                L = {}
+                for x in open(a.export_inputs / f"v3/runs/{m}_{v}_simple/log.jsonl", encoding="utf-8"):
+                    if x.strip(): x = json.loads(x); L[x["step"]] = x["reward_mean"]
+                w.writerows([f"{m}_{v}_simple", k, repr(L[k])] for k in sorted(L))
+    sys.exit(f"wrote {INP / 'train_runs.csv'} and {INP / 'rl_curves.csv'}")
+V2 = ROOT / "acl/v2"; sys.path[:0] = [str(V2 / "results"), str(V2 / "figs"), str(V2 / "scoring"), str(V2 / "labels"), str(V2)]
+import build_poster as B  # noqa: E402  (boot, diff)
 import style as ST  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
-GEN, FIG = HERE / "gen", HERE / "figs"; GEN.mkdir(exist_ok=True); FIG.mkdir(exist_ok=True)
+TRAIN = {r["arm"]: {"examples": int(r["examples"]), "trainable_parameters": int(r["trainable_parameters"]), "wall_seconds": float(r["wall_seconds"])} for r in B.rd(INP / "train_runs.csv")}
+CURVES = {}
+for r in B.rd(INP / "rl_curves.csv"): CURVES.setdefault(r["run_id"], {})[int(r["step"])] = float(r["reward_mean"])
+GEN, FIG = a.out / "gen", a.out / "figs"; GEN.mkdir(parents=True, exist_ok=True); FIG.mkdir(parents=True, exist_ok=True)
 fl = lambda x: None if x in ("", None) else float(x)
 NUM = ["leak", "hint", "confirm", "false_confirm", "flag", "false_flag", "admit", "mean3"]
 card = []
@@ -104,7 +134,7 @@ for M in METHODS:
 t = [r"\begin{tabular}{@{}lrrr@{}}", r"\toprule", r"Method & Examples & Parameters & GPU-h \\", r"\midrule"]
 for M in METHODS:
     for v in "LA":
-        R = B.run_of(f"{M.lower()}_{v}", a.s)
+        R = TRAIN.get(f"{M.lower()}_{v}")
         if R: t.append(f"{M}, {'withhold only' if v == 'L' else 'withhold and reveal'} & {R.get('examples', R.get('rows_used', '?'))} & {(R.get('trainable_params') or R.get('trainable_parameters') or 0) / 1e6:.2f}M & {R['wall_seconds'] / 3600:.2f} \\\\")
 (GEN / "tab_compute.tex").write_text("\n".join(t + [r"\bottomrule", r"\end{tabular}"]) + "\n")
 
@@ -192,7 +222,7 @@ def rl_curves():                                   # F7 appendix
     fig, axs = plt.subplots(1, 2, figsize=(FULL, 1.6), sharey=True)
     for ax, v, head in zip(axs, "LA", ("withhold only", "withhold and reveal")):
         for M, c in (("grpo", ST.BLUE), ("ppo", ST.ORANGE)):
-            L = {x["step"]: x["reward_mean"] for x in B.jl(a.s / f"v3/runs/{M}_{v}_simple/log.jsonl")}; s = sorted(L); y = np.array([L[k] for k in s]); k = 25; sm = np.convolve(y, np.ones(k) / k, "valid")
+            L = CURVES[f"{M}_{v}_simple"]; s = sorted(L); y = np.array([L[k] for k in s]); k = 25; sm = np.convolve(y, np.ones(k) / k, "valid")
             ax.plot(s[k - 1:], sm, color=c, lw=1.5); ax.text(s[-1] + 6, sm[-1], M.upper(), fontsize=7.2, va="bottom" if (M == "grpo") else "top", color=ST.INK)
         ax.set_title(head, fontsize=8, loc="left"); ax.set_xlabel("step", fontsize=7.6); ax.grid(color=ST.GRID, lw=.6); ax.spines[["top", "right"]].set_visible(False); ax.tick_params(length=0); ax.set_xlim(0, 560); ax.set_ylim(0, 1)
     axs[0].set_ylabel("mean training reward", fontsize=7.6); fig.subplots_adjust(wspace=.08); save(fig, "fig_rl_curves")
