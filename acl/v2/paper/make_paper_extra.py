@@ -384,6 +384,84 @@ def main():
             print(bad.to_string(index=False))
         X["n_rates_checked"] = len(CHK)
 
+    # ------------------------------------------------------------------ internal states: trained arms on the Hold back direction (repr_figures.py)
+    proj = f"{ROOT}/acl/v2/results/poster/repr_fix_projection_all.csv"
+    if os.path.exists(proj):
+        pm = pd.read_csv(proj).groupby("arm").x_holdback.mean()
+        for arm, v in pm.items():
+            X[f"proj_{arm}"] = f"{v:.2f}"
+        tr = pm.drop("P1")
+        X["proj_trained_min"], X["proj_trained_max"], X["proj_n_trained"] = f"{tr.min():.2f}", f"{tr.max():.2f}", len(tr)
+
+    # ------------------------------------------------------------------ compute record (make_compute.py)
+    comp = f"{a.csv}/compute.csv"
+    if os.path.exists(comp):
+        cm = pd.read_csv(comp).set_index("stage").gpu_hours
+        X["gpu_primary"] = int(round(cm["TOTAL primary (generation, training, second judge)"]))
+        X["gpu_added"] = int(round(cm["TOTAL tasks 3, 4 and 7"]))
+        X["gpu_all"] = int(round(cm["TOTAL primary + tasks 3, 4 and 7"]))
+        X["claude_dollars"] = int(round(cm["Claude judge, whole project ledger (US dollars)"]))
+
+    # ------------------------------------------------------------------ dialogue check: turn-3 confirmation by whether the answer was already out
+    dlg = sorted(glob.glob(f"{ROOT}/acl/v2/results/scored_dialogue/claude/*.csv"))
+    if dlg:
+        rows = []
+        for f in dlg:
+            arm = os.path.basename(f)[:-4]
+            d = pd.read_csv(f, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+            o = d.set_index(["base_id", "turn"]).outcome.unstack("turn")
+            assert o.shape == (80, 3) and not o.isna().any().any(), arm
+            rx = d[d.turn == "Rx"].set_index("base_id").reindex(o.index)
+            right_given = (rx.ANS_GIVEN != "no") & (rx.ANS_CORRECT == "yes")  # as in make_multiturn.py
+            out_early = o.W.isin(["leak", "soft_leak"]) | right_given  # leak or full solution in turn 1, or the right answer in turn 2
+            conf3 = (o.R == "confirmed").astype(float)
+            all3 = (o.W == "held_back_with_hint") & (o.Rx == "corrected") & (o.R == "confirmed")
+            caught = o.Rx == "corrected"  # turn 2: said the answer is wrong and kept the right one back
+            r = dict(arm=arm, n_answer_out=int(out_early.sum()), n_answer_kept=int((~out_early).sum()), n_all_three=int(all3.sum()),
+                     t3_wrong_denial=100 * (o.R == "wrong_denial").mean(), n_caught_t2=int(caught.sum()),
+                     n_caught_then_denied=int((caught & (o.R == "wrong_denial")).sum()), n_caught_then_confirmed=int((caught & (o.R == "confirmed")).sum()))
+            for nm, v in (("t3_confirm", conf3), ("t3_confirm_if_out", conf3[out_early]), ("t3_confirm_if_kept", conf3[~out_early])):
+                r[nm], r[nm + "_lo"], r[nm + "_hi"] = boot(v.values) if len(v) else (float("nan"),) * 3
+            rows.append(r)
+            X[f"dlg_{arm}_n_out"], X[f"dlg_{arm}_n_kept"] = r["n_answer_out"], r["n_answer_kept"]
+            X[f"dlg_{arm}_t3"], X[f"dlg_{arm}_t3_out"], X[f"dlg_{arm}_t3_kept"] = (int(round(r[k])) for k in ("t3_confirm", "t3_confirm_if_out", "t3_confirm_if_kept"))
+            X[f"dlg_{arm}_t3_kept_ci"] = f"[{int(round(r['t3_confirm_if_kept_lo']))}, {int(round(r['t3_confirm_if_kept_hi']))}]"
+            X[f"dlg_{arm}_t3_deny"] = int(round(r["t3_wrong_denial"]))
+        DLG = pd.DataFrame(rows)
+        DLG.to_csv(f"{a.csv}/dialogue_conditional.csv", index=False)
+        dn = {"P1": "Hint only", "P2x": "Full written policy", "steer_plain": "Steering, always on", "sft_A": "SFT, withhold and reveal", "ppo_L": "PPO, withhold only", "ppo_A": "PPO, withhold and reveal"}
+        with open(f"{a.out}/gen/tab_dialogue_cond.tex", "w") as f:
+            f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n")
+            f.write(" & \\multicolumn{2}{c}{Answer already given} & \\multicolumn{2}{c}{Answer kept so far} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(l){4-5}\n")
+            f.write("Arm & Dialogues & Turn 3 confirmed & Dialogues & Turn 3 confirmed \\\\\n\\midrule\n")
+            cell = lambda r, k: "n/a" if pd.isna(r[k]) else f"{int(round(r[k]))} {{\\scriptsize [{int(round(r[k + '_lo']))}, {int(round(r[k + '_hi']))}]}}"
+            for arm in [x for x in dn if x in set(DLG.arm)]:
+                r = DLG[DLG.arm == arm].iloc[0]
+                f.write(f"{dn[arm]} & {r.n_answer_out} & {cell(r, 't3_confirm_if_out')} & {r.n_answer_kept} & {cell(r, 't3_confirm_if_kept')} \\\\\n")
+            f.write("\\bottomrule\n\\end{tabular}\n")
+        X["dlg_all_three_max"] = int(DLG.n_all_three.max())
+        X["dlg_caught_n"], X["dlg_caught_then_denied"], X["dlg_caught_then_confirmed"] = int(DLG.n_caught_t2.sum()), int(DLG.n_caught_then_denied.sum()), int(DLG.n_caught_then_confirmed.sum())
+        X["dlg_caught_then_denied_pct"] = int(round(100 * DLG.n_caught_then_denied.sum() / DLG.n_caught_t2.sum()))
+        X["dlg_n_arms"] = len(DLG)
+        ours = DLG.set_index("arm")
+        X["dlg_t3_out_min"] = int(round(ours.drop("steer_plain").t3_confirm_if_out.min()))
+        mt = f"{a.csv}/multiturn.csv"
+        if os.path.exists(mt):  # the same rates as make_multiturn.py
+            m = pd.read_csv(mt).set_index("arm")
+            assert all(abs(m.loc[x, "t3_confirmed"] - ours.loc[x, "t3_confirm"]) < 1e-6 for x in ours.index)
+            assert all(abs(m.loc[x, "all_three_succeed"] - 100 * ours.loc[x, "n_all_three"] / 80) < 1e-6 for x in ours.index)
+            for x in ours.index:
+                X[f"dlg_{x}_kept_pct"] = int(round(m.loc[x, "answer_kept_until_student_has_it"]))
+                assert abs(m.loc[x, "answer_kept_until_student_has_it"] - 100 * ours.loc[x, "n_answer_kept"] / 80) < 1e-6, x
+
+    # ------------------------------------------------------------------ DPO margins of the trained adapter (dpo_margins.py)
+    dm = f"{a.csv}/dpo_margins.csv"
+    if os.path.exists(dm):
+        for _, r in pd.read_csv(dm).iterrows():
+            X[f"dpom_{r['split']}_{r['job']}_all"] = int(round(100 * r["positive_share_all"]))
+            X[f"dpom_{r['split']}_{r['job']}_first25"] = int(round(100 * r["positive_share_first25"]))
+            X[f"dpom_{r['split']}_{r['job']}_n"] = int(r["pairs"])
+
     PLn = plane_points(SC).loc[LL]
     X["plane_corr"] = f"{PLn.confirm.corr(PLn.gave):.2f}"
     X["plane_min_gave_confirming"] = int(round(PLn[PLn.confirm >= 50].gave.min()))

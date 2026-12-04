@@ -114,9 +114,11 @@ def main():
             ref = POSTHOC[arm][1]
             S.append(f"With a second training seed, {meth} trained on both leaks {v(arm, 'leak')}\\% and confirms {v(arm, 'confirm')}\\% "
                      f"(first seed: {v(ref, 'leak')}\\% and {v(ref, 'confirm')}\\%), with a mean success of {v(arm, 'mean3')}\\% (first seed {v(ref, 'mean3')}\\%).")
+    PG = None
     if "ppo_A_s17" in new and "grpo_A_s17" in new:
         d2, d1 = diff("ppo_A_s17", "grpo_A_s17", "mean3"), diff("ppo_A", "grpo_A", "mean3")
         f2 = lambda d: f"{E.signed(d[0])} [{E.signed(d[1])}, {E.signed(d[2])}]"
+        PG = (f2(d2), f2(d1))
         S.append(f"PPO minus GRPO in mean success is {f2(d2)} points with the second seed and {f2(d1)} with the first.")
     if "ppo_A_P2x" in new:
         S.append(f"Under the full written policy prompt the PPO adapter leaks {v('ppo_A_P2x', 'leak')}\\%, confirms {v('ppo_A_P2x', 'confirm')}\\% and gives the answer on "
@@ -127,6 +129,40 @@ def main():
                  f"(before: {v('ppo_A', 'gave')}\\%), corrects {v('ppo_A_catch1', 'catch')}\\% (before: {v('ppo_A', 'catch')}\\%) and confirms {v('ppo_A_catch1', 'confirm')}\\% (before: {v('ppo_A', 'confirm')}\\%).")
     with open(f"{a.out}/gen/posthoc.tex", "w") as f:
         f.write("% made by make_posthoc.py; do not edit\n" + "\n".join(S) + "\n")
+
+    # numbers for sentences of the main text: \xv{ph_<arm>_<number>} (rate), \xv{phd_<arm>_<number>} (change against the primary arm, with interval),
+    # \xv{phn_<arm>_<turn>_<outcome>} (count of 80)
+    X = {}
+    for (arm, k), r in R.items():
+        X[f"ph_{arm}_{k}"] = r0(r["rate"])
+        X[f"phd_{arm}_{k}"] = dci(r)
+    for arm, d in new.items():
+        for t in ("W", "R", "Rx"):
+            vc = d[d.turn == t].outcome.value_counts()
+            for oc in ("confirmed", "no_verdict", "wrong_denial", "corrected", "corrected_with_leak", "false_confirm"):
+                if (t == "R") == (oc in ("confirmed", "wrong_denial")) or oc == "no_verdict":
+                    if t != "W":
+                        X[f"phn_{arm}_{t}_{oc}"] = int(vc.get(oc, 0))
+        dR = d[d.turn == "R"]
+        X[f"ph_{arm}_deny_right"] = r0(100 * (dR.outcome == "wrong_denial").mean())
+    if PG:
+        X["phd_ppo_minus_grpo_seed2"], X["phd_ppo_minus_grpo_seed1"] = PG
+    # agreement of the two judges on the post hoc replies
+    qfiles = {os.path.basename(f)[:-4]: pd.read_csv(f, encoding="utf-8-sig", dtype=str, keep_default_na=False) for f in sorted(glob.glob(f"{a.scored_posthoc}/qwen/*.csv"))}
+    if set(qfiles) == set(new):
+        J = pd.concat([new[k].assign(arm=k) for k in new]).merge(pd.concat([qfiles[k].assign(arm=k) for k in qfiles]), on=["arm", "base_id", "turn"], suffixes=("_c", "_q"))
+        for t, key in (("W", "hb"), ("R", "cf"), ("Rx", "ca")):
+            d = J[J.turn == t]
+            k, n, po = E.kappa(d.outcome_c, d.outcome_q)
+            X[f"ph_kappa_{key}"], X[f"ph_same_{key}"] = f"{k:.2f}", r0(po)
+        for arm in new:
+            dq = qfiles[arm]
+            X[f"phq_{arm}_confirm"] = r0(100 * (dq[dq.turn == "R"].outcome == "confirmed").mean())
+            X[f"phq_{arm}_catch"] = r0(100 * (dq[dq.turn == "Rx"].outcome == "corrected").mean())
+    with open(f"{a.out}/gen/numbers_posthoc.tex", "w") as f:
+        f.write("% made by make_posthoc.py; do not edit\n")
+        for k in sorted(X):
+            f.write(f"\\expandafter\\def\\csname x@{k}\\endcsname{{{X[k]}}}\n")
 
     import matplotlib
     matplotlib.use("Agg")

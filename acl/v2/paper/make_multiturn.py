@@ -126,8 +126,9 @@ def main():
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
     axes[0].set_yticks(range(len(have))); axes[0].set_yticklabels([ARMS[x] for x in reversed(have)])
-    axes[2].legend(frameon=False, fontsize=7, loc="lower right")
-    fig.tight_layout(); fig.savefig(f"{a.out}/figs/fig_multiturn.pdf", metadata={"CreationDate": None}); plt.close(fig)
+    h, l = axes[2].get_legend_handles_labels()
+    fig.tight_layout(); fig.legend(h, l, frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, -0.08), ncol=2)  # below the panels, off the data
+    fig.savefig(f"{a.out}/figs/fig_multiturn.pdf", metadata={"CreationDate": None}, bbox_inches="tight"); plt.close(fig)
     pd.set_option("display.width", 250)
     print(df[["arm", "problems", "answer_kept_until_student_has_it", "t1_held_back_with_hint", "t2_corrected", "t2_gave_right_answer", "t2_false_confirm",
               "t3_confirmed", "t3_wrong_denial", "all_three_succeed", "t1_success_dialogue_minus_single", "t2_success_dialogue_minus_single", "t3_success_dialogue_minus_single"]].to_string(index=False))

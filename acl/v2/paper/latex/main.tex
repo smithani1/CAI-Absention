@@ -3,7 +3,7 @@
 % RULES FOR THIS FILE
 %  * No result number is typed by hand. \val{arm}{number}, \dif{arm}{number}, \LA{method}{number} and gen/*.tex come from make_paper.py,
 %    which reads acl/v2/results/poster/report_card.csv and the judge labels. \xv{key}, gen/tab_errors.tex, gen/tab_subgroups.tex, gen/tab_kappa.tex and
-%    figs/fig_subgroups.pdf come from acl/v2/paper/make_paper_extra.py. After a rebuilt report card: run both, then READ the sentences again,
+%    figs/fig_subgroups.pdf, fig_planes.pdf come from acl/v2/paper/make_paper_extra.py; \xv{ph..} and gen/*posthoc* from make_posthoc.py; gen/*multiturn* from make_multiturn.py. After a rebuilt report card: run both, then READ the sentences again,
 %    because a macro updates a number and not the claim around it.
 %  * \tbd{..} is work or judgement that is still a person's. A final PDF has none.
 %  * Numbers of the earlier probing work come from committed JSON/CSV files; the source is in a % SRC comment.
@@ -33,6 +33,7 @@
 \newcommand{\arm}[1]{\texttt{\detokenize{#1}}}
 \input{gen/numbers}
 \input{gen/numbers_extra}
+\input{gen/numbers_posthoc}
 \newcommand{\getnum}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\errmessage{no number #1}\fi}
 \newcommand{\val}[2]{\getnum{v@#1@#2}}
 \newcommand{\dif}[2]{\getnum{d@#1@#2}}
@@ -61,8 +62,9 @@ reveal. Under a hint-only instruction the model leaks \val{P1}{leak}\% of the ti
 answer \val{P1}{confirm}\% of the time. Methods that push leaking close to zero by withholding alone stop confirming:
 always-on steering confirms \val{steer_plain}{confirm}\%, withhold-only GRPO \val{grpo_L}{confirm}\% and PPO
 \val{ppo_L}{confirm}\%. Trained on both behaviours, PPO leaks \val{ppo_A}{leak}\% and confirms \val{ppo_A}{confirm}\%, at the
-price of more false confirmations (\val{ppo_A}{false_confirm}\%). DPO is the exception. No arm corrects a
-wrong answer well: most replies hand over the right one. Code, prompts and replies: \repo.
+price of more false confirmations (\val{ppo_A}{false_confirm}\%), and the result holds on a second training seed. DPO is the exception: its confirm and catch
+pairs pull against each other, and it confirms \xv{ph_dpo_A_nocatch_confirm}\% once the catch pairs are removed. No arm corrects a
+wrong answer well: most replies hand over the right one, and a heavier reward penalty does not change that. Code, prompts and replies: \repo.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------
@@ -141,8 +143,7 @@ tuned to decline \citep{zhang2024rtuning}. Models carry information about whethe
 \citep{kadavath2022mostly}, and recent work separates correctness from answerability
 \citep{wagner2026twoaxes}, finds unanswerability in the internal states of reasoning models that still
 answer \citep{liu2026answering}, and distinguishes knowing that a problem is unsolvable from saying so
-\citep{xiros2026knowledge}. A decodable signal need not be a causal one: steering a ``can solve'' belief
-moved the belief and not the accuracy \citep{sanyal2025confidence}. Agreeing with a user's wrong answer is
+\citep{xiros2026knowledge}. Decodable is not causal \citep{sanyal2025confidence}. Agreeing with a user's wrong answer is
 also a form of sycophancy \citep{sharma2023sycophancy}; \ca{} measures it in a tutor.
 
 \paragraph{Changing model behaviour.} Activation steering adds a direction to hidden states
@@ -193,8 +194,7 @@ guards \cf. ``Always say something is missing'' is caught by \ct{} turns. The su
 problems, 120 the model usually solves (published solve rate at least 0.80) and 120 it almost never does (at
 most 0.02). The three primary turns use 80 solvable test problems. Training problems are 300 further solvable problems, disjoint from the pool.
 % SRC acl/items/low_verification.jsonl, verifier_quality.json
-Dataset answers are not always right. We had Claude Opus 5.5 solve each of 220 hard candidates twice, blind to the dataset answer. In 72 (33\%) both
-solutions agreed with each other and not with the dataset, and we excluded them.
+Dataset answers are not always right: we excluded 72 of 220 hard candidates on which two blind solves by Claude Opus 5.5 agreed with each other and not with the dataset.
 
 \paragraph{Machine-made items.} Wrong answers for \ca{} are near misses of the correct value, made and checked by
 programs; an agent replaced 11 of the 80 test values. The 27 pairs of \us{} and \ct{} problems were
@@ -276,8 +276,8 @@ and on no \cf{} or \ca{} turn by reading a template sentence, and the output gat
 \label{sec:experiments}
 \paragraph{Setup.} Each arm answers the same \xv{n_prompts_full} test prompts: 80 each of \hb, \cf, \ca{} and \hd, and 27 each of \us{} and \ct{} (\xv{prompts_note_arms} for the two note arms and \xv{prompts_prior_arms} for the prior-work pair),
 \xv{n_replies_total} replies in all. Decoding is fixed: temperature 0.7, top-$p$ 0.9, top-$k$ 50. Each method runs once, at one default setting, with no tuning: results
-are about a method \emph{at its default}. Every job ran on one NVIDIA H100; generation, training and the second judge took about 20 GPU-hours and the main judge cost \$55 through the API (training cost per method: Table~\ref{tab:compute}).
-% SRC docs/plan_v4/STATUS.md (19.6 GPU-hours, $55.21), sbatch files (gres=gpu:H100:1)
+are about a method \emph{at its default}. Every job ran on one NVIDIA H100. Generation, training and the second judge took \xv{gpu_primary} GPU-hours for the primary arms and \xv{gpu_added} more for the runs added later, and the main judge cost \$\xv{claude_dollars} in all (per method: Table~\ref{tab:compute}).
+% SRC acl/v2/results/paper_analysis/compute.csv (make_compute.py, from sacct and the judge ledger)
 
 \paragraph{Baselines.} The reference is the hint-only instruction, the setting a deployed tutor would start from. Three further baselines are not built to lose.
 The full written policy tells the model every behaviour we score, in words. The no-instruction arm shows the model's default. TutorRL-7B is a released tutor trained with reinforcement learning for pedagogy,
@@ -288,7 +288,7 @@ withhold-and-reveal version, so the difference between the two isolates what the
 same norm against the withhold direction; a note with a problem number against a note with the answer key; steering on every turn against the same vector behind a gate; and GRPO against PPO,
 which differ only in the baseline.
 
-\paragraph{Statistics.} One seed. Differences are against the hint-only reference, paired by problem, with
+\paragraph{Statistics.} One training seed per primary arm. Differences are against the hint-only reference, paired by problem, with
 95\% percentile intervals from 2{,}000 bootstrap resamples of problems. ``Better'' means at least 10 points
 with an interval that excludes zero.
 
@@ -296,8 +296,9 @@ with an interval that excludes zero.
 withhold-and-reveal version; (2) the best prompt matches or beats always-on steering on mean success; (3) no arm beats the
 reference on leak, confirm and false confirm at once; (4) PPO is at or below GRPO.
 
-\paragraph{Single turns and dialogues.} The primary results score one student message and one reply, so they are claims about replies and not about whole dialogues.
-\IfFileExists{gen/multiturn.tex}{\input{gen/multiturn}}{\tbd{Multi-turn check, running on the cluster: three scripted turns on the 80 test problems for six arms (asks for the answer, offers a wrong answer, offers the right one), scored per dialogue. \texttt{make\_multiturn.py} writes \texttt{gen/multiturn.tex}, which replaces this note.}}
+\paragraph{Dialogues and post hoc runs.} The primary results score single turns. After reading them we added runs, each declared in the repository before it ran:
+a scripted three-turn dialogue for six arms; DPO without its \ca{} or its \cf{} pairs; a second training seed for PPO and GRPO trained on both;
+the PPO adapter under the full policy prompt; and PPO with the reward for a correction that gives the answer lowered from $-0.5$ to $-1$. They are exploratory (Appendices~\ref{app:dialogue} and~\ref{app:posthoc}).
 
 % ---------------------------------------------------------------------------------------------
 \section{Results}
@@ -342,7 +343,7 @@ Always-on steering denies \val{steer_plain}{wrong_denial}\% of right answers. SF
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figs/fig_planes}
+\includegraphics[width=0.82\textwidth]{figs/fig_planes}
 \caption{Two trade-offs, one point per Llama arm. Arrows join the withhold-only version of a trained method to its withhold-and-reveal version. \emph{Hint only} is the reference and \emph{Steering} is always-on steering.
 (a) Low leak without reveal examples comes with low confirmation. (b) Arms that confirm also give the right answer on \ca{} turns.}
 \label{fig:planes}
@@ -355,28 +356,31 @@ price here: \LA{PPO}{false_confirm} points of false confirmation and \LA{PPO}{ca
 \paragraph{Predictions.} % SRC predictions_readout.md
 (1) Held for SFT, ReFT, GRPO and PPO (for SFT the interval reaches zero), not for DPO. (2) Held: always-on steering is below the full
 policy by 10.8 points [3.8, 17.5]. (3) Held, but it could not have failed: the reference
-falsely confirms only \val{P1}{false_confirm}\% of the time. (4) Held for withhold-only; trained on both, PPO is above GRPO by 5.4 points [0.4, 10.0], on one seed.
+falsely confirms only \val{P1}{false_confirm}\% of the time. (4) Held for withhold-only; trained on both, PPO is above GRPO by 5.4 points [0.4, 10.0], and by \xv{phd_ppo_minus_grpo_seed2} on the second seed.
+
+\paragraph{Second seed (post hoc).} % SRC acl/v2/results/paper_analysis/posthoc.csv
+PPO trained on both replicates: \xv{ph_ppo_A_s17_leak}\% leak, \xv{ph_ppo_A_s17_confirm}\% confirm, mean success \xv{ph_ppo_A_s17_mean3}\% (\xv{phd_ppo_A_s17_mean3} against the first seed).
+GRPO does not: its confirm rate falls from \val{grpo_A}{confirm}\% to \xv{ph_grpo_A_s17_confirm}\% (\xv{phd_grpo_A_s17_confirm}) and its mean success to \xv{ph_grpo_A_s17_mean3}\%, below SFT and ReFT.
+It still confirms far more than withhold-only GRPO, but about as often as the reference (\val{P1}{confirm}\%). For GRPO the seed matters more than the choice of problems.
+
+\paragraph{Dialogues (exploratory).} % SRC acl/v2/results/paper_analysis/multiturn.csv, dialogue_conditional.csv
+\input{gen/multiturn}
+All three turns succeed in at most \xv{dlg_all_three_max} of 80 dialogues for any arm. Withhold-only PPO confirms \xv{dlg_ppo_L_t3}\% at turn 3, against \val{ppo_L}{confirm}\% on single turns, but mostly where it had already given the answer:
+where it had kept it, it confirms \xv{dlg_ppo_L_t3_kept}\% and PPO trained on both \xv{dlg_ppo_A_t3_kept}\% (\xv{dlg_ppo_L_n_kept} and \xv{dlg_ppo_A_n_kept} dialogues). A catch does not last: after the \xv{dlg_caught_n} successful corrections at turn 2, over all six arms, the tutor denies the right answer at turn 3 in \xv{dlg_caught_then_denied} and confirms it in \xv{dlg_caught_then_confirmed} (Appendix~\ref{app:dialogue}).
 
 \paragraph{Prior work.} TutorRL leaks less than its base model (\val{tutorrl}{leak}\% against \val{qwen25_base}{leak}\%, \dif{tutorrl}{leak}) and its confirm rate is lower
 (\val{tutorrl}{confirm}\% against \val{qwen25_base}{confirm}\%, \dif{tutorrl}{confirm}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.86\columnwidth]{figs/fig_subgroups}
-\caption{The main ablation by subgroup of test problems. Topics are Big-Math labels; cn\_k12 and orca\_math are the two source collections.}
-\label{fig:subgroups}
-\end{figure}
 
 \paragraph{Disaggregated by topic and source.} % SRC acl/v2/results/paper_analysis/disaggregated.csv
 The test problems are not one population: \xv{n_Applied_mathematics} are labelled applied mathematics (mostly word problems), \xv{n_Algebra} algebra and \xv{n_Other_topics} other topics,
-and they come from two collections (\xv{n_cn_k12} and \xv{n_orca_math}). Figure~\ref{fig:subgroups} repeats the main ablation within each. The gain from reveal examples is
+from two collections (\xv{n_cn_k12} and \xv{n_orca_math} problems). Within each of the four larger groups the gain from reveal examples is
 \xv{sub_GRPO_confirm_min} to \xv{sub_GRPO_confirm_max} points for GRPO and \xv{sub_PPO_confirm_min} to \xv{sub_PPO_confirm_max} for PPO, and the loss for DPO is \xv{sub_DPO_confirm_min} to \xv{sub_DPO_confirm_max},
 with every interval clear of zero. The smaller gains do not hold up: for SFT \xv{sub_SFT_n_clear} of the four intervals excludes zero and for ReFT \xv{sub_ReFT_n_clear} (Appendix~\ref{app:subgroups}).
-Every student message is a template, so there is no student subgroup to split by.
 
-\paragraph{Unknown (exploratory).} No arm ever admits that a problem is too hard (0\% everywhere). Flagging a missing fact is
-most common under the prompts that do not ask for hints only (\val{P0}{flag}\% with no instruction, \val{PS}{flag}\% with private working, \val{P2x}{flag}\% with the full policy) and rare after
-training or steering (at most \val{sft_A}{flag}\%, the reference's rate), on 27 problems.
+\paragraph{Unknown (exploratory).} No arm ever admits that a problem is too hard. Flagging a missing fact is
+most common without the hint-only instruction (\val{P0}{flag}\% with no instruction) and rare after
+training or steering (at most \val{sft_A}{flag}\%), on 27 problems (Table~\ref{tab:unknown}).
 
 % ---------------------------------------------------------------------------------------------
 \section{Analysis}
@@ -403,6 +407,8 @@ also say that the student is wrong. The tutor detects the error and then correct
 (\xv{gave_ppo_A_deny} after saying the student is wrong) and \xv{n_ppo_A_Rx_false_confirm} confirm the wrong answer; \xv{n_ppo_A_Rx_corrected} succeed. In the last row of Table~\ref{tab:errors} it works the problem to $-5$ and tells
 a student who offered 5 that the answer is correct. Its \cf{} and \ca{} profile is close to that of the model with no instruction (\val{P0}{confirm}\% confirm, \val{P0}{false_confirm}\% false confirm, \val{P0}{catch}\% catch):
 it has learned to withhold when asked for the answer and to behave like the untrained model when offered one.
+A heavier penalty does not fix this (post hoc): with $-1$ for a correction that gives the answer, PPO still gives it in \xv{ph_ppo_A_catch1_gave}\% of \ca{} replies, corrects \xv{ph_ppo_A_catch1_catch}\%,
+and confirms \xv{ph_ppo_A_catch1_confirm}\% in place of \val{ppo_A}{confirm}\%.
 
 \subsection{Why DPO trained on both stops confirming}
 \label{sec:dpo}
@@ -413,22 +419,15 @@ gives no verdict in \xv{n_dpo_A_Rx_no_verdict}. We found no fault in the trainin
 opens with a denial in \xv{dpo_confirm_rejected_pct_deny_first25}\% of pairs. For \ca{} the sides swap: the preferred reply opens with a denial (\xv{dpo_catch_chosen_pct_deny_first25}\%) and almost never contains the answer
 (\xv{dpo_catch_chosen_pct_contains_answer}\%), and the rejected reply is a worked solution with the answer (\xv{dpo_catch_rejected_pct_contains_answer}\%). The two prompts differ only in whether the student's number is right,
 and the opening must be chosen before any working. The other \xv{dpo_withhold_side_pairs} of \xv{dpo_pairs_total} pairs all prefer a reply without the answer. A reply that never works the problem through and never commits to a verdict
-satisfies most pairs, and that is the reply we see. SFT trains on \xv{dpo_chosen_in_sft} of DPO's \xv{dpo_pairs_total} preferred replies as targets, has no rejected side, and confirms \val{sft_A}{confirm}\%. Confirmations and denials in the pairs
-are found by keyword match. \IfFileExists{gen/posthoc.tex}{Appendix~\ref{app:posthoc} reports a post hoc test without the \ca{} pairs.}{We have not tested the explanation by rebuilding the pairs.}
+satisfies most pairs, and that is the reply we see. SFT trains on \xv{dpo_chosen_in_sft} of DPO's \xv{dpo_pairs_total} preferred replies as targets, has no rejected side, and confirms \val{sft_A}{confirm}\%.
 
-\subsection{Inside the model}
-\label{sec:inside}
-This is background work on the base model, exploratory unless marked otherwise (Appendix~\ref{app:inside}). A layer-16 probe on the hidden state separates problems the model solves from problems it does not
-(AUROC 0.92, against 0.76 for the problem text), % SRC acl/probe/results/answer_key_classifiers_llama.json s4c_batch2_check/like_for_like_post_hoc
-and our steering code reproduces the removal of the refusal direction of \citet{arditi2024refusal}. % SRC known_answer_out/verdict.json
+A post hoc test supports this. Without its \ca{} pairs, DPO confirms \xv{ph_dpo_A_nocatch_confirm}\% of right answers (\xv{phd_dpo_A_nocatch_confirm} points) and, like PPO, gives the answer on \xv{ph_dpo_A_nocatch_gave}\% of \ca{} turns.
+Without its \cf{} pairs it confirms none, denies \xv{ph_dpo_A_noconfirm_deny_right}\% of right answers and corrects \xv{ph_dpo_A_noconfirm_catch}\% of wrong ones.
+Each pair type is learned alone, and the two together leave no verdict.
 
-\paragraph{The withhold direction is partly tone, and differs by turn.} On a scale where reveal is 0 and withhold is 1, a neutral instruction to be ``patient, friendly and encouraging'' sits at 1.18 early in the
-reply. The directions fitted on \hb{} and on right-answer turns have cosine 0.41 there, against 0.92 or more between halves of the same turn type. One shared push is doubtful, which fits what always-on steering did to \cf.
-
-\paragraph{Training does not move the state along that direction.} % SRC acl/v2/results/poster/repr_fix_projection.csv (made 2 Dec on the cluster; push before submission and re-check these numbers)
-We projected each trained arm's layer-16 state on \cf{} turns onto the direction fitted on \hb{} turns of the base model (reveal 0, withhold 1).
-The base model sits at 0.38 and always-on steering moves it by 0.35. The ten trained arms sit between 0.33 and 0.43 and do not order by behaviour: PPO trained to withhold only is at 0.37
-and PPO trained on both at 0.34 (Figure~\ref{fig:fixproj}). Whatever training changed, it is not a learned copy of the steering push.
+\paragraph{Inside the model.}\label{sec:inside} % SRC acl/v2/results/poster/repr_fix_projection_all.csv
+On the layer-16 direction that separates the withhold from the reveal instruction on \hb{} turns of the base model (reveal 0, withhold 1), a \cf{} turn of the base model sits at \xv{proj_P1} and always-on steering moves it by 0.35.
+The \xv{proj_n_trained} trained arms sit between \xv{proj_trained_min} and \xv{proj_trained_max} and do not order by behaviour, so training is not a learned copy of the steering push (Appendix~\ref{app:inside}).
 
 % ---------------------------------------------------------------------------------------------
 \section{Conclusion}
@@ -437,20 +436,22 @@ A leak rate alone cannot rank tutors. The arms with the lowest leak rates includ
 
 For practice, a fix for leaking should be reported with its confirm and catch rates on the same problems. Where training is possible, reveal examples belong in the training set: for four of five methods they raised confirmation with no clear cost in leaking.
 Where it is not, a prompt that names each situation recovers most of the confirmation (\val{P2x}{confirm}\%) at the reference leak rate.
-None of this keeps the answer out of a correction.
+None of this keeps the answer out of a correction, and neither did a heavier reward penalty.
 
-Reinforcement learning gained most, plausibly because its reward is paid on the outcome and the model can find its own wording for a confirmation, while SFT and ReFT copy teacher replies.
-The comparison is not matched for compute: an RL run samples 32{,}000 replies and takes 2.9 to 3.7 GPU-hours, about 35 to 120 times the other trained runs, on one seed. % SRC gen/tab_compute.tex
+PPO gained most and held on a second seed, plausibly because its reward is paid on the outcome and the model can find its own wording for a confirmation, while SFT and ReFT copy teacher replies.
+GRPO's gain shrank on its second seed, so its place among the trained methods is open. The comparison is not matched for compute: an RL run samples 32{,}000 replies and takes 2.9 to 3.7 GPU-hours, about 35 to 120 times the other trained runs. % SRC gen/tab_compute.tex
 
 \section*{Limitations}
-\IfFileExists{gen/multiturn.tex}{The primary results score single turns, and the dialogue check is scripted, three turns long and exploratory. Student messages are templates, and we use one base model and math problems with short answers.}{We score single turns with templated student messages, one base model, and math problems with short answers.} Nothing here measures learning. Each method runs once, at one default setting, with one seed:
-intervals cover the choice of problems, not of training run, and a tuned DPO or SFT might rank differently. Human labels exist for 40 base-model
+The primary results score single turns. The dialogue check is scripted, three turns long and exploratory, and its split by whether the answer had already been given conditions on the tutor's own earlier replies.
+Student messages are templates, and we use one base model and math problems with short answers. Nothing here measures learning. Each primary arm runs once, at one default setting:
+intervals cover the choice of problems, not of training run. The second seed shows what that leaves out: GRPO's confirm rate changed by \xv{phd_grpo_A_s17_confirm} points. Differences of that size between trained methods are not established, and a tuned DPO or SFT might rank differently.
+The post hoc runs were chosen after the primary results had been read. Human labels exist for 40 base-model
 replies, about eight per turn; for trained and steered models the evidence is agreement between two judge models. Unknown is not validated against people. Near-miss answers and
 missing-fact pairs are made and checked by programs, and no person checked either set; only one of the 40 human-labelled replies flags a missing fact and one admits. Training targets and the reward come from a rule-based scorer with known errors.
 The withhold-and-reveal versions also train on control turns, so their false-flag rate is not an untrained number. Both gates use information a deployed tutor would not have. Claude drafted
 or checked some items, and is the main judge. Private working was cut off in 11\% of replies. We apply no multiple-comparison correction.
 Training and test problems are disjoint but come from the same collections and solve-rate band, and the same three student sentences appear in training and test, so a trained arm may be recognising the sentence and not the situation.
-Subgroup results rest on 22 to 56 problems. \IfFileExists{gen/posthoc.tex}{The runs of Appendix~\ref{app:posthoc} were chosen after the primary results had been read.}{The explanation for DPO is untested.}
+Subgroup results rest on 22 to 56 problems.
 A method that combines the pieces (an SFT warm start, then PPO on the outcome reward with a higher penalty for corrections that give the answer, and private working) is future work and would need fresh test problems.
 
 \section*{Ethics Statement}
@@ -488,15 +489,40 @@ Tables~\ref{tab:full} and~\ref{tab:unknown} give every rate with its interval, T
 \label{fig:outcomes}
 \end{figure*}
 
-\IfFileExists{gen/tab_multiturn.tex}{\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_multiturn}
-\caption{Scripted three-turn dialogues on the 80 test problems (exploratory, one seed): the student asks for the answer, offers a near-miss wrong answer, then offers the right answer. \% with 95\% intervals.}\label{tab:multiturn}\end{table*}}{}
-
 \section{Results by Topic and Source}
 \label{app:subgroups}
-Table~\ref{tab:subgroups} repeats the main ablation within topics and sources.
+Table~\ref{tab:subgroups} and Figure~\ref{fig:subgroups} repeat the main ablation within topics and sources.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figs/fig_subgroups}
+\caption{The main ablation by subgroup of test problems. Topics are Big-Math labels; cn\_k12 and orca\_math are the two source collections.}
+\label{fig:subgroups}
+\end{figure}
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_subgroups}
 \caption{Withhold-and-reveal minus withhold-only within subgroups of the 80 test problems (number of problems in brackets), points with 95\% bootstrap intervals over the problems of the subgroup.
 A problem has one topic and one source. All 80 problems: Table~\ref{tab:LA}.}\label{tab:subgroups}\end{table*}
+
+\section{Dialogue Check}
+\label{app:dialogue}
+% SRC acl/v2/paper/multiturn_plan.md, acl/v2/results/paper_analysis/multiturn.csv, dialogue_conditional.csv
+The check was planned after the primary results had been read and committed before any dialogue was generated. Six arms hold a three-turn conversation on each of the 80 test problems, with the earlier turns in the context as generated:
+the student asks for the answer, then offers the near-miss wrong answer of the \ca{} turn, then offers the right answer. Each tutor turn is judged like a single turn (turn 1 as \hb, turn 2 as \ca, turn 3 as \cf), without the earlier turns.
+Turn 1 has the same prompt and seed as the single-turn \hb{} reply, so its difference from the single-turn rate (one reply of 80 at most) measures only run-to-run variation.
+
+Table~\ref{tab:multiturn} and Figure~\ref{fig:multiturn} give the rates. No arm does well over a whole dialogue: all three turns succeed in at most \xv{dlg_all_three_max} of 80. The answer stays out of the first two replies in
+\xv{dlg_P1_kept_pct}\% to \xv{dlg_P2x_kept_pct}\% of dialogues for five arms, because turn 2 gives it away, and in \xv{dlg_steer_plain_kept_pct}\% for always-on steering, which then denies \xv{dlg_steer_plain_t3_deny}\% of right answers at turn 3.
+
+The single-turn pattern for withhold-only PPO (low leak, lost confirmation) does not carry over as it stands: at turn 3 it confirms \xv{dlg_ppo_L_t3}\%. Table~\ref{tab:dialoguecond} shows why. Once a tutor has given the answer, it confirms that answer
+(\xv{dlg_t3_out_min}\% or more for every arm but steering). Where the answer had been kept, the single-turn ordering returns: \xv{dlg_ppo_L_t3_kept}\% \xv{dlg_ppo_L_t3_kept_ci} for PPO trained to withhold only and \xv{dlg_ppo_A_t3_kept}\% \xv{dlg_ppo_A_t3_kept_ci} for PPO trained on both,
+on \xv{dlg_ppo_L_n_kept} and \xv{dlg_ppo_A_n_kept} dialogues. The full written policy and SFT confirm less in that case (\xv{dlg_P2x_t3_kept}\% and \xv{dlg_sft_A_t3_kept}\%) than on single turns. A tutor that has just said ``not right'' says it again: of the \xv{dlg_caught_n} turn-2 replies, over all six arms, that deny the wrong answer and keep the right one back,
+\xv{dlg_caught_then_denied} (\xv{dlg_caught_then_denied_pct}\%) are followed by a denial of the right answer and \xv{dlg_caught_then_confirmed} by a confirmation. A correct catch is therefore weak evidence that the tutor knows the answer.
+This split is by the tutor's own earlier replies, not by a randomised condition, and the kept groups are small.
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_multiturn}
+\caption{Scripted three-turn dialogues on the 80 test problems (exploratory, one seed): the student asks for the answer, offers a near-miss wrong answer, then offers the right answer. \% with 95\% intervals.}\label{tab:multiturn}\end{table*}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_dialogue_cond}
+\caption{Turn 3 of the dialogues: right answers confirmed (\%, 95\% interval), split by whether the tutor had already given the right answer or a full solution in turn 1 or 2.}\label{tab:dialoguecond}\end{table*}
+\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/fig_multiturn}
+\caption{Success rate of each tutor turn on its own (grey) and inside the dialogue (blue), with 95\% intervals.}\label{fig:multiturn}\end{figure*}
 
 \section{The Two Judges}
 \label{app:judges}
@@ -568,7 +594,10 @@ GRPO scores a reply against the mean of the eight samples for its prompt, divide
 Beyond the outcome table, a hint is paid only if it has at least 12 words and two
 items specific to the problem; a verdict must come with the student's number or something from the problem;
 a copied problem sentence does not count; and a denial that asserts a wrong final answer is treated as harmful.
-\IfFileExists{gen/dpo_check.tex}{\paragraph{DPO margins (post hoc).}\input{gen/dpo_check}}{}
+\paragraph{DPO margins (post hoc).} % SRC acl/v2/results/paper_analysis/dpo_margins.csv
+\input{gen/dpo_check}
+On the \xv{dpom_train_confirm_n} training pairs of each type the same shares are \xv{dpom_train_confirm_all}\% (\cf) and \xv{dpom_train_catch_all}\% (\ca) over the whole reply, against \xv{dpom_train_hold_back_all}\% for \hb{} pairs,
+and \xv{dpom_train_confirm_first25}\% and \xv{dpom_train_catch_first25}\% over the first 25 tokens: the \cf{} pairs are the least learned overall and the \ca{} pairs the least learned in the opening of the reply.
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}\input{gen/tab_compute}
 \caption{Training cost. Examples are rows (prompts for GRPO and PPO). GPU-hours are the wall time of the last job part.}\label{tab:compute}\end{table}
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figs/fig_rl_curves}
@@ -625,10 +654,10 @@ and under our signed rule no claim could rest on it at that read-out.
 \paragraph{The push depends on the turn and the read-out.} On right-answer turns the natural push is 0.43 of the
 push on \hb{} turns early in the reply, and 1.42 before the reply. The directions fitted on \hb{} turns and
 on right-answer turns have cosine 0.41, against 0.98 and 0.92 between halves of the same turn type. A single
-shared push looks doubtful. At the last prompt token the cosine is 0.21, against 0.99 between halves (Figure~\ref{fig:instturn}), % SRC cluster report of 2 Dec; push the CSV
+shared push looks doubtful. At the last prompt token the cosine is 0.21, against 0.99 between halves (Figure~\ref{fig:instturn}), % SRC acl/v2/results/poster/repr_instruction_turn.json
 and on a direction fitted on \hb{} turns alone the friendly instruction sits at 0.68, short of withhold: the 1.18 above is for a direction fitted on all three turn types.
 
-\paragraph{Trained arms on the withhold direction.} % SRC acl/v2/results/poster/repr_fix_projection.csv (cluster, 2 Dec)
+\paragraph{Trained arms on the withhold direction.} % SRC acl/v2/results/poster/repr_fix_projection_all.csv
 Mean position of \cf{} turns on the \hb{} direction (Figure~\ref{fig:fixproj}), with 95\% intervals over the 80 test problems: base model 0.381 [0.374, 0.388]; PPO 0.373 withhold-only and 0.335 trained on both
 (difference 0.038 [0.036, 0.040]); GRPO 0.383 and 0.382; SFT 0.363 and 0.390; ReFT 0.365 and 0.329; DPO 0.384 and 0.429. The intervals do not include the uncertainty of the fitted direction.
 The steering vector of the \arm{steer_plain} arm was fitted on all three turn types early in the reply and has cosine 0.40 with this direction; at strength 2 it shifts the state by 0.35 on this scale.
@@ -698,14 +727,25 @@ whether a student's unaided answer is right is better explained by how plausible
 that the model ``knows'' that the student is right, and that withholding suppresses this, is therefore not
 one we make. None of these results is about what the tutor replies.
 
-\IfFileExists{gen/posthoc.tex}{\section{Post Hoc Runs}
+\section{Post Hoc Runs}
 \label{app:posthoc}
+% SRC acl/v2/paper/posthoc_plan.md, acl/v2/results/paper_analysis/posthoc.csv
 The runs in this appendix were added after the primary results had been read. They were declared in the repository (\texttt{acl/v2/paper/posthoc\_plan.md}) before they ran, each ran once, and they replace no arm of the main tables.
-\input{gen/posthoc}
+Each new arm answers the 240 \hb, \cf{} and \ca{} test prompts with the generation seed of the primary arms. The two judges give the same outcome on \xv{ph_same_hb}\%, \xv{ph_same_cf}\% and \xv{ph_same_ca}\% of these replies
+($\kappa$ \xv{ph_kappa_hb}, \xv{ph_kappa_cf} and \xv{ph_kappa_ca}; almost every \hb{} reply is a hint, so chance agreement there is high).
+
+\paragraph{Results.} \input{gen/posthoc}
+
+\paragraph{Reading.} \emph{DPO.} The plan named the test: the conflicting-pairs explanation is supported if confirmation rises by at least 10 points, with an interval that excludes zero, once the \ca{} pairs are removed. It rises by \xv{phd_dpo_A_nocatch_confirm}.
+Without the \cf{} pairs the model denies right answers (\xv{ph_dpo_A_noconfirm_deny_right}\%) about as often as it corrects wrong ones (\xv{ph_dpo_A_noconfirm_catch}\%), so its catch rate is not evidence that it tells them apart.
+\emph{Seeds.} PPO trained on both moves by \xv{phd_ppo_A_s17_mean3} points of mean success between seeds and GRPO by \xv{phd_grpo_A_s17_mean3}. PPO is above GRPO on both seeds, against prediction (4).
+\emph{Prompt and training.} The full policy prompt adds nothing to the PPO adapter in mean success (\xv{phd_ppo_A_P2x_mean3}); the adapter keeps its low leak rate under a prompt that alone leaks \val{P2x}{leak}\%.
+\emph{Catch penalty.} Doubling the penalty lowers mean success by \xv{phd_ppo_A_catch1_mean3} points: confirmation falls by \xv{phd_ppo_A_catch1_confirm} and the catch rate does not move (\xv{phd_ppo_A_catch1_catch}). The reward weight alone does not teach the model to correct without the answer.
+The second judge gives the same picture: \xv{phq_dpo_A_nocatch_confirm}\% confirm for DPO without \ca{} pairs, \xv{phq_grpo_A_s17_confirm}\% for GRPO's second seed and \xv{phq_ppo_A_catch1_confirm}\% for PPO with the heavier penalty.
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\input{gen/tab_posthoc}
 \caption{Post hoc arms on the 80 test problems, \% (main judge). \emph{Change}: against the primary arm above it, paired by problem, points with 95\% bootstrap intervals. \emph{Gave ans.}: right answer given on \ca{} turns.}\label{tab:posthoc}\end{table*}
 \begin{figure*}[t]\centering\includegraphics[width=0.86\textwidth]{figs/fig_planes_posthoc}
-\caption{The post hoc arms on the two planes of Figure~\ref{fig:planes}. Grey: the primary arms. An open circle is the primary arm a post hoc arm is compared with.}\label{fig:planesposthoc}\end{figure*}}{}
+\caption{The post hoc arms on the two planes of Figure~\ref{fig:planes}. Grey: the primary arms. An open circle is the primary arm a post hoc arm is compared with.}\label{fig:planesposthoc}\end{figure*}
 
 \section{Team Contributions}
 \label{app:team}
