@@ -3,6 +3,28 @@
 You are working in the repository `CAI-Absention` on PACE ICE, on branch `paper-final` (already pushed; `git fetch && git checkout paper-final`).
 Scratch is `$S` = `/storage/ice1/0/7/smithani6/Abstention/`. Read `AGENTS.md`, `README.md` and `acl/v2/paper/latex/main.tex` first.
 
+## Order, budget and time
+
+Do the tasks in this order: 1, 2, 3, 7a, 7c, 4, 7b, 7d, 5, 6. Tasks 1 and 2 need no GPU and can run while GPU jobs wait in the queue.
+Before the first GPU job, print the GPU allocation that is left (the status file of 1 Dec said 19.6 of 24 hours used). If a task does not fit in what is left, skip it, say so, and go on. Never start a task that cannot finish before Mon 7 Dec, 18:00.
+
+| Task | GPU-hours (estimate) | Claude API (estimate) | Wall time, no queue |
+| --- | --- | --- | --- |
+| 1. Push the scripts | 0 | 0 | 45 min |
+| 2. Internal-state files and check | 0 | 0 | 30 min |
+| 3. Three-turn dialogue check, 6 arms | 1.0 | 10 dollars | 2 h |
+| 7a. DPO without one pair type, 2 arms | 0.5 | 3 dollars | 45 min |
+| 7c. PPO adapter under the policy prompt | 0.1 | 2 dollars | 20 min |
+| 4. DPO margins | 0.25 | 0 | 20 min |
+| 7b. Second training seed, PPO and GRPO | 7.6 | 3 dollars | 4 h on two GPUs, 7.5 h on one |
+| 7d. PPO with the Catch penalty | 3.8 | 2 dollars | 4 h |
+| Qwen judging of all new arms, one job | 0.4 | 0 | 30 min |
+| 5 and 6. Compute record, rebuild, report | 0 | 0 | 40 min |
+| **All** | **about 13.7** | **about 20 dollars** | **about 7 h with three GPUs at once, about 16 h on one** |
+
+Training times are from Table 10 of the paper (3.66 and 3.68 GPU-hours for GRPO and PPO trained on both, 0.08 for DPO). Generation and judging times were never recorded and are estimates: record the real ones (task 5).
+The Claude total for the project stays under the 85 dollar cap (55.21 spent). Before each Claude run print the projected cost; stop and ask Sahil if one run is projected above 15 dollars or the total would pass 85.
+
 ## Rules (unchanged)
 
 - API keys come from environment variables only. Never write one into a script, config, log, commit or key file.
@@ -14,9 +36,9 @@ Scratch is `$S` = `/storage/ice1/0/7/smithani6/Abstention/`. Read `AGENTS.md`, `
 
 ## Task 1. Push the scripts that made the paper's existing numbers and figures (no GPU)
 
-1. Commit `make_paper.py` (it wrote `gen/numbers.tex`, `tab_primary.tex`, `tab_unknown.tex`, `tab_LA.tex`, `tab_judges.tex`, `tab_compute.tex`) and the scripts behind `figs/fig_report_card.pdf`, `fig_dumbbell.pdf`, `fig_outcomes.pdf`, `fig_tradeoff.pdf`, `fig_rl_curves.pdf`, under `acl/v2/paper/`. Commit any small input they need that is not in git (for example the RL training logs behind `fig_rl_curves` and the job times behind `tab_compute`).
+1. Commit `make_paper.py` (it wrote `gen/numbers.tex`, `tab_primary.tex`, `tab_unknown.tex`, `tab_LA.tex`, `tab_judges.tex`, `tab_compute.tex`) and the scripts behind `figs/fig_report_card.pdf`, `fig_dumbbell.pdf`, `fig_outcomes.pdf`, `fig_rl_curves.pdf`, under `acl/v2/paper/`. `fig_tradeoff.pdf` is no longer in the paper: the two-panel `fig_planes.pdf` of `make_paper_extra.py` replaced it. If `make_paper.py` still writes it, leave that as it is. Commit any small input they need that is not in git (for example the RL training logs behind `fig_rl_curves` and the job times behind `tab_compute`).
 2. Run them from a clean clone of the branch into a temporary folder and compare with the committed `gen/` and `figs/`. Report every difference. If a number differs, stop and report; do not overwrite the committed file.
-3. Update `README.md`: in section 2 replace the two rows marked "not yet in this branch" with the real commands, and delete the matching lines of section 6.
+3. Update `README.md`: in section 2 replace the rows marked "not yet in this branch" with the real commands, and delete the matching lines of section 6.
 
 ## Task 2. Push the internal-state files and check the paper against them (no GPU)
 
@@ -62,12 +84,49 @@ The paper explains the failure of `dpo_A` on Confirm turns by conflicting pairs 
 2. Report per job (`hold_back`, `confirm`, `catch`, `guard_detail`), train and val apart: the share of pairs with a positive margin and the median margin, whole reply and first 25 tokens. Write `acl/v2/results/paper_analysis/dpo_margins.csv`.
 3. Write `acl/v2/paper/latex/gen/dpo_check.tex`: one paragraph of at most 60 words that states those shares for `confirm` and `catch` on the val pairs, whole reply and first 25 tokens, and nothing else. It appears in Appendix F by itself.
 
+## Task 7. Post hoc runs (GPU; plan already committed)
+
+The plan is `acl/v2/paper/posthoc_plan.md`. It is committed. Do not change it; if a run has to differ from it, stop and ask Sahil. The script `acl/v2/paper/make_posthoc.py` is written and tested on stand-in files: you only produce its inputs.
+
+Common to all six arms:
+- Generate the 240 test prompts (80 problems, turns W, R, Rx), seed 11, exactly as the primary arm it is compared with was generated. Write `acl/v2/results/replies_posthoc/<arm>_s11.jsonl`.
+- Judge with both judges, same rubric and input. Run Qwen once for all new arms in one job. Write `acl/v2/results/scored_posthoc/{claude,qwen}/<arm>.csv` with the same columns as `acl/v2/results/scored/claude/<arm>.csv`.
+- Do not add these arms to `arms_v4.csv`, `report_arms.csv`, the report card or `acl/v2/results/scored/`. `python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex` must still print `0 differ`.
+- Record each job in the run ledger and write a card `acl/v2/results/cards/<arm>.md` like the others (data, GPU-hours, parameters).
+
+**7a. DPO without one pair type** (`dpo_A_nocatch`, `dpo_A_noconfirm`)
+1. `acl/v2/train/data/dpo_A_nocatch.jsonl` = the rows of `dpo_A.jsonl` whose `job` is not `catch` (408 rows). `dpo_A_noconfirm.jsonl` = the rows whose `job` is not `confirm` (408 rows). Same row order. Check the counts.
+2. Train each with a copy of the config that trained `dpo_A` (learning rate 2e-5, beta 0.1, 2 epochs, seed 13) in which only `data` and `run_id` change.
+
+**7c. PPO adapter under the policy prompt** (`ppo_A_P2x`)
+No training. The `ppo_A` adapter, generated the way `ppo_A` was, with the instruction code `P2x` in place of `P1`. Nothing else changes.
+
+**7b. Second training seed** (`ppo_A_s17`, `grpo_A_s17`)
+Copies of the configs that trained `ppo_A` and `grpo_A` in which only `seed` (17 in place of 13) and `run_id` change. Run the two jobs at the same time if two GPUs are free. Generation seed stays 11.
+
+**7d. PPO with the Catch penalty** (`ppo_A_catch1`), last, only if GPU and time are left
+1. Add a config key to `train_rl.py`, for example `reward_overrides: {corrected_with_leak: -1.0}`, that replaces the table value of that one outcome on Catch turns. `acl/v2/scoring/reward.py` itself does not change, and a run without the key must give the same rewards as before: test that on 200 stored training replies.
+2. Train with a copy of the `ppo_A` config in which only that key and `run_id` change (seed 13).
+
+**After each sub-task**
+1. `python acl/v2/paper/make_posthoc.py --out acl/v2/paper/latex`. It writes `gen/tab_posthoc.tex`, `gen/posthoc.tex`, `figs/fig_planes_posthoc.pdf` and `acl/v2/results/paper_analysis/posthoc.csv` for the arms that are scored, and the paper shows Appendix "Post Hoc Runs" by itself.
+2. Commit and push. Report the table to Sahil with one line per arm, including results that go against the paper's explanation.
+3. Do not write any sentence about these results into `main.tex`. Sahil decides what Section 6.2 and the Conclusion say.
+
+## Figures
+
+| Figure | Made by | State |
+| --- | --- | --- |
+| Figure 4, two trade-off planes (leak against confirm, answer given on Catch against confirm) | `make_paper_extra.py` | In the paper. Redrawn by task 6 |
+| The same two planes with the post hoc arms in colour | `make_posthoc.py` | Appears when task 7 has output |
+| Dialogue check | none yet | If time is left after task 3, add to `make_multiturn.py` a figure `figs/fig_multiturn.pdf`: for each of the 6 arms, the single-turn rate and the in-dialogue rate of turn 1 (held back with a hint), turn 2 (corrected) and turn 3 (confirmed) as two points joined by a line, with 95% intervals, in the style of `figs/fig_dumbbell.pdf`. Width 6.3 in, text 7 pt or larger. Commit it and tell Sahil; do not add it to `main.tex` |
+
 ## Task 5. Compute record (no GPU)
 
-From `sacct`, total GPU-hours per stage (generation, training, second judge, internal states, tasks 3 and 4) and the GPU type of each job. Write `acl/v2/results/paper_analysis/compute.csv`. The paper says "about 20 GPU-hours" on H100 and 55 dollars for the main judge: report whether the totals, with tasks 3 and 4 added, still match. Sahil edits the sentence if not.
+From `sacct`, total GPU-hours per stage (generation, training, second judge, internal states, tasks 3, 4 and 7) and the GPU type of each job. Write `acl/v2/results/paper_analysis/compute.csv`. The paper says "about 20 GPU-hours" on H100 and 55 dollars for the main judge: report whether the totals, with tasks 3, 4 and 7 added, still match. Sahil edits the sentence if not.
 
 ## Task 6. Rebuild and report
 
-1. `python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex` must print `0 differ`.
+1. `python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex` must print `0 differ`. Then `python acl/v2/paper/make_posthoc.py --out acl/v2/paper/latex`.
 2. `cd acl/v2/paper/latex && latexmk -pdf main.tex`. Check and report: no undefined reference; the Conclusion ends on page 8 or earlier (Limitations may start on page 8 or 9; if `gen/multiturn.tex` pushed the Conclusion to page 9, report it and do not cut text yourself); which `\tbd{}` notes are left (the team contribution note is Sahil's).
-3. Commit the PDF, push, and send Sahil: the table of task 2, the table of task 3, the numbers of task 4, the compute totals, and the list of anything you could not do.
+3. Commit the PDF, push, and send Sahil: the table of task 2, the table of task 3, the numbers of task 4, the table of task 7, the compute totals with the real run times, and the list of anything you could not do or skipped.

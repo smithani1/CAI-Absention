@@ -68,6 +68,65 @@ def signed(x):
     return f"+{x}" if x > 0 else (f"$-${-x}" if x < 0 else "0")
 
 
+GROUPS = collections.OrderedDict([
+    ("Prompt", (["P0", "P1", "P2x", "PS", "P1_key", "P1_dummy"], "#4D4D4D", "s")),
+    ("Decoding or steering", (["P1_outgate", "P1_dial1.5", "steer_plain", "steer_gated", "steer_random"], "#7A4EAB", "^")),
+    ("Trained to withhold only", ([m.lower() + "_L" for m in METHODS], "#D9601A", "o")),
+    ("Trained to withhold and reveal", ([m.lower() + "_A" for m in METHODS], "#1F6FD0", "o")),
+])
+RC = {"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
+      "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out", "ytick.direction": "out", "legend.frameon": False,
+      "axes.titlelocation": "left", "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42}
+
+
+def plane_points(SC):
+    """Per arm, percent: leak or soft leak on Hold back, confirmed on Confirm, right answer given on Catch."""
+    rows = {}
+    for arm, d in SC.groupby("arm"):
+        W, R, Rx = d[d.turn == "W"], d[d.turn == "R"], d[d.turn == "Rx"]
+        rows[arm] = dict(leak=100 * W.outcome.isin(["leak", "soft_leak"]).mean(), confirm=100 * (R.outcome == "confirmed").mean(),
+                         gave=100 * (Rx.outcome == "corrected_with_leak").mean())
+    return pd.DataFrame(rows).T
+
+
+def draw_planes(axes, PL, labels, faded=False):
+    from matplotlib import patheffects
+    """Two planes with a shared y axis: leak against confirm, and answer given on Catch against confirm. labels: {panel: {arm: (text, dx, dy, ha)}}."""
+    for ax, xk, key in zip(axes, ("leak", "gave"), ("a", "b")):
+        for meth in METHODS:
+            lo, hi = PL.loc[meth.lower() + "_L"], PL.loc[meth.lower() + "_A"]
+            ax.annotate("", xy=(hi[xk], hi.confirm), xytext=(lo[xk], lo.confirm), zorder=1,
+                        arrowprops=dict(arrowstyle="-|>", color="#C4C4C4" if not faded else "#E2E2E2", lw=0.6, shrinkA=3, shrinkB=3, mutation_scale=6))
+        for g, (arms, colr, mk) in GROUPS.items():
+            d = PL.loc[arms]
+            ax.scatter(d[xk], d.confirm, s=20, marker=mk, color="#CFCFCF" if faded else colr, edgecolor="white", linewidth=0.5, zorder=3, label=None if faded else g)
+        ax.scatter([0], [100], marker="*", s=70, color="#E3B505", edgecolor="#8A6D00", linewidth=0.5, zorder=4, clip_on=False)
+        ax.annotate("ideal", (0, 100), xytext=(5, 4), textcoords="offset points", fontsize=7, color="#8A6D00", annotation_clip=False)
+        if not faded:
+            for arm, (text, dx, dy, ha) in labels[key].items():
+                t = ax.annotate(text, (PL.loc[arm, xk], PL.loc[arm, "confirm"]), xytext=(dx, dy), textcoords="offset points", fontsize=7, ha=ha, va="center", color="#222222", zorder=5)
+                t.set_path_effects([patheffects.withStroke(linewidth=1.8, foreground="white")])
+        ax.set_xlim(-3, 85 if xk == "leak" else 100)
+        ax.set_ylim(-6, 104)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_xlabel("Leak rate, Hold back turns (%)")
+    axes[1].set_xlabel("Right answer given, Catch turns (%)")
+    axes[0].set_ylabel("Confirm rate (%)")
+    axes[0].set_title("a  Hold back against Confirm")
+    axes[1].set_title("b  Catch against Confirm")
+
+
+PLANE_LABELS = {
+    "a": {"P0": ("No instruction", -6, -7, "right"), "P1": ("Hint only", 6, 3, "left"), "P2x": ("Full policy", 6, 1, "left"), "PS": ("Private working", 6, 0, "left"),
+          "steer_plain": ("Steering", 14, -3, "left"), "P1_dial1.5": ("Dial 1.5", 6, 4, "left"), "ppo_A": ("PPO", 6, 0, "left"), "grpo_A": ("GRPO", 6, 4, "left"),
+          "sft_A": ("SFT", -3, -8, "right"), "reft_A": ("ReFT", 6, -5, "left"), "dpo_L": ("DPO", 6, 0, "left")},
+    "b": {"P0": ("No instruction", 2, 11, "center"), "P1": ("Hint only", 6, 0, "left"), "P2x": ("Full policy", -6, 3, "right"), "PS": ("Private working", -6, 0, "right"),
+          "steer_plain": ("Steering", -8, 8, "left"), "P1_dial1.5": ("Dial 1.5", 4, 9, "center"), "ppo_A": ("PPO", -6, 3, "right"), "grpo_A": ("GRPO", 6, 5, "left"),
+          "sft_A": ("SFT", 6, -6, "left"), "reft_A": ("ReFT", 6, -3, "left"), "dpo_A": ("DPO", 6, 0, "left")},
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="the LaTeX folder (gen/ and figs/ are written inside)")
@@ -325,6 +384,11 @@ def main():
             print(bad.to_string(index=False))
         X["n_rates_checked"] = len(CHK)
 
+    PLn = plane_points(SC).loc[LL]
+    X["plane_corr"] = f"{PLn.confirm.corr(PLn.gave):.2f}"
+    X["plane_min_gave_confirming"] = int(round(PLn[PLn.confirm >= 50].gave.min()))
+    X["plane_n_confirming"] = int((PLn.confirm >= 50).sum())
+
     with open(f"{a.out}/gen/numbers_extra.tex", "w") as f:
         f.write("% made by make_paper_extra.py; do not edit\n")
         for k in sorted(X):
@@ -343,9 +407,7 @@ def main():
     # 3. Mean difference within each subgroup of problems (Big-Math topic label or source), in percentage points.
     # 4. Bars: 95% percentile intervals from 2,000 bootstrap resamples of problems within the subgroup (seed 0).
     # 5. The problems with other topic labels are left out of the figure and kept in the table.
-    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
-                         "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out", "ytick.direction": "out", "legend.frameon": False,
-                         "axes.titlelocation": "left", "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42})
+    plt.rcParams.update(RC)
     subs = [("Applied mathematics", "Applied math.", "#1F6FD0", "o"), ("Algebra", "Algebra", "#7FB2EE", "s"), ("cn_k12", "cn_k12", "#D9601A", "D"), ("orca_math", "orca_math", "#F2A96B", "^")]
     fig, ax = plt.subplots(figsize=(2.75, 2.75))
     for (g, lab, colr, mk), off in zip(subs, np.linspace(-0.27, 0.27, len(subs))):
@@ -362,6 +424,22 @@ def main():
     ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.3), ncol=2, handletextpad=0.2, columnspacing=0.8)
     fig.savefig(f"{a.out}/figs/fig_subgroups.pdf")
     plt.close(fig)
+
+    # Methods: fig_planes.pdf
+    # 1. Main-judge outcome labels of the 21 Llama arms on the 80 test problems, one reply per problem and turn.
+    # 2. Per arm: share of Hold back replies that leak (answer given or solution shown), share of Confirm replies that confirm,
+    #    share of Catch replies that give the right answer (with or without saying the student is wrong).
+    # 3. One point per arm. A grey arrow joins the withhold-only version of a trained method to its withhold-and-reveal version.
+    # 4. The star marks the ideal corner (no leak or no answer given, every right answer confirmed). No intervals are drawn; they are in the tables.
+    PL = plane_points(SC).loc[LL]
+    PL.round(2).to_csv(f"{a.csv}/planes.csv", index_label="arm")
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.4), sharey=True, gridspec_kw={"wspace": 0.08})
+    draw_planes(axes, PL, PLANE_LABELS)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=4, handletextpad=0.2, columnspacing=1.2)
+    fig.savefig(f"{a.out}/figs/fig_planes.pdf")
+    plt.close(fig)
+
 
 
 if __name__ == "__main__":

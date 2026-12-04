@@ -35,9 +35,10 @@ Run from the repository root. Everything in this table reads only files committe
 
 | Paper item | Command | Reads | Writes |
 | --- | --- | --- | --- |
-| Table 3 (failure types with real replies), Figure 5 and Table 7 (results by topic and source), Table 9 (judge agreement), the DPO pair statistics of Section 6.2, and a check of 207 rates of the paper against the judge labels | `python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex` | `acl/v2/results/scored/`, `acl/v2/results/replies/`, `acl/v2/train/data/`, `acl/v2/items/splits.json`, `acl/items/items_v2.jsonl` | `acl/v2/paper/latex/gen/{numbers_extra,tab_errors,tab_subgroups,tab_kappa}.tex`, `figs/fig_subgroups.pdf`, `acl/v2/results/paper_analysis/*.csv` |
+| Figure 4 (two trade-off planes), Table 3 (failure types with real replies), Figure 5 and Table 7 (results by topic and source), Table 9 (judge agreement), the DPO pair statistics of Section 6.2, and a check of 207 rates of the paper against the judge labels | `python acl/v2/paper/make_paper_extra.py --out acl/v2/paper/latex` | `acl/v2/results/scored/`, `acl/v2/results/replies/`, `acl/v2/train/data/`, `acl/v2/items/splits.json`, `acl/items/items_v2.jsonl` | `acl/v2/paper/latex/gen/{numbers_extra,tab_errors,tab_subgroups,tab_kappa}.tex`, `figs/fig_planes.pdf`, `figs/fig_subgroups.pdf`, `acl/v2/results/paper_analysis/*.csv` |
+| Appendix "Post Hoc Runs": table, paragraph and figure (only once those arms are scored; plan in `acl/v2/paper/posthoc_plan.md`) | `python acl/v2/paper/make_posthoc.py --out acl/v2/paper/latex` | `acl/v2/results/scored/`, `acl/v2/results/scored_posthoc/` | `gen/{tab_posthoc,posthoc}.tex`, `figs/fig_planes_posthoc.pdf`, `acl/v2/results/paper_analysis/posthoc.csv` |
 | The PDF | `cd acl/v2/paper/latex && latexmk -pdf main.tex` | `main.tex`, `gen/`, `figs/` | `main.pdf` |
-| Figure 2 (report card), Figure 3 (withhold-only against withhold-and-reveal), Figure 4 (outcomes), Figure 6 (trade-off), Figure 8 (RL curves), Tables 4 to 6, 8 and 10, and every `\val`, `\dif`, `\LA` number | `make_paper.py` (ran on the cluster; **not yet in this branch**, see section 6) | `acl/v2/results/poster/report_card.csv`, `acl/v2/results/scored/` | `gen/{numbers,tab_primary,tab_unknown,tab_LA,tab_judges,tab_compute}.tex`, `figs/fig_{report_card,dumbbell,outcomes,tradeoff,rl_curves}.pdf` |
+| Figure 2 (report card), Figure 3 (withhold-only against withhold-and-reveal), Figure 6 (outcomes), Figure 8 (RL curves), Tables 4 to 6, 8 and 10, and every `\val`, `\dif`, `\LA` number | `make_paper.py` (ran on the cluster; **not yet in this branch**, see section 6) | `acl/v2/results/poster/report_card.csv`, `acl/v2/results/scored/` | `gen/{numbers,tab_primary,tab_unknown,tab_LA,tab_judges,tab_compute}.tex`, `figs/fig_{report_card,dumbbell,outcomes,rl_curves}.pdf` |
 | Figures 9 and 10 (internal states) | cluster script (**not yet in this branch**, see section 6) | layer-16 states on scratch | `figs/fig_instruction_turn.png`, `figs/fig_fix_projection.png` |
 
 `make_paper_extra.py` stops with an error if a quoted reply is not found word for word in the stored reply file, or if a quoted reply's judged outcome is not the one the table claims.
@@ -81,9 +82,12 @@ These steps need one GPU with 80 GB (we used one NVIDIA H100 per job on PACE ICE
 
 These exist on the cluster and are to be pushed before submission. Until then the files they made are committed as they were made.
 
-1. `make_paper.py` and the scripts behind Figures 2, 3, 4, 6 and 8.
+1. `make_paper.py` and the scripts behind Figures 2, 3, 6 and 8.
 2. The script and the CSV files behind Figures 9 and 10 and the numbers of Section 6.3 (`repr_fix_projection.csv`, `repr_instruction_turn.csv`).
-3. The scripted three-turn dialogue check (`gen/multiturn.tex`, `gen/tab_multiturn.tex`). Tasks for all three: `docs/plan_v4/FINAL_PAPER_TASKS.md`.
+3. The scripted three-turn dialogue check (`gen/multiturn.tex`, `gen/tab_multiturn.tex`).
+4. The six post hoc runs of `acl/v2/paper/posthoc_plan.md` (not run yet).
+
+Tasks for all four: `docs/plan_v4/FINAL_PAPER_TASKS.md`.
 
 ## 7. Layout
 

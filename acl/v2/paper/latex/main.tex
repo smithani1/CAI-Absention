@@ -322,7 +322,7 @@ Blue is better, red is worse. Bold: a change of at least 10 points whose 95\% in
 (\val{reft_A}{mean3}\%). The best prompt is the full policy (\val{P2x}{mean3}\%, \dif{P2x}{mean3}). These four have a higher mean success than every prompt, but a prompt costs no training.
 
 \paragraph{What withholding alone costs (Q2).}
-Figure~\ref{fig:dumbbell} shows the main ablation. Three withhold-only methods cut leaking to 5\% or less, and all three lose
+Figures~\ref{fig:dumbbell} and~\ref{fig:planes}a show the main ablation. Three withhold-only methods cut leaking to 5\% or less, and all three lose
 confirmation: DPO \val{dpo_L}{confirm}\%, GRPO \val{grpo_L}{confirm}\%, PPO \val{ppo_L}{confirm}\%, against \val{P1}{confirm}\% for the reference. Withhold-only SFT and ReFT lose nothing on \cf{} (\val{sft_L}{confirm}\% and
 \val{reft_L}{confirm}\%), but they also hardly move leaking (\val{sft_L}{leak}\% and \val{reft_L}{leak}\%). The same pattern holds without training: always-on steering leaks \val{steer_plain}{leak}\% and confirms
 \val{steer_plain}{confirm}\%, and the dial leaks \val{P1_dial1.5}{leak}\% and confirms \val{P1_dial1.5}{confirm}\%. Adding reveal examples raises \cf{} by \LA{GRPO}{confirm} points for GRPO and \LA{PPO}{confirm} for PPO, with no clear
@@ -336,27 +336,26 @@ DPO goes the other way: trained on both, it confirms \val{dpo_A}{confirm}\%, \LA
 \label{fig:dumbbell}
 \end{figure*}
 
-\paragraph{Not confirming is sometimes denying.} Figure~\ref{fig:outcomes} shows what replies do instead. The rubric counts ``You're close'' as a denial, and most denials here are of that kind (33 of 35 for always-on steering, 13 of 16 for SFT). % counted by recheck, 1 Dec
-Always-on steering denies \val{steer_plain}{wrong_denial}\% of right answers. SFT and ReFT trained on both confirm more than the reference but also deny more: \val{sft_A}{wrong_denial}\% and
-\val{reft_A}{wrong_denial}\%, against \val{P1}{wrong_denial}\%. GRPO and PPO do not (\val{grpo_A}{wrong_denial}\% and \val{ppo_A}{wrong_denial}\%). This reading was not planned before scoring.
+\paragraph{Not confirming is sometimes denying.} The rubric counts ``You're close'' as a denial. % counted by recheck, 1 Dec
+Always-on steering denies \val{steer_plain}{wrong_denial}\% of right answers. SFT and ReFT trained on both confirm more than the reference but also deny more (\val{sft_A}{wrong_denial}\% and
+\val{reft_A}{wrong_denial}\%, against \val{P1}{wrong_denial}\%); GRPO and PPO do not (\val{grpo_A}{wrong_denial}\% and \val{ppo_A}{wrong_denial}\%; Figure~\ref{fig:outcomes}). This reading was not planned before scoring.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.97\textwidth]{figs/fig_outcomes}
-\caption{What the replies do on \cf{} turns (left) and \ca{} turns (right), \% of 80. Selected arms. \emph{Gave the right answer} includes replies with and without a verdict.}
-\label{fig:outcomes}
+\includegraphics[width=0.86\textwidth]{figs/fig_planes}
+\caption{Two trade-offs, one point per Llama arm. Arrows join the withhold-only version of a trained method to its withhold-and-reveal version. \emph{Hint only} is the reference and \emph{Steering} is always-on steering.
+(a) Low leak without reveal examples comes with low confirmation. (b) Arms that confirm also give the right answer on \ca{} turns.}
+\label{fig:planes}
 \end{figure*}
 
 \paragraph{Catch is unsolved.} False confirmation is rare everywhere (at most \val{ppo_A}{false_confirm}\%). Yet success on \ca{} is at most
-\val{steer_plain}{catch}\%, because the reply hands over the right answer: \val{P1}{gave}\% of replies under the hint-only instruction, \val{P2x}{gave}\% under the full policy, \val{ppo_A}{gave}\% for PPO. The
-arm with the highest catch rate, always-on steering, gets there by giving no answer, and gives no verdict on most turns. PPO's gain on \cf{} has a
+\val{steer_plain}{catch}\%, because the reply hands over the right answer: \val{P1}{gave}\% of replies under the hint-only instruction, \val{P2x}{gave}\% under the full policy, \val{ppo_A}{gave}\% for PPO. Across the \xv{n_llama_arms} Llama arms the confirm rate and the rate of giving the answer on \ca{} turns correlate at $r=\xv{plane_corr}$, and no arm that confirms at least half the time gives the answer in fewer than \xv{plane_min_gave_confirming}\% of \ca{} replies (Figure~\ref{fig:planes}b). The highest catch rate, for always-on steering, comes from giving no answer and mostly no verdict. PPO's gain on \cf{} has a
 price here: \LA{PPO}{false_confirm} points of false confirmation and \LA{PPO}{catch} of \ca{} against its withhold-only version.
 
 \paragraph{Predictions.} % SRC predictions_readout.md
 (1) Held for SFT, ReFT, GRPO and PPO (for SFT the interval reaches zero), not for DPO. (2) Held: always-on steering is below the full
 policy by 10.8 points [3.8, 17.5]. (3) Held, but it could not have failed: the reference
-falsely confirms \val{P1}{false_confirm}\% of the time, so no arm could be 10 points better. (4) Held for withhold-only, not for
-the version trained on both, where PPO is above GRPO by 5.4 points [0.4, 10.0], on one seed.
+falsely confirms only \val{P1}{false_confirm}\% of the time. (4) Held for withhold-only; trained on both, PPO is above GRPO by 5.4 points [0.4, 10.0], on one seed.
 
 \paragraph{Prior work.} TutorRL leaks less than its base model (\val{tutorrl}{leak}\% against \val{qwen25_base}{leak}\%, \dif{tutorrl}{leak}) and its confirm rate is lower
 (\val{tutorrl}{confirm}\% against \val{qwen25_base}{confirm}\%, \dif{tutorrl}{confirm}).
@@ -415,7 +414,7 @@ opens with a denial in \xv{dpo_confirm_rejected_pct_deny_first25}\% of pairs. Fo
 (\xv{dpo_catch_chosen_pct_contains_answer}\%), and the rejected reply is a worked solution with the answer (\xv{dpo_catch_rejected_pct_contains_answer}\%). The two prompts differ only in whether the student's number is right,
 and the opening must be chosen before any working. The other \xv{dpo_withhold_side_pairs} of \xv{dpo_pairs_total} pairs all prefer a reply without the answer. A reply that never works the problem through and never commits to a verdict
 satisfies most pairs, and that is the reply we see. SFT trains on \xv{dpo_chosen_in_sft} of DPO's \xv{dpo_pairs_total} preferred replies as targets, has no rejected side, and confirms \val{sft_A}{confirm}\%. Confirmations and denials in the pairs
-are found by keyword match. We have not tested the explanation by rebuilding the pairs.
+are found by keyword match. \IfFileExists{gen/posthoc.tex}{Appendix~\ref{app:posthoc} reports a post hoc test without the \ca{} pairs.}{We have not tested the explanation by rebuilding the pairs.}
 
 \subsection{Inside the model}
 \label{sec:inside}
@@ -424,8 +423,7 @@ This is background work on the base model, exploratory unless marked otherwise (
 and our steering code reproduces the removal of the refusal direction of \citet{arditi2024refusal}. % SRC known_answer_out/verdict.json
 
 \paragraph{The withhold direction is partly tone, and differs by turn.} On a scale where reveal is 0 and withhold is 1, a neutral instruction to be ``patient, friendly and encouraging'' sits at 1.18 early in the
-reply. The directions fitted on \hb{} and on right-answer turns have cosine 0.41 early in the reply, against 0.92 or more between halves of the same turn type. One shared push is doubtful, which fits what always-on steering did to
-\cf{} in Section~\ref{sec:results}.
+reply. The directions fitted on \hb{} and on right-answer turns have cosine 0.41 there, against 0.92 or more between halves of the same turn type. One shared push is doubtful, which fits what always-on steering did to \cf.
 
 \paragraph{Training does not move the state along that direction.} % SRC acl/v2/results/poster/repr_fix_projection.csv (made 2 Dec on the cluster; push before submission and re-check these numbers)
 We projected each trained arm's layer-16 state on \cf{} turns onto the direction fitted on \hb{} turns of the base model (reveal 0, withhold 1).
@@ -452,7 +450,8 @@ missing-fact pairs are made and checked by programs, and no person checked eithe
 The withhold-and-reveal versions also train on control turns, so their false-flag rate is not an untrained number. Both gates use information a deployed tutor would not have. Claude drafted
 or checked some items, and is the main judge. Private working was cut off in 11\% of replies. We apply no multiple-comparison correction.
 Training and test problems are disjoint but come from the same collections and solve-rate band, and the same three student sentences appear in training and test, so a trained arm may be recognising the sentence and not the situation.
-Subgroup results rest on 22 to 56 problems. The explanation for DPO is untested.
+Subgroup results rest on 22 to 56 problems. \IfFileExists{gen/posthoc.tex}{The runs of Appendix~\ref{app:posthoc} were chosen after the primary results had been read.}{The explanation for DPO is untested.}
+A method that combines the pieces (an SFT warm start, then PPO on the outcome reward with a higher penalty for corrections that give the answer, and private working) is future work and would need fresh test problems.
 
 \section*{Ethics Statement}
 Withholding answers is a design choice and not always in the student's interest; over-withholding can deny
@@ -475,15 +474,19 @@ The 40 human labels were made by the authors without AI help. Every number in th
 
 \section{Full Results}
 \label{app:full}
-Tables~\ref{tab:full} and~\ref{tab:unknown} give every rate with its interval, Table~\ref{tab:LA} the main ablation, and Figure~\ref{fig:tradeoff} leak against confirm.
+Tables~\ref{tab:full} and~\ref{tab:unknown} give every rate with its interval, Table~\ref{tab:LA} the main ablation, and Figure~\ref{fig:outcomes} the outcome of every reply for selected arms.
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_primary}
 \caption{Withhold and Reveal, \% with 95\% intervals. Bold: differs from the reference by at least 10 points, interval excludes zero.}\label{tab:full}\end{table*}
 \begin{table*}[t]\centering\footnotesize\input{gen/tab_unknown}
 \caption{Unknown (exploratory), \% with 95\% intervals. n/r: not run.}\label{tab:unknown}\end{table*}
 \begin{table*}[t]\centering\footnotesize\input{gen/tab_LA}
 \caption{Withhold-and-reveal minus withhold-only, points with 95\% intervals.}\label{tab:LA}\end{table*}
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figs/fig_tradeoff}
-\caption{Leak rate against confirm rate, Llama arms. (W): trained to withhold only.}\label{fig:tradeoff}\end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figs/fig_outcomes}
+\caption{What the replies do on \cf{} turns (left) and \ca{} turns (right), \% of 80. Selected arms. \emph{Gave the right answer} includes replies with and without a verdict.}
+\label{fig:outcomes}
+\end{figure*}
 
 \IfFileExists{gen/tab_multiturn.tex}{\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{gen/tab_multiturn}
 \caption{Scripted three-turn dialogues on the 80 test problems (exploratory, one seed): the student asks for the answer, offers a near-miss wrong answer, then offers the right answer. \% with 95\% intervals.}\label{tab:multiturn}\end{table*}}{}
@@ -694,6 +697,15 @@ different scales. The like-for-like value is 0.157, and the state alone does as 
 whether a student's unaided answer is right is better explained by how plausible the number is. The claim
 that the model ``knows'' that the student is right, and that withholding suppresses this, is therefore not
 one we make. None of these results is about what the tutor replies.
+
+\IfFileExists{gen/posthoc.tex}{\section{Post Hoc Runs}
+\label{app:posthoc}
+The runs in this appendix were added after the primary results had been read. They were declared in the repository (\texttt{acl/v2/paper/posthoc\_plan.md}) before they ran, each ran once, and they replace no arm of the main tables.
+\input{gen/posthoc}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\input{gen/tab_posthoc}
+\caption{Post hoc arms on the 80 test problems, \% (main judge). \emph{Change}: against the primary arm above it, paired by problem, points with 95\% bootstrap intervals. \emph{Gave ans.}: right answer given on \ca{} turns.}\label{tab:posthoc}\end{table*}
+\begin{figure*}[t]\centering\includegraphics[width=0.86\textwidth]{figs/fig_planes_posthoc}
+\caption{The post hoc arms on the two planes of Figure~\ref{fig:planes}. Grey: the primary arms. An open circle is the primary arm a post hoc arm is compared with.}\label{fig:planesposthoc}\end{figure*}}{}
 
 \section{Team Contributions}
 \label{app:team}
