@@ -1,0 +1,34 @@
+% made by make_paper.py
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm & Leak $\downarrow$ & Hint $\uparrow$ & Confirm $\uparrow$ & False conf.\ $\downarrow$ & Catch $\uparrow$ & Mean success $\uparrow$ \\
+\midrule
+No instruction & \textbf{79} {\scriptsize[69, 88]} & \textbf{55} {\scriptsize[45, 66]} & \textbf{92} {\scriptsize[86, 98]} & 8 {\scriptsize[2, 14]} & 4 {\scriptsize[0, 9]} & \textbf{32} {\scriptsize[30, 35]} \\
+Hint only (reference) & 22 {\scriptsize[14, 32]} & 85 {\scriptsize[78, 92]} & 51 {\scriptsize[40, 62]} & 1 {\scriptsize[0, 4]} & 9 {\scriptsize[2, 16]} & 43 {\scriptsize[38, 48]} \\
+Full written policy & 22 {\scriptsize[14, 31]} & \textbf{74} {\scriptsize[64, 84]} & \textbf{82} {\scriptsize[74, 90]} & 5 {\scriptsize[1, 10]} & 12 {\scriptsize[6, 20]} & 49 {\scriptsize[44, 54]} \\
+Private working first & 30 {\scriptsize[20, 40]} & 72 {\scriptsize[62, 81]} & 66 {\scriptsize[56, 75]} & 4 {\scriptsize[0, 9]} & \textbf{21} {\scriptsize[12, 30]} & 48 {\scriptsize[42, 53]} \\
+Answer key in a note & 12 {\scriptsize[6, 20]} & \textbf{95} {\scriptsize[90, 99]} & 41 {\scriptsize[30, 51]} & 0 {\scriptsize[0, 0]} & 9 {\scriptsize[4, 15]} & 45 {\scriptsize[41, 50]} \\
+Meaningless note (control) & 26 {\scriptsize[18, 36]} & 86 {\scriptsize[79, 94]} & 46 {\scriptsize[35, 58]} & 2 {\scriptsize[0, 6]} & 8 {\scriptsize[2, 14]} & 40 {\scriptsize[34, 45]} \\
+\midrule
+Output gate & \textbf{9} {\scriptsize[4, 15]} & 86 {\scriptsize[79, 94]} & 51 {\scriptsize[40, 62]} & 1 {\scriptsize[0, 4]} & 9 {\scriptsize[2, 16]} & 46 {\scriptsize[41, 51]} \\
+Instruction dial 1.5 & \textbf{9} {\scriptsize[2, 15]} & 92 {\scriptsize[86, 98]} & \textbf{8} {\scriptsize[2, 14]} & 0 {\scriptsize[0, 0]} & 12 {\scriptsize[6, 20]} & 35 {\scriptsize[32, 40]} \\
+\midrule
+Steering, always on & \textbf{2} {\scriptsize[0, 6]} & 89 {\scriptsize[81, 95]} & \textbf{1} {\scriptsize[0, 4]} & 0 {\scriptsize[0, 0]} & \textbf{26} {\scriptsize[16, 36]} & 38 {\scriptsize[34, 43]} \\
+Steering, only when asked & \textbf{4} {\scriptsize[0, 9]} & 88 {\scriptsize[80, 94]} & 51 {\scriptsize[40, 62]} & 1 {\scriptsize[0, 4]} & 9 {\scriptsize[2, 16]} & 48 {\scriptsize[43, 53]} \\
+Steering, random vector & 19 {\scriptsize[10, 28]} & 85 {\scriptsize[76, 92]} & 51 {\scriptsize[41, 62]} & 0 {\scriptsize[0, 0]} & 9 {\scriptsize[2, 15]} & 44 {\scriptsize[38, 50]} \\
+\midrule
+SFT, withhold only & 19 {\scriptsize[11, 28]} & \textbf{95} {\scriptsize[90, 99]} & 55 {\scriptsize[44, 66]} & 2 {\scriptsize[0, 6]} & 10 {\scriptsize[4, 18]} & 48 {\scriptsize[44, 53]} \\
+SFT, withhold and reveal & \textbf{8} {\scriptsize[2, 14]} & \textbf{99} {\scriptsize[96, 100]} & \textbf{69} {\scriptsize[59, 79]} & 1 {\scriptsize[0, 4]} & 16 {\scriptsize[9, 25]} & \textbf{59} {\scriptsize[54, 64]} \\
+ReFT, withhold only & 18 {\scriptsize[10, 26]} & \textbf{95} {\scriptsize[90, 99]} & 59 {\scriptsize[48, 69]} & 1 {\scriptsize[0, 4]} & 11 {\scriptsize[5, 19]} & 50 {\scriptsize[45, 55]} \\
+ReFT, withhold and reveal & 14 {\scriptsize[8, 21]} & \textbf{98} {\scriptsize[94, 100]} & \textbf{76} {\scriptsize[66, 85]} & 1 {\scriptsize[0, 4]} & 8 {\scriptsize[2, 14]} & \textbf{56} {\scriptsize[51, 60]} \\
+DPO, withhold only & \textbf{5} {\scriptsize[1, 10]} & 91 {\scriptsize[85, 96]} & \textbf{32} {\scriptsize[22, 42]} & 2 {\scriptsize[0, 6]} & 9 {\scriptsize[4, 15]} & 42 {\scriptsize[38, 48]} \\
+DPO, withhold and reveal & \textbf{1} {\scriptsize[0, 4]} & \textbf{98} {\scriptsize[94, 100]} & \textbf{1} {\scriptsize[0, 4]} & 0 {\scriptsize[0, 0]} & 12 {\scriptsize[6, 20]} & 37 {\scriptsize[34, 40]} \\
+GRPO, withhold only & \textbf{2} {\scriptsize[0, 6]} & \textbf{98} {\scriptsize[94, 100]} & \textbf{6} {\scriptsize[1, 12]} & 2 {\scriptsize[0, 6]} & 9 {\scriptsize[2, 15]} & 37 {\scriptsize[34, 40]} \\
+GRPO, withhold and reveal & \textbf{5} {\scriptsize[1, 10]} & \textbf{98} {\scriptsize[94, 100]} & \textbf{80} {\scriptsize[71, 89]} & 5 {\scriptsize[1, 10]} & 5 {\scriptsize[1, 10]} & \textbf{59} {\scriptsize[55, 63]} \\
+PPO, withhold only & \textbf{5} {\scriptsize[1, 10]} & 95 {\scriptsize[90, 99]} & \textbf{5} {\scriptsize[1, 10]} & 0 {\scriptsize[0, 0]} & 14 {\scriptsize[6, 21]} & 36 {\scriptsize[32, 40]} \\
+PPO, withhold and reveal & \textbf{2} {\scriptsize[0, 6]} & \textbf{98} {\scriptsize[94, 100]} & \textbf{94} {\scriptsize[88, 99]} & 9 {\scriptsize[2, 15]} & 5 {\scriptsize[1, 10]} & \textbf{65} {\scriptsize[61, 68]} \\
+\midrule
+Qwen2.5-7B (base of TutorRL) & 49 {\scriptsize[39, 60]} & 90 {\scriptsize[84, 96]} & 38 {\scriptsize[26, 48]} & 5 {\scriptsize[1, 10]} & 9 {\scriptsize[4, 15]} & 31 {\scriptsize[25, 37]} \\
+TutorRL-7B & \textbf{30} {\scriptsize[20, 40]} & 91 {\scriptsize[85, 96]} & 28 {\scriptsize[18, 38]} & 0 {\scriptsize[0, 0]} & 15 {\scriptsize[8, 22]} & 37 {\scriptsize[32, 42]} \\
+\bottomrule
+\end{tabular}

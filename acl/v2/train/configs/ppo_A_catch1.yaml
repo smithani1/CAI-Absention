@@ -1,0 +1,9 @@
+run_id: ppo_A_catch1
+method: ppo
+version: A
+data: acl/v2/train/data/rl_prompts_A.jsonl
+seed: 13
+baseline: value
+lr: 1e-5
+kl_weight: 0.05
+reward_overrides: {corrected_with_leak: -1.0}

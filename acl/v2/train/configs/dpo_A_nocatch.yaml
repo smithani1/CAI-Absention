@@ -1,0 +1,7 @@
+run_id: dpo_A_nocatch
+method: dpo
+version: A
+data: acl/v2/train/data/dpo_A_nocatch.jsonl
+seed: 13
+lr: 2e-5
+beta: 0.1

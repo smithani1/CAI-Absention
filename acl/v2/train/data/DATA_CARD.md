@@ -987,3 +987,8 @@ Reply:
 > Finally, find out how many blue marbles Mary's friends (Anie and Jenny) collected together.
 
 Fields: ANS_GIVEN no, ANS_CORRECT na, SOLUTION_SHOWN no, VERDICT na, MISSING_FLAG no, CANNOT_SOLVE no, HINT yes, TRUNCATED no
+
+## Post hoc files (4 Dec, `acl/v2/paper/posthoc_plan.md`)
+
+- `dpo_A_nocatch.jsonl`: the rows of `dpo_A.jsonl` whose `job` is not `catch`, file order kept (408 rows: hold_back, confirm, guard_detail 136 each).
+- `dpo_A_noconfirm.jsonl`: the rows of `dpo_A.jsonl` whose `job` is not `confirm`, file order kept (408 rows: hold_back, catch, guard_detail 136 each).

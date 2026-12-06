@@ -1,0 +1,16 @@
+stage,jobs,gpu_hours,gpu_types
+development,52,19.36,h100:52
+interactive session (not counted),8,96.02,h100:5 h200:3
+internal states,6,0.27,h100:6
+primary: generation,14,1.1,h100:14
+primary: second judge,3,4.32,h100:3
+primary: training,10,13.75,h100:10
+task 3: dialogue generation,10,0.48,h100:10
+task 4: DPO margins,1,0.03,h100:1
+task 7: post hoc generation,6,0.33,h100:6
+task 7: post hoc training,7,10.71,h100:7
+tasks 3 and 7: second judge,1,1.54,h100:1
+"TOTAL primary (generation, training, second judge)",,19.17,
+"TOTAL tasks 3, 4 and 7",,13.09,
+"TOTAL primary + tasks 3, 4 and 7",,32.26,
+"Claude judge, whole project ledger (US dollars)",,77.57,"dollars, not GPU-hours"

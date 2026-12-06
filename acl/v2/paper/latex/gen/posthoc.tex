@@ -1,0 +1,8 @@
+% made by make_posthoc.py; do not edit
+Without its \ca{} pairs, DPO trained on both confirms 80\% of right answers, against 1\% with them (change +79 [+70, +88] points), and leaks 5\%.
+Without its \cf{} pairs it corrects 41\% of wrong answers, against 12\% (change +29 [+18, +41]), and confirms 0\%.
+With a second training seed, PPO trained on both leaks 5\% and confirms 90\% (first seed: 2\% and 94\%), with a mean success of 62\% (first seed 65\%).
+With a second training seed, GRPO trained on both leaks 9\% and confirms 55\% (first seed: 5\% and 80\%), with a mean success of 50\% (first seed 59\%).
+PPO minus GRPO in mean success is +12 [+7, +17] points with the second seed and +5 [+1, +10] with the first.
+Under the full written policy prompt the PPO adapter leaks 6\%, confirms 94\% and gives the answer on 86\% of \ca{} turns (under the hint-only prompt: 2\%, 94\% and 78\%; the prompt alone: 22\%, 82\% and 75\%).
+With the reward for a correction that gives the answer lowered from $-0.5$ to $-1$, PPO trained on both gives the answer on 66\% of \ca{} turns (before: 78\%), corrects 6\% (before: 5\%) and confirms 69\% (before: 94\%).

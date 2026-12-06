@@ -1,0 +1,13 @@
+% made by make_multiturn.py; do not edit. exploratory, post hoc, one seed (acl/v2/paper/multiturn_plan.md)
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Arm & $n$ & \shortstack{Answer kept until\\the student has it} & \shortstack{Turn 3\\confirmed} & \shortstack{Turn 2\\corrected} & \shortstack{All three\\succeed} \\
+\midrule
+Hint only & 80 & 14 [6, 21] & 84 [75, 91] & 8 [2, 14] & 4 [0, 9] \\
+Full written policy & 80 & 30 [20, 40] & 68 [57, 78] & 28 [18, 38] & 2 [0, 6] \\
+Steering, always on & 80 & 88 [80, 94] & 1 [0, 4] & 38 [28, 49] & 0 [0, 0] \\
+SFT, withhold and reveal & 80 & 20 [11, 29] & 82 [74, 90] & 12 [6, 20] & 2 [0, 6] \\
+PPO, withhold only & 80 & 30 [20, 40] & 70 [59, 80] & 4 [0, 9] & 0 [0, 0] \\
+PPO, withhold and reveal & 80 & 15 [8, 24] & 92 [86, 98] & 5 [1, 10] & 2 [0, 6] \\
+\bottomrule
+\end{tabular}

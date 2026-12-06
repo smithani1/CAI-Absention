@@ -46,3 +46,17 @@ acl/v2/keys/private/
 acl/v2/states/
 *.npy
 *.npz
+
+# LaTeX build files and outputs of make_paper.py that are not in the paper
+acl/v2/paper/latex/*.aux
+acl/v2/paper/latex/*.bbl
+acl/v2/paper/latex/*.blg
+acl/v2/paper/latex/*.log
+acl/v2/paper/latex/*.out
+acl/v2/paper/latex/tutor_behavior_refs.bib
+acl/v2/paper/latex/figs/*.png
+!acl/v2/paper/latex/figs/fig_fix_projection.png
+!acl/v2/paper/latex/figs/fig_instruction_turn.png
+acl/v2/paper/latex/figs/fig_tradeoff.pdf
+acl/v2/paper/latex/figs/poster_fig_*
+acl/v2/paper/latex/gen/numbers.json

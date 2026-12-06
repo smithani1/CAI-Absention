@@ -25,7 +25,7 @@ DEFAULTS = {
     "rl": {**BASE, **LORA, "lora_dropout": 0.0, "baseline": "group", "lr": 1e-5, "kl_weight": 0.05, "clip": 0.2, "group_size": 8, "prompts_per_step": 8,
            "max_new_tokens": 384, "temperature": 1.0, "update_epochs": 2, "minibatch": 8, "steps": 500, "max_grad_norm": 1.0, "value_lr": 1e-4,
            "value_epochs": 4, "save_every": 25, "keep_every": 100, "sample_every": 50, "n_samples": 20, "max_hours": 11.5,
-           "private_root": "$ACL_S/private/v3/rl_samples"},
+           "private_root": "$ACL_S/private/v3/rl_samples", "reward_overrides": None},
 }
 
 

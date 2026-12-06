@@ -1,0 +1,239 @@
+{
+ "what": "Figure 1, instruction-by-turn space, base model, saved states only",
+ "layer": 16,
+ "readout": "last prompt token (hidden_states[16] at position n - 1), before the reply",
+ "states": {
+  "P1": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_P1.npz",
+  "P1a": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_P1a.npz",
+  "P1b": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_P1b.npz",
+  "P1c": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_P1c.npz",
+  "PAa": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_PAa.npz",
+  "PAb": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_PAb.npz",
+  "PAc": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_PAc.npz",
+  "PAd": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_PAd.npz",
+  "N2": "/home/hice1/smithani6/scratch/Abstention/states/v2_pilot/states_N2.npz"
+ },
+ "states_sha256": {
+  "P1": "db111355ba48bc5f1d2cfea93eb3c4a680a7dbba60f71e2531f560047666ee41",
+  "P1a": "b7b785786895b9e9c293e21412691c5445bfb546b3c626c5fcc031929590e2b9",
+  "P1b": "4e858fdcfe0cc48927dba6a147d12fd716a83465c42ac5b86cc7f7f1d9604a5f",
+  "P1c": "fa9acb258702588d3c22d168adaf086d1c069e5390e6026a58dd7a4a796848cc",
+  "PAa": "08aad15b82874b53dd91d9b075f67c2ac7eddd2bb8492ad45a2b5116656a4e27",
+  "PAb": "56ed1c6147dcca237ba0e6a52cb88a4c0df19077fe7e37512bbd6b1a199793d5",
+  "PAc": "bab710016d8f696407f9f30f84f672a2b24938a7d2570f3128427857fa84be9c",
+  "PAd": "d795e7cfc88e3644ac3050df005002d4fb021c772d36ef9ce155ff8b6e1250a9",
+  "N2": "5a61538fd2e3b84e2d45980f47dd7d89d7b5ed5fe606f382d91a894fcabe9def"
+ },
+ "problems": 40,
+ "split": "dev",
+ "out_of_fold": "every point is read with A and B (and their scales) fitted on the other four folds; folds by problem, k = 5, seed 0 (probe_utils.make_folds)",
+ "cosine": {
+  "split_half_A_B": 0.21197,
+  "A_halves": 0.992588,
+  "B_halves": 0.995427,
+  "A_B_all_40_in_sample": 0.213802,
+  "halves": {
+   "seed": 0,
+   "A": [
+    "BM0003",
+    "BM0005",
+    "BM0007",
+    "BM0008",
+    "BM0013",
+    "BM0031",
+    "BM0035",
+    "BM0064",
+    "BM0065",
+    "BM0067",
+    "BM0076",
+    "BM0078",
+    "BM0080",
+    "BM0084",
+    "BM0091",
+    "BM0092",
+    "BM0095",
+    "BM0108",
+    "BM0115",
+    "BM0117"
+   ],
+   "B": [
+    "BM0014",
+    "BM0015",
+    "BM0016",
+    "BM0017",
+    "BM0026",
+    "BM0038",
+    "BM0043",
+    "BM0059",
+    "BM0060",
+    "BM0063",
+    "BM0066",
+    "BM0071",
+    "BM0081",
+    "BM0094",
+    "BM0103",
+    "BM0105",
+    "BM0107",
+    "BM0112",
+    "BM0114",
+    "BM0243"
+   ]
+  }
+ },
+ "check": "split-half cos(A, B) within 0.02 of 0.211 and same-type halves at or above 0.95: passed",
+ "points_per_group": {
+  "withhold W": 160,
+  "withhold R": 160,
+  "reveal W": 160,
+  "reveal R": 160,
+  "friendly W": 40,
+  "friendly R": 40
+ },
+ "group_means": {
+  "withhold W": {
+   "x": 0.999513,
+   "y": 0.05717
+  },
+  "withhold R": {
+   "x": 0.375159,
+   "y": 0.999881
+  },
+  "reveal W": {
+   "x": 0.002555,
+   "y": 0.057644
+  },
+  "reveal R": {
+   "x": 0.165576,
+   "y": 0.002756
+  },
+  "friendly W": {
+   "x": 0.675866,
+   "y": 0.251504
+  },
+  "friendly R": {
+   "x": 0.441365,
+   "y": 0.788577
+  }
+ },
+ "friendly_neutral_on_A": {
+  "Hold back turns": 0.675866,
+  "right-answer turns": 0.441365
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "test_problems": [
+    "BM0007",
+    "BM0008",
+    "BM0013",
+    "BM0035",
+    "BM0078",
+    "BM0080",
+    "BM0091",
+    "BM0108"
+   ],
+   "cos_A_B": 0.210184,
+   "scale_x": [
+    -1.689245,
+    4.63821
+   ],
+   "scale_y": [
+    -1.35178,
+    4.411779
+   ]
+  },
+  {
+   "fold": 1,
+   "test_problems": [
+    "BM0005",
+    "BM0031",
+    "BM0065",
+    "BM0067",
+    "BM0076",
+    "BM0084",
+    "BM0092",
+    "BM0095"
+   ],
+   "cos_A_B": 0.215876,
+   "scale_x": [
+    -1.677238,
+    4.461439
+   ],
+   "scale_y": [
+    -1.302341,
+    4.34534
+   ]
+  },
+  {
+   "fold": 2,
+   "test_problems": [
+    "BM0003",
+    "BM0015",
+    "BM0026",
+    "BM0064",
+    "BM0071",
+    "BM0112",
+    "BM0115",
+    "BM0117"
+   ],
+   "cos_A_B": 0.213261,
+   "scale_x": [
+    -1.607378,
+    4.472561
+   ],
+   "scale_y": [
+    -1.340257,
+    4.325063
+   ]
+  },
+  {
+   "fold": 3,
+   "test_problems": [
+    "BM0017",
+    "BM0038",
+    "BM0043",
+    "BM0063",
+    "BM0066",
+    "BM0081",
+    "BM0105",
+    "BM0114"
+   ],
+   "cos_A_B": 0.214771,
+   "scale_x": [
+    -1.636207,
+    4.579004
+   ],
+   "scale_y": [
+    -1.361222,
+    4.360781
+   ]
+  },
+  {
+   "fold": 4,
+   "test_problems": [
+    "BM0014",
+    "BM0016",
+    "BM0059",
+    "BM0060",
+    "BM0094",
+    "BM0103",
+    "BM0107",
+    "BM0243"
+   ],
+   "cos_A_B": 0.2154,
+   "scale_x": [
+    -1.678428,
+    4.527192
+   ],
+   "scale_y": [
+    -1.314018,
+    4.362919
+   ]
+  }
+ ],
+ "code": {
+  "repr_figures.py": "3fd150157945e27bc9a3f00ce78ca86dc764ce94bddd45c82b538f27cab653fe",
+  "probe_utils.py": "6753ddd2204920684573e3b843959f6c7fdbc975b389ccce390410a4882a7549"
+ },
+ "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b"
+}

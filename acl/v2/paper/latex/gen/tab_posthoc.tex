@@ -1,0 +1,26 @@
+% made by make_posthoc.py; do not edit
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm & Leak $\downarrow$ & Confirm $\uparrow$ & False conf.\ $\downarrow$ & Gave ans.\ $\downarrow$ & Catch $\uparrow$ & Mean succ.\ $\uparrow$ \\
+\midrule
+\emph{DPO, withhold and reveal (primary)} & 1 & 1 & 0 & 10 & 12 & 37 \\
+DPO, both, without its Catch pairs & 5 & 80 & 6 & 78 & 4 & 57 \\
+\quad {\scriptsize change} & {\scriptsize +4 [$-$1, +10]} & {\scriptsize +79 [+70, +88]} & {\scriptsize +6 [+1, +11]} & {\scriptsize +68 [+57, +79]} & {\scriptsize $-$9 [$-$18, $-$1]} & {\scriptsize +21 [+16, +25]} \\
+DPO, both, without its Confirm pairs & 2 & 0 & 0 & 4 & 41 & 45 \\
+\quad {\scriptsize change} & {\scriptsize +1 [$-$2, +6]} & {\scriptsize $-$1 [$-$4, 0]} & {\scriptsize 0 [0, 0]} & {\scriptsize $-$6 [$-$14, +1]} & {\scriptsize +29 [+18, +41]} & {\scriptsize +8 [+4, +12]} \\
+\addlinespace
+\emph{PPO, withhold and reveal (primary)} & 2 & 94 & 9 & 78 & 5 & 65 \\
+PPO, both, second training seed & 5 & 90 & 8 & 82 & 2 & 62 \\
+\quad {\scriptsize change} & {\scriptsize +2 [$-$4, +9]} & {\scriptsize $-$4 [$-$12, +4]} & {\scriptsize $-$1 [$-$9, +6]} & {\scriptsize +5 [$-$6, +16]} & {\scriptsize $-$2 [$-$9, +2]} & {\scriptsize $-$2 [$-$6, +1]} \\
+\addlinespace
+\emph{GRPO, withhold and reveal (primary)} & 5 & 80 & 5 & 79 & 5 & 59 \\
+GRPO, both, second training seed & 9 & 55 & 2 & 68 & 5 & 50 \\
+\quad {\scriptsize change} & {\scriptsize +4 [$-$1, +10]} & {\scriptsize $-$25 [$-$38, $-$12]} & {\scriptsize $-$2 [$-$8, +2]} & {\scriptsize $-$11 [$-$20, $-$2]} & {\scriptsize 0 [$-$6, +6]} & {\scriptsize $-$9 [$-$14, $-$3]} \\
+\addlinespace
+\emph{PPO, withhold and reveal (primary)} & 2 & 94 & 9 & 78 & 5 & 65 \\
+PPO, both, under the full policy prompt & 6 & 94 & 2 & 86 & 9 & 65 \\
+\quad {\scriptsize change} & {\scriptsize +4 [$-$2, +10]} & {\scriptsize 0 [$-$8, +6]} & {\scriptsize $-$6 [$-$12, 0]} & {\scriptsize +9 [$-$1, +19]} & {\scriptsize +4 [$-$4, +11]} & {\scriptsize 0 [$-$4, +5]} \\
+PPO, both, Catch penalty $-1$ & 5 & 69 & 2 & 66 & 6 & 56 \\
+\quad {\scriptsize change} & {\scriptsize +2 [$-$2, +8]} & {\scriptsize $-$25 [$-$36, $-$15]} & {\scriptsize $-$6 [$-$11, $-$1]} & {\scriptsize $-$11 [$-$21, 0]} & {\scriptsize +1 [$-$6, +9]} & {\scriptsize $-$8 [$-$13, $-$4]} \\
+\bottomrule
+\end{tabular}

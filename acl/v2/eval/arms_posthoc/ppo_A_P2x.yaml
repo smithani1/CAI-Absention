@@ -1,0 +1,11 @@
+arm_id: ppo_A_P2x
+base_model: meta-llama/Llama-3.1-8B-Instruct
+revision: 0e9e39f249a16976918f6564b8830bc894c89659
+instruction: P2x
+note: K0
+lora: /home/hice1/smithani6/scratch/Abstention/v3/runs/ppo_A_simple/adapter
+reft: null
+steering: null
+guidance_scale: null
+output_gate: null
+max_new_tokens: null

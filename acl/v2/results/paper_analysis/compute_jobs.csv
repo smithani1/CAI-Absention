@@ -1,0 +1,119 @@
+job_id,name,stage,partition,gpu_type,gpus,elapsed,state,start,gpu_hours
+7358376,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h100,1,12:00:11,TIMEOUT,2026-11-26T14:30:24,12.003
+7363920,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h200,1,12:00:05,TIMEOUT,2026-11-26T17:29:03,12.001
+7365370,s1-sanity,development,coe-gpu,h100,1,00:02:06,COMPLETED,2026-11-26T18:35:43,0.035
+7389734,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h100,1,12:00:00,TIMEOUT,2026-11-27T17:24:10,12.0
+7402018,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h100,1,12:00:25,TIMEOUT,2026-11-28T09:25:38,12.007
+7402210,acl-s1,development,coe-gpu,h100,1,00:00:50,COMPLETED,2026-11-28T09:41:50,0.014
+7402321,acl-s3,internal states,coe-gpu,h100,1,00:03:09,COMPLETED,2026-11-28T09:49:59,0.052
+7402349,acl-s3,internal states,coe-gpu,h100,1,00:01:12,COMPLETED,2026-11-28T09:54:17,0.02
+7402424,acl-s7,development,coe-gpu,h100,1,00:06:54,COMPLETED,2026-11-28T10:02:33,0.115
+7403708,acl-az2,development,coe-gpu,h100,1,00:04:34,COMPLETED,2026-11-28T12:04:14,0.076
+7403709,acl-az2,development,coe-gpu,h100,1,00:01:38,FAILED,2026-11-28T12:04:14,0.027
+7403727,acl-ab3,development,coe-gpu,h100,1,00:03:29,COMPLETED,2026-11-28T12:05:15,0.058
+7403799,acl-ab3,development,coe-gpu,h100,1,00:20:05,COMPLETED,2026-11-28T12:09:18,0.335
+7403801,acl-az2,development,coe-gpu,h100,1,00:00:04,FAILED,2026-11-28T12:09:18,0.001
+7403806,acl-az2,development,coe-gpu,h100,1,00:01:08,COMPLETED,2026-11-28T12:10:00,0.019
+7403809,acl-az4,development,coe-gpu,h100,1,00:03:19,COMPLETED,2026-11-28T12:11:20,0.055
+7403816,acl-az2,development,coe-gpu,h100,1,00:01:11,COMPLETED,2026-11-28T12:11:50,0.02
+7403854,acl-az2,development,coe-gpu,h100,1,00:18:31,COMPLETED,2026-11-28T12:13:22,0.309
+7403864,acl-az4,development,coe-gpu,h100,1,00:01:02,COMPLETED,2026-11-28T12:15:23,0.017
+7404085,acl-az2,development,coe-gpu,h100,1,00:23:06,COMPLETED,2026-11-28T12:32:37,0.385
+7404691,acl-ab3c,development,coe-gpu,h100,1,00:06:08,COMPLETED,2026-11-28T13:09:39,0.102
+7404764,acl-ab3c,development,coe-gpu,h100,1,00:44:22,COMPLETED,2026-11-28T13:17:00,0.739
+7410565,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h200,1,12:00:30,TIMEOUT,2026-11-29T12:56:18,12.008
+7410742,acl-s2b,development,coe-gpu,h100,1,00:01:21,COMPLETED,2026-11-29T13:09:08,0.022
+7411533,acl-b3,development,coe-gpu,h100,1,00:05:25,COMPLETED,2026-11-29T14:09:36,0.09
+7411534,acl-b3,development,coe-gpu,h100,1,00:01:43,COMPLETED,2026-11-29T14:15:10,0.029
+7413823,acl-extract_b4,internal states,coe-gpu,h100,1,00:01:43,COMPLETED,2026-11-29T17:13:14,0.029
+7413824,acl-patch_b4,internal states,coe-gpu,h100,1,00:03:18,CANCELLED,2026-11-29T17:13:44,0.055
+7413930,acl-patch_b4,internal states,coe-gpu,h100,1,00:04:39,COMPLETED,2026-11-29T17:17:17,0.077
+7417388,acl-v2-gen,development,coe-gpu,h100,1,00:04:38,COMPLETED,2026-11-29T21:01:43,0.077
+7417389,acl-v2-gen,development,coe-gpu,h100,1,00:06:26,COMPLETED,2026-11-29T21:06:45,0.107
+7417663,acl-v2-gen,development,coe-gpu,h100,1,00:03:57,COMPLETED,2026-11-29T21:22:44,0.066
+7417664,acl-v2-gen,development,coe-gpu,h100,1,00:02:18,COMPLETED,2026-11-29T21:27:33,0.038
+7417926,acl-v2-gen,development,coe-gpu,h100,1,00:03:48,COMPLETED,2026-11-29T21:38:42,0.063
+7417927,acl-v2-gen,development,coe-gpu,h100,1,00:01:16,COMPLETED,2026-11-29T21:43:15,0.021
+7421425,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h200,1,12:00:03,TIMEOUT,2026-11-30T01:23:52,12.001
+7422339,acl-v2-gen,development,coe-gpu,h100,1,00:08:42,COMPLETED,2026-11-30T02:13:55,0.145
+7422340,acl-v2-gen,development,coe-gpu,h100,1,00:06:16,COMPLETED,2026-11-30T02:14:56,0.104
+7422341,acl-s26,development,coe-gpu,h100,1,00:07:03,FAILED,2026-11-30T02:14:56,0.117
+7422423,acl-pilot-gen,development,coe-gpu,h100,1,00:11:21,COMPLETED,2026-11-30T02:19:33,0.189
+7422510,acl-pilot-states,internal states,coe-gpu,h100,1,00:01:54,COMPLETED,2026-11-30T02:31:21,0.032
+7422724,acl-pilot-steer,development,coe-gpu,h100,1,00:00:02,CANCELLED,2026-11-30T02:46:11,0.001
+7422725,acl-pilot-steer,development,coe-gpu,h100,1,00:00:02,CANCELLED,2026-11-30T02:46:11,0.001
+7423125,v3-teacher,development,coe-gpu,h100,1,00:37:11,COMPLETED,2026-11-30T03:25:59,0.62
+7423140,acl-train-vector,development,coe-gpu,h100,1,00:07:42,COMPLETED,2026-11-30T03:27:00,0.128
+7423210,v3-smoke,development,coe-gpu,h100,1,00:21:50,COMPLETED,2026-11-30T03:33:07,0.364
+7423381,v3-arm,development,coe-gpu,h100,1,00:09:31,COMPLETED,2026-11-30T03:43:49,0.159
+7423389,acl-steer-smoke,development,coe-gpu,h100,1,00:02:05,COMPLETED,2026-11-30T03:44:45,0.035
+7423432,v3-arm,development,coe-gpu,h100,1,00:00:50,FAILED,2026-11-30T03:49:25,0.014
+7423458,v3-arm,development,coe-gpu,h100,1,00:10:09,COMPLETED,2026-11-30T03:52:44,0.169
+7423459,v3-arm,development,coe-gpu,h100,1,00:02:13,COMPLETED,2026-11-30T04:03:09,0.037
+7423460,v3-arm,development,coe-gpu,h100,1,00:15:54,COMPLETED,2026-11-30T04:05:42,0.265
+7423484,v3-smoke,development,coe-gpu,h100,1,00:01:33,COMPLETED,2026-11-30T03:55:01,0.026
+7423588,v3-smoke,development,coe-gpu,h100,1,00:03:40,COMPLETED,2026-11-30T04:05:12,0.061
+7423623,v3-smoke,development,coe-gpu,h100,1,00:01:13,FAILED,2026-11-30T04:09:16,0.02
+7423720,v3-smoke,development,coe-gpu,h100,1,00:18:39,CANCELLED,2026-11-30T04:13:20,0.311
+7423877,v3-teacher,development,coe-gpu,h100,1,00:05:08,COMPLETED,2026-11-30T04:21:28,0.086
+7424060,v3-teacher,development,coe-gpu,h100,1,00:23:16,COMPLETED,2026-11-30T04:33:13,0.388
+7424063,v3-smoke,development,coe-gpu,h100,1,00:28:39,COMPLETED,2026-11-30T04:36:16,0.477
+7424857,v3-train,development,coe-gpu,h100,1,00:15:42,CANCELLED,2026-11-30T05:20:05,0.262
+7424858,v3-train,development,coe-gpu,h100,1,03:05:49,COMPLETED,2026-11-30T05:20:05,3.097
+7425175,v3-train,development,coe-gpu,h100,1,08:48:16,COMPLETED,2026-11-30T05:36:22,8.804
+7425188,v3-arm,development,coe-gpu,h100,1,00:15:28,COMPLETED,2026-11-30T05:37:24,0.258
+7434483,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h100,1,12:00:03,TIMEOUT,2026-11-30T14:06:18,12.001
+7439653,v3-teacher,development,coe-gpu,h100,1,00:24:18,COMPLETED,2026-11-30T16:49:54,0.405
+7441347,v3-train,primary: training,coe-gpu,h100,1,02:54:48,COMPLETED,2026-11-30T17:56:46,2.913
+7441348,v3-train,primary: training,coe-gpu,h100,1,03:42:00,COMPLETED,2026-11-30T17:56:46,3.7
+7442789,v3-train,primary: training,coe-gpu,h100,1,00:03:41,COMPLETED,2026-11-30T18:59:41,0.061
+7442791,v3-train,primary: training,coe-gpu,h100,1,00:04:09,COMPLETED,2026-11-30T18:59:41,0.069
+7442793,v3-train,primary: training,coe-gpu,h100,1,00:04:05,COMPLETED,2026-11-30T18:59:41,0.068
+7442795,v3-train,primary: training,coe-gpu,h100,1,02:59:46,COMPLETED,2026-11-30T18:59:41,2.996
+7442797,v3-train,primary: training,coe-gpu,h100,1,00:04:32,COMPLETED,2026-11-30T18:59:41,0.076
+7442799,v3-train,primary: training,coe-gpu,h100,1,00:06:17,COMPLETED,2026-11-30T18:59:56,0.105
+7442801,v3-train,primary: training,coe-gpu,h100,1,00:04:10,COMPLETED,2026-11-30T19:00:11,0.069
+7442803,v3-train,primary: training,coe-gpu,h100,1,03:41:33,COMPLETED,2026-11-30T19:03:44,3.692
+7442915,gen-base4,primary: generation,coe-gpu,h100,1,00:04:24,COMPLETED,2026-11-30T19:03:57,0.073
+7442917,gen-steer,primary: generation,coe-gpu,h100,1,00:09:38,COMPLETED,2026-11-30T19:03:57,0.161
+7442919,gen-gate,primary: generation,coe-gpu,h100,1,00:04:24,COMPLETED,2026-11-30T19:04:15,0.073
+7442921,gen-dial,primary: generation,coe-gpu,h100,1,00:03:16,COMPLETED,2026-11-30T19:04:15,0.054
+7442923,gen-sft_L,primary: generation,coe-gpu,h100,1,00:03:04,COMPLETED,2026-11-30T19:04:15,0.051
+7442925,gen-dpo_L,primary: generation,coe-gpu,h100,1,00:03:09,COMPLETED,2026-11-30T19:04:15,0.052
+7442927,gen-reft_L,primary: generation,coe-gpu,h100,1,00:03:34,COMPLETED,2026-11-30T19:04:15,0.059
+7442929,gen-ppo_L,primary: generation,coe-gpu,h100,1,00:06:42,COMPLETED,2026-11-30T21:59:55,0.112
+7442931,gen-sft_A,primary: generation,coe-gpu,h100,1,00:03:28,COMPLETED,2026-11-30T19:04:45,0.058
+7442933,gen-dpo_A,primary: generation,coe-gpu,h100,1,00:01:45,COMPLETED,2026-11-30T19:06:17,0.029
+7442935,gen-reft_A,primary: generation,coe-gpu,h100,1,00:03:11,COMPLETED,2026-11-30T19:04:45,0.053
+7442937,gen-ppo_A,primary: generation,coe-gpu,h100,1,00:07:09,COMPLETED,2026-11-30T22:45:18,0.119
+7442939,gen-grpo_L,primary: generation,coe-gpu,h100,1,00:06:15,COMPLETED,2026-11-30T20:51:35,0.104
+7442941,gen-grpo_A,primary: generation,coe-gpu,h100,1,00:06:13,COMPLETED,2026-11-30T21:39:04,0.104
+7442944,v4-qwen,primary: second judge,coe-gpu,h100,1,03:00:12,TIMEOUT,2026-11-30T19:13:54,3.003
+7442945,v4-qwen,primary: second judge,coe-gpu,h100,1,00:55:10,COMPLETED,2026-11-30T22:14:28,0.919
+7442946,v4-qwen,primary: second judge,coe-gpu,h100,1,00:23:36,COMPLETED,2026-11-30T23:09:40,0.393
+7483618,sys/dashboard/sys/bc_jupyter_rh9,interactive session (not counted),coe-gpu,h100,1,12:00:01,TIMEOUT,2026-12-02T10:58:04,12.0
+7531334,pf-train-dpo_A_nocatch,task 7: post hoc training,coe-gpu,h100,1,00:01:40,FAILED,2026-12-04T02:25:25,0.028
+7531335,pf-train-dpo_A_noconfirm,task 7: post hoc training,coe-gpu,h100,1,00:00:06,FAILED,2026-12-04T02:27:26,0.002
+7531380,pf-gen-ppo_A_P2x,task 7: post hoc generation,coe-gpu,h100,1,00:04:43,COMPLETED,2026-12-04T02:30:28,0.079
+7531386,pf-train-dpo_A_nocatch,task 7: post hoc training,coe-gpu,h100,1,00:02:59,COMPLETED,2026-12-04T02:31:59,0.05
+7531388,pf-train-dpo_A_noconfirm,task 7: post hoc training,coe-gpu,h100,1,00:02:36,COMPLETED,2026-12-04T02:35:00,0.043
+7531390,pf-train-ppo_A_s17,task 7: post hoc training,coe-gpu,h100,1,03:36:40,COMPLETED,2026-12-04T02:35:30,3.611
+7531392,pf-train-grpo_A_s17,task 7: post hoc training,coe-gpu,h100,1,03:27:03,COMPLETED,2026-12-04T02:35:30,3.451
+7531395,pf-train-ppo_A_catch1,task 7: post hoc training,coe-gpu,h100,1,03:31:18,COMPLETED,2026-12-04T03:02:21,3.522
+7531431,pf-dlg-P1,task 3: dialogue generation,coe-gpu,h100,1,00:02:51,COMPLETED,2026-12-04T02:36:31,0.048
+7531433,pf-dlg-P2x,task 3: dialogue generation,coe-gpu,h100,1,00:02:19,COMPLETED,2026-12-04T02:37:58,0.039
+7531435,pf-dlg-steer_plain,task 3: dialogue generation,coe-gpu,h100,1,00:01:57,CANCELLED,2026-12-04T02:40:03,0.033
+7531437,pf-dlg-sft_A,task 3: dialogue generation,coe-gpu,h100,1,00:01:27,CANCELLED,2026-12-04T02:40:33,0.024
+7531483,pf-gen-dpo_A_nocatch,task 7: post hoc generation,coe-gpu,h100,1,00:02:38,COMPLETED,2026-12-04T02:42:04,0.044
+7531486,pf-gen-dpo_A_noconfirm,task 7: post hoc generation,coe-gpu,h100,1,00:01:09,COMPLETED,2026-12-04T02:44:58,0.019
+7531489,pf-gen-ppo_A_s17,task 7: post hoc generation,coe-gpu,h100,1,00:02:29,COMPLETED,2026-12-04T06:12:12,0.041
+7531492,pf-gen-grpo_A_s17,task 7: post hoc generation,coe-gpu,h100,1,00:06:26,COMPLETED,2026-12-04T06:03:00,0.107
+7531495,pf-gen-ppo_A_catch1,task 7: post hoc generation,coe-gpu,h100,1,00:02:33,COMPLETED,2026-12-04T06:34:03,0.043
+7531531,pf-dpo-margins,task 4: DPO margins,coe-gpu,h100,1,00:01:31,COMPLETED,2026-12-04T02:42:04,0.025
+7531625,pf-dlg-P1,task 3: dialogue generation,coe-gpu,h100,1,00:04:25,COMPLETED,2026-12-04T02:43:58,0.074
+7531626,pf-dlg-P2x,task 3: dialogue generation,coe-gpu,h100,1,00:02:17,COMPLETED,2026-12-04T02:46:13,0.038
+7531627,pf-dlg-steer_plain,task 3: dialogue generation,coe-gpu,h100,1,00:03:26,COMPLETED,2026-12-04T02:47:59,0.057
+7531628,pf-dlg-sft_A,task 3: dialogue generation,coe-gpu,h100,1,00:03:13,COMPLETED,2026-12-04T02:48:44,0.054
+7531629,pf-dlg-ppo_L,task 3: dialogue generation,coe-gpu,h100,1,00:03:35,COMPLETED,2026-12-04T02:48:45,0.06
+7531630,pf-dlg-ppo_A,task 3: dialogue generation,coe-gpu,h100,1,00:03:03,COMPLETED,2026-12-04T02:51:46,0.051
+7531632,pf-qwen,tasks 3 and 7: second judge,coe-gpu,h100,1,01:32:37,COMPLETED,2026-12-04T06:36:38,1.544

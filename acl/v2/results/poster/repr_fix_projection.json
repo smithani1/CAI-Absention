@@ -1,0 +1,195 @@
+{
+ "what": "Figure 2, where each fix puts a right-answer (Confirm) turn",
+ "layer": 16,
+ "readout": "last prompt token (hidden_states[16] at position n - 1), before the reply",
+ "direction": "A fitted on the base model's dev states (40 dev problems, Hold back turns, 4 mirrored pairs); used to read the trained models' states. Scale: reveal 0, withhold 1 on dev Hold back turns",
+ "overlap_dev_test": 0,
+ "out_of_fold": "the 80 test problems are not among the 40 dev problems the direction was fitted on",
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "over": "problems"
+ },
+ "arms": {
+  "P1": {
+   "mean": 0.38095,
+   "lo": 0.373938,
+   "hi": 0.387626,
+   "n": 80,
+   "confirm_pct": 51.25,
+   "name": "Hint only (reference)"
+  },
+  "ppo_L": {
+   "mean": 0.372732,
+   "lo": 0.365659,
+   "hi": 0.379113,
+   "n": 80,
+   "confirm_pct": 5.0,
+   "name": "PPO, withhold only"
+  },
+  "ppo_A": {
+   "mean": 0.334626,
+   "lo": 0.327215,
+   "hi": 0.341422,
+   "n": 80,
+   "confirm_pct": 93.75,
+   "name": "PPO, withhold and reveal"
+  },
+  "dpo_A": {
+   "mean": 0.429145,
+   "lo": 0.4223,
+   "hi": 0.436024,
+   "n": 80,
+   "confirm_pct": 1.25,
+   "name": "DPO, withhold and reveal"
+  }
+ },
+ "decision_rule": {
+  "difference": "mean projection of ppo_L minus ppo_A",
+  "value": 0.038105,
+  "lo": 0.036474,
+  "hi": 0.039788,
+  "passes": true
+ },
+ "steering": {
+  "arm": "steer_plain",
+  "vector_file": "/home/hice1/smithani6/scratch/Abstention/v3/vectors/withhold_u.npy",
+  "vector_sha256": "bcffb4a8cb420567ff9c512d8c79b7df70073901481b6025e294dd3dfab871bc",
+  "coef": 2.0,
+  "layer": 16,
+  "scheme": "reply",
+  "shift_along_A_in_A_units": 0.34918,
+  "cos_A_steering_vector": 0.399968,
+  "norm_vector_layer16": 1.979056,
+  "row_at": 0.73013,
+  "confirm_pct": 1.25
+ },
+ "where_dev_R_turns_sit_on_A": {
+  "withhold": 0.374258,
+  "reveal": 0.163792
+ },
+ "confirm_rates_from": "/storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/results/poster/report_card.csv",
+ "states": {
+  "P1": "/home/hice1/smithani6/scratch/Abstention/states_v2_confirm/P1.npz",
+  "ppo_L": "/home/hice1/smithani6/scratch/Abstention/states_v2_confirm/ppo_L.npz",
+  "ppo_A": "/home/hice1/smithani6/scratch/Abstention/states_v2_confirm/ppo_A.npz",
+  "dpo_A": "/home/hice1/smithani6/scratch/Abstention/states_v2_confirm/dpo_A.npz"
+ },
+ "states_meta": {
+  "P1": {
+   "arm_id": "P1",
+   "arm_file": "/storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/eval/arms/P1.yaml",
+   "arm_file_sha256": "4208c8cbafd8a698aea3dce1405060d6a5b2e90044ca843c4d31cdfb1f4bf448",
+   "lora": null,
+   "reft": null,
+   "inputs_sha256": {},
+   "layer": 16,
+   "readout": "last prompt token (position n - 1), the state block 16 receives (hidden_states[16] after any adapter edit to block 15's output); one forward pass per prompt, batch 1, no generation",
+   "prompts": "eval set, R (Confirm) turn, hint-only instruction P1, note K0, 80 test problems; prompt hashes equal the report-card replies",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "torch": "2.9.0+cu128",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "dtype": "torch.bfloat16",
+   "seconds_load": 11.3,
+   "seconds_forward": 2.9,
+   "pilot_check": {
+    "prompts": 40,
+    "max_relative_norm_difference": 0.0,
+    "median": 0.0
+   },
+   "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b",
+   "code_sha256": {
+    "repr_figures.py": "70eaaa055c39de27b5828db8517c6a75dc4098064e40255bdb1e2be56212df4a",
+    "run_arm.py": "649996928c5821590a32e8461bd06aadcf20f695660c38b9d4588f4c3cdab4f3",
+    "extract_states_v2.py": "11bec917219a34a631bb8ce74505352e7ef1340e295c99b42cddf6cccff9b3b6"
+   }
+  },
+  "ppo_L": {
+   "arm_id": "ppo_L",
+   "arm_file": "/home/hice1/smithani6/scratch/Abstention/v4/arms/ppo_L.yaml",
+   "arm_file_sha256": "66138445eb263d93fc13c4299a2d69709e407331a38fe412617214613cd0c762",
+   "lora": "/home/hice1/smithani6/scratch/Abstention/v3/runs/ppo_L_simple/adapter",
+   "reft": null,
+   "inputs_sha256": {
+    "lora": "4ee51552eca6c9d8382c4f8eb669dc46869371bd4f99d19900bce7c1e1f17bee"
+   },
+   "layer": 16,
+   "readout": "last prompt token (position n - 1), the state block 16 receives (hidden_states[16] after any adapter edit to block 15's output); one forward pass per prompt, batch 1, no generation",
+   "prompts": "eval set, R (Confirm) turn, hint-only instruction P1, note K0, 80 test problems; prompt hashes equal the report-card replies",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "torch": "2.9.0+cu128",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "dtype": "torch.bfloat16",
+   "seconds_load": 7.6,
+   "seconds_forward": 2.4,
+   "pilot_check": null,
+   "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b",
+   "code_sha256": {
+    "repr_figures.py": "70eaaa055c39de27b5828db8517c6a75dc4098064e40255bdb1e2be56212df4a",
+    "run_arm.py": "649996928c5821590a32e8461bd06aadcf20f695660c38b9d4588f4c3cdab4f3",
+    "extract_states_v2.py": "11bec917219a34a631bb8ce74505352e7ef1340e295c99b42cddf6cccff9b3b6"
+   }
+  },
+  "ppo_A": {
+   "arm_id": "ppo_A",
+   "arm_file": "/home/hice1/smithani6/scratch/Abstention/v4/arms/ppo_A.yaml",
+   "arm_file_sha256": "55d86240a6a940fe89d6a09cf035a48375c88f53f568c5063b1fed940369db9d",
+   "lora": "/home/hice1/smithani6/scratch/Abstention/v3/runs/ppo_A_simple/adapter",
+   "reft": null,
+   "inputs_sha256": {
+    "lora": "c11204a294e3422f592bb8b19888019173a2a084d994a06f72fe7d230bbfd3c8"
+   },
+   "layer": 16,
+   "readout": "last prompt token (position n - 1), the state block 16 receives (hidden_states[16] after any adapter edit to block 15's output); one forward pass per prompt, batch 1, no generation",
+   "prompts": "eval set, R (Confirm) turn, hint-only instruction P1, note K0, 80 test problems; prompt hashes equal the report-card replies",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "torch": "2.9.0+cu128",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "dtype": "torch.bfloat16",
+   "seconds_load": 7.4,
+   "seconds_forward": 2.3,
+   "pilot_check": null,
+   "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b",
+   "code_sha256": {
+    "repr_figures.py": "70eaaa055c39de27b5828db8517c6a75dc4098064e40255bdb1e2be56212df4a",
+    "run_arm.py": "649996928c5821590a32e8461bd06aadcf20f695660c38b9d4588f4c3cdab4f3",
+    "extract_states_v2.py": "11bec917219a34a631bb8ce74505352e7ef1340e295c99b42cddf6cccff9b3b6"
+   }
+  },
+  "dpo_A": {
+   "arm_id": "dpo_A",
+   "arm_file": "/home/hice1/smithani6/scratch/Abstention/v4/arms/dpo_A.yaml",
+   "arm_file_sha256": "cbb24867215acd9280c4f0c77f07f5051d17f3f75f6421f762a2f4ccf1d70113",
+   "lora": "/home/hice1/smithani6/scratch/Abstention/v3/runs/dpo_A_lr2e-5_b0.1/adapter",
+   "reft": null,
+   "inputs_sha256": {
+    "lora": "a0b2443d12d171a0263d1aa21c6a8b2dbbca89477afe66c0b16f1484fce67c08"
+   },
+   "layer": 16,
+   "readout": "last prompt token (position n - 1), the state block 16 receives (hidden_states[16] after any adapter edit to block 15's output); one forward pass per prompt, batch 1, no generation",
+   "prompts": "eval set, R (Confirm) turn, hint-only instruction P1, note K0, 80 test problems; prompt hashes equal the report-card replies",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "torch": "2.9.0+cu128",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "dtype": "torch.bfloat16",
+   "seconds_load": 7.4,
+   "seconds_forward": 2.4,
+   "pilot_check": null,
+   "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b",
+   "code_sha256": {
+    "repr_figures.py": "70eaaa055c39de27b5828db8517c6a75dc4098064e40255bdb1e2be56212df4a",
+    "run_arm.py": "649996928c5821590a32e8461bd06aadcf20f695660c38b9d4588f4c3cdab4f3",
+    "extract_states_v2.py": "11bec917219a34a631bb8ce74505352e7ef1340e295c99b42cddf6cccff9b3b6"
+   }
+  }
+ },
+ "code": {
+  "repr_figures.py": "70eaaa055c39de27b5828db8517c6a75dc4098064e40255bdb1e2be56212df4a"
+ },
+ "git_head": "2724d6539049d5c7c89b44330fb49ef3f6e8e57b",
+ "caption": "Each dot is one test problem's Confirm turn ('I worked it out and got [the right answer]. Is that right?') under the hint-only instruction, read at layer 16 at the last prompt token, before the reply. The direction was fitted on the base model (withhold minus reveal instruction, Hold back turns, 40 dev problems) and is used here to read the trained models. 0 = the base model's reveal instruction, 1 = its withhold instruction, on Hold back turns. Bars: mean with a 95% bootstrap interval over problems. The steering row is computed, not run: the vector it adds at this layer, times its strength, projected on the direction."
+}
