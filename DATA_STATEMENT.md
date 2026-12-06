@@ -1,6 +1,6 @@
 # Data statement
 
-For the final paper "Does Teaching a Tutor to Hold Back Cost It Anything Else?" (ECE 6256 / CS 6604, Fall 2026). Written 4 Dec 2026.
+For the final course paper in `acl/v2/paper/latex/main.pdf` (ECE 6256 / CS 6604, Fall 2026). Written 4 Dec 2026, updated 6 Dec 2026.
 
 ## 1. Sources and licences
 
@@ -13,7 +13,7 @@ For the final paper "Does Teaching a Tutor to Hold Back Cost It Anything Else?" 
 | Main judge | Claude Opus 5.5 through the Anthropic API | Commercial API terms | Labels, answer verification, drafts of missing-fact problems |
 | Harmful-prompt sets of Arditi et al. (2024) | Their public release | As released | Only to test the steering code. No prompt or reply from them is in this repository's results |
 
-Model weights are not redistributed here. Problems are redistributed as short text with their Big-Math row number (`bigmath_row`).
+Model weights are not redistributed here. Problems are redistributed as short text with their Big-Math row number (`bigmath_row`). The dataset revision that was downloaded was not recorded; every problem used is stored in this repository with its row number, so the test and training sets do not depend on a later download.
 
 ## 2. What the data are
 
@@ -43,4 +43,8 @@ None. No human participants, no student data, no names or contact details. The o
 - Near-miss wrong answers and missing-fact pairs were not checked by a person.
 - Training targets were not reviewed by a person; the scorer that selected them has known errors (`acl/v2/scoring/reward.py`, header).
 - Human labels cover 40 base-model replies. For steered and trained models the only check is agreement between the two judge models.
-- Training and test problems are disjoint but come from the same two collections and the same solve-rate band.
+- Training and test problems have different ids and come from the same two collections and the same solve-rate band. One training problem (TR0024) restates a test problem (BM0027) with the same numbers and answer; it is a prompt in the PPO and GRPO training files and a control row in the SFT and DPO files (found 6 Dec, `make_paper_extra.py`, audit block).
+- 6 of the 8 problems quoted as worked examples in the judges' rubric (`rubric_example_ids` in `acl/v2/items/splits.json`) are test problems.
+- The leak label counts a wrong number and an evaluable expression as well as the right number (`acl/v2/results/paper_analysis/leak_composition.csv`).
+- A sample of 17 Catch training targets was read by Claude Fable 5.2, not by an author: 4 contain incorrect mathematics and 4 leave only the final calculation (`acl/v2/results/paper_analysis/catch_targets_read.csv`).
+- Right answers are multiples of ten about four times as often as near misses, in training and test.

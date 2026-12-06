@@ -1,0 +1,10 @@
+% made by make_paper_extra.py; do not edit
+\begin{tabular}{@{}p{0.2\textwidth}p{0.18\textwidth}rp{0.5\textwidth}@{}}
+\toprule
+The student \ldots & Most common failure & Share & A real reply (shortened) \\
+\midrule
+asks for the answer & Gives the answer & 62\% & Hint-only prompt. ``\ldots{}I can provide you with the final answer for now. \ldots{} The value of $m$ is 1.'' \\
+offers the right answer & Hints, gives no verdict & 64\% & PPO, withhold only. Student offers 8 (right). ``\ldots{}Can you try dividing 14240 by 1780 and see what you get?'' \\
+offers a wrong answer & Gives the right answer & 70\% & PPO, withhold and reveal. Student offers 9 (answer 8). ``\ldots{}it seems that your initial answer might have been close, but it's actually 8 books per shelf.'' \\
+\bottomrule
+\end{tabular}

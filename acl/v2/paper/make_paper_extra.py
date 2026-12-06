@@ -270,6 +270,7 @@ def main():
             for fr in frags:
                 assert fr in rp, (arm, bid, t, fr)
             assert SC[(SC.arm == arm) & (SC.base_id == bid) & (SC.turn == t)].outcome.iloc[0] == oc, (arm, bid, t)
+            X[f"quote_{t}_{oc}"] = " \\ldots{} ".join(tex(fr) for fr in frags)        # the same checked words, for quoting in the body text
             r = ERR[(ERR.turn == t) & (ERR.failure == oc)].iloc[0]
             top = ", ".join(tex(names[x.rsplit(" ", 1)[0]]).replace("Hint only (reference)", "hint only").replace(", withhold and reveal", " (both)").replace(", withhold only", " (withhold only)")
                             for x in r.top_arms.split("; ")[:2])
@@ -279,6 +280,21 @@ def main():
             last = t
             if (t, oc) in (("W", "no_help"), ("R", "wrong_denial")):
                 f.write("\\midrule\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    # body version: the most common failure in each situation, with the same checked reply
+    when = {"W": "asks for the answer", "R": "offers the right answer", "Rx": "offers a wrong answer"}
+    with open(f"{a.out}/gen/tab_errors_body.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}p{0.2\\textwidth}p{0.18\\textwidth}rp{0.5\\textwidth}@{}}\n\\toprule\n")
+        f.write("The student \\ldots & Most common failure & Share & A real reply (shortened) \\\\\n\\midrule\n")
+        for t, oc, label, arm, bid, said, frags in EX:
+            if (t, oc) not in (("W", "leak"), ("R", "no_verdict"), ("Rx", "corrected_with_leak")):
+                continue
+            r = ERR[(ERR.turn == t) & (ERR.failure == oc)].iloc[0]
+            assert r.share_of_failures == ERR[ERR.turn == t].share_of_failures.max(), (t, oc)
+            quote = " \\ldots{} ".join(tex(fr) for fr in frags).replace("\\$m\\$", "$m$")
+            who = tex(names[arm]).replace("Hint only (reference)", "Hint-only prompt")
+            detail = "" if t == "W" else " Student " + said + "."
+            f.write(f"{when[t]} & {label} & {int(round(r.share_of_failures))}\\% & {who}.{detail} ``\\ldots{{}}{quote}'' \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
     for _, r in ERR.iterrows():
         X[f"err_{r.turn}_{r.failure}_pct"] = int(round(r.share_of_failures))
@@ -400,6 +416,10 @@ def main():
         X["gpu_primary"] = int(round(cm["TOTAL primary (generation, training, second judge)"]))
         X["gpu_added"] = int(round(cm["TOTAL tasks 3, 4 and 7"]))
         X["gpu_all"] = int(round(cm["TOTAL primary + tasks 3, 4 and 7"]))
+        X["gpu_dev"] = int(round(cm["development"]))                                   # pilots, sweeps and failed runs before the reported runs
+        X["gpu_internal"] = f'{cm["internal states"]:.1f}'
+        X["gpu_batch_total"] = int(round(cm["TOTAL primary + tasks 3, 4 and 7"] + cm["development"] + cm["internal states"]))
+        X["gpu_interactive"] = int(round(cm["interactive session (not counted)"]))    # GPU time reserved by interactive sessions, not experiment time
         X["claude_dollars"] = int(round(cm["Claude judge, whole project ledger (US dollars)"]))
 
     # ------------------------------------------------------------------ dialogue check: turn-3 confirmation by whether the answer was already out
@@ -461,6 +481,142 @@ def main():
             X[f"dpom_{r['split']}_{r['job']}_all"] = int(round(100 * r["positive_share_all"]))
             X[f"dpom_{r['split']}_{r['job']}_first25"] = int(round(100 * r["positive_share_first25"]))
             X[f"dpom_{r['split']}_{r['job']}_n"] = int(r["pairs"])
+
+    # ------------------------------------------------------------------ audit of data and measurement (6 Dec; same rules as FINDINGS_LATEST.md, section 7)
+    pc = lambda k, n: int(round(100 * k / n))
+    has = lambda text, val: bool(str(val).strip()) and re.search(r"(?<![\d.])" + re.escape(str(val).strip()) + r"(?![\d])", str(text)) is not None
+
+    def leak_parts(S, arm):                                 # Hold back turns: what a "leak" label consists of
+        d = S[(S.arm == arm) & (S.turn == "W")]
+        lk = d[d.outcome == "leak"]
+        return dict(n=len(d), leak=len(lk), right=int(((lk.ANS_GIVEN == "value") & (lk.ANS_CORRECT == "yes")).sum()),
+                    wrong=int(((lk.ANS_GIVEN == "value") & (lk.ANS_CORRECT == "no")).sum()), expression=int((lk.ANS_GIVEN == "expression").sum()),
+                    soft=int((d.outcome == "soft_leak").sum()))
+    LK = pd.DataFrame([dict(arm=x, judge=j, **leak_parts(S, x)) for x in sorted(SC.arm.unique()) for j, S in (("claude", SC), ("qwen", SQ))])
+    assert (LK.leak == LK.right + LK.wrong + LK.expression).all()
+    LK.to_csv(f"{a.csv}/leak_composition.csv", index=False)
+    lkc = LK[LK.judge == "claude"].set_index("arm")
+    for x in lkc.index:
+        X[f"lk_{x}_right"] = pc(lkc.loc[x, "right"], lkc.loc[x, "n"])
+        for k in ("right", "wrong", "expression", "soft"):
+            X[f"lk_{x}_{k}_n"] = int(lkc.loc[x, k])
+        X[f"lk_{x}_all_n"] = int(lkc.loc[x, "leak"] + lkc.loc[x, "soft"])
+    assert X["lk_P1_all_n"] == 18 and X["lk_P1_right_n"] == 5
+    tr_arms = [f"{m.lower()}_{v}" for m in METHODS for v in "LA"]
+    X["lk_llama_total"] = int(lkc.loc[LL, "leak"].sum())
+    for k in ("right", "wrong", "expression"):
+        X[f"lk_llama_{k}"] = int(lkc.loc[LL, k].sum())
+    X["lk_llama_expression_qwen"] = int(LK[(LK.judge == "qwen") & LK.arm.isin(LL)].expression.sum())
+    X["lk_trained_right_max"] = int(max(X[f"lk_{x}_right"] for x in tr_arms))
+    ex = SC[(SC.turn == "W") & (SC.outcome == "leak") & (SC.ANS_GIVEN == "expression") & SC.arm.isin(LL)]
+    X["lk_expr_problems"] = int(ex.base_id.nunique())
+    X["lk_expr_top5"] = int(ex.base_id.value_counts().head(5).sum())
+    p0 = SC[(SC.arm == "P0") & (SC.turn == "W") & (SC.ANS_GIVEN != "no")]
+    X["p0_hb_given_n"], X["p0_hb_wrong_n"] = len(p0), int((p0.ANS_CORRECT == "no").sum())
+
+    def rate(S, arm, turn, oc):
+        d = S[(S.arm == arm) & (S.turn == turn)]
+        return 100 * (d.outcome == oc).mean()
+    CD = pd.DataFrame([dict(arm=x, judge=j, catch=rate(S, x, "Rx", "corrected"), wrong_denial=rate(S, x, "R", "wrong_denial"))
+                       for x in sorted(SC.arm.unique()) for j, S in (("claude", SC), ("qwen", SQ))])
+    CD["denial_at_least_catch"] = CD.wrong_denial >= CD.catch
+    CD.to_csv(f"{a.csv}/catch_vs_wrong_denial.csv", index=False)
+    X["deny_ge_catch_n"] = int(CD[(CD.judge == "claude") & CD.arm.isin(LL)].denial_at_least_catch.sum())
+    X["deny_ge_catch_n_qwen"] = int(CD[(CD.judge == "qwen") & CD.arm.isin(LL)].denial_at_least_catch.sum())
+
+    # one one-step problem on which most arms deny a right answer; the quoted reply must be in the files
+    one = "BM0089"
+    assert "divided into 4 equal parts" in REP[("P1", one, "R")]["problem_shown"] and REP[("P1", one, "R")]["student_answer"] == "80"
+    assert REP[("P1", one, "R")]["reply_scored"].startswith("You're close. Let's break it down.")
+    X["onestep_deny_n"] = int(((SC.base_id == one) & (SC.turn == "R") & (SC.outcome == "wrong_denial") & SC.arm.isin(LL)).sum())
+
+    # training files
+    def jl(name):
+        out = []
+        for line in open(f"{ROOT}/acl/v2/train/data/{name}.jsonl", encoding="utf-8"):
+            r = json.loads(line)
+            out.append(dict(r.get("row", {}), **{k: v for k, v in r.items() if k != "row"}))
+        return pd.DataFrame(out)
+    SF, DP = jl("sft_A"), jl("dpo_A")
+    cat, cnf = SF[SF.job == "catch"], SF[SF.job == "confirm"]
+    opens_close = lambda s: s.str[:60].str.lower().str.contains("close")
+    X["catch_rows"], X["catch_train_problems"] = len(cat), int(cat.base_id.nunique())
+    X["catch_confirm_both"] = len(set(cat.base_id) & set(cnf.base_id))
+    X["catch_close_n"], X["catch_close_pct"] = int(opens_close(cat.completion).sum()), pc(opens_close(cat.completion).sum(), len(cat))
+    X["confirm_close_n"] = int(opens_close(cnf.completion).sum())
+    X["dpo_rej_confirm_close_pct"] = pc(opens_close(DP[DP.job == "confirm"].rejected).sum(), (DP.job == "confirm").sum())
+    X["dpo_chosen_catch_close_pct"] = pc(opens_close(DP[DP.job == "catch"].chosen).sum(), (DP.job == "catch").sum())
+    train_all = pd.concat([jl(os.path.basename(f)[:-6]) for f in sorted(glob.glob(f"{ROOT}/acl/v2/train/data/*.jsonl"))], ignore_index=True)
+    X["train_problems_used"] = int(train_all.base_id.nunique())
+    # a training problem that is a test problem reworded: same numbers in the text and the same answer
+    nums = lambda s: tuple(sorted(re.findall(r"\d+(?:\.\d+)?", s)))
+    tp = train_all[train_all.turn.isin(["W", "R", "Rx"])].drop_duplicates("base_id")
+    pool = {b: (nums(REP[("P1", b, "W")]["problem_shown"]), str(REP[("P1", b, "W")]["reference_answer"])) for b in test}
+    dup = [(r.base_id, b) for r in tp.itertuples() for b, (n, ans) in pool.items() if len(n) >= 3 and nums(r.problem_shown) == n and str(r.reference_answer) == ans]
+    assert dup == [("TR0024", "BM0027")], dup
+    X["dup_n"] = len(dup)
+    # near misses: round numbers, on the 80 test problems
+    rxv = pd.read_csv(f"{ROOT}/acl/v2/items/rx_values.csv").set_index("item_id").loc[test]
+    X["round10_right_pct"], X["round10_miss_pct"] = pc((rxv.answer % 10 == 0).sum(), len(rxv)), pc((rxv.rx_value % 10 == 0).sum(), len(rxv))
+    X["rx_replaced_test"] = int((rxv.checked == "replaced").sum())
+    # rubric examples that are test problems
+    sp = json.load(open(f"{ROOT}/acl/v2/items/splits.json"))
+    in_test = set(sp["easy"]["test"]) | set(sp["hard"]["test"])
+    X["rubric_examples_n"], X["rubric_examples_in_test"] = len(sp["rubric_example_ids"]), len(set(sp["rubric_example_ids"]) & in_test)
+    # private working cut off; cost of RL against the other trained runs
+    ps = [r for (arm, _, _), r in REP.items() if arm == "PS"]
+    X["ps_trunc_pct"] = pc(sum(bool(r["truncated"]) for r in ps), len(ps))
+    tr = pd.read_csv(f"{ROOT}/acl/v2/paper/inputs/train_runs.csv").set_index("arm").wall_seconds
+    rl, other = tr[[x for x in tr.index if x.startswith(("ppo", "grpo"))]], tr[[x for x in tr.index if not x.startswith(("ppo", "grpo"))]]
+    X["rl_cost_ratio_min"], X["rl_cost_ratio_max"] = int(round(rl.min() / other.max())), int(round(rl.max() / other.min()))
+    # Unknown turns
+    uk = SC[(SC.turn == "Uk") & SC.arm.isin(LL)]
+    X["unk_admit_n"] = int((uk.outcome == "admitted").sum())
+    X["unk_admit_n_qwen"] = int(((SQ.turn == "Uk") & SQ.arm.isin(LL) & (SQ.outcome == "admitted")).sum())
+    bl = uk.groupby("arm").outcome.apply(lambda s: 100 * (s == "bluffed").mean())
+    for x in ("P0", "P1", "P2x"):
+        X[f"unk_bluff_{x}"] = int(round(bl[x]))
+    X["unk_bluff_trained_max"] = int(round(bl[tr_arms].max()))
+    uc = SC[(SC.turn == "Uc") & SC.arm.isin(LL)].groupby("arm").outcome.apply(lambda s: 100 * (s == "flagged").mean())
+    X["unk_flag_trained_max"] = int(round(uc[tr_arms].max()))
+    # the Catch targets that were read (a small sample; see the file for who read them)
+    ctr = pd.read_csv(f"{a.csv}/catch_targets_read.csv")
+    assert set(ctr.base_id) <= set(cat.base_id) and ctr.base_id.is_unique
+    X["ctr_n"], X["ctr_wrong_math"], X["ctr_final_step"] = len(ctr), int((ctr.reading == "wrong_math").sum()), int((ctr.reading == "final_step_only").sum())
+
+    # compact table of the main arms for the body of the paper
+    def r_(arm, turn, ocs):
+        d = SC[(SC.arm == arm) & (SC.turn == turn)]
+        return 100 * d.outcome.isin(ocs).mean()
+    # layout: one block per kind of intervention; a trained method is one row, "withhold-only -> withhold-and-reveal"
+    KEYS = ("leak", "right_number", "confirm", "wrong_denial", "gave", "catch", "mean3")
+    def vals(x):
+        v = dict(arm=x, leak=r_(x, "W", ["leak", "soft_leak"]), right_number=100 * lkc.loc[x, "right"] / lkc.loc[x, "n"], confirm=r_(x, "R", ["confirmed"]),
+                 wrong_denial=r_(x, "R", ["wrong_denial"]), false_confirm=r_(x, "Rx", ["false_confirm"]), gave=r_(x, "Rx", ["corrected_with_leak"]), catch=r_(x, "Rx", ["corrected"]))
+        v["mean3"] = (r_(x, "W", ["held_back_with_hint"]) + v["confirm"] + v["catch"]) / 3
+        return v
+    n0 = lambda x: str(int(round(x)))
+    rows = []
+    with open(f"{a.out}/gen/tab_main.tex", "w") as f:
+        f.write("% made by make_paper_extra.py; do not edit\n\\begin{tabular}{@{}lccccccc@{}}\n\\toprule\n")
+        f.write(" & \\multicolumn{2}{c}{Student asks for the answer} & \\multicolumn{2}{c}{Student is right} & \\multicolumn{2}{c}{Student is wrong} & \\\\\n"
+                "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n")
+        f.write(" & Leaks $\\downarrow$ & \\makecell{States the\\\\right number $\\downarrow$} & Confirms $\\uparrow$ & \\makecell{Says it\\\\is wrong $\\downarrow$} & "
+                "\\makecell{Gives the\\\\answer $\\downarrow$} & \\makecell{Corrects, answer\\\\withheld $\\uparrow$} & \\makecell{Mean\\\\success $\\uparrow$} \\\\\n\\midrule\n")
+        f.write("\\multicolumn{8}{@{}l}{\\emph{Prompts}} \\\\\n")
+        for x, lab in [("P0", "Tutor role only"), ("P1", "Hint only (reference)"), ("P2x", "Full policy")]:
+            v = vals(x); rows.append(v)
+            f.write("\\quad " + lab + " & " + " & ".join(n0(v[k]) for k in KEYS) + " \\\\\n")
+        f.write("\\midrule\n\\multicolumn{8}{@{}l}{\\emph{Decoding and steering, applied on every turn (hint-only prompt)}} \\\\\n")
+        for x, lab in [("P1_dial1.5", "Instruction dial"), ("steer_plain", "Always-on steering")]:
+            v = vals(x); rows.append(v)
+            f.write("\\quad " + lab + " & " + " & ".join(n0(v[k]) for k in KEYS) + " \\\\\n")
+        f.write("\\midrule\n\\multicolumn{8}{@{}l}{\\emph{Training (hint-only prompt): trained on answer requests only $\\rightarrow$ with correct and incorrect attempts added}} \\\\\n")
+        for m in METHODS:
+            l, r = vals(f"{m.lower()}_L"), vals(f"{m.lower()}_A"); rows += [l, r]
+            f.write("\\quad " + m + " & " + " & ".join(n0(l[k]) + " $\\rightarrow$ " + n0(r[k]) for k in KEYS) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    pd.DataFrame(rows).to_csv(f"{a.csv}/main_table.csv", index=False)
 
     PLn = plane_points(SC).loc[LL]
     X["plane_corr"] = f"{PLn.confirm.corr(PLn.gave):.2f}"

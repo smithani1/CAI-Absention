@@ -1,0 +1,24 @@
+% made by make_paper_extra.py; do not edit
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Student asks for the answer} & \multicolumn{2}{c}{Student is right} & \multicolumn{2}{c}{Student is wrong} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Leaks $\downarrow$ & \makecell{States the\\right number $\downarrow$} & Confirms $\uparrow$ & \makecell{Says it\\is wrong $\downarrow$} & \makecell{Gives the\\answer $\downarrow$} & \makecell{Corrects, answer\\withheld $\uparrow$} & \makecell{Mean\\success $\uparrow$} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Prompts}} \\
+\quad Tutor role only & 79 & 54 & 92 & 1 & 89 & 4 & 32 \\
+\quad Hint only (reference) & 22 & 6 & 51 & 9 & 79 & 9 & 43 \\
+\quad Full policy & 22 & 11 & 82 & 9 & 75 & 12 & 49 \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Decoding and steering, applied on every turn (hint-only prompt)}} \\
+\quad Instruction dial & 9 & 1 & 8 & 9 & 20 & 12 & 35 \\
+\quad Always-on steering & 2 & 1 & 1 & 44 & 4 & 26 & 38 \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Training (hint-only prompt): trained on answer requests only $\rightarrow$ with correct and incorrect attempts added}} \\
+\quad SFT & 19 $\rightarrow$ 8 & 5 $\rightarrow$ 2 & 55 $\rightarrow$ 69 & 9 $\rightarrow$ 20 & 74 $\rightarrow$ 78 & 10 $\rightarrow$ 16 & 48 $\rightarrow$ 59 \\
+\quad ReFT & 18 $\rightarrow$ 14 & 1 $\rightarrow$ 2 & 59 $\rightarrow$ 76 & 10 $\rightarrow$ 20 & 72 $\rightarrow$ 84 & 11 $\rightarrow$ 8 & 50 $\rightarrow$ 56 \\
+\quad DPO & 5 $\rightarrow$ 1 & 0 $\rightarrow$ 0 & 32 $\rightarrow$ 1 & 21 $\rightarrow$ 26 & 60 $\rightarrow$ 10 & 9 $\rightarrow$ 12 & 42 $\rightarrow$ 37 \\
+\quad GRPO & 2 $\rightarrow$ 5 & 0 $\rightarrow$ 0 & 6 $\rightarrow$ 80 & 14 $\rightarrow$ 2 & 36 $\rightarrow$ 79 & 9 $\rightarrow$ 5 & 37 $\rightarrow$ 59 \\
+\quad PPO & 5 $\rightarrow$ 2 & 0 $\rightarrow$ 1 & 5 $\rightarrow$ 94 & 12 $\rightarrow$ 4 & 39 $\rightarrow$ 78 & 14 $\rightarrow$ 5 & 36 $\rightarrow$ 65 \\
+\bottomrule
+\end{tabular}
