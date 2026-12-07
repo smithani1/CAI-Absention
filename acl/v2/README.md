@@ -1,3 +1,5 @@
+> **Historical (plan v2.1, 30 Nov 2026).** For the paper and how to reproduce it, see the [top-level README](../../README.md). The work orders and plans named below were removed from the repository.
+
 # Plan v2.1 workspace
 
 Everything for the current plan lives here. Older work (`acl/probe`, `acl/gen`, `acl/items`, `milestone/`) is kept as it was.

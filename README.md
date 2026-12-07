@@ -33,7 +33,7 @@ python -m venv .venv && source .venv/bin/activate          # Python 3.12 or 3.13
 pip install -r requirements-paper.txt                      # numpy 2.5.4, pandas 3.0.6, matplotlib 3.11.2
 ```
 
-A LaTeX installation (`pdflatex`, `bibtex`) is needed only to build the PDF. The root `requirements.txt` is the unpinned list from the project's first week and is not used.
+A LaTeX installation (`pdflatex`, `bibtex`) is needed only to build the PDF.
 
 ## 2. Reproduce every table and figure
 
@@ -123,8 +123,11 @@ API keys are read from environment variables only (`ANTHROPIC_API_KEY`). No key 
 | `acl/v2/items/`, `acl/v2/train/data/` | Test problems and training files, with a data card |
 | `acl/v2/eval/`, `acl/v2/train/`, `acl/v2/judges/`, `acl/v2/scoring/` | Generation, training, judging and scoring code |
 | `acl/v2/labels/` | The 40 replies labeled by the three authors |
-| `acl/probe/`, `acl/gen/`, `acl/items/`, `milestone/`, `docs/` | Earlier work and planning documents, kept as they were |
+| `acl/probe/`, `acl/gen/`, `acl/items/`, `acl/screen/`, `acl/steer/` | Earlier work behind the problem screen and the internal-state pilot, kept as it was |
+| `milestone/` | The 21 November course milestone (GSM8K pilot). Historical; see its own README |
 
 In file names and tables, a configuration is called an *arm*. Short names map to the paper as follows: `P0` tutor role only, `P1` hint only,
 `P2x` full policy, `P1_dial1.5` instruction dial, `P1_outgate` output gate, `steer_plain` always-on steering, `steer_gated` conditional steering,
 and `<method>_L` / `<method>_A` for a model trained on answer requests only / with correct and incorrect attempts added.
+
+Internal planning documents (work orders, task sheets, plans) were removed from the repository on 6 Dec 2026. Older files that mention a path under `docs/` refer to them.

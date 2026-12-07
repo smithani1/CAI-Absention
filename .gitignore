@@ -55,8 +55,12 @@ acl/v2/paper/latex/*.log
 acl/v2/paper/latex/*.out
 acl/v2/paper/latex/tutor_behavior_refs.bib
 acl/v2/paper/latex/figs/*.png
-!acl/v2/paper/latex/figs/fig_fix_projection.png
-!acl/v2/paper/latex/figs/fig_instruction_turn.png
 acl/v2/paper/latex/figs/fig_tradeoff.pdf
 acl/v2/paper/latex/figs/poster_fig_*
 acl/v2/paper/latex/gen/numbers.json
+acl/v2/paper/latex/figs/fig_multiturn.pdf
+acl/v2/paper/latex/figs/fig_planes_posthoc.pdf
+acl/v2/paper/latex/figs/fig_rl_curves.pdf
+acl/v2/paper/latex/figs/fig_subgroups.pdf
+acl/v2/paper/latex/gen/tab_judges.tex
+acl/v2/paper/latex/gen/multiturn.tex

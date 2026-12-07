@@ -35,7 +35,7 @@ None. No human participants, no student data, no names or contact details. The o
 - API keys were read from environment variables and are in no file, log or commit.
 - Answer keys of the blind labelling sheets and the sealed development files were kept in a private scratch folder on the cluster (mode 700) until the three label files were committed; only their hashes were in git before that.
 - No test reply was scored before the predictions were committed (`acl/v2/paper/prereg_v2.md` and amendment 3).
-- Project rule (`AGENTS.md`): nothing is rerun because a result looks bad.
+- Project rule: nothing is rerun because a result looks bad.
 
 ## 5. Known problems with the data
 

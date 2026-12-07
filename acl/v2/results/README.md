@@ -1,3 +1,5 @@
+> **Historical (plan v2.1).** For the paper's tables and figures, see the [top-level README](../../../README.md).
+
 # Behaviour results (S35)
 
 | File | What it is |

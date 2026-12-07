@@ -1,5 +1,7 @@
 # AI-use log
 
+Note, 6 Dec 2026: planning notes, handoff files and work orders named in older entries (`docs/`, `acl/HANDOFF_S_track.md`, `acl/paper/*_notes.md`, `acl/report/`) were removed from the repository before submission. The entries are kept as written.
+
 | Date | Tool | Purpose | How it was checked |
 |---|---|---|---|
 | 2026-11-26 | Claude Code (Claude Opus) | Wrote acl/probe S4-S6 analysis scripts (fit_directions, prompt_effect, separability, probe_utils, synthetic test) on top of probe_core.py | test_synthetic.py: unit checks vs probe_core + end-to-end on planted synthetic states, ALL CHECKS PASSED |
