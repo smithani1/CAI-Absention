@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:40:36
+Job ID:    7531437
+User ID:   smithani6
+Account:   ece
+Job name:  pf-dlg-sft_A
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-012-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-25056c9a-c2d1-592b-5522-84cc7e36459d)
+ae6b5e87d786d7db694bb4b7cc5c85715a66216a
+
+Loading checkpoint shards:   0%|                                                                                                                                | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████████████████                                                                                          | 1/4 [00:02<00:06,  2.13s/it]
+Loading checkpoint shards:  50%|████████████████████████████████████████████████████████████                                                            | 2/4 [00:04<00:04,  2.23s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████████████████████████████████████████████████████████                              | 3/4 [00:06<00:02,  2.25s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.57s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.81s/it]
+  sft_A turn 1 batch 1: 40 replies in 8s
+  sft_A turn 1 batch 2: 40 replies in 8s
+turn 1 (W): 80 replies, truncated 0, empty 0
+  sft_A turn 2 batch 1: 40 replies in 32s
+[2026-12-04T02:42:00.224] error: *** JOB 7531437 ON atl1-1-03-012-8-0 CANCELLED AT 2026-12-04T02:42:00 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:42:02
+Job ID:        7531437
+User ID:       smithani6
+Account:       ece
+Job name:      pf-dlg-sft_A
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:11:36,vmem=0,walltime=00:01:27,mem=1634384K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-8-0
+---------------------------------------

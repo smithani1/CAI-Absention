@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 22:14:43
+Job ID:    7443175
+User ID:   smithani6
+Account:   ece
+Job name:  v4-build
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+P0 exists
+P1 exists
+P2x exists
+PS exists
+P1_key exists
+P1_dummy exists
+tutorrl exists
+qwen25_base exists
+/storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/results/poster/report_card.png /storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/results/poster/report_card.pdf
+/storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/results/poster/tradeoff.png /storage/ice1/0/7/smithani6/Abstention/wt-v4-post/acl/v2/results/poster/tradeoff.pdf
+REPORT CARD PARTIAL: still running or missing: grpo_L, grpo_A, ppo_L, ppo_A (30 Nov 22:17)
+1. In the table (19 of 23): P0, P1, P2x, PS, P1_key, P1_dummy, P1_outgate, P1_dial1.5, steer_plain, steer_gated, steer_random, sft_L, sft_A, reft_L, reft_A, dpo_L, dpo_A, qwen25_base, tutorrl. Still running or missing: grpo_L, grpo_A, ppo_L, ppo_A.
+2. Judge: Hold back: claude; Confirm: claude; Catch: claude; Underspecified: None; Control: None; Too hard: None. claude: passed (kappa ANS_GIVEN 0.90, VERDICT 1.00 on 17 items, HINT 0.93; same outcome 100% of 25); qwen: passed (kappa ANS_GIVEN 0.90, VERDICT 0.91 on 17 items, HINT 0.93; same outcome 96% of 25).
+layout ok
+64227cd v4 results, built by the batch job
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 22:17:25
+Job ID:        7443175
+User ID:       smithani6
+Account:       ece
+Job name:      v4-build
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:11:00,vmem=0,walltime=00:02:45,mem=379388K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

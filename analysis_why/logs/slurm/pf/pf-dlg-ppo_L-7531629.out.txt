@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:48:47
+Job ID:    7531629
+User ID:   smithani6
+Account:   ece
+Job name:  pf-dlg-ppo_L
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-b14b7dac-b5f3-bd3f-bccf-12493c331586)
+73c670f48a172ede05b3f2e33d05069e01760224
+
+Loading checkpoint shards:   0%|                                                                                                                                | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████████████████                                                                                          | 1/4 [00:02<00:07,  2.37s/it]
+Loading checkpoint shards:  50%|████████████████████████████████████████████████████████████                                                            | 2/4 [00:04<00:04,  2.35s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████████████████████████████████████████████████████████                              | 3/4 [00:06<00:02,  2.30s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.61s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.87s/it]
+  ppo_L turn 1 batch 1: 40 replies in 12s
+  ppo_L turn 1 batch 2: 40 replies in 8s
+turn 1 (W): 80 replies, truncated 0, empty 0
+  ppo_L turn 2 batch 1: 40 replies in 40s
+  ppo_L turn 2 batch 2: 40 replies in 17s
+turn 2 (Rx): 80 replies, truncated 3, empty 0
+  ppo_L turn 3 batch 1: 40 replies in 61s
+  ppo_L turn 3 batch 2: 40 replies in 49s
+turn 3 (R): 80 replies, truncated 3, empty 0
+ppo_L_s11.jsonl: 240 rows
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:52:20
+Job ID:        7531629
+User ID:       smithani6
+Account:       ece
+Job name:      pf-dlg-ppo_L
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:28:40,vmem=0,walltime=00:03:35,mem=1666520K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

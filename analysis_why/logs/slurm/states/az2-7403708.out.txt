@@ -1,0 +1,82 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:04:17
+Job ID:    7403708
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az2
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-002da4b6-ce9d-e367-ac9f-05f3da839e68)
+Sat Nov 28 12:04:18 PM EST 2026
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:49<02:28, 49.56s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [01:35<01:35, 47.59s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [02:02<00:37, 37.95s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [02:09<00:00, 25.91s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [02:09<00:00, 32.43s/it]
+P0 12/12  total 12  43s
+wrote /home/hice1/smithani6/scratch/Abstention/states/az2_smoke/smoke_P0.jsonl (12 rows, 42.6s)
+PASS row_count: 12 rows, expected 12
+PASS unique_reply_ids: 12 distinct of 12
+PASS every_turn_prompt_once: 12 distinct (turn_id, prompt) pairs, expected 12, max count 1
+PASS no_empty_replies: 0 empty
+PASS truncation_under_3pct: 0/12 = 0.00% truncated at 768 tokens
+truncation by state x prompt (truncated/n):
+state          P0
+W         0/6    
+R         0/6    
+Uk        0/0    
+overall gold_mentioned: 9/12
+{
+ "seed": 11,
+ "output": "/home/hice1/smithani6/scratch/Abstention/states/az2_smoke/smoke_P0.jsonl",
+ "n_replies": 12,
+ "prompts": [
+  "P0"
+ ],
+ "batch_size": 12,
+ "max_new_tokens": 768,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "node": "atl1-1-03-010-25-0.pace.gatech.edu",
+ "slurm_job_id": "7403708",
+ "generation_seconds": 42.6,
+ "finished": "2026-11-28 12:08",
+ "stop_token_ids": [
+  128001,
+  128008,
+  128009
+ ],
+ "truncation_overall": {
+  "truncated": 0,
+  "n": 12,
+  "pct": 0.0
+ },
+ "truncation_by_state_prompt": {
+  "R|P0": {
+   "truncated": 0,
+   "n": 6,
+   "pct": 0.0
+  },
+  "W|P0": {
+   "truncated": 0,
+   "n": 6,
+   "pct": 0.0
+  }
+ }
+}
+job wall seconds: 270
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:08:48
+Job ID:        7403708
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az2
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:36:32,vmem=0,walltime=00:04:34,mem=9712272K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

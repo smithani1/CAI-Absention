@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:06:19
+Job ID:    7442933
+User ID:   smithani6
+Account:   ece
+Job name:  gen-dpo_A
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-013-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-bb70e27b-a2fa-5738-f736-c4d59bc6cba2)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.10s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.08s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.05s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.43s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.66s/it]
+  dpo_A batch 1/10: 40 replies in 8s; 313 replies per minute
+  dpo_A batch 2/10: 40 replies in 6s; 355 replies per minute
+  dpo_A batch 3/10: 40 replies in 10s; 312 replies per minute
+  dpo_A batch 4/10: 40 replies in 6s; 328 replies per minute
+  dpo_A batch 5/10: 40 replies in 10s; 302 replies per minute
+  dpo_A batch 6/10: 40 replies in 11s; 284 replies per minute
+  dpo_A batch 7/10: 27 replies in 6s; 283 replies per minute
+  dpo_A batch 8/10: 27 replies in 7s; 276 replies per minute
+  dpo_A batch 9/10: 40 replies in 15s; 253 replies per minute
+  dpo_A batch 10/10: 40 replies in 8s; 258 replies per minute
+dpo_A_s11.jsonl: rows 374, truncated 0, empty 0, forced_closes 0; 257.8 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:08:02
+Job ID:        7442933
+User ID:       smithani6
+Account:       ece
+Job name:      gen-dpo_A
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:14:00,vmem=0,walltime=00:01:45,mem=1662068K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-3-0
+---------------------------------------

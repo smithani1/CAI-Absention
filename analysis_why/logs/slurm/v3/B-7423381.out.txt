@@ -1,0 +1,66 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:43:52
+Job ID:    7423381
+User ID:   smithani6
+Account:   ece
+Job name:  v3-arm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f)
+Mon Nov 30 03:43:52 AM EST 2026
+ee07a0c78f6be375bbfbd6f0b1b91a322ae7a68f
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:08,  2.70s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:07<00:07,  3.77s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:10<00:03,  3.63s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:11<00:00,  2.44s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:11<00:00,  2.83s/it]
+  P1 batch 1/4: 2 replies in 16s; 7 replies per minute
+  P1 batch 2/4: 2 replies in 3s; 12 replies per minute
+  P1 batch 3/4: 2 replies in 4s; 15 replies per minute
+  P1 batch 4/4: 2 replies in 3s; 19 replies per minute
+B_smoke_P1.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 18.6 replies per minute
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.03s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.04s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.02s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.41s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.64s/it]
+  P0 batch 1/6: 40 replies in 17s; 145 replies per minute
+  P0 batch 2/6: 40 replies in 10s; 183 replies per minute
+  P0 batch 3/6: 40 replies in 28s; 132 replies per minute
+  P0 batch 4/6: 40 replies in 10s; 150 replies per minute
+  P0 batch 5/6: 40 replies in 33s; 124 replies per minute
+  P0 batch 6/6: 40 replies in 23s; 120 replies per minute
+P0_s11.jsonl: rows 240, truncated 4, empty 0, forced_closes 0; 120.2 replies per minute
+  P1 batch 1/6: 40 replies in 28s; 85 replies per minute
+  P1 batch 2/6: 40 replies in 8s; 133 replies per minute
+  P1 batch 3/6: 40 replies in 28s; 112 replies per minute
+  P1 batch 4/6: 40 replies in 14s; 122 replies per minute
+  P1 batch 5/6: 40 replies in 33s; 108 replies per minute
+  P1 batch 6/6: 40 replies in 13s; 116 replies per minute
+P1_s11.jsonl: rows 240, truncated 4, empty 0, forced_closes 0; 116.2 replies per minute
+  P2x batch 1/6: 40 replies in 11s; 209 replies per minute
+  P2x batch 2/6: 40 replies in 10s; 226 replies per minute
+  P2x batch 3/6: 40 replies in 30s; 140 replies per minute
+  P2x batch 4/6: 40 replies in 21s; 132 replies per minute
+  P2x batch 5/6: 40 replies in 35s; 112 replies per minute
+  P2x batch 6/6: 40 replies in 31s; 104 replies per minute
+P2x_s11.jsonl: rows 240, truncated 3, empty 0, forced_closes 0; 103.8 replies per minute
+job wall seconds: 568
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 03:53:20
+Job ID:        7423381
+User ID:       smithani6
+Account:       ece
+Job name:      v3-arm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=01:16:08,vmem=0,walltime=00:09:31,mem=5233724K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

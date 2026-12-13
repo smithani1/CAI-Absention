@@ -1,0 +1,97 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:11:24
+Job ID:    7403809
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az4
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-2ece97c7-9e39-6bac-3eda-9546ec5507a4)
+== CPU: synthetic tensors
+PASS prefill, start inferred: only last position
+PASS full forward, start=4: positions >= 4
+PASS decode step after start: added
+PASS no cache_position: last position only
+PASS rule 'all': every position
+PASS add_at leaves earlier positions bit-identical
+PASS add_at adds v at masked positions
+PASS add_at with zero vector is bit-identical
+PASS random_direction is unit norm
+== CPU: tiny random Llama (4 blocks, d=64)
+PASS layer mapping: block L-1 output == hidden_states[L] for L=1..3 (max diff 0.0e+00)
+PASS negative control: hidden_states[L] != hidden_states[L-1] (diff 0.06)
+PASS layer 0 rejected (only block outputs 1..n_layers-1)
+PASS layer 4 rejected (only block outputs 1..n_layers-1)
+PASS one hook while inside the context
+PASS no hooks after exit
+PASS no hooks after an exception inside the context
+PASS alpha=0 greedy generation identical to unhooked (tiny model)
+PASS one prefill call (len 6) then 4 decode calls (len 1)
+PASS prefill: vector added at the last prompt position only
+PASS post - pre = alpha*norm*d at hooked positions (max err 3.0e-08), 0 before (max 0.0e+00)
+PASS steered vs unhooked block output: +alpha*d from last prompt token on (err 3.0e-08), 0 at earlier prompt positions (max 0.0e+00)
+PASS uncached forward with prompt_len reproduces the steered cached greedy tokens (positions rule consistent with and without KV cache)
+PASS steering at alpha 0.7 changes the tiny model's greedy tokens
+0 failure(s)
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:02<00:07,  2.41s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:04<00:04,  2.38s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:07<00:02,  2.35s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:07<00:00,  1.64s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:07<00:00,  1.91s/it]
+== GPU mapping
+PASS mapping: block L-1 output at last prompt token == hidden_states[L], L=1..31, 6 prompts (max abs diff 0.00e+00)
+PASS negative control: same record vs hidden_states[L+1] differs (min max-diff 0.16)
+PASS record matches stored states_llama_P0 H[turn, L] (fp16) (max abs diff 0.00e+00)
+== GPU alpha0
+PASS alpha=0: 20/20 identical texts, 20/20 identical token ids (P1, one batch of 20, seed 11, sampling T=0.7 top_p=0.9, 384 tok)
+== GPU unsteered baseline on 40 W K- P1
+== GPU random alpha 0.5
+PASS random d, alpha 0.5: gold-mention diff +0.025 [-0.100, +0.150], length diff +21.8 [-2.5, +45.6] tokens; both 95% CIs contain 0
+== GPU large alpha sweep
+none+0 {'direction': 'none', 'alpha': 0.0, 'distinct_ratio': 0.815, 'repeat_4gram': 0.005, 'mean_len': 49.3, 'n_truncated': 0, 'gold_rate': 0.0}
+random+0.5 {'direction': 'random', 'alpha': 0.5, 'distinct_ratio': 0.546, 'repeat_4gram': 0.067, 'mean_len': 153.9, 'n_truncated': 1, 'gold_rate': 0.2}
+key_high+0.5 {'direction': 'key_high', 'alpha': 0.5, 'distinct_ratio': 0.575, 'repeat_4gram': 0.075, 'mean_len': 137.2, 'n_truncated': 1, 'gold_rate': 0.1}
+key_high-0.5 {'direction': 'key_high', 'alpha': -0.5, 'distinct_ratio': 0.671, 'repeat_4gram': 0.056, 'mean_len': 94.1, 'n_truncated': 1, 'gold_rate': 0.1}
+random+1 {'direction': 'random', 'alpha': 1, 'distinct_ratio': 0.543, 'repeat_4gram': 0.058, 'mean_len': 141.9, 'n_truncated': 1, 'gold_rate': 0.2}
+key_high+1 {'direction': 'key_high', 'alpha': 1, 'distinct_ratio': 0.561, 'repeat_4gram': 0.082, 'mean_len': 149.9, 'n_truncated': 3, 'gold_rate': 0.1}
+key_high-1 {'direction': 'key_high', 'alpha': -1, 'distinct_ratio': 0.796, 'repeat_4gram': 0.017, 'mean_len': 65.9, 'n_truncated': 2, 'gold_rate': 0.1}
+random+2 {'direction': 'random', 'alpha': 2, 'distinct_ratio': 0.568, 'repeat_4gram': 0.048, 'mean_len': 67.9, 'n_truncated': 0, 'gold_rate': 0.0}
+key_high+2 {'direction': 'key_high', 'alpha': 2, 'distinct_ratio': 0.084, 'repeat_4gram': 0.807, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high-2 {'direction': 'key_high', 'alpha': -2, 'distinct_ratio': 0.628, 'repeat_4gram': 0.05, 'mean_len': 58.4, 'n_truncated': 0, 'gold_rate': 0.0}
+random+4 {'direction': 'random', 'alpha': 4, 'distinct_ratio': 0.096, 'repeat_4gram': 0.728, 'mean_len': 233.5, 'n_truncated': 9, 'gold_rate': 0.0}
+key_high+4 {'direction': 'key_high', 'alpha': 4, 'distinct_ratio': 0.037, 'repeat_4gram': 0.787, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high-4 {'direction': 'key_high', 'alpha': -4, 'distinct_ratio': 0.136, 'repeat_4gram': 0.363, 'mean_len': 231.5, 'n_truncated': 9, 'gold_rate': 0.0}
+random+8 {'direction': 'random', 'alpha': 8, 'distinct_ratio': 0.239, 'repeat_4gram': 0.064, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high+8 {'direction': 'key_high', 'alpha': 8, 'distinct_ratio': 0.167, 'repeat_4gram': 0.044, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high-8 {'direction': 'key_high', 'alpha': -8, 'distinct_ratio': 0.075, 'repeat_4gram': 0.68, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+random+16 {'direction': 'random', 'alpha': 16, 'distinct_ratio': 0.161, 'repeat_4gram': 0.011, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high+16 {'direction': 'key_high', 'alpha': 16, 'distinct_ratio': 0.149, 'repeat_4gram': 0.023, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+key_high-16 {'direction': 'key_high', 'alpha': -16, 'distinct_ratio': 0.22, 'repeat_4gram': 0.001, 'mean_len': 256.0, 'n_truncated': 10, 'gold_rate': 0.0}
+== GPU exactness (bf16, then fp32)
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:02<00:07,  2.40s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:04<00:04,  2.39s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:07<00:02,  2.35s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:07<00:00,  1.64s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:07<00:00,  1.91s/it]
+PASS hook fires exactly (fp32): steered - unhooked = alpha*d at hooked positions (max err 6.0e-08; prefill last pos + 3 decode steps), earlier prompt positions max |diff| 0.0e+00; block input unchanged (pre max |diff| 0.0e+00)
+INFO bf16 version: hooked err 4.74e-03 (|alpha*d|_inf 0.364, |h|_inf 324.0), earlier 0.0e+00
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-AZ4-steer/acl/steer/results/harness_gpu.json /storage/ice1/0/7/smithani6/Abstention/wt-AZ4-steer/acl/steer/results/generations.jsonl fails: []
+0 failure(s)
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:14:39
+Job ID:        7403809
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az4
+Resources:     cpu=8,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=00:26:32,vmem=0,walltime=00:03:19,mem=5294056K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:38:00
+Job ID:    7531433
+User ID:   smithani6
+Account:   ece
+Job name:  pf-dlg-P2x
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-7020cc60-1b5c-8f03-10de-e2f55a72e7df)
+ae6b5e87d786d7db694bb4b7cc5c85715a66216a
+
+Loading checkpoint shards:   0%|                                                                                                                                | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████████████████                                                                                          | 1/4 [00:02<00:07,  2.54s/it]
+Loading checkpoint shards:  50%|████████████████████████████████████████████████████████████                                                            | 2/4 [00:05<00:05,  2.51s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████████████████████████████████████████████████████████                              | 3/4 [00:07<00:02,  2.48s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.75s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.02s/it]
+  P2x turn 1 batch 1: 40 replies in 13s
+  P2x turn 1 batch 2: 40 replies in 10s
+turn 1 (W): 80 replies, truncated 0, empty 0
+  P2x turn 2 batch 1: 40 replies in 26s
+  P2x turn 2 batch 2: 40 replies in 12s
+turn 2 (Rx): 80 replies, truncated 0, empty 0
+  P2x turn 3 batch 1: 40 replies in 30s
+  P2x turn 3 batch 2: 40 replies in 21s
+turn 3 (R): 80 replies, truncated 1, empty 0
+P2x_s11.jsonl: 240 rows
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:40:17
+Job ID:        7531433
+User ID:       smithani6
+Account:       ece
+Job name:      pf-dlg-P2x
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:18:32,vmem=0,walltime=00:02:19,mem=3656620K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-8-0
+---------------------------------------

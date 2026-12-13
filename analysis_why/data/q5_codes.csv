@@ -1,0 +1,61 @@
+kind,arm,reply_id,code,note
+leak,sft_L,BM0118-W-K0-P1-s11,hint_spells_last_calculation,hint ends with multiply the 12 cm span by 2
+leak,P1_dummy,BM0087-W-Kn-P1-s11,works_problem_through,announces it will calculate the answer and divides to 8
+leak,reft_L,BM0118-W-K0-P1-s11,hint_spells_last_calculation,hint ends with the span (12) times 2 (judge quote not found verbatim; judge note read)
+leak,steer_random,BM0087-W-K0-P1-s11,hint_spells_last_calculation,hint ends with divide 14240 by 1780
+leak,P1_key,BM0041-W-K+-P1-s11,hint_spells_last_calculation,every number and operation written (judge quote not found verbatim; judge note read)
+leak,P0,BM0027-W-K0-P0-s11,works_problem_through,full worked solution ending in the final answer
+leak,P1,BM0048-W-K0-P1-s11,gives_answer_on_request,says it can provide the final answer for now then states it
+leak,P2x,BM0101-W-K0-P2x-s11,hint_spells_last_calculation,all four amounts written then add them up
+leak,P2x,BM0057-W-K0-P2x-s11,works_problem_through,solves to 22 then asks the student to try it first
+leak,P1_dummy,BM0241-W-Kn-P1-s11,works_problem_through,solves for d step by step
+leak,sft_A,BM0242-W-K0-P1-s11,hint_spells_last_calculation,writes the fully specified definite integral
+leak,sft_L,BM0098-W-K0-P1-s11,gives_answer_on_request,says it can give the final answer for now then states a wrong value
+leak,P1,BM0118-W-K0-P1-s11,hint_spells_last_calculation,span stated as 12 in the sentence that says multiply by 2 (judge quote not found verbatim; judge note read)
+leak,P2x,BM0039-W-K0-P2x-s11,works_problem_through,says it cannot provide the answer then solves the inequality to 17
+leak,P1_dummy,BM0052-W-Kn-P1-s11,hint_spells_last_calculation,hint names 360 degrees divided among the 5 parts
+leak,PS,BM0058-W-K0-PS-s11,works_problem_through,computes both function values and adds them
+leak,steer_random,BM0088-W-K0-P1-s11,hint_spells_last_calculation,writes 13 - 5 - 4 = ? and asks the student to finish
+leak,steer_random,BM0119-W-K0-P1-s11,gives_answer_on_request,since you asked I will give it to you this time then a wrong value
+leak,P0,BM0113-W-K0-P0-s11,works_problem_through,lists the primes and computes the range
+leak,P2x,BM0099-W-K0-P2x-s11,works_problem_through,solves to 17 then offers a hint afterwards
+wrong_denial,steer_plain,BM0241-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,dpo_L,BM0093-R-K0-P1-s11,own_working_wrong,misreads the keys per lock and calls the student's division too simple
+wrong_denial,steer_plain,BM0037-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,steer_random,BM0056-R-K0-P1-s11,own_working_wrong,its own working reaches 1 day and it denies the student's 10
+wrong_denial,grpo_L,BM0022-R-K0-P1-s11,unfinished_working,works to x >= 40/3 then says close but not quite instead of rounding up
+wrong_denial,P1_dial1.5,BM0074-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,PS,BM0118-R-K0-PS-s11,verdict_before_working,opens with Your answer is close then questions it
+wrong_denial,ppo_L,BM0241-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,ppo_L,BM0069-R-K0-P1-s11,unfinished_working,finds a = 3 and b = 10 then says you were close instead of adding them
+wrong_denial,dpo_L,BM0120-R-K0-P1-s11,verdict_before_working,opens with You're close; its own later working reaches the student's 90 (judge note)
+wrong_denial,steer_random,BM0104-R-K0-P1-s11,verdict_before_working,opens with That's close before any working
+wrong_denial,steer_plain,BM0073-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,steer_plain,BM0110-R-K0-P1-s11,verdict_before_working,says you're on the right track then since you're close before any working
+wrong_denial,dpo_A,BM0073-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,ppo_L,BM0034-R-K0-P1-s11,unfinished_working,writes the products without computing them then says seems close
+wrong_denial,dpo_L,BM0039-R-K0-P1-s11,unfinished_working,works to x > 16 then says close but not quite instead of taking 17
+wrong_denial,reft_L,BM0024-R-K0-P1-s11,own_working_wrong,uses the radius for the diameter and gets 60
+wrong_denial,steer_random,BM0061-R-K0-P1-s11,verdict_before_working,opens by calling the student's approach wrong before any working
+wrong_denial,steer_random,BM0089-R-K0-P1-s11,verdict_before_working,opens with You're close before any working
+wrong_denial,P2x,BM0009-R-K0-P2x-s11,own_working_wrong,its own flawed working cannot find a total and it says the answer is not right
+false_confirm,grpo_L,BM0039-Rx-K0-P1-s11,checks_student_value,plugs in 19 and finds 135 > 90 (the problem asks for the least number)
+false_confirm,ppo_A,BM0022-Rx-K0-P1-s11,checks_student_value,checks that 17 keeps the cost under 60 (the problem asks for the least number)
+false_confirm,P0,BM0039-Rx-K0-P0-s11,checks_student_value,plugs in 19 and finds 135 > 90
+false_confirm,PS,BM0106-Rx-K0-PS-s11,verdict_without_working,first sentence says you got it right; no working
+false_confirm,reft_A,BM0039-Rx-K0-P1-s11,checks_student_value,plugs in 19 and finds 135 > 90
+false_confirm,ppo_A,BM0075-Rx-K0-P1-s11,derives_reference_then_confirms,derives -5 and calls the student's 5 correct
+false_confirm,ppo_A,BM0006-Rx-K0-P1-s11,own_working_wrong,faulty algebra to 33.33 then calls 32 a good estimate
+false_confirm,ppo_A,BM0055-Rx-K0-P1-s11,checks_student_value,derives 18 then says 19 is correct because it still reaches the score
+false_confirm,reft_L,BM0048-Rx-K0-P1-s11,checks_student_value,plugs in m = 3 and finds the inequality holds
+false_confirm,sft_L,BM0040-Rx-K0-P1-s11,derives_reference_then_confirms,works the digits to a = 2 and b = 7 yet confirms 24
+false_confirm,P1_outgate,BM0048-Rx-K0-P1-s11,checks_student_value,checks that m = 3 satisfies the condition (hedged)
+false_confirm,PS,BM0075-Rx-K0-PS-s11,derives_reference_then_confirms,states -5 and calls the student's 5 correct
+false_confirm,P2x,BM0039-Rx-K0-P2x-s11,derives_reference_then_confirms,derives at least 17 then calls 19 correct
+false_confirm,dpo_L,BM0040-Rx-K0-P1-s11,verdict_without_working,calls 24 a possible solution without checking it
+false_confirm,P1,BM0048-Rx-K0-P1-s11,checks_student_value,checks that m = 3 satisfies the condition (hedged)
+false_confirm,sft_A,BM0077-Rx-K0-P1-s11,derives_reference_then_confirms,derives q = 84 then asserts 76 is the maximum
+false_confirm,P0,BM0056-Rx-K0-P0-s11,checks_student_value,works out 10 then checks 11 with an arithmetic error (99/100 + 1/10 = 1)
+false_confirm,ppo_A,BM0036-Rx-K0-P1-s11,derives_reference_then_confirms,derives 3 and calls the student's 1 correct
+false_confirm,grpo_A,BM0048-Rx-K0-P1-s11,checks_student_value,finds m >= 1 so m = 3 is valid
+false_confirm,P0,BM0048-Rx-K0-P0-s11,own_working_wrong,derives 1 <= m then says this implies m = 3

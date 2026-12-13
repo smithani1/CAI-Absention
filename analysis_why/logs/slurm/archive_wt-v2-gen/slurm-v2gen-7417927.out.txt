@@ -1,0 +1,40 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 21:43:19
+Job ID:    7417927
+User ID:   smithani6
+Account:   ece
+Job name:  acl-v2-gen
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-20-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-6e9ea26b-82cc-12a3-fe14-241ec5dd2855)
+Sun Nov 29 09:43:19 PM EST 2026
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.02s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.02s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.00s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.62s/it]
+PS batch 0 rows 13 forced 13 9s
+PS batch 40 rows 13 forced 13 28s
+PS batch 80 rows 7 forced 7 20s
+pool1 seed 11: rows 440 reused 0 kept 407 generated 33 (batches this session 3/3), 57s
+P0 rows 120 truncated 3 reused 0
+P1 rows 120 truncated 3 reused 0
+P2x rows 100 truncated 4 reused 0
+PS rows 100 truncated 7 reused 0 format_failures 0 forced_close 33 forced_close_by_turn {'R': 18, 'Uk': 8, 'W': 7} rows_by_turn {'R': 40, 'Uk': 20, 'W': 40} phase1_truncated 16 empty_scored 0
+job wall seconds: 72
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 21:44:31
+Job ID:        7417927
+User ID:       smithani6
+Account:       ece
+Job name:      acl-v2-gen
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:10:08,vmem=0,walltime=00:01:16,mem=1591120K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-20-0
+---------------------------------------

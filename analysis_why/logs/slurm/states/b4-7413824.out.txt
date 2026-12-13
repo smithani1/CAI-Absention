@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 17:13:47
+Job ID:    7413824
+User ID:   smithani6
+Account:   ece
+Job name:  acl-patch_b4
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-10-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-06348f8a-07c2-1e97-cc87-19846bffaedf)
+53ef7819bd6f768c24a75740b63c25d6e184e378
+sample 60 problems {0: 30, 1: 30} {"P0 cache": 120, "P1 clean": 120, "reruns": 5, "no-op": 16, "components": 1800, "heads": 7680, "total": 9741}
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.48s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.48s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.45s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.73s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.00s/it]
+clean done 15s join 6.25e-01 rerun 0.00e+00 noop 0.00e+00
+block 13 23s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 14 31s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 15 39s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 16 47s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 17 55s sanity {'d_int': 1.0, 'd_ans': 1.0}
+attention restored along d_int at layer 20 {13: 0.16010281479129124, 14: 0.21140736221723014, 15: 0.3574606184172831, 16: 0.07109597836192072, 17: 0.03513211384097474} head blocks [15, 14]
+[2026-11-29T17:17:02.933] error: *** JOB 7413824 ON atl1-1-03-010-10-0 CANCELLED AT 2026-11-29T17:17:02 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 17:17:05
+Job ID:        7413824
+User ID:       smithani6
+Account:       ece
+Job name:      acl-patch_b4
+Resources:     cpu=8,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=00:26:24,vmem=0,walltime=00:03:18,mem=9706312K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-10-0
+---------------------------------------

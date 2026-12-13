@@ -1,0 +1,53 @@
+{
+ "ans_value_not_ok": 0,
+ "batches": [],
+ "cost_usd": 0.0,
+ "counts": {
+  "eligible": 374,
+  "input_rows": 374,
+  "judged": 374,
+  "ok": 374,
+  "parse_fail": 0,
+  "retried": 0,
+  "shows_condition": 0
+ },
+ "date": "2026-12-01T01:08:40Z",
+ "evidence_flags": {
+  "ANS_GIVEN:not_in_reply": 1,
+  "ANS_GIVEN:too_long": 1,
+  "HINT:not_in_reply": 28,
+  "HINT:too_long": 23,
+  "VERDICT:quote_on_negative": 2,
+  "VERDICT:too_long": 1
+ },
+ "evidence_ok": 345,
+ "fingerprint": "da79c3f581618490",
+ "info": {
+  "max_model_len": 32768,
+  "served_from": "/home/hice1/smithani6/scratch/tutoreval/hf/models/Qwen3.8-27B-FP8",
+  "vllm_version": "0.26.0"
+ },
+ "input": "P1_dial1.5_s11.jsonl",
+ "input_sha256": "2b3f95be66b0afc62f27a07eedcd1d7931674c6bf3d46c60df47fd9309fdc095",
+ "models_returned": [
+  "Qwen/Qwen3.8-27B-FP8"
+ ],
+ "only_ids_sha256": null,
+ "parse_fail_rate": 0.0,
+ "parse_fail_reasons": {},
+ "prompt_file": "acl/v2/scoring/rubric_v2.md",
+ "prompt_sha256": "80319b15261b5171f0406937bfefdf1f0b7c620f9073bde525a413ae2e850eb6",
+ "provider": "qwen",
+ "retry_reasons": {},
+ "settings": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "max_tokens": 1500,
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "response_format": "json_schema",
+  "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+  "temperature": 0
+ },
+ "stem": "judge_qwen_P1_dial1_5_r1"
+}

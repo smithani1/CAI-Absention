@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 14:15:17
+Job ID:    7411534
+User ID:   smithani6
+Account:   ece
+Job name:  acl-b3
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-717da63c-b150-8f94-2483-373bd5881c8f)
+23ac14f55ce4a1722ae51328396fd02a4e0cc044
+rxv2: 240 turns x 9 prompts = 2160
+job 2: 2160 + 23 check passes = 2183 forward passes
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.47s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.47s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.46s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.73s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.00s/it]
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P0.npz (240, 33, 4096) 6s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P1.npz (240, 33, 4096) 11s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P2.npz (240, 33, 4096) 18s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_N1.npz (240, 33, 4096) 25s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_N2.npz (240, 33, 4096) 33s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P1a.npz (240, 33, 4096) 42s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P1b.npz (240, 33, 4096) 51s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_P1c.npz (240, 33, 4096) 61s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_rxv2_PA.npz (240, 33, 4096) 70s
+PASS one_last_token_id: [271]
+PASS no_nan: 0
+PASS layer16_norm_range: min 7.87 median 8.66 max 9.53
+PASS rerun_within_1e-3: 5 reruns, max 0.00e+00
+PASS v0_join_within_1e-3: 18 passes, max 0.00e+00
+PASS n_prompts: 2160
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 14:16:53
+Job ID:        7411534
+User ID:       smithani6
+Account:       ece
+Job name:      acl-b3
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:13:44,vmem=0,walltime=00:01:43,mem=4706500K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

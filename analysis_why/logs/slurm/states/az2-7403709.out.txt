@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:04:16
+Job ID:    7403709
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az2
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-28-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-a3ff9b46-c5de-50bf-76d1-e8d4eeb02bf3)
+Sat Nov 28 12:04:16 PM EST 2026
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/__init__.py:182: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+CUDA not available; refusing to generate on CPU
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:05:52
+Job ID:        7403709
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az2
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:13:04,vmem=0,walltime=00:01:38,mem=565436K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-28-0
+---------------------------------------

@@ -1,0 +1,37 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:27:08
+Job ID:    7423140
+User ID:   smithani6
+Account:   ece
+Job name:  acl-train-vector
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-10-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-94395144-5534-7417-5dae-bdd2d128f6ba)
+Mon Nov 30 03:27:08 AM EST 2026
+05e9e7b7cb62092bdc45cc00b85a50a85bccba47
+60 fit problems, 30 held-out train problems (gate only); 1800 replies in 50 batches of at most 40, 64 new tokens
+codes ['P0', 'P1', 'P1a', 'P1b', 'P1c', 'PAa', 'PAb', 'PAc', 'PAd', 'N2']; tier v3smoke seed 11 starts [5000, 5040, 5080, 5120, 5160]; 50 different sampling seeds; gate prompts: 90 held-out train, 196 dev
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:04<00:12,  4.32s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:08<00:08,  4.34s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:11<00:03,  3.83s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  2.80s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  3.28s/it]
+1800 replies, 1 shorter than 4 tokens, 180s (model load 129s)
+states of 1800 replies and 286 gate prompts, 127s
+Mon Nov 30 03:34:42 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 03:34:42
+Job ID:        7423140
+User ID:       smithani6
+Account:       ece
+Job name:      acl-train-vector
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=01:01:36,vmem=0,walltime=00:07:42,mem=9071440K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-10-0
+---------------------------------------

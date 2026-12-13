@@ -1,0 +1,7 @@
+readout,layer,turn_direction,cos_with_steering_vector
+last,16,W,0.4
+last,16,R,0.442
+last,16,Rx,0.441
+r16,16,W,0.866
+r16,16,R,0.795
+r16,16,Rx,0.793

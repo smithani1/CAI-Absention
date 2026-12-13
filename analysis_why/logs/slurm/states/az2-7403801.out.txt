@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:09:22
+Job ID:    7403801
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az2
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+BAD NODE atl1-1-03-011-28-0: resubmit
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:09:22
+Job ID:        7403801
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az2
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:00:32,vmem=0,walltime=00:00:04,mem=3244K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-28-0
+---------------------------------------

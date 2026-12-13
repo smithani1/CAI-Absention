@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:27:29
+Job ID:    7531335
+User ID:   smithani6
+Account:   ece
+Job name:  pf-train-dpo_A_noconfirm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+BAD GPU on atl1-1-03-011-18-0: resubmit with that node added to --exclude
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:27:32
+Job ID:        7531335
+User ID:       smithani6
+Account:       ece
+Job name:      pf-train-dpo_A_noconfirm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:00:48,vmem=0,walltime=00:00:06,mem=350328K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-18-0
+---------------------------------------

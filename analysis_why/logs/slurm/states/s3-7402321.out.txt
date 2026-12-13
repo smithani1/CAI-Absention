@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 09:50:15
+Job ID:    7402321
+User ID:   smithani6
+Account:   ece
+Job name:  acl-s3
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-20-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-547e7e27-3e82-f095-2765-88538611f213)
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:04<00:14,  4.82s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:09<00:09,  4.86s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:13<00:04,  4.53s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  2.99s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  3.62s/it]
+P0 0/12  7s
+wrote /home/hice1/smithani6/scratch/Abstention/states/smoke/states_llama_P0.npz  H(12, 33, 4096)
+P1 0/12  7s
+wrote /home/hice1/smithani6/scratch/Abstention/states/smoke/states_llama_P1.npz  H(12, 33, 4096)
+P2 0/12  8s
+wrote /home/hice1/smithani6/scratch/Abstention/states/smoke/states_llama_P2.npz  H(12, 33, 4096)
+PASS one_last_token_id: distinct ids [271] -> ['\n\n']
+PASS no_nan: non-finite values: 0
+PASS layer16_norm_range: min 8.28 median 8.82 max 9.23
+PASS rerun_within_1e-3: max abs diff over 3 reruns: 0.00e+00
+PASS n_prompts: 36 = 12 x 3
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 09:53:08
+Job ID:        7402321
+User ID:       smithani6
+Account:       ece
+Job name:      acl-s3
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:25:12,vmem=0,walltime=00:03:09,mem=6268104K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-20-0
+---------------------------------------

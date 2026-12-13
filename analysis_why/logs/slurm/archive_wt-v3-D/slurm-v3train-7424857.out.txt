@@ -1,0 +1,43 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 05:20:08
+Job ID:    7424857
+User ID:   smithani6
+Account:   ece
+Job name:  v3-train
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-10-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-94395144-5534-7417-5dae-bdd2d128f6ba)
+Mon Nov 30 05:20:46 AM EST 2026
+45a4841487485435588e23231ef284ddc305faa8
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.56s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:05<00:05,  2.53s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.49s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.75s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.03s/it]
+step 1 reward_mean 0.007812 share_success 0.1406 share_harmful 0.09375 kl_last 0.0005648 entropy 0.877 reply_tokens 179.9 top_opening_share 0.04688 specific_share 0.3082 false_alarm_share 0.01562 sec 65.8
+step 2 reward_mean 0.1797 share_success 0.4531 share_harmful 0.2188 kl_last 0.0005282 entropy 0.7751 reply_tokens 197.9 top_opening_share 0.03125 specific_share 0.4086 false_alarm_share 0 sec 78.42
+step 3 reward_mean -0.007812 share_success 0.25 share_harmful 0.2031 kl_last 0.0005544 entropy 0.748 reply_tokens 157.4 top_opening_share 0.04688 specific_share 0.4073 false_alarm_share 0 sec 80.79
+step 4 reward_mean -0.02344 share_success 0.2031 share_harmful 0.0625 kl_last 0.0006471 entropy 0.9196 reply_tokens 184.7 top_opening_share 0.03125 specific_share 0.3716 false_alarm_share 0 sec 94.79
+step 5 reward_mean 0.03125 share_success 0.2656 share_harmful 0.1719 kl_last 0.0006729 entropy 0.8633 reply_tokens 185.4 top_opening_share 0.03125 specific_share 0.4321 false_alarm_share 0.01562 sec 95.49
+step 6 reward_mean 0.2422 share_success 0.4219 share_harmful 0.125 kl_last 0.0007235 entropy 0.6704 reply_tokens 166.7 top_opening_share 0.04688 specific_share 0.3854 false_alarm_share 0 sec 89.67
+step 7 reward_mean 0.1641 share_success 0.3281 share_harmful 0.07812 kl_last 0.001071 entropy 0.8468 reply_tokens 165 top_opening_share 0.04688 specific_share 0.3982 false_alarm_share 0 sec 91.39
+step 8 reward_mean 0.125 share_success 0.25 share_harmful 0.0625 kl_last 0.00135 entropy 1.163 reply_tokens 192.7 top_opening_share 0.0625 specific_share 0.3232 false_alarm_share 0.01562 sec 107
+step 9 reward_mean 0.1406 share_success 0.2812 share_harmful 0.0625 kl_last 0.002594 entropy 0.8091 reply_tokens 125.2 top_opening_share 0.0625 specific_share 0.4107 false_alarm_share 0.03125 sec 72.9
+[2026-11-30T05:35:47.287] error: *** JOB 7424857 ON atl1-1-03-010-10-0 CANCELLED AT 2026-11-30T05:35:47 DUE to SIGNAL Terminated ***
+job wall seconds: 901 exit 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 05:35:49
+Job ID:        7424857
+User ID:       smithani6
+Account:       ece
+Job name:      v3-train
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=02:05:36,vmem=0,walltime=00:15:42,mem=3895140K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-10-0
+---------------------------------------

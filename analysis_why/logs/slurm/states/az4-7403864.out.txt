@@ -1,0 +1,35 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:15:26
+Job ID:    7403864
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az4
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-2ece97c7-9e39-6bac-3eda-9546ec5507a4)
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:02<00:06,  2.16s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:04<00:04,  2.11s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:06<00:02,  2.07s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:06<00:00,  1.44s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:06<00:00,  1.69s/it]
+== GPU unsteered baseline on 40 W K- P1
+== GPU reverse sign d_key_high alpha 0.5
+PASS unsteered baseline reproduced job-1 texts: 40/40
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-AZ4-steer/acl/steer/results/harness_gpu_reverse.json /storage/ice1/0/7/smithani6/Abstention/wt-AZ4-steer/acl/steer/results/generations_reverse.jsonl fails: []
+0 failure(s)
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:16:25
+Job ID:        7403864
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az4
+Resources:     cpu=8,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=00:08:16,vmem=0,walltime=00:01:02,mem=1597000K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

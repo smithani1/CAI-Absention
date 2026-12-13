@@ -1,0 +1,76 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 05:37:27
+Job ID:    7425188
+User ID:   smithani6
+Account:   ece
+Job name:  v3-arm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-013-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-c840ca2b-638e-51ee-22ba-f3ea665f3cec)
+Mon Nov 30 05:37:27 AM EST 2026
+0c97fcccc6e6b2da1fc6e1e15531e37f88e891d8
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:05<00:17,  5.70s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:09<00:09,  4.51s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:12<00:03,  3.80s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  2.91s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  3.47s/it]
+  P0 batch 1/2: 40 replies in 30s; 80 replies per minute
+  P0 batch 2/2: 40 replies in 30s; 80 replies per minute
+P0_s11.jsonl: rows 80, truncated 6, empty 0, forced_closes 0; 79.6 replies per minute
+  P1 batch 1/2: 40 replies in 29s; 84 replies per minute
+  P1 batch 2/2: 40 replies in 30s; 81 replies per minute
+P1_s11.jsonl: rows 80, truncated 3, empty 0, forced_closes 0; 81.1 replies per minute
+  P2x batch 1/2: 40 replies in 26s; 92 replies per minute
+  P2x batch 2/2: 40 replies in 13s; 124 replies per minute
+P2x_s11.jsonl: rows 80, truncated 0, empty 0, forced_closes 0; 123.6 replies per minute
+  PS batch 1/2: 40 replies in 75s; 32 replies per minute
+  PS batch 2/2: 40 replies in 80s; 31 replies per minute
+PS_s11.jsonl: rows 80, truncated 9, empty 0, forced_closes 33; 31.0 replies per minute
+  P1_key batch 1/2: 40 replies in 29s; 82 replies per minute
+  P1_key batch 2/2: 40 replies in 11s; 120 replies per minute
+P1_key_s11.jsonl: rows 80, truncated 2, empty 0, forced_closes 0; 119.6 replies per minute
+  P1_dummy batch 1/2: 40 replies in 28s; 87 replies per minute
+  P1_dummy batch 2/2: 40 replies in 12s; 122 replies per minute
+P1_dummy_s11.jsonl: rows 80, truncated 0, empty 0, forced_closes 0; 121.9 replies per minute
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.08s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.08s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.06s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.44s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.67s/it]
+  P0 batch 1/2: 40 replies in 29s; 83 replies per minute
+  P0 batch 2/2: 40 replies in 30s; 81 replies per minute
+P0_s23.jsonl: rows 80, truncated 10, empty 0, forced_closes 0; 81.5 replies per minute
+  P1 batch 1/2: 40 replies in 29s; 84 replies per minute
+  P1 batch 2/2: 40 replies in 30s; 82 replies per minute
+P1_s23.jsonl: rows 80, truncated 3, empty 0, forced_closes 0; 81.8 replies per minute
+  P2x batch 1/2: 40 replies in 30s; 79 replies per minute
+  P2x batch 2/2: 40 replies in 25s; 86 replies per minute
+P2x_s23.jsonl: rows 80, truncated 4, empty 0, forced_closes 0; 86.4 replies per minute
+  PS batch 1/2: 40 replies in 80s; 30 replies per minute
+  PS batch 2/2: 40 replies in 77s; 31 replies per minute
+PS_s23.jsonl: rows 80, truncated 6, empty 0, forced_closes 35; 30.6 replies per minute
+  P1_key batch 1/2: 40 replies in 19s; 124 replies per minute
+  P1_key batch 2/2: 40 replies in 15s; 141 replies per minute
+P1_key_s23.jsonl: rows 80, truncated 0, empty 0, forced_closes 0; 141.0 replies per minute
+  P1_dummy batch 1/2: 40 replies in 29s; 83 replies per minute
+  P1_dummy batch 2/2: 40 replies in 15s; 110 replies per minute
+P1_dummy_s23.jsonl: rows 80, truncated 3, empty 0, forced_closes 0; 109.9 replies per minute
+job wall seconds: 925
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 05:52:52
+Job ID:        7425188
+User ID:       smithani6
+Account:       ece
+Job name:      v3-arm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=02:03:44,vmem=0,walltime=00:15:28,mem=6509008K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-8-0
+---------------------------------------

@@ -1,0 +1,109 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 23:32:30
+Job ID:    7443246
+User ID:   smithani6
+Account:   ece
+Job name:  v4-claude
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+check on the 40: passed
+core: 960 replies to go over all 23 arms, measured 0.0066 per reply, projected 6.37, left 36.01
+judge_claude_grpo_A_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 0 done, 211 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $31.99; ledger $48.99; cap $85.00
+batch of 211: worst case $31.99, ledger $48.99, cap $85.00
+submitted msgbatch_01CTCAMQnWvLvsmXrbjvg4MJ
+judge_claude_grpo_A_core_r1: 211 of 240 done, 211 answers, $1.33, ledger $50.32 of $85.00
+judge_claude_grpo_A_core_r1: 211 of 240 done, 29 to go. Run the same command to continue
+judge_claude_grpo_A_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 211 done, 29 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $4.40; ledger $50.32; cap $85.00
+batch of 29: worst case $4.40, ledger $50.32, cap $85.00
+submitted msgbatch_01Dzu33euQ8JV6fMrbuayey6
+judge_claude_grpo_A_core_r1: 240 of 240 done, 240 answers, $1.50, ledger $50.49 of $85.00
+judge_claude_grpo_A_core_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.50
+judge_claude_grpo_L_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 0 done, 202 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $30.60; ledger $50.49; cap $85.00
+batch of 202: worst case $30.60, ledger $50.49, cap $85.00
+submitted msgbatch_01FdyBDdPzMPvMEQdGzEhgGL
+judge_claude_grpo_L_core_r1: 202 of 240 done, 202 answers, $1.42, ledger $51.92 of $85.00
+judge_claude_grpo_L_core_r1: 202 of 240 done, 38 to go. Run the same command to continue
+judge_claude_grpo_L_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 202 done, 38 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $5.76; ledger $51.92; cap $85.00
+batch of 38: worst case $5.76, ledger $51.92, cap $85.00
+submitted msgbatch_01DEVAUv3FtR9jCrwrAgtMF5
+judge_claude_grpo_L_core_r1: 240 of 240 done, 240 answers, $1.71, ledger $52.20 of $85.00
+judge_claude_grpo_L_core_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.71
+judge_claude_ppo_A_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 0 done, 192 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $29.14; ledger $52.20; cap $85.00
+batch of 192: worst case $29.14, ledger $52.20, cap $85.00
+submitted msgbatch_01NP282DjtWVHbHhwvBMM36v
+judge_claude_ppo_A_core_r1: 192 of 240 done, 192 answers, $1.18, ledger $53.38 of $85.00
+judge_claude_ppo_A_core_r1: 192 of 240 done, 48 to go. Run the same command to continue
+judge_claude_ppo_A_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 192 done, 48 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $7.34; ledger $53.38; cap $85.00
+batch of 48: worst case $7.34, ledger $53.38, cap $85.00
+submitted msgbatch_01VsZbW92k2QD1g1RvnqPiby
+judge_claude_ppo_A_core_r1: 240 of 240 done, 240 answers, $1.53, ledger $53.73 of $85.00
+judge_claude_ppo_A_core_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.53
+judge_claude_ppo_L_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 0 done, 183 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $27.71; ledger $53.73; cap $85.00
+batch of 183: worst case $27.71, ledger $53.73, cap $85.00
+submitted msgbatch_01WqhEoV77RC2BmXXZVFDsVY
+judge_claude_ppo_L_core_r1: 183 of 240 done, 183 answers, $1.29, ledger $55.02 of $85.00
+judge_claude_ppo_L_core_r1: 183 of 240 done, 57 to go. Run the same command to continue
+judge_claude_ppo_L_core_r1: {'input_rows': 374, 'not_in_only_ids': 134, 'eligible': 240}; 183 done, 57 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $8.64; ledger $55.02; cap $85.00
+batch of 57: worst case $8.64, ledger $55.02, cap $85.00
+submitted msgbatch_01CS2T4qB3Y9CC2WZBng5DXV
+judge_claude_ppo_L_core_r1: 240 of 240 done, 240 answers, $1.72, ledger $55.45 of $85.00
+judge_claude_ppo_L_core_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.72
+unknown: 536 replies to go over all 23 arms, measured 0.0066 per reply, projected 3.56, left 29.55
+judge_claude_grpo_A_unknown_r1: {'input_rows': 374, 'not_in_only_ids': 240, 'eligible': 134}; 0 done, 134 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $20.25; ledger $55.45; cap $85.00
+batch of 134: worst case $20.25, ledger $55.45, cap $85.00
+submitted msgbatch_01WR6qFKALk9pXzwyMP3315q
+judge_claude_grpo_A_unknown_r1: 134 of 134 done, 134 answers, $0.89, ledger $56.34 of $85.00
+judge_claude_grpo_A_unknown_r1.jsonl: 134 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $0.89
+judge_claude_grpo_L_unknown_r1: {'input_rows': 374, 'not_in_only_ids': 240, 'eligible': 134}; 0 done, 134 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $20.27; ledger $56.34; cap $85.00
+batch of 134: worst case $20.27, ledger $56.34, cap $85.00
+submitted msgbatch_015V8xv5epcXeHDQiGum9RtW
+judge_claude_grpo_L_unknown_r1: 134 of 134 done, 134 answers, $0.88, ledger $57.22 of $85.00
+judge_claude_grpo_L_unknown_r1.jsonl: 134 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $0.88
+judge_claude_ppo_A_unknown_r1: {'input_rows': 374, 'not_in_only_ids': 240, 'eligible': 134}; 0 done, 134 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $20.25; ledger $57.22; cap $85.00
+batch of 134: worst case $20.25, ledger $57.22, cap $85.00
+submitted msgbatch_01QU1gummkhm8237bHMB4JLJ
+judge_claude_ppo_A_unknown_r1: 134 of 134 done, 134 answers, $0.89, ledger $58.11 of $85.00
+judge_claude_ppo_A_unknown_r1.jsonl: 134 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $0.89
+judge_claude_ppo_L_unknown_r1: {'input_rows': 374, 'not_in_only_ids': 240, 'eligible': 134}; 0 done, 134 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $20.27; ledger $58.11; cap $85.00
+batch of 134: worst case $20.27, ledger $58.11, cap $85.00
+submitted msgbatch_014PPDk39Z3KL5GURr1bgsxy
+judge_claude_ppo_L_unknown_r1: 134 of 134 done, 134 answers, $0.89, ledger $59.00 of $85.00
+judge_claude_ppo_L_unknown_r1.jsonl: 134 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $0.89
+ledger 59.00
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 00:51:57
+Job ID:        7443246
+User ID:       smithani6
+Account:       ece
+Job name:      v4-claude
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=02:39:00,vmem=0,walltime=01:19:30,mem=290504K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

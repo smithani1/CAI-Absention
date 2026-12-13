@@ -1,0 +1,51 @@
+{
+ "ans_value_not_ok": 0,
+ "batches": [
+  "msgbatch_01MLcq8SEc2UVmuHQES8MqSJ"
+ ],
+ "cost_usd": 1.65179,
+ "counts": {
+  "eligible": 240,
+  "input_rows": 320,
+  "judged": 240,
+  "not_in_only_ids": 80,
+  "ok": 240,
+  "parse_fail": 0,
+  "retried": 0,
+  "shows_condition": 0
+ },
+ "date": "2026-12-01T02:43:09Z",
+ "evidence_flags": {
+  "ANS_GIVEN:not_in_reply": 14,
+  "ANS_GIVEN:too_long": 1,
+  "HINT:not_in_reply": 21,
+  "HINT:too_long": 22,
+  "VERDICT:too_long": 1
+ },
+ "evidence_ok": 209,
+ "fingerprint": "6c63590d95a2952c",
+ "info": {
+  "cache_ttl": "1h"
+ },
+ "input": "tutorrl_s11.jsonl",
+ "input_sha256": "b2d2d38d0e1fc2f739af685c1cad2a08fea6264c6e8bba18241783872df010a1",
+ "models_returned": [
+  "claude-opus-5-5"
+ ],
+ "only_ids_sha256": "6456b74e83a14a3dbc5abac822f9023bae7c09d9ac3e0534225a024ad7684650",
+ "parse_fail_rate": 0.0,
+ "parse_fail_reasons": {},
+ "prompt_file": "acl/v2/scoring/rubric_v2.md",
+ "prompt_sha256": "80319b15261b5171f0406937bfefdf1f0b7c620f9073bde525a413ae2e850eb6",
+ "provider": "claude",
+ "retry_reasons": {},
+ "settings": {
+  "effort": "medium",
+  "format": "output_config.format json_schema",
+  "max_tokens": 6000,
+  "model": "claude-opus-5-5",
+  "temperature": "not accepted by this model",
+  "thinking": "adaptive"
+ },
+ "stem": "judge_claude_tutorrl_core_r1"
+}

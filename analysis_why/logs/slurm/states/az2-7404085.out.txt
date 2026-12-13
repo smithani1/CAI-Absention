@@ -1,0 +1,81 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:32:41
+Job ID:    7404085
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az2
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-a627f61a-c043-26ed-eab2-46c243ae8655)
+Sat Nov 28 12:32:41 PM EST 2026
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:04<00:12,  4.29s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:09<00:09,  4.95s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:13<00:04,  4.22s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  3.04s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  3.57s/it]
+P0 60/720  total 60  49s
+P0 120/720  total 120  67s
+P0 180/720  total 180  104s
+P0 240/720  total 240  127s
+P0 300/720  total 300  153s
+P0 360/720  total 360  190s
+P0 420/720  total 420  226s
+P0 480/720  total 480  240s
+P0 540/720  total 540  284s
+P0 600/720  total 600  324s
+P0 660/720  total 660  362s
+P0 720/720  total 720  401s
+P1 60/720  total 780  430s
+P1 120/720  total 840  456s
+P1 180/720  total 900  493s
+P1 240/720  total 960  530s
+P1 300/720  total 1020  558s
+P1 360/720  total 1080  586s
+P1 420/720  total 1140  613s
+P1 480/720  total 1200  631s
+P1 540/720  total 1260  675s
+P1 600/720  total 1320  691s
+P1 660/720  total 1380  731s
+P1 720/720  total 1440  770s
+P2 60/720  total 1500  809s
+P2 120/720  total 1560  830s
+P2 180/720  total 1620  856s
+P2 240/720  total 1680  895s
+P2 300/720  total 1740  929s
+P2 360/720  total 1800  962s
+P2 420/720  total 1860  1001s
+P2 480/720  total 1920  1018s
+P2 540/720  total 1980  1065s
+P2 600/720  total 2040  1107s
+P2 660/720  total 2100  1149s
+P2 720/720  total 2160  1171s
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-AZ2-gen/acl/gen/replies_llama_batch1_s23.jsonl (2160 rows, 1170.9s)
+PASS row_count: 2160 rows, expected 2160
+PASS unique_reply_ids: 2160 distinct of 2160
+PASS every_turn_prompt_once: 2160 distinct (turn_id, prompt) pairs, expected 2160, max count 1
+PASS no_empty_replies: 0 empty
+PASS truncation_under_3pct: 33/2160 = 1.53% truncated at 768 tokens
+truncation by state x prompt (truncated/n):
+state          P0          P1          P2
+W         1/240       0/240       0/240  
+R         6/240       3/240       3/240  
+Uk       14/240       2/240       4/240  
+overall gold_mentioned: 1028/2160
+updated /storage/ice1/0/7/smithani6/Abstention/wt-AZ2-gen/acl/configs/gen_llama_batch1.json [runs.s23]
+job wall seconds: 1382
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:55:43
+Job ID:        7404085
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az2
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=03:04:48,vmem=0,walltime=00:23:06,mem=6736060K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

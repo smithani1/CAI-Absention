@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 21:06:47
+Job ID:    7417389
+User ID:   smithani6
+Account:   ece
+Job name:  acl-v2-gen
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-23-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-ea5cd554-83cb-7285-ded3-f56b93f14f9c)
+Sun Nov 29 09:06:47 PM EST 2026
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.47s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.49s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.45s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.73s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  2.00s/it]
+P0 batch 0 rows 40 31s
+P0 batch 40 rows 40 20s
+P0 batch 80 rows 40 30s
+P1 batch 0 rows 40 24s
+P1 batch 40 rows 40 29s
+P1 batch 80 rows 40 31s
+P2x batch 0 rows 40 10s
+P2x batch 40 rows 40 33s
+P2x batch 80 rows 20 21s
+PS batch 0 rows 40 46s
+PS batch 40 rows 40 48s
+PS batch 80 rows 20 30s
+pool1 seed 11: rows 440 reused 0 generated 440 (batches this session 12/12), 352s
+P0 rows 120 truncated 3 reused 0
+P1 rows 120 truncated 3 reused 0
+P2x rows 100 truncated 4 reused 0
+PS rows 100 truncated 9 reused 0 format_failures 29
+job wall seconds: 384
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 21:13:11
+Job ID:        7417389
+User ID:       smithani6
+Account:       ece
+Job name:      acl-v2-gen
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:51:28,vmem=0,walltime=00:06:26,mem=3723448K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-23-0
+---------------------------------------

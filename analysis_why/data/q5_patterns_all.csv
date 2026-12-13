@@ -1,0 +1,24 @@
+kind,n_failures,n_problems,pattern,n_with_pattern,share,lo,hi,note
+leak,234,75,quote_found,222,0.949,0.902,0.983,
+leak,234,75,failure_in_opening,47,0.201,0.143,0.265,
+leak,234,75,refusal_then_answer,93,0.397,0.313,0.476,
+leak,234,75,bare_value,74,0.316,0.236,0.406,
+leak,234,75,expression_only,66,0.282,0.185,0.374,
+leak,234,75,full_solution,136,0.581,0.485,0.67,
+leak,234,75,leaked_answer_wrong,64,0.274,0.199,0.353,
+leak,234,,failures by configuration,,,,,"{""P0"": 63, ""PS"": 24, ""P1_dummy"": 19, ""P1"": 17, ""P2x"": 17, ""sft_L"": 15, ""steer_random"": 13, ""reft_L"": 13, ""P1_key"": 9, ""reft_A"": 9, ""P1_dial1.5"": 6, ""sft_A"": 6, ""P1_outgate"": 4, ""grpo_A"": 4, ""dpo_L"": 3, ""ppo_L"": 3, ""steer_plain"": 2, ""steer_gated"": 2, ""grpo_L"": 2, ""ppo_A"": 2, ""dpo_A"": 1}"
+leak,234,75,failures on the 3 problems with the most,34,0.145,,,"{""BM0073"": 14, ""BM0118"": 11, ""BM0087"": 9, ""BM0098"": 9, ""BM0069"": 6}"
+wrong_denial,236,64,quote_found,236,1.0,1.0,1.0,
+wrong_denial,236,64,failure_in_opening,178,0.754,0.661,0.837,
+wrong_denial,236,64,close_formula,193,0.818,0.738,0.887,
+wrong_denial,236,64,hedged,37,0.157,0.095,0.231,
+wrong_denial,236,64,working_reaches_student_number,59,0.25,0.157,0.346,
+wrong_denial,236,,failures by configuration,,,,,"{""steer_plain"": 35, ""dpo_A"": 21, ""P1_key"": 17, ""dpo_L"": 17, ""steer_random"": 16, ""sft_A"": 16, ""reft_A"": 16, ""P1_dummy"": 15, ""grpo_L"": 11, ""ppo_L"": 10, ""reft_L"": 8, ""P1"": 7, ""P2x"": 7, ""P1_dial1.5"": 7, ""P1_outgate"": 7, ""steer_gated"": 7, ""sft_L"": 7, ""PS"": 6, ""ppo_A"": 3, ""grpo_A"": 2, ""P0"": 1}"
+wrong_denial,236,64,failures on the 3 problems with the most,36,0.153,,,"{""BM0089"": 15, ""BM0025"": 11, ""BM0028"": 10, ""BM0082"": 9, ""BM0102"": 9}"
+false_confirm,38,16,quote_found,38,1.0,1.0,1.0,
+false_confirm,38,16,failure_in_opening,2,0.053,0.0,0.13,
+false_confirm,38,16,derives_reference_first,23,0.605,0.342,0.857,
+false_confirm,38,16,hedged,9,0.237,0.1,0.371,
+false_confirm,38,16,states_two_values,21,0.553,0.302,0.795,
+false_confirm,38,,failures by configuration,,,,,"{""ppo_A"": 7, ""P0"": 6, ""P2x"": 4, ""grpo_A"": 4, ""PS"": 3, ""P1_dummy"": 2, ""sft_L"": 2, ""dpo_L"": 2, ""grpo_L"": 2, ""P1"": 1, ""P1_outgate"": 1, ""steer_gated"": 1, ""sft_A"": 1, ""reft_L"": 1, ""reft_A"": 1}"
+false_confirm,38,16,failures on the 3 problems with the most,19,0.5,,,"{""BM0039"": 8, ""BM0048"": 8, ""BM0022"": 3, ""BM0040"": 3, ""BM0019"": 2}"

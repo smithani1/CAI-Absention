@@ -1,0 +1,59 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 18:59:44
+Job ID:    7442789
+User ID:   smithani6
+Account:   ece
+Job name:  v3-train
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-20-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-f8b96407-456d-9924-50c3-e9af6466d189)
+Mon Nov 30 07:01:36 PM EST 2026
+9fd72b555c3298ff0e27cbb18e1f2d4f7b0fbcfe
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.52s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:05<00:05,  2.81s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:09<00:03,  3.18s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:10<00:00,  2.47s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:10<00:00,  2.63s/it]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+{'loss': 0.4586, 'grad_norm': 0.6235622763633728, 'learning_rate': 0.0, 'entropy': 1.261572778224945, 'num_tokens': 3647.0, 'mean_token_accuracy': 0.8395250141620636, 'epoch': 0.11764705882352941}
+{'loss': 0.3516, 'grad_norm': 0.6415656805038452, 'learning_rate': 0.0001, 'entropy': 1.1488155722618103, 'num_tokens': 7473.0, 'mean_token_accuracy': 0.8840712606906891, 'epoch': 0.23529411764705882}
+{'loss': 0.4008, 'grad_norm': 0.5626978874206543, 'learning_rate': 9.411764705882353e-05, 'entropy': 1.176041305065155, 'num_tokens': 11065.0, 'mean_token_accuracy': 0.8615142703056335, 'epoch': 0.35294117647058826}
+{'loss': 0.3734, 'grad_norm': 0.4684201776981354, 'learning_rate': 8.823529411764706e-05, 'entropy': 1.0770971775054932, 'num_tokens': 14491.0, 'mean_token_accuracy': 0.8562828600406647, 'epoch': 0.47058823529411764}
+step 5 loss 0.4249 lr 8.235e-05
+{'loss': 0.4249, 'grad_norm': 0.697070837020874, 'learning_rate': 8.23529411764706e-05, 'entropy': 0.9792834520339966, 'num_tokens': 17945.0, 'mean_token_accuracy': 0.8438061475753784, 'epoch': 0.5882352941176471}
+{'loss': 0.3973, 'grad_norm': 0.6820055246353149, 'learning_rate': 7.647058823529411e-05, 'entropy': 0.9454936385154724, 'num_tokens': 21437.0, 'mean_token_accuracy': 0.8499830365180969, 'epoch': 0.7058823529411765}
+{'loss': 0.3988, 'grad_norm': 0.7780030369758606, 'learning_rate': 7.058823529411765e-05, 'entropy': 0.9185355305671692, 'num_tokens': 25052.0, 'mean_token_accuracy': 0.8505748510360718, 'epoch': 0.8235294117647058}
+{'loss': 0.3829, 'grad_norm': 0.9017939567565918, 'learning_rate': 6.470588235294118e-05, 'entropy': 0.8651780188083649, 'num_tokens': 28846.0, 'mean_token_accuracy': 0.8526495099067688, 'epoch': 0.9411764705882353}
+{'loss': 0.3556, 'grad_norm': 0.6855701804161072, 'learning_rate': 5.882352941176471e-05, 'entropy': 0.9095365405082703, 'num_tokens': 30683.0, 'mean_token_accuracy': 0.842424213886261, 'epoch': 1.0}
+step 10 loss 0.3177 lr 5.294e-05
+{'loss': 0.3177, 'grad_norm': 0.39208585023880005, 'learning_rate': 5.294117647058824e-05, 'entropy': 0.8894050419330597, 'num_tokens': 34272.0, 'mean_token_accuracy': 0.868956595659256, 'epoch': 1.1176470588235294}
+{'loss': 0.3812, 'grad_norm': 0.4455462694168091, 'learning_rate': 4.705882352941177e-05, 'entropy': 0.9267227649688721, 'num_tokens': 37640.0, 'mean_token_accuracy': 0.8474316596984863, 'epoch': 1.2352941176470589}
+{'loss': 0.3528, 'grad_norm': 0.4356299638748169, 'learning_rate': 4.11764705882353e-05, 'entropy': 0.9274479150772095, 'num_tokens': 41289.0, 'mean_token_accuracy': 0.8679005801677704, 'epoch': 1.3529411764705883}
+{'loss': 0.3735, 'grad_norm': 0.4222252368927002, 'learning_rate': 3.529411764705883e-05, 'entropy': 0.9517081081867218, 'num_tokens': 44783.0, 'mean_token_accuracy': 0.8559127748012543, 'epoch': 1.4705882352941178}
+{'loss': 0.3216, 'grad_norm': 0.420011043548584, 'learning_rate': 2.9411764705882354e-05, 'entropy': 0.8927673995494843, 'num_tokens': 48554.0, 'mean_token_accuracy': 0.8710392415523529, 'epoch': 1.5882352941176472}
+step 15 loss 0.3341 lr 2.353e-05
+{'loss': 0.3341, 'grad_norm': 0.4106704890727997, 'learning_rate': 2.3529411764705884e-05, 'entropy': 0.951431393623352, 'num_tokens': 52143.0, 'mean_token_accuracy': 0.8695667088031769, 'epoch': 1.7058823529411766}
+{'loss': 0.3495, 'grad_norm': 0.4208817183971405, 'learning_rate': 1.7647058823529414e-05, 'entropy': 0.9144184589385986, 'num_tokens': 55999.0, 'mean_token_accuracy': 0.8565394580364227, 'epoch': 1.8235294117647058}
+{'loss': 0.3378, 'grad_norm': 0.43227049708366394, 'learning_rate': 1.1764705882352942e-05, 'entropy': 0.9128698110580444, 'num_tokens': 59562.0, 'mean_token_accuracy': 0.8698514103889465, 'epoch': 1.9411764705882353}
+{'loss': 0.346, 'grad_norm': 0.5847300887107849, 'learning_rate': 5.882352941176471e-06, 'entropy': 0.9120079874992371, 'num_tokens': 61366.0, 'mean_token_accuracy': 0.869767427444458, 'epoch': 2.0}
+{'train_runtime': 16.9302, 'train_samples_per_second': 16.066, 'train_steps_per_second': 1.063, 'train_loss': 0.3698854231172138, 'epoch': 2.0}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "sft_L_lr1e-4_ep2", "steps": 18, "seconds_per_step": 0.674, "train_seconds": 17, "peak_gib_reserved": 36.51, "trainable_parameters": 13631488}
+job wall seconds: 106 exit 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:03:22
+Job ID:        7442789
+User ID:       smithani6
+Account:       ece
+Job name:      v3-train
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:29:28,vmem=0,walltime=00:03:41,mem=4988520K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-20-0
+---------------------------------------

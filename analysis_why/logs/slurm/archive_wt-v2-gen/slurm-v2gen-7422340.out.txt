@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 02:15:00
+Job ID:    7422340
+User ID:   smithani6
+Account:   ece
+Job name:  acl-v2-gen
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-a44c94fd-3eee-780e-a519-5337659b5c2a)
+Mon Nov 30 02:15:00 AM EST 2026
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:50<02:32, 50.83s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [01:29<01:27, 43.54s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [01:52<00:34, 34.37s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [02:00<00:00, 23.70s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [02:00<00:00, 30.02s/it]
+P0 batch 6000 rows 30 forced 0 26s
+P1 batch 6000 rows 30 forced 0 8s
+P2x batch 6000 rows 30 forced 0 8s
+PS batch 6000 rows 30 forced 8 56s
+pool2b seed 11: rows 120 reused 0 kept 0 generated 120 (batches this session 4/4), 98s
+P0 rows 30 truncated 0 reused 0
+P1 rows 30 truncated 0 reused 0
+P2x rows 30 truncated 0 reused 0
+PS rows 30 truncated 4 reused 0 format_failures 0 forced_close 8 forced_close_by_turn {'Uc': 5, 'Ud': 3} rows_by_turn {'Uc': 15, 'Ud': 15} phase1_truncated 5 empty_scored 0
+job wall seconds: 372
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 02:21:12
+Job ID:        7422340
+User ID:       smithani6
+Account:       ece
+Job name:      acl-v2-gen
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:50:08,vmem=0,walltime=00:06:16,mem=2761004K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

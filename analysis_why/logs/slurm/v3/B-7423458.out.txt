@@ -1,0 +1,50 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:52:46
+Job ID:    7423458
+User ID:   smithani6
+Account:   ece
+Job name:  v3-arm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-013-13-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-72c42703-aa1b-7980-9e1a-e0f6d359f752)
+Mon Nov 30 03:52:46 AM EST 2026
+6aea83e412a5f9e8b6360937b847e754feea9b54
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.49s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.48s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.46s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.73s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.00s/it]
+  P1_key batch 1/4: 40 replies in 8s; 300 replies per minute
+  P1_key batch 2/4: 40 replies in 10s; 271 replies per minute
+  P1_key batch 3/4: 40 replies in 26s; 165 replies per minute
+  P1_key batch 4/4: 40 replies in 15s; 165 replies per minute
+P1_key_s11.jsonl: rows 160, truncated 0, empty 0, forced_closes 0; 164.7 replies per minute
+  P1_dummy batch 1/4: 40 replies in 17s; 142 replies per minute
+  P1_dummy batch 2/4: 40 replies in 15s; 153 replies per minute
+  P1_dummy batch 3/4: 40 replies in 29s; 119 replies per minute
+  P1_dummy batch 4/4: 40 replies in 13s; 131 replies per minute
+P1_dummy_s11.jsonl: rows 160, truncated 1, empty 0, forced_closes 0; 130.6 replies per minute
+  PS batch 1/6: 40 replies in 62s; 39 replies per minute
+  PS batch 2/6: 40 replies in 66s; 38 replies per minute
+  PS batch 3/6: 40 replies in 70s; 36 replies per minute
+  PS batch 4/6: 40 replies in 75s; 35 replies per minute
+  PS batch 5/6: 40 replies in 89s; 33 replies per minute
+  PS batch 6/6: 40 replies in 75s; 33 replies per minute
+PS_s11.jsonl: rows 240, truncated 22, empty 0, forced_closes 76; 32.9 replies per minute
+job wall seconds: 607
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:02:54
+Job ID:        7423458
+User ID:       smithani6
+Account:       ece
+Job name:      v3-arm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=01:21:12,vmem=0,walltime=00:10:09,mem=3614524K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-13-0
+---------------------------------------

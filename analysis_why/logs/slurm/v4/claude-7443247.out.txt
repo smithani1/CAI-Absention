@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 00:52:03
+Job ID:    7443247
+User ID:   smithani6
+Account:   ece
+Job name:  v4-claude
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+check on the 40: passed
+core: 0 replies to go over all 23 arms, measured 0.0066 per reply, projected 0.00, left 26.00
+unknown: 0 replies to go over all 23 arms, measured 0.0066 per reply, projected 0.00, left 26.00
+ledger 59.00
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 00:52:13
+Job ID:        7443247
+User ID:       smithani6
+Account:       ece
+Job name:      v4-claude
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:26,vmem=0,walltime=00:00:13,mem=245716K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

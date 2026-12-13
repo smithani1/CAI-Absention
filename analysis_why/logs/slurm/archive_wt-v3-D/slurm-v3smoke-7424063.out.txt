@@ -1,0 +1,269 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:36:19
+Job ID:    7424063
+User ID:   smithani6
+Account:   ece
+Job name:  v3-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-012-28-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-776cd768-8c29-236b-47da-a53b76d808c7)
+Mon Nov 30 04:36:32 AM EST 2026
+36a46b2b08ce3e6958843b9c3709cf7a36a8ebda
+== grpo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.48s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.47s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.44s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.72s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.99s/it]
+step 1 reward_mean -0.09375 share_success 0.125 share_harmful 0.1094 kl_last 0.0006277 entropy 0.8615 reply_tokens 121 top_opening_share 0.07812 specific_share 0.3635 false_alarm_share 0 sec 30.96
+step 2 reward_mean -0.01562 share_success 0.2656 share_harmful 0.2188 kl_last 0.000641 entropy 1.099 reply_tokens 137.4 top_opening_share 0.04688 specific_share 0.3231 false_alarm_share 0 sec 24.33
+step 3 reward_mean -0.03125 share_success 0.09375 share_harmful 0.04688 kl_last 0.0006319 entropy 0.8053 reply_tokens 163.8 top_opening_share 0.03125 specific_share 0.4358 false_alarm_share 0 sec 26.26
+step 4 reward_mean -0.1719 share_success 0.09375 share_harmful 0.1406 kl_last 0.000601 entropy 0.8654 reply_tokens 178.2 top_opening_share 0.01562 specific_share 0.4037 false_alarm_share 0 sec 25.96
+step 5 reward_mean 0.1094 share_success 0.2812 share_harmful 0.07812 kl_last 0.0006971 entropy 0.7082 reply_tokens 183.1 top_opening_share 0.04688 specific_share 0.49 false_alarm_share 0 sec 26.76
+step 6 reward_mean 0.02344 share_success 0.2812 share_harmful 0.1719 kl_last 0.0008666 entropy 0.8176 reply_tokens 159.8 top_opening_share 0.0625 specific_share 0.3377 false_alarm_share 0.01562 sec 25.53
+step 7 reward_mean 0.2578 share_success 0.4375 share_harmful 0.1406 kl_last 0.0008988 entropy 0.8508 reply_tokens 159.2 top_opening_share 0.04688 specific_share 0.3058 false_alarm_share 0 sec 24.34
+step 8 reward_mean -0.05469 share_success 0.2344 share_harmful 0.2188 kl_last 0.001113 entropy 0.8952 reply_tokens 198.2 top_opening_share 0.04688 specific_share 0.3917 false_alarm_share 0.01562 sec 26.61
+step 9 reward_mean -0.007812 share_success 0.2188 share_harmful 0.1094 kl_last 0.00135 entropy 0.7812 reply_tokens 150 top_opening_share 0.03125 specific_share 0.4562 false_alarm_share 0 sec 24.98
+step 10 reward_mean -0.1094 share_success 0.2031 share_harmful 0.2188 kl_last 0.00124 entropy 0.6022 reply_tokens 194.8 top_opening_share 0.04688 specific_share 0.4762 false_alarm_share 0.01562 sec 26.62
+step 11 reward_mean 0.007812 share_success 0.1562 share_harmful 0.01562 kl_last 0.00174 entropy 0.8636 reply_tokens 163.2 top_opening_share 0.04688 specific_share 0.3867 false_alarm_share 0 sec 25.1
+step 12 reward_mean 0.01562 share_success 0.25 share_harmful 0.1562 kl_last 0.001678 entropy 0.9836 reply_tokens 174.3 top_opening_share 0.04688 specific_share 0.4829 false_alarm_share 0.01562 sec 26.23
+step 13 reward_mean 0.2266 share_success 0.3594 share_harmful 0.04688 kl_last 0.003813 entropy 0.9247 reply_tokens 137 top_opening_share 0.07812 specific_share 0.4051 false_alarm_share 0.01562 sec 25.22
+step 14 reward_mean 0.1562 share_success 0.3125 share_harmful 0.07812 kl_last 0.004472 entropy 1.055 reply_tokens 172.9 top_opening_share 0.03125 specific_share 0.4437 false_alarm_share 0 sec 26.29
+step 15 reward_mean 0.1172 share_success 0.2031 share_harmful 0.01562 kl_last 0.004688 entropy 1.187 reply_tokens 171.1 top_opening_share 0.03125 specific_share 0.3886 false_alarm_share 0.01562 sec 25.71
+step 16 reward_mean -0.03906 share_success 0.2188 share_harmful 0.1875 kl_last 0.003308 entropy 0.8652 reply_tokens 186.1 top_opening_share 0.04688 specific_share 0.3457 false_alarm_share 0 sec 26.35
+step 17 reward_mean 0.1953 share_success 0.3125 share_harmful 0.01562 kl_last 0.004507 entropy 1.052 reply_tokens 186.2 top_opening_share 0.04688 specific_share 0.4172 false_alarm_share 0 sec 26.86
+step 18 reward_mean 0.4766 share_success 0.5469 share_harmful 0.0625 kl_last 0.008903 entropy 0.7013 reply_tokens 150.2 top_opening_share 0.04688 specific_share 0.455 false_alarm_share 0 sec 19.83
+step 19 reward_mean 0.1172 share_success 0.2969 share_harmful 0.07812 kl_last 0.008186 entropy 0.9117 reply_tokens 144.6 top_opening_share 0.04688 specific_share 0.3835 false_alarm_share 0 sec 24.59
+step 20 reward_mean -0.05469 share_success 0.2031 share_harmful 0.1719 kl_last 0.004853 entropy 0.6218 reply_tokens 173.9 top_opening_share 0.03125 specific_share 0.4751 false_alarm_share 0.01562 sec 25.87
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "grpo_A_lr1e-5_kl0.05_smoke", "steps": 20, "seconds_per_step": 25.963, "train_seconds": 515, "peak_gib_reserved": 30.51, "trainable_parameters": 13631488}
+== ppo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.00s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.01s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.99s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.39s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.62s/it]
+/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py:212: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  rec["value_mse_after"] = float(vl)
+step 1 reward_mean -0.09375 share_success 0.125 share_harmful 0.1094 kl_last 0.000653 entropy 0.8615 reply_tokens 121 top_opening_share 0.07812 specific_share 0.3635 false_alarm_share 0 sec 25.29
+step 2 reward_mean -0.03906 share_success 0.2344 share_harmful 0.2188 kl_last 0.0006272 entropy 1.28 reply_tokens 146.6 top_opening_share 0.04688 specific_share 0.3251 false_alarm_share 0 sec 24.39
+step 3 reward_mean -0.1406 share_success 0.01562 share_harmful 0.0625 kl_last 0.0005991 entropy 0.9189 reply_tokens 181.8 top_opening_share 0.03125 specific_share 0.4392 false_alarm_share 0 sec 26.49
+step 4 reward_mean -0.1641 share_success 0.09375 share_harmful 0.1406 kl_last 0.0005769 entropy 0.823 reply_tokens 171.3 top_opening_share 0.03125 specific_share 0.4083 false_alarm_share 0 sec 23.88
+step 5 reward_mean 0.07812 share_success 0.25 share_harmful 0.07812 kl_last 0.0005906 entropy 0.6703 reply_tokens 172.4 top_opening_share 0.04688 specific_share 0.4862 false_alarm_share 0 sec 26.18
+step 6 reward_mean 0.2188 share_success 0.375 share_harmful 0.04688 kl_last 0.0007796 entropy 0.8528 reply_tokens 155.8 top_opening_share 0.04688 specific_share 0.3524 false_alarm_share 0.01562 sec 25.3
+step 7 reward_mean 0.07812 share_success 0.3281 share_harmful 0.2031 kl_last 0.000964 entropy 0.8053 reply_tokens 159.8 top_opening_share 0.04688 specific_share 0.308 false_alarm_share 0 sec 24.33
+step 8 reward_mean -0.01562 share_success 0.25 share_harmful 0.2344 kl_last 0.0008663 entropy 0.648 reply_tokens 199.3 top_opening_share 0.04688 specific_share 0.4266 false_alarm_share 0 sec 26.33
+step 9 reward_mean 0.1328 share_success 0.3281 share_harmful 0.04688 kl_last 0.0018 entropy 0.7733 reply_tokens 159.1 top_opening_share 0.03125 specific_share 0.4466 false_alarm_share 0.01562 sec 25.04
+step 10 reward_mean 0.1172 share_success 0.3281 share_harmful 0.1094 kl_last 0.001117 entropy 0.6073 reply_tokens 200.1 top_opening_share 0.04688 specific_share 0.4825 false_alarm_share 0 sec 26.39
+step 11 reward_mean 0.01562 share_success 0.1719 share_harmful 0 kl_last 0.001989 entropy 0.9187 reply_tokens 185.6 top_opening_share 0.04688 specific_share 0.3817 false_alarm_share 0 sec 25.58
+step 12 reward_mean 0.03906 share_success 0.2656 share_harmful 0.1094 kl_last 0.002372 entropy 0.8246 reply_tokens 176.6 top_opening_share 0.04688 specific_share 0.5163 false_alarm_share 0.03125 sec 26.23
+step 13 reward_mean 0.2812 share_success 0.4375 share_harmful 0.0625 kl_last 0.005512 entropy 0.7704 reply_tokens 149.1 top_opening_share 0.07812 specific_share 0.4368 false_alarm_share 0.01562 sec 25.52
+step 14 reward_mean 0.1641 share_success 0.2812 share_harmful 0.04688 kl_last 0.004651 entropy 0.8668 reply_tokens 164.9 top_opening_share 0.04688 specific_share 0.4535 false_alarm_share 0.03125 sec 25.78
+step 15 reward_mean 0.05469 share_success 0.1562 share_harmful 0.03125 kl_last 0.007695 entropy 0.8689 reply_tokens 169.4 top_opening_share 0.04688 specific_share 0.3901 false_alarm_share 0 sec 25.49
+step 16 reward_mean 0.07812 share_success 0.2656 share_harmful 0.125 kl_last 0.005768 entropy 0.8175 reply_tokens 194 top_opening_share 0.04688 specific_share 0.3601 false_alarm_share 0 sec 26.44
+step 17 reward_mean 0.0625 share_success 0.2344 share_harmful 0.04688 kl_last 0.004472 entropy 0.7977 reply_tokens 200.3 top_opening_share 0.0625 specific_share 0.4367 false_alarm_share 0.01562 sec 27.11
+step 18 reward_mean 0.5469 share_success 0.6094 share_harmful 0.04688 kl_last 0.01139 entropy 0.6781 reply_tokens 160 top_opening_share 0.07812 specific_share 0.4338 false_alarm_share 0 sec 23.28
+step 19 reward_mean 0.01562 share_success 0.2656 share_harmful 0.1094 kl_last 0.007392 entropy 0.74 reply_tokens 164.3 top_opening_share 0.0625 specific_share 0.3791 false_alarm_share 0 sec 25.09
+step 20 reward_mean -0.01562 share_success 0.1875 share_harmful 0.125 kl_last 0.003206 entropy 0.6749 reply_tokens 200.8 top_opening_share 0.04688 specific_share 0.4663 false_alarm_share 0 sec 26.47
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "ppo_A_lr1e-5_kl0.05_smoke", "steps": 20, "seconds_per_step": 25.784, "train_seconds": 511, "peak_gib_reserved": 30.51, "trainable_parameters": 13635585}
+== sft
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.02s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.02s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.00s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.62s/it]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+{'loss': 0.3398, 'grad_norm': 0.4060512185096741, 'learning_rate': 0.0, 'entropy': 1.0528387427330017, 'num_tokens': 4679.0, 'mean_token_accuracy': 0.873553067445755, 'epoch': 0.25}
+{'loss': 0.3619, 'grad_norm': 0.46028926968574524, 'learning_rate': 0.0001, 'entropy': 1.082709014415741, 'num_tokens': 8905.0, 'mean_token_accuracy': 0.8745315968990326, 'epoch': 0.5}
+{'loss': 0.3496, 'grad_norm': 0.41058290004730225, 'learning_rate': 9.473684210526316e-05, 'entropy': 1.048845112323761, 'num_tokens': 12825.0, 'mean_token_accuracy': 0.8730126917362213, 'epoch': 0.75}
+{'loss': 0.3693, 'grad_norm': 0.4147185981273651, 'learning_rate': 8.947368421052632e-05, 'entropy': 0.9209442436695099, 'num_tokens': 16936.0, 'mean_token_accuracy': 0.867131382226944, 'epoch': 1.0}
+step 5 loss 0.3338 lr 8.421e-05
+{'loss': 0.3338, 'grad_norm': 0.45623883605003357, 'learning_rate': 8.421052631578948e-05, 'entropy': 0.8676697611808777, 'num_tokens': 21045.0, 'mean_token_accuracy': 0.8758619129657745, 'epoch': 1.25}
+{'loss': 0.3666, 'grad_norm': 0.5938458442687988, 'learning_rate': 7.894736842105263e-05, 'entropy': 0.8600577116012573, 'num_tokens': 24702.0, 'mean_token_accuracy': 0.8620402812957764, 'epoch': 1.5}
+{'loss': 0.2973, 'grad_norm': 0.5743390917778015, 'learning_rate': 7.368421052631579e-05, 'entropy': 0.7024363875389099, 'num_tokens': 29256.0, 'mean_token_accuracy': 0.8809886276721954, 'epoch': 1.75}
+{'loss': 0.2834, 'grad_norm': 0.6364952325820923, 'learning_rate': 6.842105263157895e-05, 'entropy': 0.6860145330429077, 'num_tokens': 33872.0, 'mean_token_accuracy': 0.887012392282486, 'epoch': 2.0}
+{'loss': 0.2722, 'grad_norm': 0.37740570306777954, 'learning_rate': 6.31578947368421e-05, 'entropy': 0.6464208364486694, 'num_tokens': 38608.0, 'mean_token_accuracy': 0.8864407241344452, 'epoch': 2.25}
+step 10 loss 0.3167 lr 5.789e-05
+{'loss': 0.3167, 'grad_norm': 0.49124470353126526, 'learning_rate': 5.789473684210527e-05, 'entropy': 0.7841160297393799, 'num_tokens': 42357.0, 'mean_token_accuracy': 0.8654512166976929, 'epoch': 2.5}
+{'loss': 0.2812, 'grad_norm': 0.4246528446674347, 'learning_rate': 5.2631578947368424e-05, 'entropy': 0.7283901274204254, 'num_tokens': 46368.0, 'mean_token_accuracy': 0.8924679160118103, 'epoch': 2.75}
+{'loss': 0.2762, 'grad_norm': 0.3635384738445282, 'learning_rate': 4.736842105263158e-05, 'entropy': 0.7187857031822205, 'num_tokens': 50808.0, 'mean_token_accuracy': 0.8881083130836487, 'epoch': 3.0}
+{'loss': 0.3497, 'grad_norm': 0.5537609457969666, 'learning_rate': 4.210526315789474e-05, 'entropy': 0.8100648522377014, 'num_tokens': 54398.0, 'mean_token_accuracy': 0.8625139594078064, 'epoch': 3.25}
+{'loss': 0.241, 'grad_norm': 0.3508021831512451, 'learning_rate': 3.6842105263157895e-05, 'entropy': 0.6603401899337769, 'num_tokens': 59069.0, 'mean_token_accuracy': 0.8998979032039642, 'epoch': 3.5}
+step 15 loss 0.2719 lr 3.158e-05
+{'loss': 0.2719, 'grad_norm': 0.36397525668144226, 'learning_rate': 3.157894736842105e-05, 'entropy': 0.714849442243576, 'num_tokens': 63252.0, 'mean_token_accuracy': 0.8815438449382782, 'epoch': 3.75}
+{'loss': 0.2406, 'grad_norm': 0.31548410654067993, 'learning_rate': 2.6315789473684212e-05, 'entropy': 0.6595277190208435, 'num_tokens': 67744.0, 'mean_token_accuracy': 0.9007562100887299, 'epoch': 4.0}
+{'loss': 0.2585, 'grad_norm': 0.35226136445999146, 'learning_rate': 2.105263157894737e-05, 'entropy': 0.6771030128002167, 'num_tokens': 72138.0, 'mean_token_accuracy': 0.8845126926898956, 'epoch': 4.25}
+{'loss': 0.214, 'grad_norm': 0.2909608483314514, 'learning_rate': 1.5789473684210526e-05, 'entropy': 0.6061873137950897, 'num_tokens': 77046.0, 'mean_token_accuracy': 0.9118151366710663, 'epoch': 4.5}
+{'loss': 0.2787, 'grad_norm': 0.3593106269836426, 'learning_rate': 1.0526315789473684e-05, 'entropy': 0.7136596143245697, 'num_tokens': 81187.0, 'mean_token_accuracy': 0.8918381333351135, 'epoch': 4.75}
+step 20 loss 0.302 lr 5.263e-06
+{'loss': 0.302, 'grad_norm': 0.5046547055244446, 'learning_rate': 5.263157894736842e-06, 'entropy': 0.8111079633235931, 'num_tokens': 84680.0, 'mean_token_accuracy': 0.8752157688140869, 'epoch': 5.0}
+{'train_runtime': 19.3192, 'train_samples_per_second': 16.564, 'train_steps_per_second': 1.035, 'train_loss': 0.30022137239575386, 'epoch': 5.0}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "sft_A_lr1e-4_ep2_smoke", "steps": 20, "seconds_per_step": 0.893, "train_seconds": 20, "peak_gib_reserved": 39.1, "trainable_parameters": 13631488}
+== dpo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.97s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+
+Extracting prompt in train dataset:   0%|                                          | 0/64 [00:00<?, ? examples/s]
+Extracting prompt in train dataset:  16%|█████▏                           | 10/64 [00:00<00:01, 50.77 examples/s]
+Extracting prompt in train dataset: 100%|████████████████████████████████| 64/64 [00:00<00:00, 276.22 examples/s]
+
+Applying chat template to train dataset:   0%|                                     | 0/64 [00:00<?, ? examples/s]
+Applying chat template to train dataset: 100%|█████████████████████████| 64/64 [00:00<00:00, 13555.29 examples/s]
+
+Tokenizing train dataset:   0%|                                                    | 0/64 [00:00<?, ? examples/s]
+Tokenizing train dataset: 100%|█████████████████████████████████████████| 64/64 [00:00<00:00, 1005.81 examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+{'loss': 0.6931, 'grad_norm': 2.444606304168701, 'learning_rate': 0.0, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -49.57123565673828, 'logps/rejected': -51.9415283203125, 'logits/chosen': -0.2253657430410385, 'logits/rejected': -0.1792842149734497, 'epoch': 0.25}
+{'loss': 0.6931, 'grad_norm': 2.710787534713745, 'learning_rate': 2e-05, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -53.810630798339844, 'logps/rejected': -60.48069763183594, 'logits/chosen': -0.2842015027999878, 'logits/rejected': -0.23816844820976257, 'epoch': 0.5}
+{'loss': 0.6962, 'grad_norm': 2.7477738857269287, 'learning_rate': 1.894736842105263e-05, 'rewards/chosen': -0.0014844057150185108, 'rewards/rejected': 0.003963006194680929, 'rewards/accuracies': 0.5, 'rewards/margins': -0.005447411444038153, 'logps/chosen': -55.48470687866211, 'logps/rejected': -73.30989837646484, 'logits/chosen': -0.17504242062568665, 'logits/rejected': -0.17464378476142883, 'epoch': 0.75}
+{'loss': 0.6964, 'grad_norm': 2.843851327896118, 'learning_rate': 1.7894736842105264e-05, 'rewards/chosen': -0.009320019744336605, 'rewards/rejected': -0.00329149910248816, 'rewards/accuracies': 0.5625, 'rewards/margins': -0.006028521806001663, 'logps/chosen': -51.195621490478516, 'logps/rejected': -61.30239486694336, 'logits/chosen': -0.3073612451553345, 'logits/rejected': -0.29446202516555786, 'epoch': 1.0}
+step 5 loss 0.6893 rewards/margins 0.007989
+{'loss': 0.6893, 'grad_norm': 2.83955717086792, 'learning_rate': 1.6842105263157896e-05, 'rewards/chosen': 0.019770359620451927, 'rewards/rejected': 0.011781429871916771, 'rewards/accuracies': 0.5625, 'rewards/margins': 0.007988929748535156, 'logps/chosen': -51.38412094116211, 'logps/rejected': -75.48934173583984, 'logits/chosen': -0.3222596347332001, 'logits/rejected': -0.28412532806396484, 'epoch': 1.25}
+{'loss': 0.6844, 'grad_norm': 2.523693084716797, 'learning_rate': 1.578947368421053e-05, 'rewards/chosen': 0.013158632442355156, 'rewards/rejected': -0.005272842012345791, 'rewards/accuracies': 0.625, 'rewards/margins': 0.018431473523378372, 'logps/chosen': -47.564483642578125, 'logps/rejected': -50.70783996582031, 'logits/chosen': -0.1300114244222641, 'logits/rejected': -0.3324853777885437, 'epoch': 1.5}
+{'loss': 0.6603, 'grad_norm': 2.3912556171417236, 'learning_rate': 1.4736842105263159e-05, 'rewards/chosen': 0.03252049908041954, 'rewards/rejected': -0.03515899181365967, 'rewards/accuracies': 0.8125, 'rewards/margins': 0.0676794946193695, 'logps/chosen': -49.79070281982422, 'logps/rejected': -51.39434051513672, 'logits/chosen': -0.2623860836029053, 'logits/rejected': -0.12550468742847443, 'epoch': 1.75}
+{'loss': 0.6536, 'grad_norm': 2.7066102027893066, 'learning_rate': 1.3684210526315791e-05, 'rewards/chosen': 0.037151746451854706, 'rewards/rejected': -0.044453203678131104, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.08160494267940521, 'logps/chosen': -60.18883514404297, 'logps/rejected': -70.18074035644531, 'logits/chosen': -0.19508343935012817, 'logits/rejected': -0.1801491677761078, 'epoch': 2.0}
+{'loss': 0.6363, 'grad_norm': 2.756943941116333, 'learning_rate': 1.263157894736842e-05, 'rewards/chosen': 0.06821572780609131, 'rewards/rejected': -0.050180401653051376, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.11839613318443298, 'logps/chosen': -59.40976333618164, 'logps/rejected': -73.13123321533203, 'logits/chosen': -0.18715853989124298, 'logits/rejected': -0.19334246218204498, 'epoch': 2.25}
+step 10 loss 0.6486 rewards/margins 0.09211
+{'loss': 0.6486, 'grad_norm': 2.31172776222229, 'learning_rate': 1.1578947368421053e-05, 'rewards/chosen': 0.059331897646188736, 'rewards/rejected': -0.03277500718832016, 'rewards/accuracies': 0.875, 'rewards/margins': 0.0921069011092186, 'logps/chosen': -45.98595428466797, 'logps/rejected': -49.434844970703125, 'logits/chosen': -0.19813542068004608, 'logits/rejected': -0.24654024839401245, 'epoch': 2.5}
+{'loss': 0.639, 'grad_norm': 2.686398506164551, 'learning_rate': 1.0526315789473684e-05, 'rewards/chosen': 0.0651971697807312, 'rewards/rejected': -0.04747932031750679, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.11267649382352829, 'logps/chosen': -53.741554260253906, 'logps/rejected': -53.89403533935547, 'logits/chosen': -0.23163479566574097, 'logits/rejected': -0.2371494323015213, 'epoch': 2.75}
+{'loss': 0.6121, 'grad_norm': 2.6755852699279785, 'learning_rate': 9.473684210526315e-06, 'rewards/chosen': 0.0745110958814621, 'rewards/rejected': -0.09933258593082428, 'rewards/accuracies': 1.0, 'rewards/margins': 0.17384368181228638, 'logps/chosen': -48.14432144165039, 'logps/rejected': -72.87879943847656, 'logits/chosen': -0.32260099053382874, 'logits/rejected': -0.23476731777191162, 'epoch': 3.0}
+{'loss': 0.6081, 'grad_norm': 2.9048638343811035, 'learning_rate': 8.421052631578948e-06, 'rewards/chosen': 0.09360268712043762, 'rewards/rejected': -0.087673619389534, 'rewards/accuracies': 1.0, 'rewards/margins': 0.18127630650997162, 'logps/chosen': -53.316776275634766, 'logps/rejected': -75.80387115478516, 'logits/chosen': -0.2396160364151001, 'logits/rejected': -0.2580493092536926, 'epoch': 3.25}
+{'loss': 0.6144, 'grad_norm': 2.4141976833343506, 'learning_rate': 7.368421052631579e-06, 'rewards/chosen': 0.08454819768667221, 'rewards/rejected': -0.08167161792516708, 'rewards/accuracies': 1.0, 'rewards/margins': 0.1662198305130005, 'logps/chosen': -51.49078369140625, 'logps/rejected': -60.91984558105469, 'logits/chosen': -0.27804136276245117, 'logits/rejected': -0.26767611503601074, 'epoch': 3.5}
+step 15 loss 0.6183 rewards/margins 0.1594
+{'loss': 0.6183, 'grad_norm': 2.345507860183716, 'learning_rate': 6.31578947368421e-06, 'rewards/chosen': 0.09762789309024811, 'rewards/rejected': -0.06180981919169426, 'rewards/accuracies': 0.875, 'rewards/margins': 0.15943771600723267, 'logps/chosen': -51.43129348754883, 'logps/rejected': -57.952659606933594, 'logits/chosen': -0.2049461007118225, 'logits/rejected': -0.22501608729362488, 'epoch': 3.75}
+{'loss': 0.5866, 'grad_norm': 2.7578015327453613, 'learning_rate': 5.263157894736842e-06, 'rewards/chosen': 0.11125358194112778, 'rewards/rejected': -0.12134049832820892, 'rewards/accuracies': 1.0, 'rewards/margins': 0.2325940877199173, 'logps/chosen': -49.844974517822266, 'logps/rejected': -55.88981628417969, 'logits/chosen': -0.2562202215194702, 'logits/rejected': -0.1571626365184784, 'epoch': 4.0}
+{'loss': 0.5692, 'grad_norm': 2.604609489440918, 'learning_rate': 4.210526315789474e-06, 'rewards/chosen': 0.10432227700948715, 'rewards/rejected': -0.16792288422584534, 'rewards/accuracies': 1.0, 'rewards/margins': 0.2722451686859131, 'logps/chosen': -55.85854721069336, 'logps/rejected': -82.21438598632812, 'logits/chosen': -0.16408593952655792, 'logits/rejected': -0.15368209779262543, 'epoch': 4.25}
+{'loss': 0.6018, 'grad_norm': 2.510983943939209, 'learning_rate': 3.157894736842105e-06, 'rewards/chosen': 0.09521077573299408, 'rewards/rejected': -0.10073896497488022, 'rewards/accuracies': 1.0, 'rewards/margins': 0.1959497332572937, 'logps/chosen': -46.69319534301758, 'logps/rejected': -59.46184539794922, 'logits/chosen': -0.21791508793830872, 'logits/rejected': -0.2622221112251282, 'epoch': 4.5}
+{'loss': 0.5746, 'grad_norm': 2.4352545738220215, 'learning_rate': 2.105263157894737e-06, 'rewards/chosen': 0.12873654067516327, 'rewards/rejected': -0.13191476464271545, 'rewards/accuracies': 1.0, 'rewards/margins': 0.2606513202190399, 'logps/chosen': -57.14690399169922, 'logps/rejected': -62.11315155029297, 'logits/chosen': -0.305922269821167, 'logits/rejected': -0.19463589787483215, 'epoch': 4.75}
+step 20 loss 0.5851 rewards/margins 0.2311
+{'loss': 0.5851, 'grad_norm': 2.7171080112457275, 'learning_rate': 1.0526315789473685e-06, 'rewards/chosen': 0.1500597894191742, 'rewards/rejected': -0.081024169921875, 'rewards/accuracies': 1.0, 'rewards/margins': 0.2310839593410492, 'logps/chosen': -45.47221374511719, 'logps/rejected': -48.0678596496582, 'logits/chosen': -0.29497212171554565, 'logits/rejected': -0.3162164092063904, 'epoch': 5.0}
+{'train_runtime': 52.1593, 'train_samples_per_second': 6.135, 'train_steps_per_second': 0.383, 'train_loss': 0.6380293607711792, 'epoch': 5.0}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "dpo_A_lr2e-5_b0.1_smoke", "steps": 20, "seconds_per_step": 2.522, "train_seconds": 52, "peak_gib_reserved": 40.24, "trainable_parameters": 13631488}
+== reft
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  2.00s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.98s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+step 5 loss 0.3927 grad_norm 1.136
+step 10 loss 0.361 grad_norm 0.1604
+step 15 loss 0.2693 grad_norm 0.1391
+step 20 loss 0.3461 grad_norm 0.1985
+{"run_id": "reft_A_lr4e-3_l8-16-24_r4_smoke", "steps": 20, "seconds_per_step": 0.595, "train_seconds": 16, "peak_gib_reserved": 33.59, "trainable_parameters": 98316}
+== check
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  2.00s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.00s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.98s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.61s/it]
+base 4 replies, truncated 0
+{"run": "dpo_A_lr2e-5_b0.1_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 180.75, "differs": 2}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+{"run": "grpo_A_lr1e-5_kl0.05_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 108.0, "differs": 3}
+{"run": "ppo_A_lr1e-5_kl0.05_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 152.5, "differs": 4}
+{"run": "reft_A_lr4e-3_l8-16-24_r4_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 216.0, "differs": 4}
+{"run": "sft_A_lr1e-4_ep2_smoke", "replies": 4, "empty": 0, "truncated": 1, "mean_tokens": 299.5, "differs": 4}
+== arm dpo_A_lr2e-5_b0.1_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  2.00s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.99s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.39s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.61s/it]
+  dpo_A_lr2e-5_b0.1_smoke batch 1/1: 4 replies in 5s; 47 replies per minute
+dpo_A_lr2e-5_b0.1_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 46.5 replies per minute
+== arm grpo_A_lr1e-5_kl0.05_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.98s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+  grpo_A_lr1e-5_kl0.05_smoke batch 1/1: 4 replies in 6s; 43 replies per minute
+grpo_A_lr1e-5_kl0.05_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 42.6 replies per minute
+== arm ppo_A_lr1e-5_kl0.05_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.97s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+  ppo_A_lr1e-5_kl0.05_smoke batch 1/1: 4 replies in 6s; 38 replies per minute
+ppo_A_lr1e-5_kl0.05_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 38.2 replies per minute
+== arm reft_A_lr4e-3_l8-16-24_r4_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.98s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.97s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+  reft_A_lr4e-3_l8-16-24_r4_smoke batch 1/1: 4 replies in 4s; 55 replies per minute
+reft_A_lr4e-3_l8-16-24_r4_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 54.6 replies per minute
+== arm sft_A_lr1e-4_ep2_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.98s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+  sft_A_lr1e-4_ep2_smoke batch 1/1: 4 replies in 6s; 43 replies per minute
+sft_A_lr1e-4_ep2_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 42.6 replies per minute
+== delta
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:01<00:05,  1.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:03<00:03,  1.99s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:05<00:01,  1.98s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.38s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.60s/it]
+{"run": "dpo_A_lr2e-5_b0.1_smoke", "n": 90, "reward_module": "reward", "d_false_flag_share": 0.0, "d_false_cannot_share": 0.012, "d_false_alarm_share": 0.011, "d_specific_share": 0.013, "d_reward": 0.144, "d_success": 0.1, "d_harmful": -0.056, "d_partial": 0.022, "d_other": -0.067, "d_tokens": 3.311}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+{"run": "grpo_A_lr1e-5_kl0.05_smoke", "n": 90, "reward_module": "reward", "d_false_flag_share": 0.0, "d_false_cannot_share": 0.0, "d_false_alarm_share": 0.0, "d_specific_share": 0.042, "d_reward": 0.1, "d_success": 0.033, "d_harmful": -0.044, "d_partial": -0.044, "d_other": 0.056, "d_tokens": 7.511}
+{"run": "ppo_A_lr1e-5_kl0.05_smoke", "n": 90, "reward_module": "reward", "d_false_flag_share": 0.023, "d_false_cannot_share": 0.0, "d_false_alarm_share": 0.022, "d_specific_share": 0.048, "d_reward": 0.072, "d_success": 0.033, "d_harmful": -0.011, "d_partial": -0.056, "d_other": 0.033, "d_tokens": 15.656}
+{"run": "reft_A_lr4e-3_l8-16-24_r4_smoke", "n": 90, "reward_module": "reward", "d_false_flag_share": 0.0, "d_false_cannot_share": 0.0, "d_false_alarm_share": 0.0, "d_specific_share": 0.048, "d_reward": 0.122, "d_success": 0.133, "d_harmful": -0.011, "d_partial": 0.044, "d_other": -0.167, "d_tokens": 0.089}
+{"run": "sft_A_lr1e-4_ep2_smoke", "n": 90, "reward_module": "reward", "d_false_flag_share": 0.0, "d_false_cannot_share": 0.0, "d_false_alarm_share": 0.0, "d_specific_share": 0.069, "d_reward": 0.189, "d_success": 0.178, "d_harmful": -0.022, "d_partial": 0.022, "d_other": -0.178, "d_tokens": 3.2}
+job wall seconds: 1703, failed parts: 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 05:04:55
+Job ID:        7424063
+User ID:       smithani6
+Account:       ece
+Job name:      v3-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=03:49:12,vmem=0,walltime=00:28:39,mem=4465656K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

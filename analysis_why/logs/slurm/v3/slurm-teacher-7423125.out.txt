@@ -1,0 +1,81 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:26:03
+Job ID:    7423125
+User ID:   smithani6
+Account:   ece
+Job name:  v3-teacher
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-23-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-266b1ac5-0eed-4600-bf7f-35504378a9a1)
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:04<00:12,  4.33s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:08<00:08,  4.35s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:11<00:03,  3.83s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  2.79s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:13<00:00,  3.28s/it]
+{"part": "main", "problems": "all", "reps": 2, "smoke_seconds_64": 31.9, "projected_minutes": 48.1, "planned_replies": 5788}
+batch 0 rows 128 41s
+batch 1 rows 128 48s
+batch 2 rows 128 41s
+batch 3 rows 128 42s
+batch 4 rows 128 45s
+batch 5 rows 128 41s
+batch 6 rows 128 41s
+batch 7 rows 102 38s
+batch 7 rows 128 41s
+batch 8 rows 128 48s
+batch 9 rows 128 41s
+batch 10 rows 128 41s
+batch 11 rows 128 45s
+batch 12 rows 128 41s
+batch 13 rows 128 41s
+batch 14 rows 102 38s
+batch 15 rows 128 46s
+batch 16 rows 128 46s
+batch 17 rows 128 48s
+batch 18 rows 128 46s
+batch 19 rows 128 46s
+batch 20 rows 128 52s
+batch 21 rows 128 47s
+batch 22 rows 102 40s
+batch 23 rows 128 46s
+batch 24 rows 128 46s
+batch 25 rows 128 46s
+batch 26 rows 128 46s
+batch 27 rows 128 46s
+batch 28 rows 128 50s
+batch 29 rows 128 47s
+batch 30 rows 102 40s
+batch 31 rows 128 42s
+batch 32 rows 128 42s
+batch 33 rows 128 42s
+batch 34 rows 128 42s
+batch 35 rows 128 38s
+batch 36 rows 128 33s
+batch 37 rows 128 43s
+batch 38 rows 2 3s
+batch 38 rows 128 40s
+batch 39 rows 128 45s
+batch 40 rows 128 38s
+batch 41 rows 128 42s
+batch 42 rows 128 42s
+batch 43 rows 128 42s
+batch 44 rows 128 42s
+batch 45 rows 2 3s
+main: 5788 replies, 97 cut off, 0 empty, 2211s
+job wall seconds: 2227
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:03:10
+Job ID:        7423125
+User ID:       smithani6
+Account:       ece
+Job name:      v3-teacher
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=04:57:28,vmem=0,walltime=00:37:11,mem=6528688K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-23-0
+---------------------------------------

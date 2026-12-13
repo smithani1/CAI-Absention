@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 20:51:37
+Job ID:    7442939
+User ID:   smithani6
+Account:   ece
+Job name:  gen-grpo_L
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-de73da9f-2048-98c8-d373-3793cb96137e)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:03<00:11,  3.99s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:08<00:08,  4.34s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:12<00:03,  3.98s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:13<00:00,  2.99s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:13<00:00,  3.40s/it]
+  grpo_L batch 1/10: 40 replies in 21s; 115 replies per minute
+  grpo_L batch 2/10: 40 replies in 7s; 170 replies per minute
+  grpo_L batch 3/10: 40 replies in 17s; 159 replies per minute
+  grpo_L batch 4/10: 40 replies in 13s; 164 replies per minute
+  grpo_L batch 5/10: 40 replies in 26s; 142 replies per minute
+  grpo_L batch 6/10: 40 replies in 15s; 145 replies per minute
+  grpo_L batch 7/10: 27 replies in 8s; 149 replies per minute
+  grpo_L batch 8/10: 27 replies in 8s; 154 replies per minute
+  grpo_L batch 9/10: 40 replies in 14s; 155 replies per minute
+  grpo_L batch 10/10: 40 replies in 10s; 162 replies per minute
+grpo_L_s11.jsonl: rows 374, truncated 0, empty 0, forced_closes 0; 161.7 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 20:57:50
+Job ID:        7442939
+User ID:       smithani6
+Account:       ece
+Job name:      gen-grpo_L
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:50:00,vmem=0,walltime=00:06:15,mem=7390356K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-8-0
+---------------------------------------

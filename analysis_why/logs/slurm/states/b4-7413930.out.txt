@@ -1,0 +1,43 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 17:17:20
+Job ID:    7413930
+User ID:   smithani6
+Account:   ece
+Job name:  acl-patch_b4
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-1b2a673e-9207-001f-3bc4-16cf531ea4fe)
+f05cdf7227171471db9fef7ad10b099828d55b56
+sample 60 problems {0: 30, 1: 30} {"P0 cache": 120, "P1 clean": 120, "reruns": 5, "no-op": 16, "components": 1800, "heads": 7680, "total": 9741}
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.47s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.47s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.45s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.72s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.99s/it]
+join check after 240 clean passes: 0.00e+00
+clean done 8s join 0.00e+00 rerun 0.00e+00 noop 0.00e+00
+block 13 14s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 14 20s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 15 27s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 16 33s sanity {'d_int': 1.0, 'd_ans': 1.0}
+block 17 39s sanity {'d_int': 1.0, 'd_ans': 1.0}
+attention restored along d_int at layer 20 {13: 0.15863403193988335, 14: 0.21157662330969315, 15: 0.35507208994763106, 16: 0.07045938056799862, 17: 0.036073215442916834} head blocks [15, 14]
+heads done 178s
+{'one_last_token_id': True, 'join_within_1e-3': True, 'rerun_within_1e-3': True, 'noop_within_1e-3': True, 'residual_sanity_within_0.01': True, 'finite': True}
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 17:21:56
+Job ID:        7413930
+User ID:       smithani6
+Account:       ece
+Job name:      acl-patch_b4
+Resources:     cpu=8,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=00:37:12,vmem=0,walltime=00:04:39,mem=13155744K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

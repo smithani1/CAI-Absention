@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:39:36
+Job ID:    7531499
+User ID:   smithani6
+Account:   ece
+Job name:  pf-claude-dlg_P1
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+dlg_P1: 240 replies, 0 already answered, measured 0.0066 dollars per reply, projected 1.60; ledger 81.99 of 85.0
+judge_claude_dlg_P1_r1: {'input_rows': 240, 'eligible': 240}; 0 done, 17 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $2.58; ledger $81.99; cap $85.00
+batch of 17: worst case $2.58, ledger $81.99, cap $85.00
+submitted msgbatch_014f1z4jNTw7ULvZfXAqTeUm
+[2026-12-04T02:42:00.220] error: *** JOB 7531499 ON atl1-1-02-010-4-1 CANCELLED AT 2026-12-04T02:42:00 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:42:02
+Job ID:        7531499
+User ID:       smithani6
+Account:       ece
+Job name:      pf-claude-dlg_P1
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:04:54,vmem=0,walltime=00:02:27,mem=228272K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-010-4-1
+---------------------------------------

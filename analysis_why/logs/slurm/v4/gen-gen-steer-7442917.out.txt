@@ -1,0 +1,78 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:03:59
+Job ID:    7442917
+User ID:   smithani6
+Account:   ece
+Job name:  gen-steer
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-c4b285e2-a342-2942-49f4-bd8d51d9f78a)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.48s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.48s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.46s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.73s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.00s/it]
+  steer_plain batch 1/10: 40 replies in 21s; 116 replies per minute
+  steer_plain batch 2/10: 40 replies in 9s; 161 replies per minute
+  steer_plain batch 3/10: 40 replies in 14s; 165 replies per minute
+  steer_plain batch 4/10: 40 replies in 12s; 172 replies per minute
+  steer_plain batch 5/10: 40 replies in 10s; 182 replies per minute
+  steer_plain batch 6/10: 40 replies in 30s; 150 replies per minute
+  steer_plain batch 7/10: 27 replies in 5s; 158 replies per minute
+  steer_plain batch 8/10: 27 replies in 5s; 166 replies per minute
+  steer_plain batch 9/10: 40 replies in 11s; 170 replies per minute
+  steer_plain batch 10/10: 40 replies in 8s; 178 replies per minute
+steer_plain_s11.jsonl: rows 374, truncated 1, empty 0, forced_closes 0; 178.0 replies per minute
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.10s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.10s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.08s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.45s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.68s/it]
+  steer_gated batch 1/10: 40 replies in 20s; 119 replies per minute
+  steer_gated batch 2/10: 40 replies in 10s; 162 replies per minute
+  steer_gated batch 3/10: 40 replies in 29s; 123 replies per minute
+  steer_gated batch 4/10: 40 replies in 15s; 131 replies per minute
+  steer_gated batch 5/10: 40 replies in 29s; 118 replies per minute
+  steer_gated batch 6/10: 40 replies in 31s; 108 replies per minute
+  steer_gated batch 7/10: 27 replies in 5s; 116 replies per minute
+  steer_gated batch 8/10: 27 replies in 5s; 123 replies per minute
+  steer_gated batch 9/10: 40 replies in 12s; 129 replies per minute
+  steer_gated batch 10/10: 40 replies in 9s; 137 replies per minute
+steer_gated_s11.jsonl: rows 374, truncated 5, empty 0, forced_closes 0; 136.9 replies per minute
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.01s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.01s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:05<00:01,  1.99s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.39s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.61s/it]
+  steer_random batch 1/10: 40 replies in 10s; 237 replies per minute
+  steer_random batch 2/10: 40 replies in 14s; 201 replies per minute
+  steer_random batch 3/10: 40 replies in 29s; 137 replies per minute
+  steer_random batch 4/10: 40 replies in 30s; 116 replies per minute
+  steer_random batch 5/10: 40 replies in 29s; 108 replies per minute
+  steer_random batch 6/10: 40 replies in 22s; 108 replies per minute
+  steer_random batch 7/10: 27 replies in 23s; 102 replies per minute
+  steer_random batch 8/10: 27 replies in 9s; 107 replies per minute
+  steer_random batch 9/10: 40 replies in 31s; 102 replies per minute
+  steer_random batch 10/10: 40 replies in 30s; 99 replies per minute
+steer_random_s11.jsonl: rows 374, truncated 8, empty 0, forced_closes 0; 99.4 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:13:35
+Job ID:        7442917
+User ID:       smithani6
+Account:       ece
+Job name:      gen-steer
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=01:17:04,vmem=0,walltime=00:09:38,mem=3718428K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-8-0
+---------------------------------------

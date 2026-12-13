@@ -1,0 +1,46 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:45:47
+Job ID:    7531485
+User ID:   smithani6
+Account:   ece
+Job name:  pf-claude-dpo_A_nocatch
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+dpo_A_nocatch: 240 replies, 0 already answered, measured 0.0066 dollars per reply, projected 1.60; settled spending 59.00 of 85.0 (with open reservations 84.57)
+other judge jobs hold reservations (ledger 84.57, settled 59.00): waiting
+other judge jobs hold reservations (ledger 84.57, settled 59.00): waiting
+judge_claude_dpo_A_nocatch_r1: {'input_rows': 240, 'eligible': 240}; 0 done, 53 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $7.99; ledger $75.95; cap $85.00
+batch of 53: worst case $7.99, ledger $75.95, cap $85.00
+submitted msgbatch_01E6EdTuYqwiB3AFq73Gpy1p
+judge_claude_dpo_A_nocatch_r1: 53 of 240 done, 53 answers, $0.32, ledger $64.30 of $85.00
+judge_claude_dpo_A_nocatch_r1: 53 of 240 done, 187 to go. Run the same command to continue
+judge_claude_dpo_A_nocatch_r1: {'input_rows': 240, 'eligible': 240}; 53 done, 121 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $18.34; ledger $64.30; cap $85.00
+batch of 121: worst case $18.34, ledger $64.30, cap $85.00
+submitted msgbatch_012dQWnnGvRc223SWBdMTFaC
+judge_claude_dpo_A_nocatch_r1: 174 of 240 done, 174 answers, $1.07, ledger $67.04 of $85.00
+judge_claude_dpo_A_nocatch_r1: 174 of 240 done, 66 to go. Run the same command to continue
+judge_claude_dpo_A_nocatch_r1: {'input_rows': 240, 'eligible': 240}; 174 done, 66 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $10.02; ledger $67.04; cap $85.00
+batch of 66: worst case $10.02, ledger $67.04, cap $85.00
+submitted msgbatch_0168GpWW68xnUcgFXGg6bubS
+judge_claude_dpo_A_nocatch_r1: 240 of 240 done, 240 answers, $1.50, ledger $75.12 of $85.00
+judge_claude_dpo_A_nocatch_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.50
+done; ledger 75.12
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:56:06
+Job ID:        7531485
+User ID:       smithani6
+Account:       ece
+Job name:      pf-claude-dpo_A_nocatch
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:20:46,vmem=0,walltime=00:10:23,mem=245772K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

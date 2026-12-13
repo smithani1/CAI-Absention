@@ -1,0 +1,45 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:21:32
+Job ID:    7423877
+User ID:   smithani6
+Account:   ece
+Job name:  v3-teacher
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-0ea2d48b-48e4-500f-15ef-8f394b730b2f)
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.61s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:05<00:05,  2.56s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.53s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.77s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.06s/it]
+{"part": "pairs", "problems": "all", "reps": 4, "smoke_seconds_64": 23.3, "projected_minutes": 5.5, "planned_replies": 900}
+batch 0 rows 90 28s
+batch 0 rows 90 28s
+batch 1 rows 90 23s
+batch 2 rows 90 21s
+batch 2 rows 90 32s
+batch 3 rows 90 19s
+batch 4 rows 90 32s
+batch 4 rows 90 14s
+batch 5 rows 45 10s
+batch 5 rows 45 10s
+batch 6 rows 45 14s
+batch 6 rows 45 7s
+pairs: 900 replies, 5 cut off, 0 empty, 301s
+job wall seconds: 304
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:26:36
+Job ID:        7423877
+User ID:       smithani6
+Account:       ece
+Job name:      v3-teacher
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:41:04,vmem=0,walltime=00:05:08,mem=3246552K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------
