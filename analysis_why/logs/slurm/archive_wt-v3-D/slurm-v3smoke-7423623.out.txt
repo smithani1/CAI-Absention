@@ -1,0 +1,307 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:09:22
+Job ID:    7423623
+User ID:   smithani6
+Account:   ece
+Job name:  v3-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-ec4235c3-251b-095b-be3a-d3f2f2f7a24d)
+Mon Nov 30 04:09:22 AM EST 2026
+b7415a270f9fbd12205be98bed8c403395d9f7b1
+== grpo
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 239, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 176, in main
+    model, params, opt = build(cfg, ck); stop = C.stop_ids(tok, model)
+                         ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 140, in build
+    model = C.load_model(); model.config.use_cache = False
+            ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== ppo
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 239, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 176, in main
+    model, params, opt = build(cfg, ck); stop = C.stop_ids(tok, model)
+                         ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py", line 140, in build
+    model = C.load_model(); model.config.use_cache = False
+            ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== check
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/check_load.py", line 14, in <module>
+    be = G.Llama(); base, seed = be.model, C.sample_seed(99, "v3smoke", "P1", 0)
+         ^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/gen/generate.py", line 30, in __init__
+    self.tok, self.model = C.load_tokenizer(), C.load_model()
+                                               ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== arm dpo_A_lr2e-5_b0.1_smoke
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 496, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 490, in main
+    run(arm, a.prompts, a.seed, out, a.tier, a.turns, a.limit, load)
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 401, in run
+    return _run(arm, prompts, seed, out, tier, turns, limit, backend, src, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 418, in _run
+    backend = backend(arm) if callable(backend) else backend
+              ^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 466, in __call__
+    self.pair, self.key = load_base(arm), base_key(arm)
+                          ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 151, in load_base
+    tok, model = C.load_tokenizer(), C.load_model()
+                                     ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== arm reft_A_lr4e-3_l8-16-24_r4_smoke
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 496, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 490, in main
+    run(arm, a.prompts, a.seed, out, a.tier, a.turns, a.limit, load)
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 401, in run
+    return _run(arm, prompts, seed, out, tier, turns, limit, backend, src, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 418, in _run
+    backend = backend(arm) if callable(backend) else backend
+              ^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 466, in __call__
+    self.pair, self.key = load_base(arm), base_key(arm)
+                          ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 151, in load_base
+    tok, model = C.load_tokenizer(), C.load_model()
+                                     ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== arm sft_A_lr1e-4_ep2_smoke
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 496, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 490, in main
+    run(arm, a.prompts, a.seed, out, a.tier, a.turns, a.limit, load)
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 401, in run
+    return _run(arm, prompts, seed, out, tier, turns, limit, backend, src, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 418, in _run
+    backend = backend(arm) if callable(backend) else backend
+              ^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 466, in __call__
+    self.pair, self.key = load_base(arm), base_key(arm)
+                          ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/eval/run_arm.py", line 151, in load_base
+    tok, model = C.load_tokenizer(), C.load_model()
+                                     ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+== delta
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/eval_delta.py", line 57, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/eval_delta.py", line 23, in main
+    be = G.Llama(); base = be.model
+         ^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/gen/generate.py", line 30, in __init__
+    self.tok, self.model = C.load_tokenizer(), C.load_model()
+                                               ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+FAILED exit 1
+job wall seconds: 67, failed parts: 7
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:10:29
+Job ID:        7423623
+User ID:       smithani6
+Account:       ece
+Job name:      v3-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:09:44,vmem=0,walltime=00:01:13,mem=1424380K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

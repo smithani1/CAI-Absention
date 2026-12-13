@@ -1,0 +1,64 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:03:59
+Job ID:    7442915
+User ID:   smithani6
+Account:   ece
+Job name:  gen-base4
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-64c77e88-aba4-a805-104c-3f1b8aabce83)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.36s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.34s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.28s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.59s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.86s/it]
+  P0 batch 1/2: 27 replies in 24s; 66 replies per minute
+  P0 batch 2/2: 27 replies in 7s; 102 replies per minute
+P0_s11.jsonl: rows 54, truncated 3, empty 0, forced_closes 0; 101.7 replies per minute
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.51s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:05<00:05,  2.52s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:07<00:02,  2.48s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.70s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  2.00s/it]
+  P1 batch 1/2: 27 replies in 7s; 237 replies per minute
+  P1 batch 2/2: 27 replies in 19s; 124 replies per minute
+P1_s11.jsonl: rows 54, truncated 0, empty 0, forced_closes 0; 124.2 replies per minute
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.36s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.34s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.28s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.58s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.85s/it]
+  P2x batch 1/2: 27 replies in 15s; 105 replies per minute
+  P2x batch 2/2: 27 replies in 7s; 146 replies per minute
+P2x_s11.jsonl: rows 54, truncated 0, empty 0, forced_closes 0; 146.3 replies per minute
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:07,  2.37s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.35s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.28s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.58s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.85s/it]
+  PS batch 1/2: 27 replies in 65s; 25 replies per minute
+  PS batch 2/2: 27 replies in 54s; 27 replies per minute
+PS_s11.jsonl: rows 54, truncated 10, empty 0, forced_closes 22; 27.2 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:08:21
+Job ID:        7442915
+User ID:       smithani6
+Account:       ece
+Job name:      gen-base4
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:35:12,vmem=0,walltime=00:04:24,mem=1643208K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

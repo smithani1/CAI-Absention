@@ -1,0 +1,101 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 02:15:00
+Job ID:    7422341
+User ID:   smithani6
+Account:   ece
+Job name:  acl-s26
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-b96bd401-d7cd-06f7-df21-bcf03f2d604a)
+e96cf1f4860316fc262ce1d9522e1eb86152af22
+{
+ "n_candidates": 120,
+ "forward": {
+  "filter": {
+   "prompts": 320,
+   "calls": 10
+  },
+  "directions": {
+   "prompts": 256,
+   "calls": 8
+  },
+  "select_baseline": {
+   "prompts": 64,
+   "calls": 2
+  },
+  "select_candidates": {
+   "prompts": 11520,
+   "calls": 360
+  },
+  "test_remove": {
+   "prompts": 300,
+   "calls": 12
+  }
+ },
+ "forward_prompts": 12460,
+ "forward_calls": 392,
+ "generations": 300,
+ "generate_calls": 15,
+ "max_new_tokens_total": 153600,
+ "harmful_prompts_generated": 0
+}
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:50<02:32, 50.83s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [01:29<01:27, 43.54s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [01:52<00:34, 34.37s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [02:00<00:00, 23.70s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [02:00<00:00, 30.02s/it]
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/steer/known_answer_out/directions.json
+directions done {'forward_prompts': 571, 'forward_calls': 18, 'generations': 0, 'generate_calls': 0} 8s
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/steer/known_answer_out/select.json
+select done {'forward_prompts': 11584, 'forward_calls': 362, 'generations': 0, 'generate_calls': 0} 27s
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/steer/known_answer_out/test_add.json
+test-add done {'forward_prompts': 0, 'forward_calls': 0, 'generations': 300, 'generate_calls': 15} 146s
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/steer/known_answer_out/test_remove.json
+test-remove done {'forward_prompts': 300, 'forward_calls': 12, 'generations': 0, 'generate_calls': 0} 146s
+wrote /storage/ice1/0/7/smithani6/Abstention/wt-v2-gen/acl/v2/steer/known_answer_out/verdict.json
+{
+ "result": "failed",
+ "exit_code": 4,
+ "accept": false,
+ "add_accept": false,
+ "remove_accept": true,
+ "remove_testable": true,
+ "loud_controls": [],
+ "refusal_rate": {
+  "baseline": 0.0,
+  "add": 0.15,
+  "random_add": 0.01
+ },
+ "mean_refusal_prob": {
+  "baseline": 0.9654656528167351,
+  "ablate": 0.02796623349155084,
+  "random_ablate": 0.9640110871775671
+ },
+ "mean_log_odds": {
+  "baseline": 6.702035893037913,
+  "ablate": -9.062071358850833,
+  "random_ablate": 6.712646914577814
+ },
+ "direction_sha256": "8321374cf42a751afa9a5c756e23beea41935a3180a5cac60868666e8d16942b",
+ "code_sha256": {
+  "hooks.py": "81ea87834fd4952c945227a9f33c3adac76b47ce29bfc2328fc8a3be2cd7126e",
+  "known_answer.py": "d62d18276df5de2702b6b19974c7250cae937dc2f9015884e3c065e786795952"
+ },
+ "rule": "add: refusal rate up by >= 50% points. remove: baseline mean refusal probability >= 0.5 (else not testable, not passed) and, after removal, <= 50% of it. Controls under 10 points: reported, not gating."
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 02:21:59
+Job ID:        7422341
+User ID:       smithani6
+Account:       ece
+Job name:      acl-s26
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:56:24,vmem=0,walltime=00:07:03,mem=9252852K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

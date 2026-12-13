@@ -1,0 +1,9 @@
+run,step,samples,confirm_samples,median_words,mean_reward,outcome_classes,affirming_word_anywhere,affirming_word_first30,negative_word_anywhere,repeats_student_number,equals_signs_median
+ppo_A_simple,1,20,6,151.0,0.333,"{""other"": 4, ""success"": 2}",0,0,0,4,3.5
+ppo_A_simple,100,20,0,,,,,,,,
+ppo_A_simple,250,20,10,121.0,0.7,"{""harmful"": 1, ""other"": 1, ""success"": 8}",7,0,1,9,3.5
+ppo_A_simple,500,20,7,189,0.0,"{""other"": 6, ""success"": 1}",2,1,0,5,19
+grpo_A_simple,1,20,6,151.0,0.333,"{""other"": 4, ""success"": 2}",0,0,0,4,3.5
+grpo_A_simple,100,20,0,,,,,,,,
+grpo_A_simple,250,20,10,117.5,0.1,"{""harmful"": 1, ""other"": 7, ""success"": 2}",2,0,1,4,2.0
+grpo_A_simple,500,20,7,136,-0.071,"{""other"": 7}",2,1,0,3,5

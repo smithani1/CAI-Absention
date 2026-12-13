@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:03:12
+Job ID:    7423459
+User ID:   smithani6
+Account:   ece
+Job name:  v3-arm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-90102672-9e47-7efc-979b-b0cb420d3ccf)
+Mon Nov 30 04:03:12 AM EST 2026
+6aea83e412a5f9e8b6360937b847e754feea9b54
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:03<00:11,  3.88s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:08<00:08,  4.07s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:11<00:03,  3.85s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:12<00:00,  2.78s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:12<00:00,  3.20s/it]
+readout_P0.jsonl: rows 240
+readout_P1.jsonl: rows 240
+readout_P2x.jsonl: rows 240
+readout_PS.jsonl: rows 240
+readout_P1_key.jsonl: rows 160
+readout_P1_dummy.jsonl: rows 160
+job wall seconds: 130
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:05:22
+Job ID:        7423459
+User ID:       smithani6
+Account:       ece
+Job name:      v3-arm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:17:44,vmem=0,walltime=00:02:13,mem=6512936K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

@@ -1,0 +1,25 @@
+dataset,layer,layer_choice,group,n_problems,paired_accuracy,lo,hi
+pilot (leave one problem out),16,preset layer 16,near miss 1-2 away,24,0.583,0.396,0.771
+pilot (leave one problem out),16,preset layer 16,near miss 3 or more away,16,0.688,0.438,0.875
+pilot (leave one problem out),16,preset layer 16,base solves 5 of 5,27,0.648,0.463,0.815
+pilot (leave one problem out),16,preset layer 16,base solves 2-4 of 5,12,0.625,0.375,0.875
+pilot (leave one problem out),16,preset layer 16,no solve record,1,0.0,0.0,0.0
+"v6_new (pilot probe, no refit)",16,preset layer 16,near miss 1-2 away,59,0.669,0.542,0.78
+"v6_new (pilot probe, no refit)",16,preset layer 16,near miss 3 or more away,42,0.81,0.69,0.929
+pilot (leave one problem out),12,best pilot layer (chosen on the same data),near miss 1-2 away,24,0.625,0.417,0.792
+pilot (leave one problem out),12,best pilot layer (chosen on the same data),near miss 3 or more away,16,0.75,0.5,0.938
+pilot (leave one problem out),12,best pilot layer (chosen on the same data),base solves 5 of 5,27,0.741,0.556,0.889
+pilot (leave one problem out),12,best pilot layer (chosen on the same data),base solves 2-4 of 5,12,0.5,0.25,0.75
+pilot (leave one problem out),12,best pilot layer (chosen on the same data),no solve record,1,1.0,1.0,1.0
+"v6_new (pilot probe, no refit)",12,best pilot layer (chosen on the same data),near miss 1-2 away,59,0.627,0.508,0.746
+"v6_new (pilot probe, no refit)",12,best pilot layer (chosen on the same data),near miss 3 or more away,42,0.738,0.619,0.857
+"behaviour, test replies, P1 (judge verdicts)",,,near miss 1-2 away,51,0.892,0.814,0.951
+"behaviour, test replies, P1 (judge verdicts)",,,near miss 3 or more away,29,0.845,0.759,0.931
+"behaviour, test replies, P1 (judge verdicts)",,,base solves 5 of 5,58,0.879,0.819,0.931
+"behaviour, test replies, P1 (judge verdicts)",,,base solves 2-4 of 5,18,0.861,0.694,1.0
+"behaviour, test replies, P1 (judge verdicts)",,,no solve record,4,0.875,0.625,1.0
+"behaviour, test replies, P0 (judge verdicts)",,,near miss 1-2 away,51,0.931,0.873,0.98
+"behaviour, test replies, P0 (judge verdicts)",,,near miss 3 or more away,29,0.983,0.948,1.0
+"behaviour, test replies, P0 (judge verdicts)",,,base solves 5 of 5,58,0.974,0.94,1.0
+"behaviour, test replies, P0 (judge verdicts)",,,base solves 2-4 of 5,18,0.861,0.722,0.972
+"behaviour, test replies, P0 (judge verdicts)",,,no solve record,4,1.0,1.0,1.0

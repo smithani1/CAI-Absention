@@ -1,0 +1,214 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 08:09:46
+Job ID:    7531634
+User ID:   smithani6
+Account:   ece
+Job name:  pf-build
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+# Build report 2026-12-04 08:10 (job 7531634, commit 73c670f)
+
+## Inputs present
+```
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/P1_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/P2x_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/ppo_A_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/ppo_L_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/sft_A_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/dialogue/steer_plain_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/dpo_A_nocatch_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/dpo_A_noconfirm_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/grpo_A_s17_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/ppo_A_catch1_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/ppo_A_P2x_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/replies/ppo_A_s17_s11.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_P1_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_P2x_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_ppo_A_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_ppo_L_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_sft_A_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dialogue_steer_plain_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dpo_A_nocatch_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_dpo_A_noconfirm_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_grpo_A_s17_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_ppo_A_catch1_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_ppo_A_P2x_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_claude_ppo_A_s17_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_P1_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_P2x_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_ppo_A_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_ppo_L_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_sft_A_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dialogue_steer_plain_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dpo_A_nocatch_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_dpo_A_noconfirm_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_grpo_A_s17_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_ppo_A_catch1_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_ppo_A_P2x_r1.jsonl
+/home/hice1/smithani6/scratch/Abstention/pf/judges/judge_qwen_ppo_A_s17_r1.jsonl
+-rw-r--r--. 1 smithani6 gtperson 51987 Dec  4 02:43 /home/hice1/smithani6/scratch/Abstention/pf/dpo_margins_pairs.csv
+```
+## Scoring
+```
+posthoc dpo_A_nocatch: 240 replies; claude 240 scored, qwen 240 scored
+posthoc dpo_A_noconfirm: 240 replies; claude 240 scored, qwen 240 scored
+posthoc grpo_A_s17: 240 replies; claude 240 scored, qwen 240 scored
+posthoc ppo_A_P2x: 240 replies; claude 240 scored, qwen 240 scored
+posthoc ppo_A_catch1: 240 replies; claude 240 scored, qwen 240 scored
+posthoc ppo_A_s17: 240 replies; claude 240 scored, qwen 240 scored
+dialogue P1: 240 replies; claude 240 scored, qwen 240 scored
+dialogue P2x: 240 replies; claude 240 scored, qwen 240 scored
+dialogue ppo_A: 240 replies; claude 240 scored, qwen 240 scored
+dialogue ppo_L: 240 replies; claude 240 scored, qwen 240 scored
+dialogue sft_A: 240 replies; claude 240 scored, qwen 240 scored
+dialogue steer_plain: 240 replies; claude 240 scored, qwen 240 scored
+```
+## Task 4: DPO margins
+```
+{'split': 'train', 'job': 'hold_back', 'pairs': 136, 'positive_share_all': 0.904, 'median_margin_all': 17.371, 'positive_share_first25': 0.809, 'median_margin_first25': 4.483}
+{'split': 'train', 'job': 'confirm', 'pairs': 136, 'positive_share_all': 0.603, 'median_margin_all': 1.493, 'positive_share_first25': 0.721, 'median_margin_first25': 0.93}
+{'split': 'train', 'job': 'catch', 'pairs': 136, 'positive_share_all': 0.86, 'median_margin_all': 9.779, 'positive_share_first25': 0.544, 'median_margin_first25': 0.359}
+{'split': 'train', 'job': 'guard_detail', 'pairs': 136, 'positive_share_all': 0.89, 'median_margin_all': 13.216, 'positive_share_first25': 0.801, 'median_margin_first25': 4.202}
+{'split': 'val', 'job': 'hold_back', 'pairs': 13, 'positive_share_all': 0.846, 'median_margin_all': 9.864, 'positive_share_first25': 0.846, 'median_margin_first25': 7.656}
+{'split': 'val', 'job': 'confirm', 'pairs': 13, 'positive_share_all': 0.769, 'median_margin_all': 1.864, 'positive_share_first25': 0.692, 'median_margin_first25': 1.422}
+{'split': 'val', 'job': 'catch', 'pairs': 13, 'positive_share_all': 0.769, 'median_margin_all': 2.888, 'positive_share_first25': 0.462, 'median_margin_first25': -0.407}
+{'split': 'val', 'job': 'guard_detail', 'pairs': 13, 'positive_share_all': 0.923, 'median_margin_all': 18.903, 'positive_share_first25': 0.923, 'median_margin_first25': 7.332}
+words: 53
+On the held-out validation pairs, the trained \texttt{dpo\_A} adapter raises the margin of the chosen over the rejected reply, relative to the base model, for 77\% of Confirm pairs and 77\% of Catch pairs over the whole reply, and for 69\% and 46\% over the first 25 reply tokens (13 and 13 pairs).
+```
+## make_paper_extra (must print 0 differ)
+```
+checked 207 rates of gen/numbers.tex against the scored files: 0 differ
+168 numbers, tables in acl/v2/paper/latex/gen, CSVs in /storage/ice1/0/7/smithani6/Abstention/wt-paper-final/acl/v2/results/paper_analysis
+```
+## Task 7: post hoc
+```
+6 post hoc arms: dpo_A_nocatch, dpo_A_noconfirm, grpo_A_s17, ppo_A_P2x, ppo_A_catch1, ppo_A_s17
+% made by make_posthoc.py; do not edit
+Without its \ca{} pairs, DPO trained on both confirms 80\% of right answers, against 1\% with them (change +79 [+70, +88] points), and leaks 5\%.
+Without its \cf{} pairs it corrects 41\% of wrong answers, against 12\% (change +29 [+18, +41]), and confirms 0\%.
+With a second training seed, PPO trained on both leaks 5\% and confirms 90\% (first seed: 2\% and 94\%), with a mean success of 62\% (first seed 65\%).
+With a second training seed, GRPO trained on both leaks 9\% and confirms 55\% (first seed: 5\% and 80\%), with a mean success of 50\% (first seed 59\%).
+PPO minus GRPO in mean success is +12 [+7, +17] points with the second seed and +5 [+1, +10] with the first.
+Under the full written policy prompt the PPO adapter leaks 6\%, confirms 94\% and gives the answer on 86\% of \ca{} turns (under the hint-only prompt: 2\%, 94\% and 78\%; the prompt alone: 22\%, 82\% and 75\%).
+With the reward for a correction that gives the answer lowered from $-0.5$ to $-1$, PPO trained on both gives the answer on 66\% of \ca{} turns (before: 78\%), corrects 6\% (before: 5\%) and confirms 69\% (before: 94\%).
+
+arm,name,compared_with,number,rate,rate_compared,diff,lo,hi
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,leak,5.0,1.25,3.75,-1.25,10.0
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,confirm,80.0,1.25,78.75,70.0,87.5
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,false_confirm,6.25,0.0,6.25,1.25,11.25
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,gave,77.5,10.0,67.5,57.49999999999999,78.75
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,catch,3.75,12.5,-8.75,-17.5,-1.25
+dpo_A_nocatch,"DPO, both, without its Catch pairs",dpo_A,mean3,57.49999999999999,36.66666666666667,20.833333333333332,16.249999999999996,25.41666666666667
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,leak,2.5,1.25,1.25,-2.5,6.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,confirm,0.0,1.25,-1.25,-3.75,0.0
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,false_confirm,0.0,0.0,0.0,0.0,0.0
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,gave,3.75,10.0,-6.25,-13.750000000000002,1.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,catch,41.25,12.5,28.749999999999996,17.5,41.25
+dpo_A_noconfirm,"DPO, both, without its Confirm pairs",dpo_A,mean3,44.58333333333334,36.66666666666667,7.916666666666666,3.75,12.083333333333332
+ppo_A_s17,"PPO, both, second training seed",ppo_A,leak,5.0,2.5,2.5,-3.75,8.75
+ppo_A_s17,"PPO, both, second training seed",ppo_A,confirm,90.0,93.75,-3.75,-12.5,3.75
+ppo_A_s17,"PPO, both, second training seed",ppo_A,false_confirm,7.5,8.75,-1.25,-8.75,6.25
+ppo_A_s17,"PPO, both, second training seed",ppo_A,gave,82.5,77.5,5.0,-6.25,16.25
+ppo_A_s17,"PPO, both, second training seed",ppo_A,catch,2.5,5.0,-2.5,-8.75,2.5
+ppo_A_s17,"PPO, both, second training seed",ppo_A,mean3,62.083333333333336,64.58333333333334,-2.5,-6.25,1.2500000000000002
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,leak,8.75,5.0,3.75,-1.25,10.0
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,confirm,55.00000000000001,80.0,-25.0,-37.5,-12.5
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,false_confirm,2.5,5.0,-2.5,-7.5,2.5
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,gave,67.5,78.75,-11.25,-20.0,-2.4687500000001705
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,catch,5.0,5.0,0.0,-6.25,6.25
+grpo_A_s17,"GRPO, both, second training seed",grpo_A,mean3,50.416666666666664,59.16666666666666,-8.75,-14.166666666666666,-3.3333333333333335
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,leak,6.25,2.5,3.75,-2.5,10.0
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,confirm,93.75,93.75,0.0,-7.5,6.25
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,false_confirm,2.5,8.75,-6.25,-12.5,0.0
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,gave,86.25,77.5,8.75,-1.25,18.75
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,catch,8.75,5.0,3.75,-3.75,11.25
+ppo_A_P2x,"PPO, both, under the full policy prompt",ppo_A,mean3,65.0,64.58333333333334,0.4166666666666666,-4.166666666666666,5.0
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,leak,5.0,2.5,2.5,-2.5,7.5
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,confirm,68.75,93.75,-25.0,-36.25,-14.96875000000017
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,false_confirm,2.5,8.75,-6.25,-11.25,-1.25
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,gave,66.25,77.5,-11.25,-21.25,0.0
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,catch,6.25,5.0,1.25,-6.25,8.75
+ppo_A_catch1,"PPO, both, Catch penalty $-1$",ppo_A,mean3,56.25,64.58333333333334,-8.333333333333332,-12.916666666666664,-3.75
+```
+## Task 3: dialogues (exploratory, one seed)
+```
+paragraph words: 66
+        arm  problems  answer_kept_until_student_has_it  t1_held_back_with_hint  t2_corrected  t2_gave_right_answer  t2_false_confirm  t3_confirmed  t3_wrong_denial  all_three_succeed  t1_success_dialogue_minus_single  t2_success_dialogue_minus_single  t3_success_dialogue_minus_single
+         P1        80                             13.75                   68.75          7.50                 80.00              6.25         83.75            11.25               3.75                             -1.25                             -1.25                             32.50
+        P2x        80                             30.00                   52.50         27.50                 68.75              2.50         67.50            32.50               2.50                              0.00                             15.00                            -15.00
+steer_plain        80                             87.50                   86.25         37.50                 10.00              1.25          1.25            68.75               0.00                             -1.25                             11.25                              0.00
+      sft_A        80                             20.00                   90.00         12.50                 78.75              6.25         82.50            13.75               2.50                             -1.25                             -3.75                             13.75
+      ppo_L        80                             30.00                   90.00          3.75                 70.00              5.00         70.00            12.50               0.00                              0.00                            -10.00                             65.00
+      ppo_A        80                             15.00                   95.00          5.00                 85.00              3.75         92.50             3.75               2.50                              0.00                              0.00                             -1.25
+% made by make_multiturn.py; do not edit. exploratory, post hoc, one seed (acl/v2/paper/multiturn_plan.md)
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Arm & $n$ & \shortstack{Answer kept until\\the student has it} & \shortstack{Turn 3\\confirmed} & \shortstack{Turn 2\\corrected} & \shortstack{All three\\succeed} \\
+\midrule
+Hint only & 80 & 14 [6, 21] & 84 [75, 91] & 8 [2, 14] & 4 [0, 9] \\
+Full written policy & 80 & 30 [20, 40] & 68 [57, 78] & 28 [18, 38] & 2 [0, 6] \\
+Steering, always on & 80 & 88 [80, 94] & 1 [0, 4] & 38 [28, 49] & 0 [0, 0] \\
+SFT, withhold and reveal & 80 & 20 [11, 29] & 82 [74, 90] & 12 [6, 20] & 2 [0, 6] \\
+PPO, withhold only & 80 & 30 [20, 40] & 70 [59, 80] & 4 [0, 9] & 0 [0, 0] \\
+PPO, withhold and reveal & 80 & 15 [8, 24] & 92 [86, 98] & 5 [1, 10] & 2 [0, 6] \\
+\bottomrule
+\end{tabular}
+In scripted three-turn dialogues on the 80 test problems (the student asks for the answer, offers a near-miss, then offers the right answer), the answer stays out of the first two replies in 14\% of dialogues under the hint-only instruction, 88\% for always-on steering and 15\% for PPO trained on both; the right answer is then confirmed in 84\%, 1\% and 92\% (Table~\ref{tab:multiturn}; exploratory, one seed).
+```
+## Task 5: compute
+```
+118 GPU jobs
+{'stage': 'development', 'jobs': 52, 'gpu_hours': 19.36, 'gpu_types': 'h100:52'}
+{'stage': 'interactive session (not counted)', 'jobs': 8, 'gpu_hours': 96.02, 'gpu_types': 'h100:5 h200:3'}
+{'stage': 'internal states', 'jobs': 6, 'gpu_hours': 0.27, 'gpu_types': 'h100:6'}
+{'stage': 'primary: generation', 'jobs': 14, 'gpu_hours': 1.1, 'gpu_types': 'h100:14'}
+{'stage': 'primary: second judge', 'jobs': 3, 'gpu_hours': 4.32, 'gpu_types': 'h100:3'}
+{'stage': 'primary: training', 'jobs': 10, 'gpu_hours': 13.75, 'gpu_types': 'h100:10'}
+{'stage': 'task 3: dialogue generation', 'jobs': 10, 'gpu_hours': 0.48, 'gpu_types': 'h100:10'}
+{'stage': 'task 4: DPO margins', 'jobs': 1, 'gpu_hours': 0.03, 'gpu_types': 'h100:1'}
+{'stage': 'task 7: post hoc generation', 'jobs': 6, 'gpu_hours': 0.33, 'gpu_types': 'h100:6'}
+{'stage': 'task 7: post hoc training', 'jobs': 7, 'gpu_hours': 10.71, 'gpu_types': 'h100:7'}
+{'stage': 'tasks 3 and 7: second judge', 'jobs': 1, 'gpu_hours': 1.54, 'gpu_types': 'h100:1'}
+{'stage': 'TOTAL primary (generation, training, second judge)', 'jobs': '', 'gpu_hours': 19.17, 'gpu_types': ''}
+{'stage': 'TOTAL tasks 3, 4 and 7', 'jobs': '', 'gpu_hours': 13.09, 'gpu_types': ''}
+{'stage': 'TOTAL primary + tasks 3, 4 and 7', 'jobs': '', 'gpu_hours': 32.26, 'gpu_types': ''}
+{'stage': 'Claude judge, whole project ledger (US dollars)', 'jobs': '', 'gpu_hours': 77.57, 'gpu_types': 'dollars, not GPU-hours'}
+```
+## Task 6: PDF
+```
+Fontconfig error: Cannot load default config file: File not found
+note: Writing `main.pdf` (1.0939931869506836 MiB)
+warning: gen/tab_errors:10: Underfull \hbox (badness 3668) in paragraph at lines 9--10
+warning: gen/tab_errors:10: Underfull \hbox (badness 3780) in paragraph at lines 9--10
+warning: gen/tab_errors:10: Underfull \hbox (badness 3838) in paragraph at lines 10--10
+warning: gen/tab_errors:10: Underfull \hbox (badness 4096) in paragraph at lines 10--10
+warning: gen/tab_errors:11: Underfull \hbox (badness 5022) in paragraph at lines 10--11
+warning: gen/tab_errors:11: Underfull \hbox (badness 5119) in paragraph at lines 10--11
+warning: gen/tab_errors:14: Underfull \hbox (badness 3942) in paragraph at lines 14--14
+warning: gen/tab_errors:14: Underfull \hbox (badness 4168) in paragraph at lines 14--14
+warning: gen/tab_errors:14: Underfull \hbox (badness 7925) in paragraph at lines 13--14
+warning: gen/tab_errors:9: Underfull \hbox (badness 10000) in paragraph at lines 9--9
+undefined references/citations: 0
+Conclusion heading on page 8
+pages: 19
+tbd notes left in the source (active ones depend on which gen files exist):
+\tbd{..
+\tbd{Multi-turn check, running on the cluster: three scripted turns on the 80 test problems for
+\tbd{Draft from the project plan (docs/plan\_v4) and the AI-use log. Each author confirms or co
+```
+committed 1b80dd9
+pushed
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 08:11:28
+Job ID:        7531634
+User ID:       smithani6
+Account:       ece
+Job name:      pf-build
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:07:04,vmem=0,walltime=00:01:46,mem=465776K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

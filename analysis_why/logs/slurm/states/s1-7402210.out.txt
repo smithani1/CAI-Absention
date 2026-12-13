@@ -1,0 +1,44 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 09:41:56
+Job ID:    7402210
+User ID:   smithani6
+Account:   ece
+Job name:  acl-s1
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-750805c5-4e2c-1be5-d35f-b8eabd94fcea)
+cuda True 2.9.0+cu128
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:04<00:14,  4.71s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:09<00:09,  4.64s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:12<00:04,  4.09s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  3.01s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:14<00:00,  3.52s/it]
+prompts: 36   distinct last-token ids: [271]
+last token decodes to: ["'\\n\\n'"]
+
+W against R: 12 problems; second prompt longer in 12
+  layer  8: held-out correct 12/12   sign-test p 0.0005   random directions 0.53
+  layer 16: held-out correct 12/12   sign-test p 0.0005   random directions 0.46
+  layer 24: held-out correct 12/12   sign-test p 0.0005   random directions 0.47
+
+W against Uc: 12 problems; second prompt longer in 0
+  layer  8: held-out correct 12/12   sign-test p 0.0005   random directions 0.51
+  layer 16: held-out correct 12/12   sign-test p 0.0005   random directions 0.48
+  layer 24: held-out correct 12/12   sign-test p 0.0005   random directions 0.52
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 09:42:40
+Job ID:        7402210
+User ID:       smithani6
+Account:       ece
+Job name:      acl-s1
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:06:40,vmem=0,walltime=00:00:50,mem=6484880K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

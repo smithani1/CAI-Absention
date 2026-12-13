@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 18:59:44
+Job ID:    7442793
+User ID:   smithani6
+Account:   ece
+Job name:  v3-train
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-13-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-a63961e4-5d9f-e72b-cb2c-d94bc6fb7bc7)
+Mon Nov 30 07:01:36 PM EST 2026
+9fd72b555c3298ff0e27cbb18e1f2d4f7b0fbcfe
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:05<00:15,  5.17s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:09<00:09,  4.80s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:13<00:04,  4.26s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:14<00:00,  3.13s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:14<00:00,  3.68s/it]
+step 5 loss 0.3863 grad_norm 0.4357
+step 10 loss 0.376 grad_norm 0.2118
+step 15 loss 0.3854 grad_norm 0.1595
+step 20 loss 0.3648 grad_norm 0.16
+step 25 loss 0.3472 grad_norm 0.1879
+{"run_id": "reft_L_lr4e-3_l8-16-24_r4", "steps": 27, "seconds_per_step": 1.373, "train_seconds": 41, "peak_gib_reserved": 28.73, "trainable_parameters": 98316}
+job wall seconds: 130 exit 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:03:46
+Job ID:        7442793
+User ID:       smithani6
+Account:       ece
+Job name:      v3-train
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:32:40,vmem=0,walltime=00:04:05,mem=8280460K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-13-0
+---------------------------------------

@@ -1,0 +1,61 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:04:18
+Job ID:    7442921
+User ID:   smithani6
+Account:   ece
+Job name:  gen-dial
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-23-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-5756d0d0-29e6-3bf0-0c5c-73839fa292a6)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.03s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.03s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.02s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.41s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.64s/it]
+  P1_dial1.5 batch 1/2: 4 replies in 8s; 30 replies per minute
+  P1_dial1.5 batch 2/2: 4 replies in 9s; 29 replies per minute
+dial_check.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 29.3 replies per minute
+words 114 known 1.00 loop True
+words 64 known 1.00 loop False
+words 117 known 1.00 loop False
+words 68 known 1.00 loop False
+words 102 known 1.00 loop False
+words 64 known 1.00 loop False
+words 97 known 1.00 loop False
+words 81 known 1.00 loop False
+1 of 8 garbled
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.06s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.07s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.05s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.43s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.66s/it]
+  P1_dial1.5 batch 1/10: 40 replies in 13s; 190 replies per minute
+  P1_dial1.5 batch 2/10: 40 replies in 12s; 198 replies per minute
+  P1_dial1.5 batch 3/10: 40 replies in 20s; 164 replies per minute
+  P1_dial1.5 batch 4/10: 40 replies in 16s; 159 replies per minute
+  P1_dial1.5 batch 5/10: 40 replies in 14s; 163 replies per minute
+  P1_dial1.5 batch 6/10: 40 replies in 18s; 157 replies per minute
+  P1_dial1.5 batch 7/10: 27 replies in 11s; 155 replies per minute
+  P1_dial1.5 batch 8/10: 27 replies in 9s; 157 replies per minute
+  P1_dial1.5 batch 9/10: 40 replies in 19s; 152 replies per minute
+  P1_dial1.5 batch 10/10: 40 replies in 15s; 153 replies per minute
+P1_dial1.5_s11.jsonl: rows 374, truncated 0, empty 0, forced_closes 0; 153.1 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:07:31
+Job ID:        7442921
+User ID:       smithani6
+Account:       ece
+Job name:      gen-dial
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:26:08,vmem=0,walltime=00:03:16,mem=1619464K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-23-0
+---------------------------------------

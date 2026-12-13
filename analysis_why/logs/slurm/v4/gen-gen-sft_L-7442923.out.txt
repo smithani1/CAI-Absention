@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:04:18
+Job ID:    7442923
+User ID:   smithani6
+Account:   ece
+Job name:  gen-sft_L
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-012-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-d1fc3f4c-09f6-5a8c-4047-877d859f75c3)
+cda045ce40d743662a82f55068bbada89bbc4af7
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:02<00:06,  2.11s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:04<00:04,  2.10s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:06<00:02,  2.07s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.45s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.68s/it]
+  sft_L batch 1/10: 40 replies in 13s; 189 replies per minute
+  sft_L batch 2/10: 40 replies in 9s; 219 replies per minute
+  sft_L batch 3/10: 40 replies in 33s; 132 replies per minute
+  sft_L batch 4/10: 40 replies in 20s; 129 replies per minute
+  sft_L batch 5/10: 40 replies in 33s; 112 replies per minute
+  sft_L batch 6/10: 40 replies in 13s; 120 replies per minute
+  sft_L batch 7/10: 27 replies in 8s; 126 replies per minute
+  sft_L batch 8/10: 27 replies in 8s; 131 replies per minute
+  sft_L batch 9/10: 40 replies in 14s; 135 replies per minute
+  sft_L batch 10/10: 40 replies in 16s; 136 replies per minute
+sft_L_s11.jsonl: rows 374, truncated 5, empty 0, forced_closes 0; 135.9 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:07:19
+Job ID:        7442923
+User ID:       smithani6
+Account:       ece
+Job name:      gen-sft_L
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:24:32,vmem=0,walltime=00:03:04,mem=1714368K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-8-0
+---------------------------------------

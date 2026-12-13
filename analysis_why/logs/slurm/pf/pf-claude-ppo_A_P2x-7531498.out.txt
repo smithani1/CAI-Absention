@@ -1,0 +1,37 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:35:34
+Job ID:    7531498
+User ID:   smithani6
+Account:   ece
+Job name:  pf-claude-ppo_A_P2x
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+ppo_A_P2x: 240 replies, 0 already answered, measured 0.0066 dollars per reply, projected 1.60; ledger 59.00 of 85.0
+judge_claude_ppo_A_P2x_r1: {'input_rows': 240, 'eligible': 240}; 0 done, 152 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $22.99; ledger $59.00; cap $85.00
+batch of 152: worst case $22.99, ledger $59.00, cap $85.00
+submitted msgbatch_01RAtiiUqkJx4VWyTUBMKc8L
+judge_claude_ppo_A_P2x_r1: 152 of 240 done, 152 answers, $0.96, ledger $62.54 of $85.00
+judge_claude_ppo_A_P2x_r1: 152 of 240 done, 88 to go. Run the same command to continue
+judge_claude_ppo_A_P2x_r1: {'input_rows': 240, 'eligible': 240}; 152 done, 88 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $13.40; ledger $62.54; cap $85.00
+batch of 88: worst case $13.40, ledger $62.54, cap $85.00
+submitted msgbatch_01KQaSFAS6hXUY8KtSoeXhQA
+judge_claude_ppo_A_P2x_r1: 240 of 240 done, 240 answers, $1.50, ledger $71.97 of $85.00
+judge_claude_ppo_A_P2x_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.50
+done; ledger 71.97
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:51:00
+Job ID:        7531498
+User ID:       smithani6
+Account:       ece
+Job name:      pf-claude-ppo_A_P2x
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:30:58,vmem=0,walltime=00:15:29,mem=249584K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-004-5-2
+---------------------------------------

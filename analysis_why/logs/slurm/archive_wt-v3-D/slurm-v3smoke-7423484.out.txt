@@ -1,0 +1,76 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:55:04
+Job ID:    7423484
+User ID:   smithani6
+Account:   ece
+Job name:  v3-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-30-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-95d5c49d-011c-bd20-e408-324e9d7f2628)
+Mon Nov 30 03:55:04 AM EST 2026
+586ff06c9917de122bf327315018fb43d2c1c51b
+== arm dpo_A_lr2e-5_b0.1_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.04s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.03s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+  dpo_A_lr2e-5_b0.1_smoke batch 1/1: 4 replies in 3s; 81 replies per minute
+dpo_A_lr2e-5_b0.1_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 80.8 replies per minute
+== arm grpo_A_lr1e-5_kl0.05_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.05s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.04s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+  grpo_A_lr1e-5_kl0.05_smoke batch 1/1: 4 replies in 5s; 47 replies per minute
+grpo_A_lr1e-5_kl0.05_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 46.8 replies per minute
+== arm ppo_A_lr1e-5_kl0.05_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.04s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.03s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+  ppo_A_lr1e-5_kl0.05_smoke batch 1/1: 4 replies in 4s; 56 replies per minute
+ppo_A_lr1e-5_kl0.05_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 56.3 replies per minute
+== arm reft_A_lr4e-3_l8-16-24_r4_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.05s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.03s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+  reft_A_lr4e-3_l8-16-24_r4_smoke batch 1/1: 4 replies in 2s; 124 replies per minute
+reft_A_lr4e-3_l8-16-24_r4_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 124.0 replies per minute
+== arm sft_A_lr1e-4_ep2_smoke
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.04s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.03s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+  sft_A_lr1e-4_ep2_smoke batch 1/1: 4 replies in 1s; 233 replies per minute
+sft_A_lr1e-4_ep2_smoke.jsonl: rows 4, truncated 0, empty 0, forced_closes 0; 233.3 replies per minute
+job wall seconds: 90, failed parts: 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 03:56:34
+Job ID:        7423484
+User ID:       smithani6
+Account:       ece
+Job name:      v3-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:12:24,vmem=0,walltime=00:01:33,mem=1619996K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-30-0
+---------------------------------------

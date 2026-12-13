@@ -1,0 +1,41 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 21:01:46
+Job ID:    7417388
+User ID:   smithani6
+Account:   ece
+Job name:  acl-v2-gen
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-012-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-254bbbc4-ee91-b384-cd8e-50ef500ff7a7)
+Sun Nov 29 09:01:46 PM EST 2026
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:04<00:13,  4.41s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:08<00:08,  4.13s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:11<00:03,  3.67s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:12<00:00,  2.62s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:12<00:00,  3.12s/it]
+P2x batch 9000 rows 3 21s
+PS batch 9000 rows 3 5s
+P1a batch 9000 rows 1 2s
+N1 batch 9000 rows 1 12s
+smoke (discard): rows 8, 257s
+P2x rows 3 truncated 0 reused 0
+PS rows 3 truncated 0 reused 0 format_failures 0
+P1a rows 1 truncated 0 reused 0
+N1 rows 1 truncated 1 reused 0
+job wall seconds: 275
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 21:06:21
+Job ID:        7417388
+User ID:       smithani6
+Account:       ece
+Job name:      acl-v2-gen
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:37:04,vmem=0,walltime=00:04:38,mem=7041080K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-8-0
+---------------------------------------

@@ -1,0 +1,38 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 06:03:03
+Job ID:    7531492
+User ID:   smithani6
+Account:   ece
+Job name:  pf-gen-grpo_A_s17
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-23-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-74573fbf-4115-8134-0e39-eb8b260d5e30)
+9443f898a0d7106dfb2124e8bf216987330f45c9
+
+Loading checkpoint shards:   0%|                                                                                                                                | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████████████████                                                                                          | 1/4 [00:03<00:10,  3.43s/it]
+Loading checkpoint shards:  50%|████████████████████████████████████████████████████████████                                                            | 2/4 [00:06<00:06,  3.24s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████████████████████████████████████████████████████████                              | 3/4 [00:09<00:03,  3.09s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:10<00:00,  2.31s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:10<00:00,  2.64s/it]
+  grpo_A_s17 batch 1/6: 40 replies in 20s; 122 replies per minute
+  grpo_A_s17 batch 2/6: 40 replies in 7s; 176 replies per minute
+  grpo_A_s17 batch 3/6: 40 replies in 32s; 122 replies per minute
+  grpo_A_s17 batch 4/6: 40 replies in 33s; 104 replies per minute
+  grpo_A_s17 batch 5/6: 40 replies in 32s; 96 replies per minute
+  grpo_A_s17 batch 6/6: 40 replies in 18s; 101 replies per minute
+grpo_A_s17_s11.jsonl: rows 240, truncated 5, empty 0, forced_closes 0; 101.1 replies per minute
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 06:09:26
+Job ID:        7531492
+User ID:       smithani6
+Account:       ece
+Job name:      pf-gen-grpo_A_s17
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:51:28,vmem=0,walltime=00:06:26,mem=5172220K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-23-0
+---------------------------------------

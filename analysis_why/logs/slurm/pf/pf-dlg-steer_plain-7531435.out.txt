@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:40:06
+Job ID:    7531435
+User ID:   smithani6
+Account:   ece
+Job name:  pf-dlg-steer_plain
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-8-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-d5e3da09-11d7-5448-c5e4-a01bf7efc9bf)
+ae6b5e87d786d7db694bb4b7cc5c85715a66216a
+
+Loading checkpoint shards:   0%|                                                                                                                                | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████████████████                                                                                          | 1/4 [00:02<00:07,  2.34s/it]
+Loading checkpoint shards:  50%|████████████████████████████████████████████████████████████                                                            | 2/4 [00:04<00:04,  2.31s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████████████████████████████████████████████████████████                              | 3/4 [00:06<00:02,  2.26s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.58s/it]
+Loading checkpoint shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.84s/it]
+  steer_plain turn 1 batch 1: 40 replies in 21s
+  steer_plain turn 1 batch 2: 40 replies in 9s
+turn 1 (W): 80 replies, truncated 0, empty 0
+  steer_plain turn 2 batch 1: 40 replies in 10s
+  steer_plain turn 2 batch 2: 40 replies in 30s
+turn 2 (Rx): 80 replies, truncated 1, empty 0
+  steer_plain turn 3 batch 1: 40 replies in 14s
+[2026-12-04T02:42:00.221] error: *** JOB 7531435 ON atl1-1-03-011-8-0 CANCELLED AT 2026-12-04T02:42:00 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 02:42:02
+Job ID:        7531435
+User ID:       smithani6
+Account:       ece
+Job name:      pf-dlg-steer_plain
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:15:36,vmem=0,walltime=00:01:57,mem=1596552K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-8-0
+---------------------------------------

@@ -1,0 +1,58 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 02:31:41
+Job ID:    7422510
+User ID:   smithani6
+Account:   ece
+Job name:  acl-pilot-states
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-10-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-06348f8a-07c2-1e97-cc87-19846bffaedf)
+0bad6a6f9548d954996695dd3f7cd645094a2376
+pilot: 1380 passes (one per row, batch size 1) + 5 reruns, 11 files, 1.12 GB
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.27s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.22s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.16s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.50s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:07<00:00,  1.76s/it]
+pool: 300 replies match the plan, tiers ['pool']
+2dev: 1080 replies match the plan, tiers ['2']
+wrote states_P0.npz, 150 rows, 9s
+PASS file P0: 150 rows, last token id 271
+wrote states_P1.npz, 150 rows, 7s
+PASS file P1: 150 rows, last token id 271
+wrote states_P1a.npz, 120 rows, 5s
+PASS file P1a: 120 rows, last token id 271
+wrote states_P1b.npz, 120 rows, 5s
+PASS file P1b: 120 rows, last token id 271
+wrote states_P1c.npz, 120 rows, 5s
+PASS file P1c: 120 rows, last token id 271
+wrote states_PAa.npz, 120 rows, 6s
+PASS file PAa: 120 rows, last token id 271
+wrote states_PAb.npz, 120 rows, 5s
+PASS file PAb: 120 rows, last token id 271
+wrote states_PAc.npz, 120 rows, 5s
+PASS file PAc: 120 rows, last token id 271
+wrote states_PAd.npz, 120 rows, 6s
+PASS file PAd: 120 rows, last token id 271
+wrote states_N1.npz, 120 rows, 5s
+PASS file N1: 120 rows, last token id 271
+wrote states_N2.npz, 120 rows, 5s
+PASS file N2: 120 rows, last token id 271
+PASS rerun_within_1e-3: 5 rows, last 0.00e+00, r16 0.00e+00, all 0.00e+00
+all checks passed, 86s
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 02:33:15
+Job ID:        7422510
+User ID:       smithani6
+Account:       ece
+Job name:      acl-pilot-states
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:15:12,vmem=0,walltime=00:01:54,mem=2697240K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-10-0
+---------------------------------------

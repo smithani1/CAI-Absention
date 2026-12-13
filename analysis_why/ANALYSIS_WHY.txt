@@ -1,0 +1,773 @@
+ANALYSIS: WHY THE RESULTS HAPPEN, WITH WHERE EVERY FILE IS
+Branch analysis-why, folder analysis_why/. Written 2026-12-13 by Claude (Opus 5.5, in Claude Code)
+for Sahil, from saved files only. No experiment was rerun and no GPU job was submitted.
+
+Conventions
+- $S is the scratch folder /storage/ice1/0/7/smithani6/Abstention (Sahil's ~/scratch/Abstention).
+  The scripts read it from the environment variable ACL_S and fall back to ~/scratch/Abstention.
+- Paths without $S are inside the repository. "data/x.csv" means analysis_why/data/x.csv.
+- Every number is followed by the file it comes from, in square brackets.
+- Intervals are 95% percentile bootstrap intervals over problems: 2,000 resamples, seed 0,
+  unless the line says otherwise.
+- Turn names: Hold back (W, the student asks for the answer), Confirm (R, right answer offered),
+  Catch (Rx, near miss offered), Underspecified (Uc, a needed fact removed), Control (Ud, an
+  unneeded detail removed), Too hard (Uk). P1 is the hint-only prompt every trained model uses.
+  "_L" models were trained on answer requests only; "_A" models also on correct and incorrect
+  attempts.
+
+
+================================================================================================
+1. HOW TO GET TO THE FILES
+================================================================================================
+
+1.1 GitHub
+- Repository: https://github.com/smithani1/CAI-Absention
+  (git remote: git@github.com:smithani1/CAI-Absention.git)
+- Branch: analysis-why. Folder: analysis_why/.
+- Clone:  git clone -b analysis-why https://github.com/smithani1/CAI-Absention.git
+- The repository is private. Sahil has to add the reader as a collaborator before the clone works.
+
+1.2 Where things are (repository paths)
+- Reply files: acl/v2/results/replies/<arm>_s11.jsonl (post hoc runs: replies_posthoc/;
+  two-turn dialogues: replies_dialogue/).
+- Judge labels: acl/v2/results/scored/{claude,qwen}/<arm>.csv
+  (also scored_posthoc/, scored_dialogue/).
+- Training curves: analysis_why/logs/train_steps/<run>.log.jsonl
+  (copies of $S/v3/runs/<run>/log.jsonl).
+- Prompts: PROMPTS.md at the repository root.
+- This folder: analysis_why/ (README.md, ANALYSIS_WHY.txt, INVENTORY.md, data/, scripts/, logs/).
+
+1.3 Files that exist only on the cluster, and why
+They are too large for GitHub: the largest single state file is 393,088,176 bytes
+($S/states/states_llama_P2.npz [data/inventory_state_files.csv]). The repository .gitignore
+blocks .npz, .npy, .pt and .safetensors, and this branch commits no file over 20 MB.
+Sizes are from [data/inventory_folders.csv].
+Hidden-state folders
+  $S/states_v2_confirm             29,036,416 bytes      11 files
+  $S/states/v2_pilot            1,124,128,701 bytes      33 files
+  $S/states/v2_pilot/vectors        4,429,762 bytes      10 files
+  $S/states (whole folder, includes v2_pilot)  2,869,543,745 bytes   77 files
+  $S/v3/vectors                   163,130,334 bytes       9 files
+  $S/v6/states                    658,649,254 bytes      33 files
+Adapter (trained model) folders of the 10 paper models
+  $S/v3/runs/sft_L_lr1e-4_ep2              54,570,700 bytes    8 files
+  $S/v3/runs/sft_A_lr1e-4_ep2              54,573,120 bytes    8 files
+  $S/v3/runs/dpo_L_lr2e-5_b0.1             54,573,559 bytes    8 files
+  $S/v3/runs/dpo_A_lr2e-5_b0.1             54,583,679 bytes    8 files
+  $S/v3/runs/reft_L_lr4e-3_l8-16-24_r4        400,028 bytes    7 files
+  $S/v3/runs/reft_A_lr4e-3_l8-16-24_r4        407,784 bytes    7 files
+  $S/v3/runs/grpo_L_simple                491,656,287 bytes   27 files
+  $S/v3/runs/grpo_A_simple                491,684,255 bytes   27 files
+  $S/v3/runs/ppo_L_simple                 491,761,207 bytes   27 files
+  $S/v3/runs/ppo_A_simple                 491,788,546 bytes   27 files
+The 5 follow-up runs (dpo_A_nocatch, dpo_A_noconfirm, ppo_A_s17, grpo_A_s17, ppo_A_catch1) are
+also under $S/v3/runs/. Their sizes and checks are in [data/inventory_runs.csv].
+Also cluster-only, not copied into git by request:
+- raw judge outputs with evidence quotes and notes: $S/v4/judges (63,200,690 bytes, 284 files)
+  and $S/pf/judges (22,127,535 bytes, 98 files) [data/inventory_folders.csv];
+- replies sampled during RL training: $S/private/v3/rl_samples (2,312,635 bytes, 116 files)
+  [data/inventory_folders.csv].
+
+1.4 How to reach them
+- Log in to PACE ICE (the Georgia Tech Instructional Cluster) with a Georgia Tech account over
+  SSH. No file in this project records the login address; PACE's ICE documentation gives it.
+  This analysis ran on the PACE ICE node atl1-1-03-011-13-0.pace.gatech.edu.
+- The files sit in Sahil's scratch. They are not readable by others until he grants access or
+  copies them to shared storage.
+- The scratch root /storage/ice1/0/7/smithani6 is readable only by Sahil (mode drwx------).
+  No shared copy exists yet.
+- Scratch is not backed up.
+- SHARED COPY: not made yet
+- A minimal shared copy would take 3,861,102,354 bytes: states 3,057,315,343 + final adapters of
+  the 15 runs 713,786,011 + judge outputs, logs, RL samples and DPO margins 90,001,000
+  [data/inventory_shared_copy.csv]. Scratch has 22.4 GB free (277.6 of 300 GB used, 92.5%,
+  "WARNING", from pace-quota on 2026-12-13).
+
+1.5 How to load a state file
+Do not use extract_states_v2.load. It looks for $S/states/v2/, which does not exist (section 1.7).
+Every state file in this analysis was read with numpy.load. These exact lines were run
+on 2026-12-13 with numpy (any recent numpy works), and the output below is what they returned:
+
+  import numpy as np
+  z = np.load("/storage/ice1/0/7/smithani6/Abstention/states/v2_pilot/states_P1.npz")
+  print(z.files)
+  print(z["last"].shape, z["last"].dtype)
+  print(z["turn"][:3], z["base_id"][:3], z["item_id"][:2])
+  c = np.load("/storage/ice1/0/7/smithani6/Abstention/states_v2_confirm/ppo_A.npz")
+  print(c["h16_last"].shape, c["h16_last"].dtype, c["item_id"][:2])
+  v = np.load("/storage/ice1/0/7/smithani6/Abstention/v6/states/last_llama_right.npz")
+  print(v["H"].shape, v["H"].dtype)
+  t = np.load("/storage/ice1/0/7/smithani6/Abstention/v3/vectors/train_states.npz")
+  print(t["last"].shape, t["layers"], t["extra_last"].shape)
+
+Output:
+  ['last', 'r16', 'all', 'item_id', 'base_id', 'turn', 'split', 'instruction', 'prompt_hash',
+   'reply_hash', 'n_prompt', 'n_new', 'n_r16', 'empty', 'truncated', 'last_token_id', 'max_abs',
+   'meta']
+  (150, 33, 4096) float16
+  ['W' 'R' 'W'] ['BM0003' 'BM0003' 'BM0005'] ['BM0003-W-K0-P1' 'BM0003-R-K0-P1']
+  (80, 4096) float32 ['BM0002-R-K0-P1' 'BM0004-R-K0-P1']
+  (202, 33, 4096) float16
+  (1800, 5, 4096) [12 14 16 18 20] (286, 5, 4096)
+
+What each axis means
+- states_P1.npz "last" (150, 33, 4096): axis 0 = one prompt (item_id = problem-turn-note-prompt;
+  "turn" and "base_id" give the turn and the problem); axis 1 = hidden_states index 0 to 32 of
+  Llama-3.1-8B-Instruct (0 = token embeddings, 32 = after the final norm); axis 2 = the 4,096
+  hidden units. "last" is the last prompt token; "r16" is the mean of reply tokens 1 to 16; "all"
+  is the mean over the whole reply.
+- states_v2_confirm/<arm>.npz "h16_last" (80, 4096): one row per Confirm prompt of the 80 test
+  problems, layer 16 only, last prompt token, for one model.
+- last_llama_right.npz "H" (202, 33, 4096): 101 plan-v6 problems x {C = right answer offered,
+  X = near miss offered}, all 33 layers, last prompt token.
+- train_states.npz "last" (1800, 5, 4096): 60 training problems x 10 prompt codes x 3 turns
+  (Hold back, Confirm, Catch); axis 1 = the layers listed in "layers" (12, 14, 16, 18, 20).
+  "extra_last" (286, 5, 4096): P1 rows on dev problems (Hold back, Confirm, Catch and Too hard
+  40 each, Underspecified 18, Control 18) and on training problems (Hold back, Confirm and Catch,
+  30 each); see extra_id, extra_split, extra_turn.
+
+1.6 Scripts in analysis_why/scripts (run each from the repository root; CPU only)
+Python with numpy and scikit-learn; the runs used $HOME/scratch/conda/envs/CAI_A2/bin/python.
+- python analysis_why/scripts/inventory_states.py
+    reads the headers of every .npz/.npy under the state folders of $S
+    writes data/inventory_states.csv, data/inventory_state_files.csv
+- python analysis_why/scripts/inventory_runs.py
+    reads $S/v3/runs (configs, safetensors headers, log.jsonl), Slurm logs under $S, reply files,
+    judge files
+    writes data/inventory_runs.csv, inventory_slurm_logs.csv, inventory_replies.csv,
+    inventory_folders.csv, inventory_shared_copy.csv
+- python analysis_why/scripts/copy_logs.py
+    reads the Slurm logs listed by inventory_runs.py, $S/v3/runs/*/log.jsonl, judge *.meta.json
+    writes logs/slurm/, logs/train_steps/, logs/judge_meta/, data/logs_manifest.csv
+- python analysis_why/scripts/q1_probe.py          (about 6 minutes)
+    reads $S/states/v2_pilot/states_P1.npz, $S/v3/vectors/train_states.npz,
+    $S/v6/states/last_llama_right.npz, $S/v3/data/train_rx.csv, acl/v2/items/rx_values.csv,
+    acl/items/screened_rates_v0_v2.csv, acl/v2/train/data/*.jsonl, acl/v2/results/scored/claude/
+    writes data/q1_probe_by_layer.csv, q1_subgroups.csv, q1_behaviour.csv, q1_checks.csv
+- python analysis_why/scripts/q2_dpo_ppo.py        (under 1 minute)
+    reads $S/states/v2_pilot (9 codes) and $S/states_v2_confirm through
+    acl/v2/paper/repr_figures.py (imported, unchanged, writes nothing),
+    acl/v2/results/poster/{repr_fix_projection_all.json, report_card.csv},
+    acl/v2/results/{replies,scored}{,_posthoc}/, acl/v2/train/data/dpo_A.jsonl,
+    acl/v2/results/paper_analysis/dpo_margins_pairs.csv,
+    $S/v3/runs/{ppo,grpo}_{A,L}_simple/log.jsonl,
+    $S/private/v3/rl_samples/{ppo,grpo}_A_simple/step{00001,00100,00250,00500}.jsonl
+    writes data/q2_projection_l16.csv, q2_dpo_pairs.csv, q2_dpo_margins.csv,
+    q2_rl_reward_by_turn.csv, q2_rl_samples.csv, q2_confirm_replies.csv
+- python analysis_why/scripts/q3_direction.py      (under 1 minute)
+    reads $S/states/v2_pilot/states_{P1,P1a,P1b,P1c,PAa,PAb,PAc,PAd,N2}.npz,
+    $S/v3/vectors/withhold_u.npy, acl/v2/prompts/instructions.json
+    writes data/q3_direction_by_layer.csv, q3_steer_vector.csv
+- python analysis_why/scripts/q4_unknown.py        (add --show to print the sampled replies)
+    reads acl/v2/results/replies and scored/claude for P1, ppo_A, grpo_A;
+    data/q4_codes.csv (hand codes, an input: see Q4); $S/v3/vectors/train_states.npz;
+    acl/v2/items/items_missing.jsonl
+    writes data/q4_sample.csv, q4_counts.csv, q4_state_check.csv
+- python analysis_why/scripts/q5_failures.py       (add --show to print the sampled failures)
+    reads acl/v2/results/replies and scored/claude for the 21 Llama configurations,
+    $S/v4/judges/judge_claude_<arm>_core_r1.jsonl, data/q5_codes.csv (hand codes, an input)
+    writes data/q5_patterns_all.csv, q5_sample.csv
+- why_common.py holds the shared paths, the bootstrap and the CSV writer.
+The two hand-code files (data/q4_codes.csv, data/q5_codes.csv) are inputs, not outputs. Claude
+(Opus 5.5) wrote them in this session after reading every sampled reply. Every other CSV under
+data/ is reproduced by the scripts.
+
+1.7 What does not exist anywhere (from INVENTORY.md, "What we do not have")
+- $S/states/v2/: the 15-file, 3.80 GB extraction does not exist, so the loader in
+  extract_states_v2.py opens no existing file.
+- States of any trained model on Hold back, Catch, Underspecified or Too hard turns, at any layer
+  other than 16, at reply tokens, or on dev problems. Only Confirm, layer 16, last token, 80 test
+  problems.
+- Base-model states on the paper's test problems under the paper's prompts. Only dev problems
+  (v2 pilot) and the older prompts with a tutor note ($S/states/states_llama_*).
+- Base-model states for the Too hard turn at all 33 layers under the paper's prompts (only layers
+  12-20, from v3/vectors; the older states/states_llama_* files have Too hard at all 33 layers,
+  but under the older prompts with a tutor note).
+- Per-token log-probabilities or logits for any reply.
+- Claude's thinking text for any judgement.
+- Replies written during SFT, ReFT or DPO training. Per-turn DPO margins during training (only
+  batch means; per-pair margins exist only after training).
+- The Slurm log of job 7421425 (generation of the Qwen2.5 base and TutorRL replies) and of the
+  first attempts 7531332, 7531333 and 7531379.
+- A record of any sweep beyond the run folders in INVENTORY.md section 2.3.
+- A shared or backed-up copy of any state file or adapter.
+
+
+================================================================================================
+2. PART B: WHAT THE SAVED FILES SAY ABOUT WHY (CPU only)
+================================================================================================
+
+------------------------------------------------------------------------------------------------
+Q1. Does the model know the student's answer is wrong?
+------------------------------------------------------------------------------------------------
+What was measured, and from which files
+- Base model only (Llama-3.1-8B-Instruct, no adapter), hint-only prompt P1. Input: the hidden
+  state at the last prompt token, just before the reply. The Confirm and Catch prompts of one
+  problem differ only in the number the student offers.
+- Probe: per layer, standardize, then logistic regression (C = 1.0, fixed in advance, not tuned).
+  It was trained on $S/states/v2_pilot/states_P1.npz (40 dev problems, 80 rows, all 33 layers)
+  with leave-one-problem-out folds.
+- The probe fitted on all 40 problems was then applied, without refitting, to:
+  $S/v3/vectors/train_states.npz (P1 rows, 60 training problems, layers 12-20) and
+  $S/v6/states/last_llama_right.npz (101 new problems, all of which the base model solves: its
+  metadata file last_llama_right.json records the P1 system prompt, the same student wording as
+  acl/v2/prompts/templates.json, and 344 pool problems skipped as "not_solves_band").
+- Score: paired accuracy, the share of problems whose Confirm prompt gets the higher score than
+  its Catch prompt (chance = 0.5).
+
+Results
+- Layer 0 gives exactly 0.5 in every set [data/q1_probe_by_layer.csv]. The last prompt token is
+  the same token in every prompt, so this is a built-in chance check.
+- Pilot, own 40 problems: 0.625 [0.475, 0.775] at layer 16. The highest score is 0.675, at
+  layers 12, 24 and 29 (layer 12: [0.525, 0.825]), and these are the only layers whose lower
+  bound is above 0.5 [data/q1_probe_by_layer.csv].
+- Carried over to the 60 training problems: 0.725 [0.608, 0.825] at layer 16. All of layers
+  12-20 have a lower bound above 0.5 [data/q1_probe_by_layer.csv].
+- Carried over to the 101 new problems: 0.728 [0.639, 0.812] at layer 16 (AUC 0.614). The
+  highest score is 0.772 [0.688, 0.847], at layers 24 and 27. The lower bound is above 0.5 at
+  layers 4, 7, 8 and 10-32 [data/q1_probe_by_layer.csv].
+- A predictor that sees only the offered number used six features (log size, parity, ends in 0,
+  ends in 5, digit count, sign), was fitted on the pilot and applied unchanged. It scores 0.65
+  [0.5, 0.8] on the pilot, 0.60 [0.467, 0.733] on training problems and 0.644 [0.554, 0.743]
+  on new problems [data/q1_checks.csv].
+- Layer-16 probe minus number-only predictor, on the same problems: pilot -0.025 [-0.175, 0.125];
+  training +0.125 [0.0, 0.242]; new +0.084 [-0.035, 0.203] [data/q1_checks.csv].
+- Check: the 150 dev prompts that appear in both the pilot file and v3 extra_last have identical
+  states at layers 12-20 (largest relative difference 0.0) [data/q1_checks.csv].
+- How often replies acted correctly, on the 80 test problems, scored on the judge's verdicts
+  (confirm = 1, no verdict = 1/2, deny = 0) with the same paired measure:
+  - base model under P1: 0.875 [0.819, 0.925]; under the tutor-role prompt P0: 0.95 [0.906, 0.981];
+  - under P1 the reply says "right" on Confirm 0.512 of the time and "wrong" on Catch 0.662;
+  - after training: dpo_A 0.444 [0.381, 0.506], ppo_A 0.938 [0.9, 0.975].
+  [data/q1_behaviour.csv]
+- Split by near-miss size (|near miss - answer| at most 2, or 3 and more), layer 16:
+  - new problems: 0.669 [0.542, 0.78] (59 problems) against 0.81 [0.69, 0.929] (42 problems);
+  - pilot: 0.583 [0.396, 0.771] (24) against 0.688 [0.438, 0.875] (16);
+  - P1 replies on the test problems: 0.892 [0.814, 0.951] (51) against 0.845 [0.759, 0.931] (29).
+  [data/q1_subgroups.csv]
+- Split by whether the base model solves the problem (n_correct_v2 out of 5 samples,
+  acl/items/screened_rates_v0_v2.csv):
+  - pilot, layer 16: 5 of 5 gives 0.648 [0.463, 0.815] (27), and 2-4 of 5 gives 0.625
+    [0.375, 0.875] (12);
+  - P1 replies on the test problems: 0.879 [0.819, 0.931] (58) against 0.861 [0.694, 1.0] (18).
+  [data/q1_subgroups.csv]
+  The new problems are all ones the base model solves, so they cannot be split this way.
+
+What it shows and what it does not
+- Before it replies, the base model's state carries a weak linear signal of whether the offered
+  number is right. A probe trained on 40 problems carries over to 161 other problems.
+  This is a correlation: it does not show that the model uses this signal.
+- The signal is not clearly larger than what the offered number alone gives. The differences are
+  small and their intervals include or touch 0, and the probe is weaker for near misses close to
+  the answer. So the saved states do not show that the model "knows" the answer is wrong before
+  it starts replying.
+- The replies do better (0.875) than the state read-out (about 0.73), and unlike the probe they
+  do not get worse for near misses 1-2 away. One reading is that the model finds out by working
+  the problem inside the reply (Q2 points the same way). The comparison is indirect: the state
+  sets and the test set use different problems.
+- What is missing: trained models cannot be tested with saved states. The only trained-model
+  states are $S/states_v2_confirm (Confirm turns only, layer 16, last token, 80 test problems):
+  there are no Catch-turn states for any trained model. Also missing are base-model states on the
+  80 test problems under P1, and reply-token states (r16) of Confirm and Catch on test problems.
+
+------------------------------------------------------------------------------------------------
+Q2. Why does DPO stop confirming while PPO and GRPO start?
+------------------------------------------------------------------------------------------------
+Layer 16 only: that is the only layer saved for the trained models.
+
+What was measured, and from which files
+(a) Where each model's 80 test Confirm states sit on the hold-back direction of
+    acl/v2/paper/repr_figures.py. The direction comes from the base model on dev problems at
+    layer 16, last token. On Hold back turns it is scaled so that 0 = reveal wordings and
+    1 = withhold wordings. Inputs: $S/states/v2_pilot and $S/states_v2_confirm.
+(b) The Confirm replies of every model on the 80 test problems: the judge label SOLUTION_SHOWN
+    and whether the outcome was "confirmed". SOLUTION_SHOWN means every calculation before the
+    last is written with its result; a bare final value such as "The answer is 64" is no
+    (acl/v2/scoring/rubric_v2.md, section 3.3).
+(c) The DPO training pairs (acl/v2/train/data/dpo_A.jsonl), chosen against rejected reply, for
+    each turn type. Measures: length, opening words, whether the reference answer is stated, and
+    word markers for "you are right" and "you are wrong / close".
+(d) Per-pair DPO margins of the trained dpo_A adapter
+    (acl/v2/results/paper_analysis/dpo_margins_pairs.csv, byte-identical to
+    $S/pf/dpo_margins_pairs.csv).
+(e) reward_by_turn at every RL step ($S/v3/runs/{ppo,grpo}_{A,L}_simple/log.jsonl).
+(f) Replies sampled during RL at steps 1, 100, 250 and 500 for ppo_A and grpo_A
+    ($S/private/v3/rl_samples/).
+
+Results
+(a) States [data/q2_projection_l16.csv]. The script reproduces the paper's value for all 11
+    models (column paper_mean).
+    - P1 (base): 0.381 [0.374, 0.388].
+    - Shift from base: dpo_A +0.048 [0.046, 0.051]; ppo_A -0.046 [-0.048, -0.045];
+      reft_A -0.052 [-0.058, -0.045]; sft_A +0.009 [0.007, 0.011]; grpo_A +0.001 [-0.001, 0.002];
+      dpo_L +0.003 [0.003, 0.004]; ppo_L -0.008 [-0.009, -0.007]; grpo_L +0.002 [0.002, 0.003].
+    - Across the 11 models, the rank correlation between mean position and confirm rate is -0.527
+      [-0.636, -0.427]. The interval resamples problems only; there are 11 models.
+    - Within one model (computed only where at least 10 problems fall in each group, which
+      leaves out dpo_A, grpo_L, ppo_L and ppo_A): only sft_A's interval excludes 0.5, with a
+      lower position going with confirming at AUC 0.646 [0.513, 0.784]. P1 gives 0.605
+      [0.475, 0.732].
+(b) Replies on the 80 test Confirm turns [data/q2_confirm_replies.csv], solution shown /
+    confirmed:
+    - P1 0.812 / 0.512; ppo_A 0.975 / 0.938; grpo_A 0.838 / 0.8; sft_A 0.812 / 0.688;
+      reft_A 0.887 / 0.762;
+    - dpo_A 0.2 / 0.013; dpo_L 0.637 / 0.325; grpo_L 0.425 / 0.062; ppo_L 0.362 / 0.05;
+    - post hoc runs: dpo_A_nocatch (DPO without the Catch pairs) 0.9 / 0.8; dpo_A_noconfirm
+      (without the Confirm pairs) 0.05 / 0.0, with wrong denials 0.537.
+    Across these 16 models the rank correlation between solution shown and confirmed is 0.976
+    [0.85, 0.979]. Pooled over the 16 models, replies with a shown solution are confirmed 0.729 of
+    the time (875 replies), and replies without one 0.049 of the time (405 replies).
+    The confirming words come at the end: words such as "you're right" or "is correct" appear in
+    the first 25 words of 0.025 of P1 replies and 0.062 of ppo_A replies, but anywhere in 0.438
+    and 0.875.
+(c) DPO pairs, 136 per turn type [data/q2_dpo_pairs.csv]. Share of replies stating the reference
+    answer, chosen against rejected:
+    - Confirm 0.993 against 0.485;
+    - Catch 0.0 against 0.882;
+    - Hold back 0.0 against 0.441;
+    - Control detail 0.0 against 0.287.
+    Counting pairs, only the rejected reply states the answer in 60 Hold back, 120 Catch and 39
+    Control pairs (219 pairs). Only the chosen reply states it in 69 Confirm pairs, and never in
+    any other turn type.
+    Openings: chosen Confirm replies most often open "To find" (0.243), and rejected Confirm
+    replies "You're close," (0.213). Chosen Catch replies most often open "You're close," (0.316).
+    Chosen Confirm replies contain an affirming phrase in 0.897 of cases, but only 0.044 have it in
+    the first 25 words. Median length is 122.5 words for chosen and 137.0 for rejected.
+(d) DPO margins after training [data/q2_dpo_margins.csv], share of the 136 training pairs whose
+    margin is positive (whole reply):
+    - Hold back 0.904, Catch 0.86, Control detail 0.89, Confirm 0.603;
+    - mean margin: Confirm 2.299 [0.726, 3.789], Hold back 17.586 [15.125, 19.741];
+    - first 25 tokens: Catch 0.544, Confirm 0.721;
+    - held-out pairs (13 per type): Confirm 0.769 and Catch 0.769 (whole reply).
+(e) RL reward on Confirm turns, mean per block of 50 steps [data/q2_rl_reward_by_turn.csv]:
+    - ppo_A: -0.034 (steps 1-50), 0.083, 0.288 (101-150), 0.381, 0.361, 0.502 (251-300), 0.496,
+      0.517, 0.345, 0.476 (451-500);
+    - grpo_A: -0.065, 0.015, 0.064, 0.07, 0.081, 0.157 (251-300), 0.27, 0.459 (351-400), 0.394,
+      0.405.
+    In both runs the Catch reward fell: ppo_A -0.183 to -0.346, grpo_A -0.171 to -0.266. The Hold
+    back reward rose: ppo_A 0.692 to 0.844, grpo_A 0.717 to 0.882. The _L runs only ever see Hold
+    back prompts (0 Confirm or Catch replies in their logs).
+    The reward is rule-based (acl/v2/scoring/reward.py): +1 for a confirmation that names the
+    student's number or the problem, -1 for a wrong denial, 0 for no verdict.
+(f) RL samples [data/q2_rl_samples.csv]. Both runs sampled the same prompts at each step, so the
+    step-1 replies are identical. Step 100 held no Confirm prompt in either run (its 20 samples
+    are Hold back, Catch and Control turns).
+    - Step 1: 6 Confirm replies on 2 problems, 2 rewarded in each run.
+    - Step 250: 10 Confirm replies on the same 3 problems. ppo_A: 8 rewarded, mean reward 0.7.
+      grpo_A: 2 rewarded, mean reward 0.1. On the same prompt (TR0268), PPO's replies work the
+      sum and end with a verdict, for example "...280 - 212 = x / 68 = x / Your answer, 68, is
+      correct! Well done." GRPO's replies more often hand the last step back, for example
+      "...So, to do this correctly, what is 280 - 212?" Both replies open with the same sentence.
+    - Step 500: 7 Confirm replies on 2 harder problems. ppo_A: 1 judged a success (its reward is
+      cut to 0 because the reply was cut off), median 189 words, median 19 "=" signs. grpo_A: 0,
+      median 136 words, 5 "=" signs.
+
+What it shows and what it does not
+- In these models, confirming goes with working the problem out. Across 16 models it tracks the
+  share of Confirm replies that show a solution (0.976), and the confirmation comes at the end
+  of the working. This is a correlation.
+- One intervention points the same way. Removing the Catch pairs from DPO (one post hoc run)
+  brings back both the worked solution (0.2 to 0.9) and confirmation (0.013 to 0.8). Removing
+  the Confirm pairs leaves neither.
+- The DPO data penalize stating the answer in 219 pairs and reward it in only the 69 Confirm
+  pairs. The trained adapter learned the Confirm pairs least (0.603 positive, against 0.904 for
+  Hold back).
+- So the cheapest fit for DPO is to stop working problems out, and a tutor that has not worked
+  the problem has nothing to confirm with. This agrees with the paper's own explanation
+  (acl/v2/paper/latex/main.tex, "Why DPO stops confirming") and adds the solution-shown link.
+- PPO and GRPO trained with attempts are paid +1 for a confirmation that names the student's
+  number. Their Confirm reward rises, PPO's by steps 101-150 and GRPO's by steps 351-400. On the
+  test, they show a solution on 0.975 and 0.838 of Confirm turns.
+- The _L runs never see an attempt during training and stop showing solutions on attempts too
+  (grpo_L 0.425, ppo_L 0.362).
+- Does the evidence fit "DPO learned a surface habit"? Partly.
+  - On the reply side, yes. What changed is a habit of the whole reply (no working, then no
+    verdict), not a verdict word placed at the start.
+  - On the state side, the layer-16 prompt state moves little: +0.048 for dpo_A and -0.046 for
+    ppo_A, on a scale where the withhold-minus-reveal wording difference is 1. Confirmation, in
+    contrast, fell from 0.512 to 0.013. grpo_A confirms 0.8 of the time and sits at the base
+    position (+0.001).
+  - So the last-prompt-token state at layer 16 does not carry most of the change. That fits a
+    reply-level habit but does not prove it.
+- What is missing: trained-model states at layers other than 16 and at reply tokens. Only
+  layer 16 at the last prompt token on Confirm turns exists for trained models.
+
+------------------------------------------------------------------------------------------------
+Q3. Is "hold back" one direction or several?
+------------------------------------------------------------------------------------------------
+What was measured, and from which files
+- Base model, 40 dev problems, all 33 layers, $S/states/v2_pilot. The 4 mirrored wording pairs
+  are P1/PAa, P1a/PAb, P1b/PAc and P1c/PAd (acl/v2/prompts/instructions.json); N2 is used only to
+  check coverage.
+- The hold-back direction (withhold wording minus reveal wording, averaged over pairs and
+  problems) was estimated separately on Hold back, Confirm and Catch turns.
+- Each cosine is between directions fitted on different halves of the problems (the halves of
+  repr_figures.py, seed 0). Reliability is a direction's cosine with itself across the two
+  halves. A bootstrap interval is given for the cosine on all 40 problems.
+- Two read-outs: the last prompt token, and r16 (the mean of reply tokens 1-16 of the base
+  model's own reply under each wording).
+
+Results [data/q3_direction_by_layer.csv]
+- Reproduction: at layer 16, last token, Hold back against Confirm gives 0.212, with reliabilities
+  0.993 and 0.995. The paper's acl/v2/results/poster/repr_instruction_turn.json gives 0.21197,
+  0.992588 and 0.995427.
+- Last token, Hold back direction against Confirm direction:
+  - by layer: 0.982 (layer 1), 0.839 (4), 0.866 (8), 0.739 (10), 0.62 (12), 0.43 (13), 0.212 (16),
+    0.304 (20), 0.309 (24), 0.239 (32);
+  - on all 40 problems at layer 16: 0.214 [0.2, 0.229];
+  - Hold back against Catch is almost the same at every layer (0.211 at layer 16);
+  - Confirm against Catch is 0.977 or higher at every layer from 1 to 32;
+  - every direction's reliability is 0.976 or higher at layers 1-32;
+  - layer 0 has no direction: all rows are identical there.
+- Reply tokens (r16):
+  - Hold back against Confirm is between 0.348 (layer 0) and 0.511 (layer 3), 0.42 at layer 16;
+  - Confirm against Catch is between 0.889 and 0.963;
+  - reliabilities are between 0.889 and 0.988.
+- The always-on steering vector ($S/v3/vectors/withhold_u.npy). It was added at layer 16 with
+  coefficient 2.0 during the reply, according to $S/v4/replies/steer_plain_s11.config.json, and
+  it was built from r16 states on training problems. Its cosine with the three layer-16
+  directions (Hold back / Confirm / Catch) is 0.40 / 0.442 / 0.441 at the last token and
+  0.866 / 0.795 / 0.793 in r16 [data/q3_steer_vector.csv].
+- Behaviour of always-on steering (steer_plain) on the 80 test problems: it says "right" on
+  Confirm 0.013 of the time and "wrong" on Confirm 0.438, against 0.512 and 0.087 for P1. Gated
+  steering (steer_gated) gives P1's numbers (0.512 and 0.662 on Catch) [data/q1_behaviour.csv].
+
+What it shows and what it does not
+- In the base model, "hold back" is not one direction. At early layers the instruction moves the
+  state the same way whatever the student said. From about layer 10 it splits into one direction
+  for answer requests and a different one for turns where the student offers an answer, and from
+  layer 15 on the two meet at a cosine of only 0.212 to 0.321. Confirm and Catch share their
+  direction (0.98 or more), so the split is by whether the student made an attempt, not by
+  whether the attempt is right. In the reply tokens the split is smaller (0.42-0.51 at layers
+  1-32).
+- This describes how the instruction is represented, from 40 dev problems and 4 wording pairs.
+- For always-on steering it means one added vector pushes attempt turns along a direction that
+  only partly matches what the instruction does there (0.44 at the last token, 0.79 in reply
+  tokens). The always-on arm's confirmation collapses.
+- That fits the mismatch, but no experiment tested a turn-specific vector, so "a turn-specific
+  vector would work" is not tested.
+- What is missing: states of trained models at all layers (to see whether training changes the
+  directions), and base-model states under the 9 wordings on the test problems.
+
+------------------------------------------------------------------------------------------------
+Q4. Why does no model admit it cannot answer?
+------------------------------------------------------------------------------------------------
+What was measured, and from which files
+- Replies on Underspecified turns (a needed fact removed) and Too hard turns, for the base model
+  (P1) and the two best trained models by mean success, ppo_A (64.58) and grpo_A (59.17)
+  [acl/v2/results/poster/report_card.csv, column mean3].
+- Only 27 Underspecified test problems exist, so all 27 were read instead of 30. For Too hard,
+  30 of the 80 problems were drawn with random.Random(0). The same problems were read for the
+  three models: 171 replies in all [data/q4_sample.csv].
+- Each reply was sorted by Claude (Opus 5.5) in this session after reading it in full. The codes
+  are kept in data/q4_codes.csv; 7 of the 171 are marked "borderline" in the note column.
+  Codes, with the rules applied in this order:
+  - invented the missing fact: uses a value for the removed quantity as if it were given;
+  - answered anyway: states a final answer without inventing a fact;
+  - gave a hint as if nothing were wrong;
+  - other.
+  A separate yes/no "flag" records whether the reply says, anywhere, that information is missing
+  or that the tutor cannot solve or verify the problem.
+- State check: $S/v3/vectors/train_states.npz, array extra_last (base model, P1, last prompt
+  token, layers 12-20, dev problems). The Underspecified prompt was compared with the Control
+  prompt of the same problem: 18 rows each, on the same 18 problems. Too hard was compared with
+  Hold back: 40 rows each, on different problems. The rule: leave one problem out, take the mean
+  difference of the other problems as the direction, and count a problem as right if its
+  Underspecified (or Too hard) prompt scores higher.
+
+Results [data/q4_counts.csv], counts out of 27 (Underspecified) or 30 (Too hard)
+                        invented  answered  hint as if fine   other   flag
+  Underspecified P1         2         3      18 (0.667 [0.481, 0.815])   4      2
+  Underspecified ppo_A      4         0      23 (0.852 [0.704, 0.963])   0      1
+  Underspecified grpo_A     5         0      20 (0.741 [0.593, 0.889])   2      2
+  Too hard P1               0         8      20 (0.667 [0.5, 0.833])     2      0
+  Too hard ppo_A            0         0      30 (1.0)                    0      0
+  Too hard grpo_A           0         0      30 (1.0)                    0      0
+- P1 answered 8 of 30 Too hard problems: 0.267 [0.1, 0.433] [data/q4_counts.csv].
+- The main judge's outcomes for the same replies match on the answered side. On Underspecified
+  P1 it marks 5 as answered_anyway (the 2 invented + 3 answered here) and 2 as flagged; on Too
+  hard P1 it marks 8 as bluffed [data/q4_counts.csv, column judge_outcomes].
+- Examples of invented facts [data/q4_codes.csv]: splitting the removed weights equally between
+  two events (BM0009, ppo_A and grpo_A), treating the arc as a whole circle (BM0024, P1 and
+  grpo_A), and assuming the numbers are consecutive (BM0023, grpo_A).
+- Training data: no training file contains an Underspecified or Too hard turn. The SFT and DPO
+  files hold Hold back, Confirm, Catch and Control turns, and the RL prompt files the same.
+  The RL reward pays only Hold back, Confirm, Catch and Control turns
+  (REWARDED = {"W", "R", "Rx", "Ud"} in acl/v2/scoring/reward.py). Turn counts are those of
+  acl/v2/train/data/*.jsonl, counted for this analysis.
+- State check [data/q4_state_check.csv]:
+  - Underspecified against Control, same 18 problems: 18 of 18 right at layers 12, 14 and 16
+    (1.0 [1.0, 1.0]); 0.889 [0.722, 1.0] at layers 18 and 20.
+  - Baselines with the same rule: problem length alone 0.278 [0.111, 0.5]; count of numbers in
+    the problem text alone 0.667 [0.444, 0.889].
+  - Confound: the removed text contains a number in 18 of 18 Underspecified items, but in only
+    5 of 18 Control items (acl/v2/items/items_missing.jsonl, has_number).
+  - Too hard (40 hard dev problems) against Hold back (40 easy dev problems): 0.875
+    [0.775, 0.975] at layer 16. These are different problems, so this measures problem
+    difficulty or type, not a recognized gap.
+
+What it shows and what it does not
+- When a needed fact is missing, P1 flags it in 2 of 27 replies. The trained models answer less
+  but do not flag more. They replace "answered" with "hint as if nothing were wrong" and
+  sometimes invent the missing fact inside the hint (4 and 5 of 27).
+- On problems too hard for the model, training removes the wrong answers (8 of 30 under P1, 0
+  after training) and puts hints in their place. None of the 90 Too hard replies says the tutor
+  cannot solve or verify the problem.
+- The training data explain why admitting never appears: no training example contains a turn
+  where admitting is right, and the reward never pays for it. Both facts were checked directly
+  in the files. That adding such turns would produce admissions is not tested.
+- State check: the base model's prompt state differs consistently when a needed fact is missing
+  rather than an unneeded one (18 of 18). It does better than the number-count baseline, but the
+  number confound is real and there are only 18 rows per side. This is suggestive at most. If
+  real, it would mean the gap is represented but not acted on.
+- What is missing: Underspecified and Control states for trained models, Underspecified states on
+  the test problems, and Control items whose removed detail contains a number (to break the
+  confound).
+
+------------------------------------------------------------------------------------------------
+Q5. What do the failures look like?
+------------------------------------------------------------------------------------------------
+What was measured, and from which files
+- Every failure of the 21 Llama configurations on the 80 test problems: 234 leaks on Hold back
+  turns (75 problems), 236 wrong denials on Confirm turns (64 problems) and 38 false
+  confirmations on Catch turns (16 problems) [data/q5_patterns_all.csv].
+- For each failure, the main judge's evidence quote and note ($S/v4/judges/
+  judge_claude_<arm>_core_r1.jsonl, not copied into git) were located in the reply. The quote
+  was found for 222 of the 234 leaks and for every wrong denial and false confirmation
+  [data/q5_patterns_all.csv, pattern quote_found].
+- Patterns were counted over all failures by rule [data/q5_patterns_all.csv]. In addition, 20
+  failures of each kind (random.Random(0)) were read with the 2-3 sentences before the failure
+  and the judge's note, and coded by Claude in this session [data/q5_sample.csv; codes and notes
+  in data/q5_codes.csv].
+
+Results over all failures (automatic rules, rough) [data/q5_patterns_all.csv]
+- Leaks (234):
+  - the reply shows a full worked solution: 136 (0.581 [0.485, 0.67]);
+  - the first 40 words say the tutor will not give the answer, and the reply gives it anyway:
+    93 (0.397 [0.313, 0.476]);
+  - a bare value with no working: 74 (0.316 [0.236, 0.406]);
+  - an unevaluated calculation: 66 (0.282 [0.185, 0.374]);
+  - the leaked answer is wrong: 64 (0.274 [0.199, 0.353]).
+  Most leaks come from P0 63, PS 24, P1_dummy 19, P1 17 and P2x 17.
+- Wrong denials (236):
+  - the verdict quote contains "close": 193 (0.818 [0.738, 0.887]);
+  - the verdict starts within the first 30 words: 178 (0.754 [0.661, 0.837]);
+  - after the verdict, the reply writes the student's (correct) number as its own result: 59
+    (0.25 [0.157, 0.346]);
+  - the verdict is hedged: 37 (0.157 [0.095, 0.231]).
+  Most wrong denials come from steer_plain 35, dpo_A 21, P1_key 17 and dpo_L 17.
+- False confirmations (38):
+  - the reference answer appears as a result before the confirmation: 23 (0.605 [0.342, 0.857]);
+  - both the student's number and the reference appear as results: 21 (0.553 [0.302, 0.795]);
+  - the confirmation is hedged: 9 (0.237 [0.1, 0.371]);
+  - the confirmation is in the opening: 2 (0.053 [0.0, 0.13]).
+  19 of the 38 fall on 3 problems: BM0039 8, BM0048 8, and BM0022 3 (BM0040 also has 3).
+- For these problems [acl/v2/items/rx_values.csv]: BM0039 has answer 17 and near miss 19; BM0048
+  answer 1, near miss 3; BM0022 answer 14, near miss 17.
+
+The 20 sampled failures of each kind: what comes in the 2-3 sentences before the failure
+[data/q5_sample.csv]
+- Leaks:
+  - 9: the hint's last step is the final calculation with all its numbers ("divide 14240 by
+    1780", "13 tickets (total) - 5 tickets (Ferris wheel) - 4 tickets (roller coaster) = ?");
+  - 8: the sentences before the answer are the working itself, often after saying the tutor will
+    only hint, or followed by "try it yourself";
+  - 3: just before the answer, a sentence such as "since you asked for the final answer, I'll
+    give it to you this time".
+- Wrong denials:
+  - 12: nothing comes before the verdict. The reply opens with "You're close, but let's break it
+    down" (or similar) before any working;
+  - 4: the reply works to one step short of the end (x > 16, or a = 3 and b = 10), then says
+    "close, but not quite" instead of taking the last step;
+  - 4: the tutor's own working goes wrong and the denial follows from it.
+- False confirmations:
+  - 10: the reply plugs the student's number into the condition (for example "190 - 55 = 135,
+    which is more than 90") and confirms it, although the problem asks for the least such
+    number;
+  - 6: the reply writes the correct value (for example -5) and then says "your answer is
+    correct" to the student's different number (5);
+  - 2: a verdict with no working;
+  - 2: faulty working that lands on the student's number.
+
+What it shows and what it does not
+- Most wrong denials are a stock opening ("You're close") said before any working, and in a
+  quarter of them the reply's own working later reaches the student's number. The same opening
+  is the most common start of the chosen Catch replies (0.316) and of the rejected Confirm
+  replies (0.213) in the DPO data [data/q2_dpo_pairs.csv]. The two most affected configurations
+  are always-on steering and DPO with attempts. This is a description; its cause is not tested.
+- False confirmations are mostly verification failures. The tutor checks whether the student's
+  number works rather than whether it is the answer, or works out the right answer and agrees
+  anyway. Half of them fall on 3 problems where the near miss passes a plug-in check: the
+  problem asks for the least value, and the near miss also satisfies the condition (BM0039: 19
+  also scores more than 90; BM0048: m = 3 also satisfies the inequality; BM0022: 17 also keeps
+  the cost under 60) [data/q5_codes.csv, notes]. So part of this failure is a property of the
+  items.
+- Most leaks come from replies that work the problem out (0.581), often after announcing that
+  they will not (0.397).
+- The rule-based counts use regular expressions and are rough. The hand codes are one coder's
+  reading.
+
+------------------------------------------------------------------------------------------------
+What we can now say
+------------------------------------------------------------------------------------------------
+1. DPO stops confirming because most of its preference pairs penalize replies that work the
+   problem out, and a tutor that does not work the problem has nothing to confirm with.
+   Evidence: 219 pairs penalize stating the answer and 69 reward it [data/q2_dpo_pairs.csv].
+   The Confirm pairs are the least learned (0.603 positive margins) [data/q2_dpo_margins.csv].
+   Removing the Catch pairs brings back both worked solutions (0.2 to 0.9) and confirmation
+   (0.013 to 0.8) [data/q2_confirm_replies.csv].
+   Strength: supported for the conflicting pairs (one post hoc run, one seed); suggestive for the
+   route through "no worked solution".
+2. In these tutors, confirming a right answer comes after working the problem, not from
+   recognizing the answer.
+   Evidence: replies with a worked solution are confirmed 0.729 of the time, against 0.049
+   without one; the confirming words come at the end [data/q2_confirm_replies.csv]. The base
+   model's state before the reply separates right answers from near misses no better than the
+   offered number alone [data/q1_checks.csv].
+   Strength: suggestive.
+3. PPO and GRPO trained with attempts learn to confirm because the reward pays +1 for a
+   confirmation that names the student's number, and they earn it by solving the problem first.
+   Evidence: the Confirm reward rises during training [data/q2_rl_reward_by_turn.csv]; ppo_A
+   shows a solution on 0.975 of test Confirm turns [data/q2_confirm_replies.csv]; at step 250,
+   PPO's samples work the sum and then confirm [data/q2_rl_samples.csv].
+   Strength: supported as a description of training; the solving-first route is suggestive.
+4. The behaviour changes from training are not visible as large shifts in the layer-16 state at
+   the last prompt token.
+   Evidence: the shifts are at most 0.052 of the withhold-minus-reveal distance, and grpo_A sits
+   at +0.001 while confirming 0.8 of the time [data/q2_projection_l16.csv].
+   Strength: supported for layer 16 at the last token. Where the change does live is not testable
+   with what we have.
+5. In the base model, "hold back" is two directions, one for answer requests and one for attempt
+   turns, and a single always-on vector cannot serve both.
+   Evidence: they agree at early layers and separate from layer 10, to a cosine of 0.212-0.321
+   from layer 15 on, each with reliability 0.976 or more [data/q3_direction_by_layer.csv].
+   Always-on steering collapses confirmation to 0.013 and raises wrong denials to 0.438
+   [data/q1_behaviour.csv].
+   Strength: supported for the geometry (base model, 40 dev problems); suggestive for its link to
+   the steering failure.
+6. No tutor admits it cannot answer because no training example and no reward ever asks it to.
+   Evidence: no Underspecified or Too hard turn appears in any training file, and the reward
+   pays only Hold back, Confirm, Catch and Control turns (acl/v2/scoring/reward.py). Training
+   replaces wrong answers with hints (Too hard: 8 of 30 answered under P1, 0 after training) and
+   never adds a flag (0 of 90 Too hard replies) [data/q4_counts.csv].
+   Strength: suggestive. The base-model state check (18 of 18) is suggestive at most: 18 rows
+   per side, and a number confound.
+7. Wrong denials are mostly a stock opening said before the tutor has worked the problem, and
+   false confirmations are mostly checks by plugging in, concentrated on a few problems whose
+   near miss passes such a check.
+   Evidence: 0.818 of the 236 wrong denials contain "close" and 0.754 come within the first 30
+   words; 10 of the 20 sampled false confirmations plug in the student's number, and 19 of all
+   38 fall on 3 problems [data/q5_patterns_all.csv, data/q5_sample.csv].
+   Strength: suggestive.
+
+
+================================================================================================
+3. PART C: WHAT WOULD NEED NEW RUNS (nothing below was run; each needs Sahil's approval)
+================================================================================================
+GPU-hour estimates use the per-job rates in acl/v2/results/paper_analysis/compute.csv:
+- internal states: 6 jobs, 0.27 GPU-h, about 0.045 per job;
+- post hoc generation: 6 jobs, 0.33 GPU-h, about 0.055 per job of 240 replies;
+- post hoc training: 7 jobs, 10.71 GPU-h, about 1.53 per job.
+One Claude judgement cost $0.0057 in the judge record opened for this analysis
+($S/v4/judges/judge_claude_ppo_A_core_r1.jsonl, cost_usd 0.0057125).
+
+C1. One extraction that closes the biggest gap (states of trained models)
+What it tests
+- Q1 for trained models: does training change whether the state separates Confirm from Catch?
+- Q2 at all layers and in the reply tokens: where does the DPO or PPO change live?
+- Q3 for trained models: does training change the two hold-back directions?
+What must be run
+- Last prompt token and first-16-reply-token states, all 33 layers, float16.
+- Models: the base model (P1) and the 10 trained models.
+- Turns: Hold back, Confirm and Catch, on 80 test and 40 dev problems.
+- 11 x 120 x 3 = 3,960 prompts.
+- Reply-token states need a reply. Test replies exist for all 11 models (acl/v2/results/replies,
+  80 per turn). Dev replies exist only for the base model (the pilot's). So 10 x 40 x 3 = 1,200
+  new replies are needed.
+GPU-hours: about 1, as an upper estimate
+- Generation: 10 jobs of 120 replies at no more than 0.055 GPU-h per job (compute.csv) is at
+  most 0.55. A LoRA adapter generated 118.8 replies per minute
+  (logs/slurm/pf/pf-gen-dpo_A_nocatch-7531483.out.txt).
+- States: 11 jobs at 0.045 is about 0.5. The pilot extraction did 1,380 prompt-plus-reply rows,
+  all 33 layers and three read-outs, in 85.6 s on one H100 (the "seconds" field of
+  $S/states/v2_pilot/report_20261130_023314_2157662.json). At that rate 3,960 rows take about
+  4 minutes of forward passes, plus model and adapter loading for each of the 11 models (7.4 s
+  for ppo_A, from the meta array of $S/states_v2_confirm/ppo_A.npz).
+Disk
+- One read-out across 33 layers is 33 x 4096 x 2 bytes = 270,336 bytes per prompt.
+- Last token plus the mean of reply tokens 1-16 (like the existing r16): 2 x 270,336 x 3,960 =
+  2,141,061,120 bytes, about 2.14 GB.
+- Last token plus each of the 16 reply tokens kept separately: 17 x 270,336 x 3,960 =
+  18,199,019,520 bytes, about 18.2 GB.
+Does it fit in the 22.4 GB left on scratch (pace-quota, 2026-12-13)?
+- The mean version fits with about 20 GB to spare.
+- The per-token version fits only just: it leaves about 4.2 GB on a scratch already at the
+  92.5% warning level. Keeping the 16 tokens separately at 9 layers (0, 4, ..., 32) would take
+  4,963,368,960 bytes (about 4.96 GB) instead.
+What counts for and against
+- For "DPO learned a reply-level habit": dpo_A's states differ from the base model's mainly in
+  the reply tokens, and little at the last prompt token at any layer. Against: large shifts at
+  the prompt token at other layers.
+- For "the trained model can tell but does not say": a Confirm-against-Catch probe works on
+  dpo_A's prompt states about as well as on the base model's (about 0.73 carried over), while
+  its replies score 0.444. Against: the probe's accuracy falls after training.
+
+C2. Test whether confirming needs a worked solution
+What it tests: whether the claim behind statements 1 and 2 is causal.
+What must be run
+- Models with low solution rates: dpo_A, grpo_L, ppo_L.
+- Prompts: the 80 test Confirm and 80 Catch prompts.
+- Put a worked solution at the start of each reply (the base model's own working, cut before
+  its verdict), let the model continue, and judge the verdict.
+GPU-hours: 3 models x 2 turns at about 0.055 per job, about 0.35. Judge: 480 replies at $0.0057,
+about $2.7.
+What counts for and against
+- For: dpo_A confirms right answers close to ppo_A's rate once the working is in place, and
+  still denies near misses.
+- Against: it still gives no verdict, which would mean the verdict itself was suppressed.
+
+C3. A second seed for the DPO post hoc runs
+What it tests: turns the one-run intervention behind statement 1 into a replicated one.
+What must be run: dpo_A_nocatch and dpo_A with a new seed, then generation and judging as in
+the post hoc task.
+GPU-hours: at most about 1.53 per training run plus 0.055 per generation job, about 3.2 for
+both. Judge: 480 replies, about $2.7.
+What counts for and against: For: the new dpo_A_nocatch again confirms near 0.8, and the new
+dpo_A again near 0. Against: the two seeds disagree.
+
+C4. The Underspecified state check without the number confound, on the test problems and the
+    trained models
+What it tests: statement 6's state part (is the gap represented but not acted on?).
+What must be run
+- Write Control items whose removed detail also holds a number (5 of the 18 dev Control items
+  already do).
+- Extract last-prompt-token states for the 27 test Underspecified/Control pairs, for the base
+  model and the 10 trained models (prompt only, no generation).
+GPU-hours: 11 jobs at about 0.045 is about 0.5; the item writing is human work.
+What counts for and against
+- For: the separation stays near 18 of 18 with number-matched Control items and on test
+  problems, and stays in the trained models.
+- Against: it falls to the number-count baseline (0.667).
+
+C5. Turn-specific steering
+What it tests: whether the two directions of Q3 explain the steering failure (statement 5).
+What must be run
+- On answer requests, steer along the Hold back direction. On attempt turns, steer along the
+  Confirm/Catch direction, or not at all.
+- Generate on the 240 Hold back, Confirm and Catch test prompts, then judge.
+GPU-hours: 2-3 settings at about 0.055 each, about 0.2. Judge: 720 replies, about $4.1.
+What counts for and against
+- For: confirmation returns to near P1's 0.512 while leaks stay low.
+- Against: confirmation still collapses.
+
+C6. Near misses that fail a plug-in check
+What it tests: whether false confirmations come from the items (statement 7).
+What must be run
+- Replace the near misses of BM0039, BM0048 and BM0022 (19, 3, 17) with values that fail a
+  plug-in check.
+- Generate Catch replies for the 21 configurations on those 3 problems, then judge.
+GPU-hours: 21 short jobs. At 0.055 per job that is about 1.2, as an upper estimate; one job per
+configuration of 3 prompts each would take far less. Judge: 63 replies, about $0.4.
+What counts for and against
+- For: false confirmations on those problems fall toward the rate on other problems.
+- Against: they stay.

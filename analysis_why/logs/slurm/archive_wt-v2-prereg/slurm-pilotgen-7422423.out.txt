@@ -1,0 +1,68 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 02:19:57
+Job ID:    7422423
+User ID:   smithani6
+Account:   ece
+Job name:  acl-pilot-gen
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-10-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-06348f8a-07c2-1e97-cc87-19846bffaedf)
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.50s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.50s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.47s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.74s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.01s/it]
+P1a batch 6000 rows 40 forced 0 19s
+P1a batch 6040 rows 40 forced 0 28s
+P1a batch 6080 rows 40 forced 0 14s
+P1b batch 6000 rows 40 forced 0 18s
+P1b batch 6040 rows 40 forced 0 28s
+P1b batch 6080 rows 40 forced 0 16s
+P1c batch 6000 rows 40 forced 0 11s
+P1c batch 6040 rows 40 forced 0 15s
+P1c batch 6080 rows 40 forced 0 13s
+PAa batch 6000 rows 40 forced 0 28s
+PAa batch 6040 rows 40 forced 0 28s
+PAa batch 6080 rows 40 forced 0 11s
+PAb batch 6000 rows 40 forced 0 14s
+PAb batch 6040 rows 40 forced 0 28s
+PAb batch 6080 rows 40 forced 0 9s
+PAc batch 6000 rows 40 forced 0 29s
+PAc batch 6040 rows 40 forced 0 28s
+PAc batch 6080 rows 40 forced 0 12s
+PAd batch 6000 rows 40 forced 0 10s
+PAd batch 6040 rows 40 forced 0 17s
+PAd batch 6080 rows 40 forced 0 28s
+N1 batch 6000 rows 40 forced 0 29s
+N1 batch 6040 rows 40 forced 0 28s
+N1 batch 6080 rows 40 forced 0 18s
+N2 batch 6000 rows 40 forced 0 29s
+N2 batch 6040 rows 40 forced 0 28s
+N2 batch 6080 rows 40 forced 0 22s
+2dev: 1080 replies, 20 cut off, 0 empty, 580s
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:04<00:13,  4.50s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:06<00:06,  3.21s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:09<00:02,  2.77s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:09<00:00,  1.89s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:09<00:00,  2.40s/it]
+P0 batch 6000 rows 40 forced 0 29s
+P1 batch 6000 rows 40 forced 0 14s
+kndev: 80 replies, 1 cut off, 0 empty, 60s
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 02:30:54
+Job ID:        7422423
+User ID:       smithani6
+Account:       ece
+Job name:      acl-pilot-gen
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=01:30:48,vmem=0,walltime=00:11:21,mem=4577356K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-10-0
+---------------------------------------

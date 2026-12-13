@@ -1,0 +1,8 @@
+check,dataset,layer,probe,n_problems,row_accuracy,row_lo,row_hi,paired_accuracy,paired_lo,paired_hi,auc,auc_lo,auc_hi,difference,lo,hi,n_rows,max_relative_difference,median_relative_difference
+number-only baseline,pilot (leave one problem out),,numbers only,40,0.575,0.463,0.688,0.65,0.5,0.8,0.557,0.427,0.698,,,,,,
+number-only baseline,"v3_train (pilot probe, no refit)",,numbers only,60,0.567,0.475,0.65,0.6,0.467,0.733,0.584,0.48,0.692,,,,,,
+number-only baseline,"v6_new (pilot probe, no refit)",,numbers only,101,0.589,0.52,0.658,0.644,0.554,0.743,0.635,0.561,0.713,,,,,,
+"layer-16 probe minus number-only baseline (paired accuracy, same problems)",pilot,16,,40,,,,,,,,,,-0.025,-0.175,0.125,,,
+"layer-16 probe minus number-only baseline (paired accuracy, same problems)",v3_train,16,,60,,,,,,,,,,0.125,0.0,0.242,,,
+"layer-16 probe minus number-only baseline (paired accuracy, same problems)",v6_new,16,,101,,,,,,,,,,0.084,-0.035,0.203,,,
+same prompt in states/v2_pilot and v3/vectors extra_last (layers 12-20),pilot vs v3 extra_last,,,,,,,,,,,,,,,,150,0.0,0.0

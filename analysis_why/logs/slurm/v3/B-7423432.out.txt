@@ -1,0 +1,68 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:49:28
+Job ID:    7423432
+User ID:   smithani6
+Account:   ece
+Job name:  v3-arm
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-ec4235c3-251b-095b-be3a-d3f2f2f7a24d)
+Mon Nov 30 03:49:28 AM EST 2026
+6aea83e412a5f9e8b6360937b847e754feea9b54
+Traceback (most recent call last):
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 496, in <module>
+    main()
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 490, in main
+    run(arm, a.prompts, a.seed, out, a.tier, a.turns, a.limit, load)
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 401, in run
+    return _run(arm, prompts, seed, out, tier, turns, limit, backend, src, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 418, in _run
+    backend = backend(arm) if callable(backend) else backend
+              ^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 466, in __call__
+    self.pair, self.key = load_base(arm), base_key(arm)
+                          ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/eval/run_arm.py", line 151, in load_base
+    tok, model = C.load_tokenizer(), C.load_model()
+                                     ^^^^^^^^^^^^^^
+  File "/storage/ice1/0/7/smithani6/Abstention/wt-v3-B/acl/v2/common.py", line 166, in load_model
+    return AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5432, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, hf_quantizer)
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/transformers/modeling_utils.py", line 6090, in caching_allocator_warmup
+    device_memory = torch_accelerator_module.mem_get_info(index)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/torch/cuda/memory.py", line 838, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 03:50:15
+Job ID:        7423432
+User ID:       smithani6
+Account:       ece
+Job name:      v3-arm
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:06:40,vmem=0,walltime=00:00:50,mem=1263580K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------

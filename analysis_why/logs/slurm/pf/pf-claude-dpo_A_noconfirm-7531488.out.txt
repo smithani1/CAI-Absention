@@ -1,0 +1,60 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-04-2026 02:46:16
+Job ID:    7531488
+User ID:   smithani6
+Account:   ece
+Job name:  pf-claude-dpo_A_noconfirm
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+dpo_A_noconfirm: 240 replies, 0 already answered, measured 0.0066 dollars per reply, projected 1.60; settled spending 59.00 of 85.0 (with open reservations 84.57)
+other judge jobs hold reservations (ledger 84.57, settled 59.00): waiting
+other judge jobs hold reservations (ledger 84.57, settled 59.00): waiting
+judge_claude_dpo_A_noconfirm_r1: {'input_rows': 240, 'eligible': 240}; 0 done, 6 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $0.91; ledger $83.94; cap $85.00
+batch of 6: worst case $0.91, ledger $83.94, cap $85.00
+submitted msgbatch_01VkFxQFycnVdncCaYWJMqHJ
+judge_claude_dpo_A_noconfirm_r1: 6 of 240 done, 6 answers, $0.04, ledger $81.77 of $85.00
+judge_claude_dpo_A_noconfirm_r1: 6 of 240 done, 234 to go. Run the same command to continue
+judge_claude_dpo_A_noconfirm_r1: {'input_rows': 240, 'eligible': 240}; 6 done, 19 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $2.86; ledger $81.77; cap $85.00
+batch of 19: worst case $2.86, ledger $81.77, cap $85.00
+submitted msgbatch_01KHRzKfuADS9wHDbL326bKf
+judge_claude_dpo_A_noconfirm_r1: 25 of 240 done, 25 answers, $0.15, ledger $74.32 of $85.00
+judge_claude_dpo_A_noconfirm_r1: 25 of 240 done, 215 to go. Run the same command to continue
+judge_claude_dpo_A_noconfirm_r1: {'input_rows': 240, 'eligible': 240}; 25 done, 62 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $9.34; ledger $74.32; cap $85.00
+batch of 62: worst case $9.34, ledger $74.32, cap $85.00
+submitted msgbatch_01SvqnxrX1dVqgc2k8LKshak
+judge_claude_dpo_A_noconfirm_r1: 87 of 240 done, 87 answers, $0.52, ledger $66.15 of $85.00
+judge_claude_dpo_A_noconfirm_r1: 87 of 240 done, 153 to go. Run the same command to continue
+judge_claude_dpo_A_noconfirm_r1: {'input_rows': 240, 'eligible': 240}; 87 done, 110 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $16.56; ledger $66.15; cap $85.00
+batch of 110: worst case $16.56, ledger $66.15, cap $85.00
+submitted msgbatch_01Nd5bKTQ3UH1S4Av6jWQPn1
+judge_claude_dpo_A_noconfirm_r1: 197 of 240 done, 197 answers, $1.21, ledger $68.70 of $85.00
+judge_claude_dpo_A_noconfirm_r1: 197 of 240 done, 43 to go. Run the same command to continue
+judge_claude_dpo_A_noconfirm_r1: {'input_rows': 240, 'eligible': 240}; 197 done, 43 to judge now
+  rubric sha256 80319b15261b5171, fingerprint 6c63590d95a2952c, settings {"model": "claude-opus-5-5", "effort": "medium", "max_tokens": 6000, "thinking": "adaptive", "temperature": "not accepted by this model", "format": "output_config.format json_schema"}
+  worst case for one attempt each (batch): $6.47; ledger $68.70; cap $85.00
+batch of 43: worst case $6.47, ledger $68.70, cap $85.00
+submitted msgbatch_01ACMC3Vr8GafMJNzwZuNqaU
+judge_claude_dpo_A_noconfirm_r1: 240 of 240 done, 240 answers, $1.48, ledger $77.30 of $85.00
+judge_claude_dpo_A_noconfirm_r1.jsonl: 240 ok, 0 parse_fail (0.00%), 0 show their condition, 0 format failures skipped, $1.48
+done; ledger 77.30
+---------------------------------------
+Begin Slurm Epilog: Dec-04-2026 03:00:47
+Job ID:        7531488
+User ID:       smithani6
+Account:       ece
+Job name:      pf-claude-dpo_A_noconfirm
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:29:08,vmem=0,walltime=00:14:34,mem=244392K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

@@ -1,0 +1,54 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 19:00:16
+Job ID:    7442801
+User ID:   smithani6
+Account:   ece
+Job name:  v3-train
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-3-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-7bc24cc7-fd75-e0f4-fc7e-4c4201bc1221)
+Mon Nov 30 07:01:36 PM EST 2026
+9fd72b555c3298ff0e27cbb18e1f2d4f7b0fbcfe
+
+Loading checkpoint shards:   0%|                                                                                  | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██████████████████▌                                                       | 1/4 [00:05<00:15,  5.02s/it]
+Loading checkpoint shards:  50%|█████████████████████████████████████                                     | 2/4 [00:09<00:09,  4.74s/it]
+Loading checkpoint shards:  75%|███████████████████████████████████████████████████████▌                  | 3/4 [00:13<00:04,  4.23s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:14<00:00,  3.11s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████████████████████████████████| 4/4 [00:14<00:00,  3.64s/it]
+step 5 loss 0.3084 grad_norm 0.6056
+step 10 loss 0.2658 grad_norm 0.1402
+step 15 loss 0.3426 grad_norm 0.1296
+step 20 loss 0.3086 grad_norm 0.1061
+step 25 loss 0.3072 grad_norm 0.09189
+step 30 loss 0.3307 grad_norm 0.08085
+step 35 loss 0.299 grad_norm 0.07324
+step 40 loss 0.3184 grad_norm 0.09551
+step 45 loss 0.3214 grad_norm 0.07382
+step 50 loss 0.3458 grad_norm 0.1364
+step 55 loss 0.2756 grad_norm 0.05858
+step 60 loss 0.3001 grad_norm 0.09349
+step 65 loss 0.3011 grad_norm 0.08687
+step 70 loss 0.287 grad_norm 0.09212
+step 75 loss 0.2885 grad_norm 0.08587
+step 80 loss 0.2894 grad_norm 0.1024
+step 85 loss 0.2684 grad_norm 0.09041
+step 90 loss 0.3022 grad_norm 0.09561
+step 95 loss 0.3689 grad_norm 0.1034
+step 100 loss 0.2245 grad_norm 0.07834
+{"run_id": "reft_A_lr4e-3_l8-16-24_r4", "steps": 102, "seconds_per_step": 0.681, "train_seconds": 76, "peak_gib_reserved": 40.8, "trainable_parameters": 98316}
+job wall seconds: 164 exit 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:04:21
+Job ID:        7442801
+User ID:       smithani6
+Account:       ece
+Job name:      v3-train
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:33:20,vmem=0,walltime=00:04:10,mem=8022796K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-3-0
+---------------------------------------

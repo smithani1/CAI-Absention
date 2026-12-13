@@ -1,0 +1,63 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 09:54:20
+Job ID:    7402349
+User ID:   smithani6
+Account:   ece
+Job name:  acl-s3
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-15-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-80bfd2d7-84f2-6170-11c9-feae572a2f3a)
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:02<00:07,  2.49s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:04<00:04,  2.50s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:07<00:02,  2.47s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:08<00:00,  1.74s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:08<00:00,  2.01s/it]
+P0 0/720  1s
+P0 100/720  3s
+P0 200/720  5s
+P0 300/720  7s
+P0 400/720  9s
+P0 500/720  11s
+P0 600/720  13s
+P0 700/720  15s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_P0.npz  H(720, 33, 4096)
+P1 0/720  15s
+P1 100/720  17s
+P1 200/720  19s
+P1 300/720  21s
+P1 400/720  23s
+P1 500/720  25s
+P1 600/720  27s
+P1 700/720  29s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_P1.npz  H(720, 33, 4096)
+P2 0/720  30s
+P2 100/720  31s
+P2 200/720  33s
+P2 300/720  35s
+P2 400/720  37s
+P2 500/720  39s
+P2 600/720  41s
+P2 700/720  43s
+wrote /home/hice1/smithani6/scratch/Abstention/states/states_llama_P2.npz  H(720, 33, 4096)
+PASS one_last_token_id: distinct ids [271] -> ['\n\n']
+PASS no_nan: non-finite values: 0
+PASS layer16_norm_range: min 7.69 median 8.63 max 9.52
+PASS rerun_within_1e-3: max abs diff over 5 reruns: 0.00e+00
+PASS n_prompts: 2160 = 720 x 3
+wrote /storage/ice1/0/7/smithani6/Abstention/CAI-Absention/acl/configs/extract_llama.json
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 09:55:29
+Job ID:        7402349
+User ID:       smithani6
+Account:       ece
+Job name:      acl-s3
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:09:36,vmem=0,walltime=00:01:12,mem=5149156K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-15-0
+---------------------------------------

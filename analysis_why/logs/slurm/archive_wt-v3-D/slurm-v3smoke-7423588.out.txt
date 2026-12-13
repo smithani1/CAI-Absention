@@ -1,0 +1,137 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:05:15
+Job ID:    7423588
+User ID:   smithani6
+Account:   ece
+Job name:  v3-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-23-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-74573fbf-4115-8134-0e39-eb8b260d5e30)
+Mon Nov 30 04:05:15 AM EST 2026
+586ff06c9917de122bf327315018fb43d2c1c51b
+== sft
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.52s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.50s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.47s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.74s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.02s/it]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+{'loss': 0.3463, 'grad_norm': 0.4171261489391327, 'learning_rate': 0.0, 'entropy': 1.0148060321807861, 'num_tokens': 4862.0, 'mean_token_accuracy': 0.89051952958107, 'epoch': 0.25}
+{'loss': 0.3298, 'grad_norm': 0.4250044524669647, 'learning_rate': 0.0001, 'entropy': 1.033177673816681, 'num_tokens': 9092.0, 'mean_token_accuracy': 0.8956924676895142, 'epoch': 0.5}
+{'loss': 0.3463, 'grad_norm': 0.3389042317867279, 'learning_rate': 9.473684210526316e-05, 'entropy': 1.0303829312324524, 'num_tokens': 13315.0, 'mean_token_accuracy': 0.8759863078594208, 'epoch': 0.75}
+{'loss': 0.2987, 'grad_norm': 0.29776498675346375, 'learning_rate': 8.947368421052632e-05, 'entropy': 0.8201048374176025, 'num_tokens': 17952.0, 'mean_token_accuracy': 0.8921273946762085, 'epoch': 1.0}
+step 5 loss 0.3134 lr 8.421e-05
+{'loss': 0.3134, 'grad_norm': 0.32469940185546875, 'learning_rate': 8.421052631578948e-05, 'entropy': 0.8079720139503479, 'num_tokens': 22597.0, 'mean_token_accuracy': 0.8795466721057892, 'epoch': 1.25}
+{'loss': 0.2767, 'grad_norm': 0.36702412366867065, 'learning_rate': 7.894736842105263e-05, 'entropy': 0.7315474152565002, 'num_tokens': 27020.0, 'mean_token_accuracy': 0.8896193504333496, 'epoch': 1.5}
+{'loss': 0.296, 'grad_norm': 0.36166608333587646, 'learning_rate': 7.368421052631579e-05, 'entropy': 0.7092122733592987, 'num_tokens': 31445.0, 'mean_token_accuracy': 0.8803966343402863, 'epoch': 1.75}
+{'loss': 0.2498, 'grad_norm': 0.4240369200706482, 'learning_rate': 6.842105263157895e-05, 'entropy': 0.6847456395626068, 'num_tokens': 35904.0, 'mean_token_accuracy': 0.9069392085075378, 'epoch': 2.0}
+{'loss': 0.2241, 'grad_norm': 0.30978477001190186, 'learning_rate': 6.31578947368421e-05, 'entropy': 0.6003948748111725, 'num_tokens': 40706.0, 'mean_token_accuracy': 0.9111393094062805, 'epoch': 2.25}
+step 10 loss 0.2798 lr 5.789e-05
+{'loss': 0.2798, 'grad_norm': 0.5209881067276001, 'learning_rate': 5.789473684210527e-05, 'entropy': 0.6857992708683014, 'num_tokens': 44577.0, 'mean_token_accuracy': 0.889278382062912, 'epoch': 2.5}
+{'loss': 0.2642, 'grad_norm': 0.41241517663002014, 'learning_rate': 5.2631578947368424e-05, 'entropy': 0.6409474015235901, 'num_tokens': 49250.0, 'mean_token_accuracy': 0.890678197145462, 'epoch': 2.75}
+{'loss': 0.2692, 'grad_norm': 0.3678554892539978, 'learning_rate': 4.736842105263158e-05, 'entropy': 0.6259374618530273, 'num_tokens': 53856.0, 'mean_token_accuracy': 0.8935694098472595, 'epoch': 3.0}
+{'loss': 0.2326, 'grad_norm': 0.3735196590423584, 'learning_rate': 4.210526315789474e-05, 'entropy': 0.6309979557991028, 'num_tokens': 58399.0, 'mean_token_accuracy': 0.8973086178302765, 'epoch': 3.25}
+{'loss': 0.2487, 'grad_norm': 0.32805126905441284, 'learning_rate': 3.6842105263157895e-05, 'entropy': 0.6305297315120697, 'num_tokens': 62990.0, 'mean_token_accuracy': 0.9024040102958679, 'epoch': 3.5}
+step 15 loss 0.2455 lr 3.158e-05
+{'loss': 0.2455, 'grad_norm': 0.32303178310394287, 'learning_rate': 3.157894736842105e-05, 'entropy': 0.647328644990921, 'num_tokens': 67452.0, 'mean_token_accuracy': 0.9036365151405334, 'epoch': 3.75}
+{'loss': 0.231, 'grad_norm': 0.40065258741378784, 'learning_rate': 2.6315789473684212e-05, 'entropy': 0.6460411250591278, 'num_tokens': 71808.0, 'mean_token_accuracy': 0.9056925177574158, 'epoch': 4.0}
+{'loss': 0.2693, 'grad_norm': 0.39108404517173767, 'learning_rate': 2.105263157894737e-05, 'entropy': 0.6849411427974701, 'num_tokens': 76344.0, 'mean_token_accuracy': 0.890593022108078, 'epoch': 4.25}
+{'loss': 0.1795, 'grad_norm': 0.3117354214191437, 'learning_rate': 1.5789473684210526e-05, 'entropy': 0.5526710152626038, 'num_tokens': 81207.0, 'mean_token_accuracy': 0.9265266358852386, 'epoch': 4.5}
+{'loss': 0.2282, 'grad_norm': 0.36971408128738403, 'learning_rate': 1.0526315789473684e-05, 'entropy': 0.6726154983043671, 'num_tokens': 85342.0, 'mean_token_accuracy': 0.9068883657455444, 'epoch': 4.75}
+step 20 loss 0.2484 lr 5.263e-06
+{'loss': 0.2484, 'grad_norm': 0.36141064763069153, 'learning_rate': 5.263157894736842e-06, 'entropy': 0.6630144417285919, 'num_tokens': 89760.0, 'mean_token_accuracy': 0.898420661687851, 'epoch': 5.0}
+{'train_runtime': 25.9154, 'train_samples_per_second': 12.348, 'train_steps_per_second': 0.772, 'train_loss': 0.2688696086406708, 'epoch': 5.0}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "sft_A_lr1e-4_ep2_smoke", "steps": 20, "seconds_per_step": 1.021, "train_seconds": 26, "peak_gib_reserved": 27.02, "trainable_parameters": 13631488}
+== dpo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.03s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.02s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+
+Extracting prompt in train dataset:   0%|                                          | 0/64 [00:00<?, ? examples/s]
+Extracting prompt in train dataset:  16%|█████▏                           | 10/64 [00:00<00:00, 55.62 examples/s]
+Extracting prompt in train dataset: 100%|████████████████████████████████| 64/64 [00:00<00:00, 298.31 examples/s]
+
+Applying chat template to train dataset:   0%|                                     | 0/64 [00:00<?, ? examples/s]
+Applying chat template to train dataset: 100%|█████████████████████████| 64/64 [00:00<00:00, 12498.16 examples/s]
+
+Tokenizing train dataset:   0%|                                                    | 0/64 [00:00<?, ? examples/s]
+Tokenizing train dataset: 100%|██████████████████████████████████████████| 64/64 [00:00<00:00, 978.80 examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 128009, 'pad_token_id': 128009}.
+{'loss': 0.6931, 'grad_norm': 2.6835646629333496, 'learning_rate': 0.0, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -53.96247863769531, 'logps/rejected': -58.629764556884766, 'logits/chosen': -0.3152572512626648, 'logits/rejected': -0.36438673734664917, 'epoch': 0.25}
+{'loss': 0.6931, 'grad_norm': 2.9615988731384277, 'learning_rate': 2e-05, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -49.936649322509766, 'logps/rejected': -59.451751708984375, 'logits/chosen': -0.17833957076072693, 'logits/rejected': -0.18628820776939392, 'epoch': 0.5}
+{'loss': 0.7079, 'grad_norm': 2.459641456604004, 'learning_rate': 1.894736842105263e-05, 'rewards/chosen': -0.0035485862754285336, 'rewards/rejected': 0.025150049477815628, 'rewards/accuracies': 0.3125, 'rewards/margins': -0.02869863621890545, 'logps/chosen': -63.04253005981445, 'logps/rejected': -55.298606872558594, 'logits/chosen': -0.16730132699012756, 'logits/rejected': -0.23128151893615723, 'epoch': 0.75}
+{'loss': 0.6954, 'grad_norm': 2.9604439735412598, 'learning_rate': 1.7894736842105264e-05, 'rewards/chosen': 0.00897836685180664, 'rewards/rejected': 0.012859154492616653, 'rewards/accuracies': 0.5, 'rewards/margins': -0.003880786942318082, 'logps/chosen': -60.99708557128906, 'logps/rejected': -71.97695922851562, 'logits/chosen': -0.24554473161697388, 'logits/rejected': -0.14150363206863403, 'epoch': 1.0}
+step 5 loss 0.6821 rewards/margins 0.023
+{'loss': 0.6821, 'grad_norm': 2.4681832790374756, 'learning_rate': 1.6842105263157896e-05, 'rewards/chosen': 0.030495133250951767, 'rewards/rejected': 0.007499063387513161, 'rewards/accuracies': 0.625, 'rewards/margins': 0.022996068000793457, 'logps/chosen': -65.37185668945312, 'logps/rejected': -51.974979400634766, 'logits/chosen': -0.24660806357860565, 'logits/rejected': -0.20903921127319336, 'epoch': 1.25}
+{'loss': 0.6771, 'grad_norm': 3.086470365524292, 'learning_rate': 1.578947368421053e-05, 'rewards/chosen': 0.029566943645477295, 'rewards/rejected': -0.0035748009104281664, 'rewards/accuracies': 0.75, 'rewards/margins': 0.03314174339175224, 'logps/chosen': -59.43223190307617, 'logps/rejected': -71.08238983154297, 'logits/chosen': -0.18640372157096863, 'logits/rejected': -0.15616168081760406, 'epoch': 1.5}
+{'loss': 0.6718, 'grad_norm': 2.666104793548584, 'learning_rate': 1.4736842105263159e-05, 'rewards/chosen': 0.026536548510193825, 'rewards/rejected': -0.017933525145053864, 'rewards/accuracies': 0.6875, 'rewards/margins': 0.04447007179260254, 'logps/chosen': -50.640663146972656, 'logps/rejected': -64.20488739013672, 'logits/chosen': -0.24830976128578186, 'logits/rejected': -0.2874946594238281, 'epoch': 1.75}
+{'loss': 0.6449, 'grad_norm': 2.6708033084869385, 'learning_rate': 1.3684210526315791e-05, 'rewards/chosen': 0.05715765804052353, 'rewards/rejected': -0.042518649250268936, 'rewards/accuracies': 1.0, 'rewards/margins': 0.09967631101608276, 'logps/chosen': -51.11072540283203, 'logps/rejected': -59.04019546508789, 'logits/chosen': -0.22225409746170044, 'logits/rejected': -0.2686677873134613, 'epoch': 2.0}
+{'loss': 0.6592, 'grad_norm': 2.6210479736328125, 'learning_rate': 1.263157894736842e-05, 'rewards/chosen': 0.0308554545044899, 'rewards/rejected': -0.03885438293218613, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.06970983743667603, 'logps/chosen': -52.0050163269043, 'logps/rejected': -57.842315673828125, 'logits/chosen': -0.16169968247413635, 'logits/rejected': -0.2146727442741394, 'epoch': 2.25}
+step 10 loss 0.6423 rewards/margins 0.1072
+{'loss': 0.6423, 'grad_norm': 2.9157729148864746, 'learning_rate': 1.1578947368421053e-05, 'rewards/chosen': 0.052616432309150696, 'rewards/rejected': -0.05459228903055191, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.1072087213397026, 'logps/chosen': -49.227901458740234, 'logps/rejected': -64.54341125488281, 'logits/chosen': -0.28471240401268005, 'logits/rejected': -0.24166899919509888, 'epoch': 2.5}
+{'loss': 0.6282, 'grad_norm': 2.533040761947632, 'learning_rate': 1.0526315789473684e-05, 'rewards/chosen': 0.07914586365222931, 'rewards/rejected': -0.05757470056414604, 'rewards/accuracies': 0.875, 'rewards/margins': 0.13672056794166565, 'logps/chosen': -56.99016189575195, 'logps/rejected': -59.5999641418457, 'logits/chosen': -0.2357410490512848, 'logits/rejected': -0.17297320067882538, 'epoch': 2.75}
+{'loss': 0.642, 'grad_norm': 2.820727825164795, 'learning_rate': 9.473684210526315e-06, 'rewards/chosen': 0.07951474189758301, 'rewards/rejected': -0.027364980429410934, 'rewards/accuracies': 0.875, 'rewards/margins': 0.10687972605228424, 'logps/chosen': -67.3486328125, 'logps/rejected': -65.53534698486328, 'logits/chosen': -0.2067822366952896, 'logits/rejected': -0.22543685138225555, 'epoch': 3.0}
+{'loss': 0.6201, 'grad_norm': 2.7426135540008545, 'learning_rate': 8.421052631578948e-06, 'rewards/chosen': 0.09954361617565155, 'rewards/rejected': -0.056196510791778564, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.15574012696743011, 'logps/chosen': -67.20048522949219, 'logps/rejected': -63.46202087402344, 'logits/chosen': -0.14129383862018585, 'logits/rejected': -0.1250690519809723, 'epoch': 3.25}
+{'loss': 0.6033, 'grad_norm': 2.634762763977051, 'learning_rate': 7.368421052631579e-06, 'rewards/chosen': 0.07797901332378387, 'rewards/rejected': -0.11503137648105621, 'rewards/accuracies': 1.0, 'rewards/margins': 0.19301040470600128, 'logps/chosen': -57.39300537109375, 'logps/rejected': -70.040283203125, 'logits/chosen': -0.2640632688999176, 'logits/rejected': -0.24352021515369415, 'epoch': 3.5}
+step 15 loss 0.6091 rewards/margins 0.1787
+{'loss': 0.6091, 'grad_norm': 2.8014140129089355, 'learning_rate': 6.31578947368421e-06, 'rewards/chosen': 0.08520309627056122, 'rewards/rejected': -0.09352924674749374, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.17873233556747437, 'logps/chosen': -49.58876037597656, 'logps/rejected': -60.164276123046875, 'logits/chosen': -0.3560043275356293, 'logits/rejected': -0.2999900281429291, 'epoch': 3.75}
+{'loss': 0.6097, 'grad_norm': 2.4140357971191406, 'learning_rate': 5.263157894736842e-06, 'rewards/chosen': 0.09481415152549744, 'rewards/rejected': -0.08180318027734756, 'rewards/accuracies': 0.9375, 'rewards/margins': 0.1766173243522644, 'logps/chosen': -50.235382080078125, 'logps/rejected': -55.53620147705078, 'logits/chosen': -0.1634347140789032, 'logits/rejected': -0.2053932547569275, 'epoch': 4.0}
+{'loss': 0.6131, 'grad_norm': 2.59928297996521, 'learning_rate': 4.210526315789474e-06, 'rewards/chosen': 0.08389247208833694, 'rewards/rejected': -0.08457114547491074, 'rewards/accuracies': 1.0, 'rewards/margins': 0.16846361756324768, 'logps/chosen': -57.34490203857422, 'logps/rejected': -58.398719787597656, 'logits/chosen': -0.1898028552532196, 'logits/rejected': -0.21986931562423706, 'epoch': 4.25}
+{'loss': 0.5853, 'grad_norm': 2.677513599395752, 'learning_rate': 3.157894736842105e-06, 'rewards/chosen': 0.10398171842098236, 'rewards/rejected': -0.1311846524477005, 'rewards/accuracies': 1.0, 'rewards/margins': 0.23516637086868286, 'logps/chosen': -52.190757751464844, 'logps/rejected': -73.51577758789062, 'logits/chosen': -0.0938391163945198, 'logits/rejected': -0.08377581834793091, 'epoch': 4.5}
+{'loss': 0.5816, 'grad_norm': 2.6043925285339355, 'learning_rate': 2.105263157894737e-06, 'rewards/chosen': 0.1232711598277092, 'rewards/rejected': -0.11953991651535034, 'rewards/accuracies': 1.0, 'rewards/margins': 0.24281106889247894, 'logps/chosen': -59.75987243652344, 'logps/rejected': -54.99566650390625, 'logits/chosen': -0.3068552017211914, 'logits/rejected': -0.34314674139022827, 'epoch': 4.75}
+step 20 loss 0.5839 rewards/margins 0.2374
+{'loss': 0.5839, 'grad_norm': 2.5326271057128906, 'learning_rate': 1.0526315789473685e-06, 'rewards/chosen': 0.1235114187002182, 'rewards/rejected': -0.11390355974435806, 'rewards/accuracies': 0.875, 'rewards/margins': 0.23741498589515686, 'logps/chosen': -54.3509407043457, 'logps/rejected': -63.31898880004883, 'logits/chosen': -0.28961819410324097, 'logits/rejected': -0.26534295082092285, 'epoch': 5.0}
+{'train_runtime': 54.8776, 'train_samples_per_second': 5.831, 'train_steps_per_second': 0.364, 'train_loss': 0.6421621173620224, 'epoch': 5.0}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "dpo_A_lr2e-5_b0.1_smoke", "steps": 20, "seconds_per_step": 2.663, "train_seconds": 55, "peak_gib_reserved": 45.27, "trainable_parameters": 13631488}
+== reft
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.03s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.02s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.01s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.63s/it]
+step 5 loss 0.4017 grad_norm 0.2712
+step 10 loss 0.2888 grad_norm 0.1893
+step 15 loss 0.2795 grad_norm 0.1638
+step 20 loss 0.339 grad_norm 0.311
+{"run_id": "reft_A_lr4e-3_l8-16-24_r4_smoke", "steps": 20, "seconds_per_step": 0.74, "train_seconds": 20, "peak_gib_reserved": 35.8, "trainable_parameters": 98316}
+== check
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.02s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.02s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:01,  2.00s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.40s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.62s/it]
+base 4 replies, truncated 0
+{"run": "dpo_A_lr2e-5_b0.1_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 101.5, "differs": 3}
+{"run": "reft_A_lr4e-3_l8-16-24_r4_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 155.75, "differs": 4}
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+{"run": "sft_A_lr1e-4_ep2_smoke", "replies": 4, "empty": 0, "truncated": 0, "mean_tokens": 125.75, "differs": 4}
+job wall seconds: 217, failed parts: 0
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:08:52
+Job ID:        7423588
+User ID:       smithani6
+Account:       ece
+Job name:      v3-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:29:20,vmem=0,walltime=00:03:40,mem=3669960K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-23-0
+---------------------------------------

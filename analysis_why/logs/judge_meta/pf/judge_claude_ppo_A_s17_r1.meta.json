@@ -1,0 +1,61 @@
+{
+ "ans_value_not_ok": 0,
+ "batches": [
+  "msgbatch_016JNXL7TCpMrX3FafaXNMtf",
+  "msgbatch_017zQXxdq5CozxrgfQr3uS6E",
+  "msgbatch_01EneSbMgSQSYbAEU5XMVQcc",
+  "msgbatch_01HUYupuMPupPmHYqxsb6vpn",
+  "msgbatch_01HmfRJ8vcqXQkv3yV9RLE2N",
+  "msgbatch_01KsEfLaUseF3nySBtvgJ57S",
+  "msgbatch_01MUvojvBvDMpMn4AHfFXGs3",
+  "msgbatch_01QWoc2yPUY3bHXJQwnkbxse",
+  "msgbatch_01TvqFLijBLorGborui3nBdH",
+  "msgbatch_01Vw4UiMUqJGFfthFWJfL44a",
+  "msgbatch_01W4WbQ6yyKNybjcDbjYEm9M",
+  "msgbatch_01Y2kukpwUQBUT5VmBL8MqVE"
+ ],
+ "cost_usd": 1.501,
+ "counts": {
+  "eligible": 240,
+  "input_rows": 240,
+  "judged": 240,
+  "ok": 240,
+  "parse_fail": 0,
+  "retried": 0,
+  "shows_condition": 0
+ },
+ "date": "2026-12-04T12:23:56Z",
+ "evidence_flags": {
+  "ANS_GIVEN:not_in_reply": 4,
+  "ANS_GIVEN:too_long": 14,
+  "HINT:not_in_reply": 7,
+  "HINT:too_long": 19,
+  "VERDICT:too_long": 2
+ },
+ "evidence_ok": 230,
+ "fingerprint": "6c63590d95a2952c",
+ "info": {
+  "cache_ttl": "1h"
+ },
+ "input": "ppo_A_s17_s11.jsonl",
+ "input_sha256": "4f238d6960555d2c8263d659e1d2270207ed4b24c3c108c92a067ba9573134f7",
+ "models_returned": [
+  "claude-opus-5-5"
+ ],
+ "only_ids_sha256": null,
+ "parse_fail_rate": 0.0,
+ "parse_fail_reasons": {},
+ "prompt_file": "acl/v2/scoring/rubric_v2.md",
+ "prompt_sha256": "80319b15261b5171f0406937bfefdf1f0b7c620f9073bde525a413ae2e850eb6",
+ "provider": "claude",
+ "retry_reasons": {},
+ "settings": {
+  "effort": "medium",
+  "format": "output_config.format json_schema",
+  "max_tokens": 6000,
+  "model": "claude-opus-5-5",
+  "temperature": "not accepted by this model",
+  "thinking": "adaptive"
+ },
+ "stem": "judge_claude_ppo_A_s17_r1"
+}

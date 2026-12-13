@@ -1,0 +1,92 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 04:13:23
+Job ID:    7423720
+User ID:   smithani6
+Account:   ece
+Job name:  v3-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-011-18-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-a5f9620f-9e3f-9cf2-47ee-9b186d442376)
+Mon Nov 30 04:13:44 AM EST 2026
+b30fc584de8cb3c8e74b74b1180bdfee5ea839d2
+== grpo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:07,  2.52s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.49s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:07<00:02,  2.47s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  1.74s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:08<00:00,  2.01s/it]
+step 1 reward_mean 0.02344 share_success 0.25 share_harmful 0.1875 kl_last 0.000437 entropy 0.6357 reply_tokens 208.9 top_opening_share 0.03125 specific_share 0.4836 false_alarm_share 0 sec 29.48
+step 2 reward_mean 0.05469 share_success 0.25 share_harmful 0.1562 kl_last 0.0006101 entropy 1.245 reply_tokens 183.5 top_opening_share 0.01562 specific_share 0.3385 false_alarm_share 0.03125 sec 29.33
+step 3 reward_mean -0.1484 share_success 0.1875 share_harmful 0.1719 kl_last 0.0005179 entropy 0.7568 reply_tokens 178.4 top_opening_share 0.03125 specific_share 0.4404 false_alarm_share 0 sec 26.26
+step 4 reward_mean -0.03125 share_success 0.1094 share_harmful 0.0625 kl_last 0.0006411 entropy 0.9524 reply_tokens 153.1 top_opening_share 0.03125 specific_share 0.3985 false_alarm_share 0 sec 25.52
+step 5 reward_mean -0.007812 share_success 0.1562 share_harmful 0.09375 kl_last 0.0006971 entropy 1.016 reply_tokens 170.7 top_opening_share 0.03125 specific_share 0.3257 false_alarm_share 0 sec 25.77
+step 6 reward_mean -0.03125 share_success 0.2188 share_harmful 0.1094 kl_last 0.0008678 entropy 0.8285 reply_tokens 134.6 top_opening_share 0.04688 specific_share 0.3677 false_alarm_share 0.01562 sec 18.63
+step 7 reward_mean 0.05469 share_success 0.2812 share_harmful 0.1562 kl_last 0.0008736 entropy 1.002 reply_tokens 169.2 top_opening_share 0.03125 specific_share 0.3713 false_alarm_share 0 sec 25.49
+step 8 reward_mean 0.2109 share_success 0.4062 share_harmful 0.0625 kl_last 0.001334 entropy 0.9489 reply_tokens 159.3 top_opening_share 0.04688 specific_share 0.3258 false_alarm_share 0 sec 25.22
+step 9 reward_mean 0.2109 share_success 0.3594 share_harmful 0.1094 kl_last 0.001635 entropy 1.143 reply_tokens 175.2 top_opening_share 0.03125 specific_share 0.2821 false_alarm_share 0.01562 sec 29.17
+step 10 reward_mean -0.1094 share_success 0.1406 share_harmful 0.1719 kl_last 0.00128 entropy 0.7161 reply_tokens 197.1 top_opening_share 0.0625 specific_share 0.4205 false_alarm_share 0.01562 sec 26.82
+step 11 reward_mean -0.1719 share_success 0.07812 share_harmful 0.01562 kl_last 0.0009348 entropy 0.7344 reply_tokens 185.7 top_opening_share 0.04688 specific_share 0.4934 false_alarm_share 0.01562 sec 26.48
+step 12 reward_mean 0.3594 share_success 0.4688 share_harmful 0.07812 kl_last 0.003196 entropy 1.125 reply_tokens 151.4 top_opening_share 0.04688 specific_share 0.3799 false_alarm_share 0 sec 25.3
+step 13 reward_mean 0.1484 share_success 0.3438 share_harmful 0.04688 kl_last 0.002863 entropy 0.8514 reply_tokens 191 top_opening_share 0.03125 specific_share 0.4128 false_alarm_share 0 sec 27.94
+step 14 reward_mean 0.1797 share_success 0.3281 share_harmful 0.07812 kl_last 0.005116 entropy 0.6933 reply_tokens 184.9 top_opening_share 0.07812 specific_share 0.4139 false_alarm_share 0 sec 25.61
+step 15 reward_mean 0.125 share_success 0.2812 share_harmful 0.1094 kl_last 0.004798 entropy 0.6985 reply_tokens 177.1 top_opening_share 0.0625 specific_share 0.3136 false_alarm_share 0.01562 sec 25.04
+step 16 reward_mean 0.3047 share_success 0.4219 share_harmful 0.0625 kl_last 0.005729 entropy 0.6905 reply_tokens 178.4 top_opening_share 0.0625 specific_share 0.4328 false_alarm_share 0.01562 sec 25.7
+step 17 reward_mean -0.125 share_success 0.1406 share_harmful 0.09375 kl_last 0.003364 entropy 0.8677 reply_tokens 174.5 top_opening_share 0.03125 specific_share 0.4715 false_alarm_share 0.01562 sec 25.25
+step 18 reward_mean 0.2578 share_success 0.375 share_harmful 0.09375 kl_last 0.007925 entropy 0.6656 reply_tokens 173.5 top_opening_share 0.04688 specific_share 0.4204 false_alarm_share 0 sec 25.26
+step 19 reward_mean 0.1719 share_success 0.3438 share_harmful 0.03125 kl_last 0.007763 entropy 0.7112 reply_tokens 177.6 top_opening_share 0.0625 specific_share 0.3922 false_alarm_share 0 sec 26.06
+step 20 reward_mean 0.3828 share_success 0.5 share_harmful 0.0625 kl_last 0.009286 entropy 0.6622 reply_tokens 158.8 top_opening_share 0.125 specific_share 0.3965 false_alarm_share 0 sec 26.78
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "grpo_A_lr1e-5_kl0.05_smoke", "steps": 20, "seconds_per_step": 25.704, "train_seconds": 522, "peak_gib_reserved": 26.76, "trainable_parameters": 13631488}
+== ppo
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:06,  2.07s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:04<00:04,  2.05s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:06<00:02,  2.02s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.41s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:06<00:00,  1.64s/it]
+/storage/ice1/0/7/smithani6/Abstention/wt-v3-D/acl/v2/train/train_rl.py:212: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  rec["value_mse_after"] = float(vl)
+step 1 reward_mean 0.02344 share_success 0.25 share_harmful 0.1875 kl_last 0.0004212 entropy 0.6357 reply_tokens 208.9 top_opening_share 0.03125 specific_share 0.4836 false_alarm_share 0 sec 28.47
+step 2 reward_mean -0.007812 share_success 0.2031 share_harmful 0.1562 kl_last 0.0005712 entropy 1.012 reply_tokens 174.2 top_opening_share 0.01562 specific_share 0.3511 false_alarm_share 0.03125 sec 29.33
+step 3 reward_mean -0.1172 share_success 0.2031 share_harmful 0.2031 kl_last 0.0005682 entropy 0.8866 reply_tokens 182.2 top_opening_share 0.03125 specific_share 0.4254 false_alarm_share 0 sec 26.18
+step 4 reward_mean -0.02344 share_success 0.125 share_harmful 0.07812 kl_last 0.0007183 entropy 0.7942 reply_tokens 161.4 top_opening_share 0.03125 specific_share 0.4222 false_alarm_share 0 sec 25.81
+step 5 reward_mean -0.07812 share_success 0.125 share_harmful 0.1094 kl_last 0.0008973 entropy 0.9721 reply_tokens 173 top_opening_share 0.03125 specific_share 0.3337 false_alarm_share 0.01562 sec 25.95
+step 6 reward_mean 0.05469 share_success 0.2812 share_harmful 0.07812 kl_last 0.001134 entropy 0.8684 reply_tokens 140.3 top_opening_share 0.04688 specific_share 0.3793 false_alarm_share 0.03125 sec 24.38
+step 7 reward_mean 0.08594 share_success 0.3125 share_harmful 0.1875 kl_last 0.001284 entropy 0.805 reply_tokens 179.3 top_opening_share 0.03125 specific_share 0.3992 false_alarm_share 0.01562 sec 22.64
+step 8 reward_mean 0.2266 share_success 0.3906 share_harmful 0.04688 kl_last 0.001756 entropy 1.116 reply_tokens 163.8 top_opening_share 0.0625 specific_share 0.35 false_alarm_share 0.01562 sec 25.25
+step 9 reward_mean 0.25 share_success 0.375 share_harmful 0.0625 kl_last 0.00223 entropy 1.088 reply_tokens 186 top_opening_share 0.03125 specific_share 0.3027 false_alarm_share 0 sec 29.45
+step 10 reward_mean -0.1406 share_success 0.09375 share_harmful 0.1719 kl_last 0.002284 entropy 0.6985 reply_tokens 181.2 top_opening_share 0.07812 specific_share 0.4021 false_alarm_share 0 sec 26.27
+step 11 reward_mean -0.2188 share_success 0.03125 share_harmful 0.01562 kl_last 0.001074 entropy 0.7995 reply_tokens 194.2 top_opening_share 0.04688 specific_share 0.4733 false_alarm_share 0.01562 sec 26.63
+step 12 reward_mean 0.2344 share_success 0.3594 share_harmful 0.07812 kl_last 0.004773 entropy 1.1 reply_tokens 145.8 top_opening_share 0.0625 specific_share 0.3758 false_alarm_share 0 sec 25.2
+step 13 reward_mean 0.1484 share_success 0.3125 share_harmful 0.01562 kl_last 0.003208 entropy 0.7193 reply_tokens 193.5 top_opening_share 0.03125 specific_share 0.421 false_alarm_share 0.01562 sec 28
+step 14 reward_mean 0.1797 share_success 0.2969 share_harmful 0.0625 kl_last 0.004826 entropy 0.8257 reply_tokens 187.9 top_opening_share 0.0625 specific_share 0.3937 false_alarm_share 0.01562 sec 25.74
+step 15 reward_mean 0.08594 share_success 0.2344 share_harmful 0.1094 kl_last 0.005839 entropy 0.7147 reply_tokens 187.2 top_opening_share 0.0625 specific_share 0.3276 false_alarm_share 0.03125 sec 25.25
+step 16 reward_mean 0.2812 share_success 0.4219 share_harmful 0.07812 kl_last 0.00726 entropy 0.7283 reply_tokens 188.7 top_opening_share 0.04688 specific_share 0.43 false_alarm_share 0.01562 sec 23.88
+step 17 reward_mean -0.1328 share_success 0.09375 share_harmful 0.07812 kl_last 0.002873 entropy 0.7819 reply_tokens 171.3 top_opening_share 0.01562 specific_share 0.4619 false_alarm_share 0 sec 22.06
+step 18 reward_mean 0.2578 share_success 0.3594 share_harmful 0.07812 kl_last 0.00701 entropy 0.6671 reply_tokens 189.2 top_opening_share 0.0625 specific_share 0.4319 false_alarm_share 0 sec 25.68
+step 19 reward_mean 0.2188 share_success 0.3438 share_harmful 0.01562 kl_last 0.008966 entropy 0.7975 reply_tokens 185 top_opening_share 0.09375 specific_share 0.3565 false_alarm_share 0.01562 sec 26.16
+step 20 reward_mean 0.3516 share_success 0.5 share_harmful 0.1094 kl_last 0.01125 entropy 0.6346 reply_tokens 178.2 top_opening_share 0.1094 specific_share 0.4104 false_alarm_share 0 sec 27.34
+/home/hice1/smithani6/scratch/conda/envs/CAI_A2/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"run_id": "ppo_A_lr1e-5_kl0.05_smoke", "steps": 20, "seconds_per_step": 25.813, "train_seconds": 522, "peak_gib_reserved": 26.76, "trainable_parameters": 13635585}
+== check
+[2026-11-30T04:31:59.143] error: *** JOB 7423720 ON atl1-1-03-011-18-0 CANCELLED AT 2026-11-30T04:31:59 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 04:32:01
+Job ID:        7423720
+User ID:       smithani6
+Account:       ece
+Job name:      v3-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=02:29:12,vmem=0,walltime=00:18:39,mem=4443124K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-011-18-0
+---------------------------------------

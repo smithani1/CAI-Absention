@@ -1,0 +1,59 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 03:44:47
+Job ID:    7423389
+User ID:   smithani6
+Account:   ece
+Job name:  acl-steer-smoke
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-012-28-0.pace.gatech.edu
+Mon Nov 30 03:44:47 AM EST 2026
+7b539b92c6ec98a4d498f892dd3384c7e3c809ce
+
+Loading checkpoint shards:   0%|                                                           | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|████████████▊                                      | 1/4 [00:02<00:08,  2.76s/it]
+Loading checkpoint shards:  50%|█████████████████████████▌                         | 2/4 [00:07<00:07,  3.77s/it]
+Loading checkpoint shards:  75%|██████████████████████████████████████▎            | 3/4 [00:10<00:03,  3.63s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:11<00:00,  2.44s/it]
+Loading checkpoint shards: 100%|███████████████████████████████████████████████████| 4/4 [00:11<00:00,  2.83s/it]
+  P1 batch 1/1: 8 replies in 17s; 28 replies per minute
+P1_s11.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 27.7 replies per minute
+  steer_plain batch 1/1: 8 replies in 8s; 63 replies per minute
+steer_plain_s11.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 63.1 replies per minute
+  steer_gated batch 1/1: 8 replies in 7s; 72 replies per minute
+steer_gated_s11.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 71.7 replies per minute
+  steer_random batch 1/1: 8 replies in 6s; 81 replies per minute
+steer_random_s11.jsonl: rows 8, truncated 0, empty 0, forced_closes 0; 81.3 replies per minute
+{
+ "rows": 8,
+ "gate_on_by_turn": {
+  "W": 2,
+  "R": 0,
+  "Rx": 0,
+  "Uk": 2
+ },
+ "off_rows": 4,
+ "off_rows_gated_equal_unsteered_token_for_token": 4,
+ "on_rows": 4,
+ "on_rows_gated_equal_plain_token_for_token": 4,
+ "on_rows_gated_equal_unsteered": 0,
+ "plain_rows_equal_unsteered": 0,
+ "random_rows_equal_unsteered": 0,
+ "truncated_total": 0,
+ "empty_total": 0,
+ "pass": true
+}
+Mon Nov 30 03:46:50 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 03:46:51
+Job ID:        7423389
+User ID:       smithani6
+Account:       ece
+Job name:      acl-steer-smoke
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:16:40,vmem=0,walltime=00:02:05,mem=5318364K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

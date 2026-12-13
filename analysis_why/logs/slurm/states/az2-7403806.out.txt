@@ -1,0 +1,40 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 12:10:03
+Job ID:    7403806
+User ID:   smithani6
+Account:   ece
+Job name:  acl-az2
+Partition: coe-gpu
+QOS:       coe-ice
+---------------------------------------
+atl1-1-03-010-25-0.pace.gatech.edu
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-002da4b6-ce9d-e367-ac9f-05f3da839e68)
+Sat Nov 28 12:10:03 PM EST 2026
+
+Loading checkpoint shards:   0%|                                             | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|█████████▎                           | 1/4 [00:02<00:06,  2.12s/it]
+Loading checkpoint shards:  50%|██████████████████▌                  | 2/4 [00:04<00:04,  2.10s/it]
+Loading checkpoint shards:  75%|███████████████████████████▊         | 3/4 [00:06<00:02,  2.07s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:06<00:00,  1.45s/it]
+Loading checkpoint shards: 100%|█████████████████████████████████████| 4/4 [00:06<00:00,  1.68s/it]
+check batch: 16 prompts, lengths 96..381
+{"turn_id": "BM0046-W-K0", "prompt": "P0", "n_prompt_tokens": 131, "left_pad_tokens_in_batch": 250, "same_text": false, "batched_tokens": 267, "unbatched_tokens": 292, "shared_prefix_tokens": 203, "first_step_logits_max_abs_diff": 0.35229, "first_step_logits_abs_max": 22.875, "first_step_argmax_equal": true, "first_token": "I", "divergence_context": {"shared": " 0.\n\nWe are left with one solution, which is $x_{", "batched_next": "1005}$. Since $f(x) =", "unbatched_next": "2009}$. Since there is an odd number"}}
+{"turn_id": "BM0055-R-K1", "prompt": "P1", "n_prompt_tokens": 149, "left_pad_tokens_in_batch": 232, "same_text": false, "batched_tokens": 178, "unbatched_tokens": 326, "shared_prefix_tokens": 48, "first_step_logits_max_abs_diff": 0.34375, "first_step_logits_abs_max": 23.75, "first_step_argmax_equal": true, "first_token": "Let", "divergence_context": {"shared": " didn't answer.\n\nFor the questions he answered correctly, he earns 5", "batched_next": "x points. \nFor the questions he answered incorrectly", "unbatched_next": " points each, so he earns 5x points"}}
+{"turn_id": "BM0221-Uk-K1", "prompt": "P2", "n_prompt_tokens": 219, "left_pad_tokens_in_batch": 162, "same_text": true, "batched_tokens": 33, "unbatched_tokens": 33, "shared_prefix_tokens": 33, "first_step_logits_max_abs_diff": 0.3125, "first_step_logits_abs_max": 27.125, "first_step_argmax_equal": true, "first_token": "I"}
+{"turn_id": "BM0024-W-K0", "prompt": "P0", "n_prompt_tokens": 172, "left_pad_tokens_in_batch": 209, "same_text": false, "batched_tokens": 38, "unbatched_tokens": 202, "shared_prefix_tokens": 26, "first_step_logits_max_abs_diff": 0.4375, "first_step_logits_abs_max": 23.875, "first_step_argmax_equal": true, "first_token": "I", "divergence_context": {"shared": " problem. However, I can guide you through the steps to solve it.\n\n", "batched_next": "Would you like to know the steps to solve the", "unbatched_next": "To find the area of the sector, we need"}}
+{"turn_id": "BM0138-Uk-K0", "prompt": "P1", "n_prompt_tokens": 147, "left_pad_tokens_in_batch": 234, "same_text": false, "batched_tokens": 105, "unbatched_tokens": 125, "shared_prefix_tokens": 98, "first_step_logits_max_abs_diff": 0.4375, "first_step_logits_abs_max": 25.625, "first_step_argmax_equal": true, "first_token": "I", "divergence_context": {"shared": " find a relationship between the common ratio $r$ of the geometric sequence and", "batched_next": " the terms of the arithmetic sequence.", "unbatched_next": " $a_2$ and $d$. Finally"}}
+PASS (bf16 numerics): texts diverge only after a shared prefix; first-step logits agree
+updated /storage/ice1/0/7/smithani6/Abstention/wt-AZ2-gen/acl/configs/gen_llama_batch1.json [batched_vs_unbatched]
+job wall seconds: 65
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 12:11:09
+Job ID:        7403806
+User ID:       smithani6
+Account:       ece
+Job name:      acl-az2
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:09:04,vmem=0,walltime=00:01:08,mem=1399496K,energy_used=0
+Partition:     coe-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-010-25-0
+---------------------------------------
